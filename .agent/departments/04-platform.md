@@ -37,3 +37,7 @@ Usa **Expo Router** para la navegación basada en archivos:
 
 ### 3. Configuración Nativa y SDK 54
 - Mantén limpios los plugins y permisos nativos en `app.json`, `eas.json` y `babel.config.js` (como `react-native-reanimated/plugin`, esquemas de deep linking y configuraciones de compilación para iOS/Android).
+
+### 4. Barrel Exports (`index.ts`) y Clean Imports
+- Crea y mantiene `src/shared/i18n/index.ts` (extensión `.ts`, nunca `.tsx`) exponiendo únicamente la configuración y utilidades públicas de traducción, manteniendo privados los diccionarios internos (`locales/*.json`).
+- En `app/**`, importa los contenedores de cada feature exclusivamente mediante su barrel raíz con alias `@/` (`@/features/<feature>`), prohibido realizar importaciones profundas hacia subcarpetas internas (`components/`, `hooks/`, `services/`).

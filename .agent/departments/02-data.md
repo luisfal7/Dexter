@@ -52,4 +52,6 @@ No pongas todo en un estado global:
 - **Regla:** Para clientes HTTP (`axios` o wrapper de `fetch`), configuraciones o instancias globales, usa una única instancia exportada (ej. `src/shared/api/pokeApiClient.ts`) configurada con `baseURL`, timeouts e interceptores, en lugar de crear instancias nuevas en cada servicio.
 
 ### 6. Barrel Exports (`index.ts`)
-- Exporta únicamente los hooks fachada y los tipos de dominio públicos a través del `index.ts` de cada feature, manteniendo ocultos los mappers internos y los DTOs crudos de la API.
+- Crea y mantiene los barrels internos de su jurisdicción usando extensión `.ts` (nunca `.tsx`): `src/features/<feature>/hooks/index.ts`, `src/features/<feature>/services/index.ts`, `src/features/<feature>/types/index.ts`, `src/shared/api/index.ts`, `src/shared/store/index.ts` y `src/shared/types/index.ts`.
+- Expone en `hooks/index.ts` y `types/index.ts` únicamente los hooks fachada y los tipos de dominio públicos en `camelCase`, manteniendo ocultos los mappers internos, `services/` y los DTOs crudos de la API.
+- **No edita** el barrel raíz `src/features/<feature>/index.ts` (ensamblado exclusivamente por `03-ui` al cerrar la integración del feature, bajo revisión de `05-qa`).
