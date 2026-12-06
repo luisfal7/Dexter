@@ -1,0 +1,242 @@
+// English: Internal raw color palette kept private to the theme module
+// Español: Paleta de colores crudos interna mantenida privada dentro del módulo de tema
+const rawPalette = {
+  white: '#FFFFFF',
+  black: '#000000',
+  slate900: '#121417',
+  slate850: '#16191D',
+  slate800: '#1C1F24',
+  slate750: '#23272E',
+  slate700: '#2A2F37',
+  slate650: '#2E343D',
+  slate600: '#404854',
+  slate500: '#6E7782',
+  slate400: '#8E98A4',
+  slate200: '#D0D6DC',
+  slate100: '#F4F6F8',
+
+  charcoal900: '#303943',
+  charcoal800: '#333333',
+  grey500: '#999999',
+  grey400: '#AAB2BD',
+  grey300: '#CCCCCC',
+  grey200: '#EEEEEE',
+  grey150: '#F4F5F5',
+  grey100: '#F5F5F5',
+  grey50: '#F7F7F7',
+
+  coralRed: '#FC6C6D',
+  mintGreen: '#48D0B0',
+  skyBlue: '#76BDFE',
+  oceanBlue: '#58ABF6',
+  sunYellow: '#FFCE4B',
+  royalPurple: '#7C538C',
+  shinyGold: '#FFD700',
+
+  // English: Official pastel Pokémon type hex values
+  // Español: Valores hexadecimales pastel oficiales de los tipos Pokémon
+  typeGrass: '#48D0B0',
+  typeFire: '#FB6C6C',
+  typeWater: '#76BDFE',
+  typeElectric: '#FFD86F',
+  typePoison: '#A040A0',
+  typeNormal: '#A8A77A',
+  typeIce: '#98D8D8',
+  typeFighting: '#C22E28',
+  typeGround: '#E2BF65',
+  typeFlying: '#A98FF3',
+  typePsychic: '#F95587',
+  typeBug: '#A6B91A',
+  typeRock: '#B6A136',
+  typeGhost: '#735797',
+  typeDragon: '#6F35FC',
+  typeDark: '#705746',
+  typeSteel: '#B7B7CE',
+  typeFairy: '#D685AD',
+
+  // English: Translucent overlay values for decorative shapes and surfaces
+  // Español: Valores translúcidos de superposición para formas decorativas y superficies
+  whiteAlpha10: 'rgba(255, 255, 255, 0.1)',
+  whiteAlpha20: 'rgba(255, 255, 255, 0.2)',
+  whiteAlpha40: 'rgba(255, 255, 255, 0.4)',
+  blackAlpha50: 'rgba(0, 0, 0, 0.5)',
+  blackAlpha70: 'rgba(0, 0, 0, 0.7)',
+  mintAlpha20: 'rgba(72, 208, 176, 0.2)',
+  transparent: 'transparent',
+} as const;
+
+// English: Shared Pokémon type color dictionary invariant across color schemes
+// Español: Diccionario compartido de colores por tipo Pokémon invariante entre modos de color
+const pokemonTypeColors = {
+  grass: rawPalette.typeGrass,
+  fire: rawPalette.typeFire,
+  water: rawPalette.typeWater,
+  electric: rawPalette.typeElectric,
+  poison: rawPalette.typePoison,
+  normal: rawPalette.typeNormal,
+  ice: rawPalette.typeIce,
+  fighting: rawPalette.typeFighting,
+  ground: rawPalette.typeGround,
+  flying: rawPalette.typeFlying,
+  psychic: rawPalette.typePsychic,
+  bug: rawPalette.typeBug,
+  rock: rawPalette.typeRock,
+  ghost: rawPalette.typeGhost,
+  dragon: rawPalette.typeDragon,
+  dark: rawPalette.typeDark,
+  steel: rawPalette.typeSteel,
+  fairy: rawPalette.typeFairy,
+} as const;
+
+// English: Union of all supported Pokémon type keys
+// Español: Unión de todas las claves de tipos Pokémon soportadas
+export type PokemonTypeKey = keyof typeof pokemonTypeColors;
+
+// English: Semantic color contract shared by light and dark themes
+// Español: Contrato semántico de colores compartido por los temas claro y oscuro
+export interface ColorPalette {
+  background: string;
+  surface: string;
+  surfaceAlt: string;
+  surfaceSubtle: string;
+  surfaceMuted: string;
+  border: string;
+  borderStrong: string;
+  textPrimary: string;
+  textSecondary: string;
+  textMuted: string;
+  textSubtle: string;
+  textInverse: string;
+  overlay: string;
+  overlayLight: string;
+  overlaySubtle: string;
+  overlayMedium: string;
+  shadow: string;
+  transparent: string;
+  primary: string;
+  secondary: string;
+  tertiary: string;
+  quaternary: string;
+  accentPurple: string;
+  shinyGold: string;
+  badgeSoftGreen: string;
+  success: string;
+  warning: string;
+  danger: string;
+  info: string;
+  types: Record<PokemonTypeKey, string>;
+  categories: {
+    types: string;
+    generations: string;
+    favorites: string;
+    topTier: string;
+    locations: string;
+  };
+}
+
+// English: Light mode semantic color palette
+// Español: Paleta de colores semánticos para modo claro
+export const lightColors: ColorPalette = {
+  background: rawPalette.white,
+  surface: rawPalette.white,
+  surfaceAlt: rawPalette.grey100,
+  surfaceSubtle: rawPalette.grey50,
+  surfaceMuted: rawPalette.grey150,
+  border: rawPalette.grey200,
+  borderStrong: rawPalette.grey300,
+  textPrimary: rawPalette.charcoal900,
+  textSecondary: rawPalette.charcoal800,
+  textMuted: rawPalette.grey500,
+  textSubtle: rawPalette.grey400,
+  textInverse: rawPalette.white,
+  overlay: rawPalette.blackAlpha50,
+  overlayLight: rawPalette.whiteAlpha20,
+  overlaySubtle: rawPalette.whiteAlpha10,
+  overlayMedium: rawPalette.whiteAlpha40,
+  shadow: rawPalette.black,
+  transparent: rawPalette.transparent,
+  primary: rawPalette.coralRed,
+  secondary: rawPalette.mintGreen,
+  tertiary: rawPalette.skyBlue,
+  quaternary: rawPalette.sunYellow,
+  accentPurple: rawPalette.royalPurple,
+  shinyGold: rawPalette.shinyGold,
+  badgeSoftGreen: rawPalette.mintAlpha20,
+  success: rawPalette.mintGreen,
+  warning: rawPalette.sunYellow,
+  danger: rawPalette.typeFire,
+  info: rawPalette.skyBlue,
+  types: pokemonTypeColors,
+  categories: {
+    types: rawPalette.mintGreen,
+    generations: rawPalette.oceanBlue,
+    favorites: rawPalette.coralRed,
+    topTier: rawPalette.royalPurple,
+    locations: rawPalette.coralRed,
+  },
+};
+
+// English: Dark mode semantic color palette
+// Español: Paleta de colores semánticos para modo oscuro
+export const darkColors: ColorPalette = {
+  background: rawPalette.slate900,
+  surface: rawPalette.slate800,
+  surfaceAlt: rawPalette.slate850,
+  surfaceSubtle: rawPalette.slate750,
+  surfaceMuted: rawPalette.slate700,
+  border: rawPalette.slate650,
+  borderStrong: rawPalette.slate600,
+  textPrimary: rawPalette.slate100,
+  textSecondary: rawPalette.slate200,
+  textMuted: rawPalette.slate400,
+  textSubtle: rawPalette.slate500,
+  textInverse: rawPalette.white,
+  overlay: rawPalette.blackAlpha70,
+  overlayLight: rawPalette.whiteAlpha20,
+  overlaySubtle: rawPalette.whiteAlpha10,
+  overlayMedium: rawPalette.whiteAlpha40,
+  shadow: rawPalette.black,
+  transparent: rawPalette.transparent,
+  primary: rawPalette.coralRed,
+  secondary: rawPalette.mintGreen,
+  tertiary: rawPalette.skyBlue,
+  quaternary: rawPalette.sunYellow,
+  accentPurple: rawPalette.royalPurple,
+  shinyGold: rawPalette.shinyGold,
+  badgeSoftGreen: rawPalette.mintAlpha20,
+  success: rawPalette.mintGreen,
+  warning: rawPalette.sunYellow,
+  danger: rawPalette.typeFire,
+  info: rawPalette.skyBlue,
+  types: pokemonTypeColors,
+  categories: {
+    types: rawPalette.mintGreen,
+    generations: rawPalette.oceanBlue,
+    favorites: rawPalette.coralRed,
+    topTier: rawPalette.royalPurple,
+    locations: rawPalette.coralRed,
+  },
+};
+
+// English: Default active color palette used across the design system
+// Español: Paleta de colores activa por defecto usada en todo el sistema de diseño
+export const colors: ColorPalette = lightColors;
+
+// English: Type guard verifying whether a runtime string is a valid Pokémon type key
+// Español: Guardia de tipo que verifica si una cadena en tiempo de ejecución es una clave válida de tipo Pokémon
+export const isPokemonTypeKey = (value: string): value is PokemonTypeKey => {
+  return Object.prototype.hasOwnProperty.call(pokemonTypeColors, value);
+};
+
+// English: Safely resolves the color token for any Pokémon type with a neutral fallback
+// Español: Resuelve de forma segura el token de color para cualquier tipo Pokémon con un respaldo neutro
+export const getPokemonTypeColor = (
+  type: string,
+  palette: ColorPalette = colors
+): string => {
+  const normalizedType = type.trim().toLowerCase();
+  if (isPokemonTypeKey(normalizedType)) {
+    return palette.types[normalizedType];
+  }
+  return palette.textSubtle;
+};
