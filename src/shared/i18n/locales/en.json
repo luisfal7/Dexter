@@ -1,0 +1,223 @@
+{
+  "tabs": {
+    "home": "Home",
+    "pokedex": "Pokédex",
+    "types": "Types",
+    "generations": "Generations",
+    "favorites": "Favorites",
+    "topTier": "TOP Tier",
+    "news": "News"
+  },
+  "screens": {
+    "home": "Pokédex",
+    "pokedex": "Pokédex",
+    "pokemonList": "Pokémon",
+    "pokemonDetail": "Pokémon Details",
+    "types": "Types",
+    "generations": "Generations",
+    "favorites": "Favorites",
+    "topTier": "Top Tier Stats",
+    "news": "Pokémon News",
+    "privacy": "Privacy Policy"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "back": "Back",
+    "search": "Search",
+    "cancel": "Cancel",
+    "close": "Close",
+    "empty": "No data available",
+    "noResults": "No results found",
+    "unknown": "Unknown",
+    "units": {
+      "meters": "{{value}} m",
+      "kilograms": "{{value}} kg"
+    }
+  },
+  "home": {
+    "title": "Pokédex",
+    "subtitle": "Find your favorite Pokémon",
+    "searchPlaceholder": "Search Pokémon name or ID",
+    "categories": {
+      "types": "Types",
+      "generations": "Generations",
+      "favorites": "Favorites",
+      "topTier": "TOP Tier"
+    },
+    "privacyPolicy": "Privacy Policy"
+  },
+  "pokedex": {
+    "title": "Pokémon",
+    "typesTitle": "Types",
+    "generationsTitle": "Generations",
+    "searchPlaceholder": "Search Pokémon name or ID",
+    "searchTypePlaceholder": "Search Type",
+    "typeHeaderTitle": "{{type}} Type",
+    "emptyList": "No Pokémon found.",
+    "types": {
+      "normal": "Normal",
+      "fire": "Fire",
+      "water": "Water",
+      "electric": "Electric",
+      "grass": "Grass",
+      "ice": "Ice",
+      "fighting": "Fighting",
+      "poison": "Poison",
+      "ground": "Ground",
+      "flying": "Flying",
+      "psychic": "Psychic",
+      "bug": "Bug",
+      "rock": "Rock",
+      "ghost": "Ghost",
+      "dragon": "Dragon",
+      "steel": "Steel",
+      "dark": "Dark",
+      "fairy": "Fairy"
+    },
+    "generations": {
+      "1": { "name": "Generation I", "region": "Kanto" },
+      "2": { "name": "Generation II", "region": "Johto" },
+      "3": { "name": "Generation III", "region": "Hoenn" },
+      "4": { "name": "Generation IV", "region": "Sinnoh" },
+      "5": { "name": "Generation V", "region": "Unova" },
+      "6": { "name": "Generation VI", "region": "Kalos" },
+      "7": { "name": "Generation VII", "region": "Alola" },
+      "8": { "name": "Generation VIII", "region": "Galar" },
+      "9": { "name": "Generation IX", "region": "Paldea" }
+    }
+  },
+  "pokemonDetail": {
+    "tabs": {
+      "about": "About",
+      "stats": "Stats",
+      "moves": "Moves"
+    },
+    "actions": {
+      "toggleShiny": "Toggle shiny form",
+      "addFavorite": "Add to favorites",
+      "removeFavorite": "Remove from favorites"
+    },
+    "about": {
+      "height": "Height",
+      "weight": "Weight",
+      "noDescription": "No description available."
+    },
+    "stats": {
+      "title": "Base Stats",
+      "total": "Total",
+      "hp": "HP",
+      "attack": "Attack",
+      "defense": "Defense",
+      "specialAttack": "Sp. Atk",
+      "specialDefense": "Sp. Def",
+      "speed": "Speed"
+    },
+    "moves": {
+      "title": "Moves",
+      "empty": "No moves available."
+    },
+    "evolution": {
+      "title": "Evolution Chain",
+      "noEvolution": "This Pokémon does not evolve.",
+      "triggers": {
+        "level": "Lvl {{level}}",
+        "useItem": "Use {{item}}",
+        "trade": "Trade",
+        "tradeFor": "For {{species}}",
+        "happiness": "Happiness {{value}}",
+        "affection": "Affection {{value}}",
+        "beauty": "Beauty {{value}}",
+        "holdItem": "Hold {{item}}",
+        "knowsMove": "Knows {{move}}",
+        "knowsMoveType": "Knows {{type}} type move",
+        "location": "In {{location}}",
+        "inRain": "In Rain",
+        "atkGtDef": "Atk > Def",
+        "defGtAtk": "Def > Atk",
+        "atkEqDef": "Atk = Def",
+        "female": "Female",
+        "male": "Male",
+        "withSpecies": "With {{species}}",
+        "withType": "With {{type}} type",
+        "turnUpsideDown": "Turn upside down",
+        "timeOfDay": {
+          "day": "Day",
+          "night": "Night",
+          "dusk": "Dusk",
+          "fullMoon": "Full Moon"
+        }
+      }
+    },
+    "matchups": {
+      "title": "Type Matchups",
+      "superWeak": "4x Super Weak",
+      "weak": "2x Weak",
+      "normal": "1x Normal",
+      "resistant": "1/2 Resistant",
+      "superResistant": "1/4 Super Resistant",
+      "immune": "0 Immune"
+    }
+  },
+  "favorites": {
+    "title": "Favorites",
+    "emptyTitle": "No favorites yet!",
+    "emptySubtitle": "Tap the heart icon on any Pokémon to save it here."
+  },
+  "topTier": {
+    "title": "Top Tier Stats",
+    "rankingInfo": "Ranking by Total Stats ({{count}} Pokémon)",
+    "totalStats": "Total Stats:",
+    "calculatingStats": "Calculating Stats... {{progress}}%",
+    "fetchingGenerations": "Fetching data for all generations",
+    "sortAscending": "Sort ascending",
+    "sortDescending": "Sort descending",
+    "loadMore": "Load more",
+    "empty": "No Pokémon stats available."
+  },
+  "news": {
+    "title": "Pokémon News",
+    "viewAll": "View All",
+    "empty": "No news articles available right now.",
+    "error": "Could not load Pokémon news.",
+    "openError": "Unable to open this article."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: December 31, 2025",
+    "intro": "This Privacy Policy describes how data is handled in the Dexter App, developed by luisfal7.",
+    "sections": {
+      "collection": {
+        "title": "1. Information Collection",
+        "body": "Our application is purely informative. We do not collect, request, or store any personally identifiable information from users (such as names, emails, locations, or device files)."
+      },
+      "thirdPartyApis": {
+        "title": "2. Use of Third-Party APIs",
+        "intro": "The application uses the following services to function, which have their own privacy policies:",
+        "pokeApiLabel": "PokeAPI:",
+        "pokeApiBody": "Used to obtain statistical data about Pokémon.",
+        "googleNewsLabel": "Google News RSS:",
+        "googleNewsBody": "Used to display current news. When clicking on a news item, the user is redirected to third-party external websites.",
+        "githubLabel": "GitHub:",
+        "githubBody": "The source code is hosted on GitHub, but we do not collect data from visitors through the app."
+      },
+      "childrenPrivacy": {
+        "title": "3. Children's Privacy",
+        "body": "We comply with child protection regulations. Since we do not collect any data, the application is safe for users of all ages, including children under 13."
+      },
+      "permissions": {
+        "title": "4. Application Permissions",
+        "body": "The application only requires Internet Access permission to download Pokémon information and real-time news."
+      },
+      "contact": {
+        "title": "5. Contact",
+        "body": "If you have any questions about this policy, you can contact me through my GitHub profile:",
+        "developerLabel": "Developer:",
+        "developerName": "luisfal7",
+        "projectLabel": "Project:",
+        "projectName": "Dexter-App"
+      }
+    }
+  }
+}

@@ -34,7 +34,8 @@
     "owner": "lmfalconi7",
     "plugins": [
       "expo-router",
-      "expo-font"
+      "expo-font",
+      "expo-localization"
     ],
     "scheme": "dexter"
   }
