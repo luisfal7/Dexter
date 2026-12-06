@@ -23,7 +23,7 @@ export const useFavoritesStore = create<FavoritesStore>()(
     persist(
         (set, get) => ({
             favorites: [],
-            addFavorite: (pokemon: PokemonSummary): void =>
+            addFavorite: (pokemon: PokemonSummary): void => {
                 set((state) => {
                     const alreadyExists = state.favorites.some(
                         (item) => item.id === pokemon.id
@@ -36,8 +36,9 @@ export const useFavoritesStore = create<FavoritesStore>()(
                     return {
                         favorites: [...state.favorites, pokemon],
                     };
-                }),
-            removeFavorite: (pokemonId: number): void =>
+                });
+            },
+            removeFavorite: (pokemonId: number): void => {
                 set((state) => {
                     const nextFavorites = state.favorites.filter(
                         (item) => item.id !== pokemonId
@@ -50,7 +51,8 @@ export const useFavoritesStore = create<FavoritesStore>()(
                     return {
                         favorites: nextFavorites,
                     };
-                }),
+                });
+            },
             isFavorite: (pokemonId: number): boolean => {
                 return get().favorites.some((item) => item.id === pokemonId);
             },
