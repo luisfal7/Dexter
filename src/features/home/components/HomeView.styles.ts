@@ -9,7 +9,6 @@ const HERO_CURVE_RADIUS = 30;
 const POKEBALL_DECORATION_SIZE = 250;
 const POKEBALL_DECORATION_OFFSET = -50;
 const SUBTITLE_OPACITY = 0.9;
-const SEARCH_BAR_Z_INDEX = 10;
 
 // English: Extracted styles for HomeView using shared design tokens
 // Español: Estilos extraídos para HomeView usando tokens compartidos del sistema de diseño
@@ -66,7 +65,6 @@ export const styles = StyleSheet.create({
   },
   searchBarSlot: {
     marginBottom: spacing.xxl,
-    zIndex: SEARCH_BAR_Z_INDEX,
   },
   categoriesGrid: {
     marginBottom: spacing.xxl,

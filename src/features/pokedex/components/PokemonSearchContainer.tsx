@@ -1,10 +1,11 @@
 import React, { useCallback, useState } from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
+import { Keyboard, type StyleProp, type ViewStyle } from 'react-native';
 import { useRouter } from 'expo-router';
 import { colors } from '@/shared/theme';
 import { usePokemonSearch } from '../hooks';
 import type { PokemonSearchResult } from '../types';
 import { PokemonSearchBar } from './PokemonSearchBar';
+import { PokemonSearchOverlay } from './PokemonSearchOverlay';
 
 // English: Strictly typed props for the PokemonSearchContainer facade connector
 // Español: Props estrictamente tipadas para el conector fachada PokemonSearchContainer
@@ -16,8 +17,8 @@ export interface PokemonSearchContainerProps {
   testID?: string;
 }
 
-// English: Container connecting the usePokemonSearch facade hook with the pure PokemonSearchBar view
-// Español: Contenedor que conecta el hook fachada usePokemonSearch con la vista pura PokemonSearchBar
+// English: Container connecting usePokemonSearch with the compact search trigger and full-screen overlay modal
+// Español: Contenedor que conecta usePokemonSearch con el disparador compacto y el modal superpuesto de búsqueda
 export const PokemonSearchContainer: React.FC<PokemonSearchContainerProps> = ({
   placeholder,
   onSelectPokemon,
@@ -26,19 +27,43 @@ export const PokemonSearchContainer: React.FC<PokemonSearchContainerProps> = ({
   testID,
 }) => {
   const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const { results } = usePokemonSearch(query);
+  const { results, totalMatches, hasMore, isLoading, isError, refetch } =
+    usePokemonSearch(query);
 
-  // English: Resets the active search query to an empty string
-  // Español: Restablece la consulta de búsqueda activa a una cadena vacía
+  // English: Opens the search overlay modal
+  // Español: Abre el modal superpuesto de búsqueda
+  const handleOpenSearch = useCallback((): void => {
+    setIsOpen(true);
+  }, []);
+
+  // English: Dismisses the keyboard, closes the overlay, and resets the query
+  // Español: Oculta el teclado, cierra el modal y restablece la consulta
+  const handleCloseSearch = useCallback((): void => {
+    Keyboard.dismiss();
+    setIsOpen(false);
+    setQuery('');
+  }, []);
+
+  // English: Resets the active search query without closing the overlay
+  // Español: Restablece la consulta de búsqueda activa sin cerrar el modal
   const handleClear = useCallback((): void => {
     setQuery('');
   }, []);
 
-  // English: Delegates Pokémon selection to an external callback or navigates to the detail screen
-  // Español: Delega la selección del Pokémon a un callback externo o navega a la pantalla de detalle
+  // English: Retries fetching the global Pokémon search index after an error
+  // Español: Reintenta cargar el índice global de búsqueda Pokémon tras un error
+  const handleRetry = useCallback((): void => {
+    void refetch();
+  }, [refetch]);
+
+  // English: Closes overlay and keyboard on first tap, then delegates selection or navigates to detail
+  // Español: Cierra el modal y el teclado en el primer toque y delega la selección o navega al detalle
   const handleSelectPokemon = useCallback(
     (pokemon: PokemonSearchResult): void => {
+      Keyboard.dismiss();
+      setIsOpen(false);
       setQuery('');
 
       if (onSelectPokemon) {
@@ -59,16 +84,30 @@ export const PokemonSearchContainer: React.FC<PokemonSearchContainerProps> = ({
   );
 
   return (
-    <PokemonSearchBar
-      query={query}
-      onChangeQuery={setQuery}
-      onClear={handleClear}
-      results={results}
-      onSelectPokemon={handleSelectPokemon}
-      placeholder={placeholder}
-      style={style}
-      inputContainerStyle={inputContainerStyle}
-      testID={testID}
-    />
+    <>
+      <PokemonSearchBar
+        onOpenSearch={handleOpenSearch}
+        placeholder={placeholder}
+        style={style}
+        inputContainerStyle={inputContainerStyle}
+        testID={testID}
+      />
+
+      <PokemonSearchOverlay
+        isOpen={isOpen}
+        query={query}
+        results={results}
+        totalMatches={totalMatches}
+        hasMore={hasMore}
+        isLoading={isLoading}
+        isError={isError}
+        placeholder={placeholder}
+        onChangeQuery={setQuery}
+        onClear={handleClear}
+        onRetry={handleRetry}
+        onClose={handleCloseSearch}
+        onSelectPokemon={handleSelectPokemon}
+      />
+    </>
   );
 };
