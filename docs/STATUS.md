@@ -1,7 +1,7 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-12
-- **Ciclo actual:** 🚀 **Ciclo 2 EN CURSO** (`docs/architecture/02_BLUEPRINT.md`) — ✅ Track 1 COMPLETADO | ⏭️ Listo para ejecutar **Track 2** (Altura dinámica del Search Overlay Modal)
+- **Ciclo actual:** 🚀 **Ciclo 2 EN CURSO** (`docs/architecture/02_BLUEPRINT.md`) — ✅ **Tracks 1 y 2 COMPLETADOS Y VALIDADOS EN ANDROID** | ⏭️ Listo para planificar **Track 3**
 - **Ciclo anterior:** ✅ **Ciclo 1 (Refactorización Feature-First) COMPLETADO Y APROBADO PARA RELEASE** (`docs/audit/04_PHASE3_FINAL_QA.md`)
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 175/175 llaves EN/ES | 33/33 barrels `.ts` puros
@@ -21,14 +21,13 @@
 - [x] **`05-qa` (`B2-QA-01` — `docs/audit/05_CYCLE2_SEARCH_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, 100% comentarios EN/ES).
 - [x] **Validación manual en dispositivo Android (2026-12-12):** Confirmado scroll fluido hasta el final de los resultados (ej. `"ka"`), selección de ítems al primer toque sin colisión con `PokemonNewsSheet` ni teclado, y cierre nativo correcto.
 
-### ⏭️ Track 2 — Altura Dinámica del *Search Overlay Modal* (Pendiente de Ejecución)
-*(Nota: `02-data` y `04-platform` no requieren cambios en este track.)*
-1. **Lanzar `03-ui` (`B2-UI-03`, `B2-UI-04`):**
-   - [ ] **`03-ui` (`B2-UI-03`):** Añadir prop opcional `fullScreen?: boolean` (default `true`) en `src/shared/components/EmptyState.tsx` para habilitar modo inline sin `flex: 1`.
-   - [ ] **`03-ui` (`B2-UI-04`):** Refactorizar `PokemonSearchOverlay.tsx`, `PokemonSearchOverlayBody.tsx` y `PokemonSearchOverlay.styles.ts` para ajustar la altura del panel al contenido real (sin bloque blanco vacío en estado inicial ni con pocos resultados como `"bul"`), con `maxHeight` dinámico responsivo al teclado directamente sobre el `FlatList` y `fullScreen={false}` en `LoadingState` / `EmptyState`.
-2. **Sincronizar `dept/ui` → `main` → todos los worktrees.**
-3. **Lanzar Gate QA de cierre:**
-   - [ ] **`05-qa` (`B2-QA-02`):** Ejecutar `npx tsc --noEmit`, `npx expo-doctor`, auditoría anti-regresión de Track 1 y matriz visual/funcional en Android e iOS (`docs/audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md`).
+### ✅ Track 2 — Altura Dinámica del *Search Overlay Modal* (COMPLETADO — 2026-12-12)
+- [x] **`03-ui` (`B2-UI-03`, `B2-UI-04` — `678e4f8`):** Añadido modo inline (`fullScreen?: boolean`, default `true`) en `src/shared/components/EmptyState.tsx`; refactorizados `PokemonSearchOverlay.tsx`, `PokemonSearchOverlayBody.tsx`, `PokemonSearchOverlay.styles.ts` y extraído el hook privado `useSearchOverlayHeight.ts` (todos los archivos ≤ 175 LOC) para ajustar la altura al contenido real con `maxHeight` responsivo al teclado sobre `FlatList` y `fullScreen={false}` en `LoadingState`/`EmptyState`.
+- [x] **`05-qa` (`B2-QA-02` — `docs/audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, 0 regresiones de Track 1, retrocompatibilidad de `EmptyState`, 33/33 barrels `.ts` puros, 100% comentarios EN/ES).
+- [x] **Confirmación visual en emulador Android (2026-12-12):** Confirmado panel compacto ajustado al contenido real en estado inicial y pocos resultados (ej. `"bul"`), scrim inferior visible y tocable para cerrar, y scroll fluido acotado sobre el teclado en listas largas (`"ka"`).
+
+### ⏭️ Próximo Paso — Track 3 del Ciclo 2
+- [ ] Definir el siguiente bugfix o mejora prioritaria para añadir **Track 3** a `docs/architecture/02_BLUEPRINT.md` (o cerrar formalmente el Ciclo 2 si no hay más tracks).
 
 ---
 
@@ -48,6 +47,7 @@
 | **Ciclo 1 — Fase 2** | `DATA-05`, `DATA-06` (`ad0e4eb`), `UI-05`, `UI-06` (`a32327d`, `cac05ca`) (`favorites`, `top-tier`, `news`, `home`, `legal`) | `docs/audit/03_PHASE2_QA.md` | 🟢 APROBADO (`9205e11`) |
 | **Ciclo 1 — Fase 3 (Release Gate)** | `PLAT-02`–`PLAT-04` (`f3d904f`), `UI-07`, `UI-08` (`be4d3bc`), `DATA-07` (`d81d68b`) (rutas `app/`, i18n total y limpieza de 53 archivos legacy) | `docs/audit/04_PHASE3_FINAL_QA.md` | 🟢 **APROBADO — APTO PARA RELEASE** |
 | **Ciclo 2 — Track 1** | `B2-DATA-01` (`9fd40bb`), `B2-PLAT-01` (`0afc95a`), `B2-UI-01/02` (`c89ca18`) (Search Overlay Modal + validación manual Android) | `docs/audit/05_CYCLE2_SEARCH_QA.md` | 🟢 **APROBADO Y VALIDADO EN ANDROID** |
+| **Ciclo 2 — Track 2** | `B2-UI-03/04` (`678e4f8`) (`EmptyState` inline + altura dinámica responsiva al teclado + confirmación visual Android) | `docs/audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md` | 🟢 **APROBADO Y VALIDADO EN ANDROID** |
 
 ### Estado Limpio de la Arquitectura Base
 - **Capas verificadas:** `src/shared/` (6 módulos: `api`, `components`, `i18n`, `store`, `theme`, `types`), `src/features/` (7 features: `favorites`, `home`, `legal`, `news`, `pokedex`, `pokemon-detail`, `top-tier`) y `app/` (`_layout.tsx` + 9 rutas wrapper ligeras).

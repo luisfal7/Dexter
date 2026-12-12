@@ -1,6 +1,6 @@
 # 02 — Blueprint del Ciclo 2: Evolución, Estabilidad Móvil y Plan de Tickets (`B2-`)
 
-- **Estado:** EN CURSO — Iniciado 2026-12-11 · Track 1 COMPLETADO · Track 2 PLANIFICADO (2026-12-12)
+- **Estado:** EN CURSO — Iniciado 2026-12-11 · Tracks 1 y 2 COMPLETADOS (2026-12-12)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documento precedente:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) *(COMPLETADO Y ARCHIVADO)* · [04_PHASE3_FINAL_QA.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/audit/04_PHASE3_FINAL_QA.md) *(Release Gate APROBADO)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -17,7 +17,7 @@ Con la arquitectura Feature-First saneada y certificada tras el Ciclo 1 (`src/sh
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
 | **Track 1** | Fix definitivo de scroll y UX del buscador Pokémon en Android (Home, Types y PokemonList) | **P0** | `B2-DATA-01`, `B2-PLAT-01`, `B2-UI-01`, `B2-UI-02`, `B2-QA-01` | ✅ **COMPLETADO** (`2026-12-12` · [05_CYCLE2_SEARCH_QA.md](../audit/05_CYCLE2_SEARCH_QA.md)) |
-| **Track 2** | Altura dinámica ajustada al contenido en el *Search Overlay Modal* con tope responsivo al teclado (Android/iOS) | **P1** | `B2-UI-03`, `B2-UI-04`, `B2-QA-02` | 🚀 **PLANIFICADO** (`2026-12-12`) |
+| **Track 2** | Altura dinámica ajustada al contenido en el *Search Overlay Modal* con tope responsivo al teclado (Android/iOS) | **P1** | `B2-UI-03`, `B2-UI-04`, `B2-QA-02` | ✅ **COMPLETADO** (`2026-12-12` · [06_CYCLE2_OVERLAY_HEIGHT_QA.md](../audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md)) |
 
 ---
 
@@ -236,7 +236,9 @@ flowchart LR
 
 ---
 
-## 5. Track 2 — Mejora UX: Altura Dinámica del *Search Overlay Modal* (Android/iOS) — 🚀 PLANIFICADO
+## 5. Track 2 — Mejora UX: Altura Dinámica del *Search Overlay Modal* (Android/iOS) — ✅ COMPLETADO
+
+> **Cierre de Track 2 (2026-12-12):** ✅ **COMPLETADO Y VERIFICADO.** Los tickets de `03-ui` (`B2-UI-03` y `B2-UI-04` en commit `678e4f8`, incluyendo el helper privado `useSearchOverlayHeight.ts` de 111 LOC) fueron aprobados por el Gate QA `B2-QA-02` en [06_CYCLE2_OVERLAY_HEIGHT_QA.md](../audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, 0 regresiones de Track 1, todos los archivos ≤ 175 LOC, 33/33 barrels `.ts` puros) y **confirmados visualmente en emulador Android** (panel compacto en estado inicial y con pocos resultados como `"bul"`, scrim inferior visible y tocable, y scroll fluido sobre el teclado en listas largas como `"ka"`).
 
 ### 5.1 Problema Visual Detectado en Dispositivo
 Tras validar el Track 1 en emulador Android (API 37), el scroll y el *hit-testing* funcionan al 100%, pero el contenedor blanco (`styles.panel`) se estira incondicionalmente a casi toda la altura de la pantalla:
@@ -283,7 +285,7 @@ flowchart LR
     U3 --> U4 --> Q2
 ```
 
-#### `B2-UI-03` — [P1] Añadir soporte de modo inline (`fullScreen?: boolean`) en el primitivo compartido `EmptyState`
+#### `B2-UI-03` — [P1] ✅ COMPLETADO (`678e4f8`) — Añadir soporte de modo inline (`fullScreen?: boolean`) en el primitivo compartido `EmptyState`
 - **Jurisdicción:** `src/shared/components/**`
 - **Dependencias:** Ninguna.
 - **Archivos en alcance:**
@@ -297,7 +299,7 @@ flowchart LR
   - Con `fullScreen={false}`, `EmptyState` ajusta su altura estrictamente a su contenido.
   - 100% comentarios bilingües EN/ES y barrel `src/shared/components/index.ts` intacto.
 
-#### `B2-UI-04` — [P0] Implementar altura dinámica ajustada al contenido con tope responsivo al teclado en `PokemonSearchOverlay`
+#### `B2-UI-04` — [P0] ✅ COMPLETADO (`678e4f8`) — Implementar altura dinámica ajustada al contenido con tope responsivo al teclado en `PokemonSearchOverlay`
 - **Jurisdicción:** `src/features/pokedex/components/**`
 - **Dependencias:** `B2-UI-03`.
 - **Archivos en alcance:**
@@ -319,7 +321,8 @@ flowchart LR
   - **Muchos resultados (ej. `"ka"`, 50 ítems):** El `FlatList` respeta `maxListHeight` encima del teclado y permite scroll vertical fluido hasta el ítem #50 en Android e iOS sin recorte táctil ni colisión con `PokemonNewsSheet`; al arrastrar y ocultarse el teclado (`keyboardDismissMode="on-drag"`), `maxListHeight` se expande suavemente.
   - Cada archivo modificado ≤ **180 LOC** (extraer helper puro de cálculo de altura si hace falta para mantener cohesión SRP), `0` `any`, `0` colores hardcodeados, uso exclusivo de `expo-image`, `PokemonSearchOverlay` / `PokemonSearchOverlayBody` privados (0 exposición en barrels), comentarios 100% bilingües EN/ES.
 
-#### `B2-QA-02` — [P0] Gate QA de Cierre de Track 2 (`docs/audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md`)
+#### `B2-QA-02` — [P0] ✅ APROBADO (`docs/audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md`) — Gate QA de Cierre de Track 2
+- **Estado de cierre:** 🟢 **APROBADO** en [06_CYCLE2_OVERLAY_HEIGHT_QA.md](../audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md) + **Confirmación visual en emulador Android completada (2026-12-12)**.
 - **Jurisdicción:** `docs/audit/**` (solo lectura en `src/` y `app/`).
 - **Dependencias:** `B2-UI-03`, `B2-UI-04`.
 - **Protocolo de verificación obligatorio:**
