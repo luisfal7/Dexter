@@ -1,6 +1,6 @@
 # 02 — Blueprint del Ciclo 2: Evolución, Estabilidad Móvil y Plan de Tickets (`B2-`)
 
-- **Estado:** EN CURSO — Iniciado 2026-12-11 · Track 1 COMPLETADO (2026-12-12)
+- **Estado:** EN CURSO — Iniciado 2026-12-11 · Track 1 COMPLETADO · Track 2 PLANIFICADO (2026-12-12)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documento precedente:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) *(COMPLETADO Y ARCHIVADO)* · [04_PHASE3_FINAL_QA.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/audit/04_PHASE3_FINAL_QA.md) *(Release Gate APROBADO)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -17,6 +17,7 @@ Con la arquitectura Feature-First saneada y certificada tras el Ciclo 1 (`src/sh
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
 | **Track 1** | Fix definitivo de scroll y UX del buscador Pokémon en Android (Home, Types y PokemonList) | **P0** | `B2-DATA-01`, `B2-PLAT-01`, `B2-UI-01`, `B2-UI-02`, `B2-QA-01` | ✅ **COMPLETADO** (`2026-12-12` · [05_CYCLE2_SEARCH_QA.md](../audit/05_CYCLE2_SEARCH_QA.md)) |
+| **Track 2** | Altura dinámica ajustada al contenido en el *Search Overlay Modal* con tope responsivo al teclado (Android/iOS) | **P1** | `B2-UI-03`, `B2-UI-04`, `B2-QA-02` | 🚀 **PLANIFICADO** (`2026-12-12`) |
 
 ---
 
@@ -235,7 +236,109 @@ flowchart LR
 
 ---
 
-## 5. Criterios Globales del Ciclo 2
+## 5. Track 2 — Mejora UX: Altura Dinámica del *Search Overlay Modal* (Android/iOS) — 🚀 PLANIFICADO
+
+### 5.1 Problema Visual Detectado en Dispositivo
+Tras validar el Track 1 en emulador Android (API 37), el scroll y el *hit-testing* funcionan al 100%, pero el contenedor blanco (`styles.panel`) se estira incondicionalmente a casi toda la altura de la pantalla:
+- **Estado inicial vacío (sin consulta):** Genera un bloque blanco enorme centrado alrededor de *"Type a Pokémon name or #ID"*, tapando el fondo oscurecido (*backdrop scrim*).
+- **Pocos resultados (ej. `"bul"` con 5 coincidencias):** Muestra las 5 filas y deja ~60% del panel como un vacío blanco inútil debajo del último resultado (`#938 Tadbulb`), reduciendo además el área tocable del scrim exterior para cerrar.
+
+### 5.2 Causa Raíz Exacta en Layout Yoga (Solo Lectura)
+1. **`PokemonSearchOverlay.styles.ts:33-42` (`panel: { flex: 1 }`):** Al tener `flex: 1` dentro de la cadena `modalRoot` → `safeArea` → `keyboardAvoider` (todos `flex: 1`), `panel` fuerza su altura al 100% del viewport disponible independientemente del contenido.
+2. **`PokemonSearchOverlay.styles.ts:92-97` (`body: { flex: 1 }` y `resultsList: { flex: 1 }`):** Exigen una altura fija del contenedor padre y estiran el cuerpo para ocupar todo el espacio sobrante.
+3. **`EmptyState.tsx:82-88` (`container: { flex: 1 }`):** A diferencia de `LoadingState.tsx:19,63-68` (que ya soporta `fullScreen?: boolean`), `EmptyState` aplica `flex: 1` incondicionalmente, y `PokemonSearchOverlayBody.tsx:87` invoca `LoadingState` sin pasar `fullScreen={false}`.
+
+### 5.3 Diseño Arquitectónico Seguro (Sin Regresión del Track 1)
+
+> [!IMPORTANT]
+> **Anti-patrón prohibido en Yoga/Android:** No basta con cambiar `panel` a `maxHeight: '80%'` manteniendo `flex: 1` en `body` o `FlatList` (colapsaría `flexBasis` a `0px`), ni tampoco quitar `maxHeight` del propio `FlatList` (provocaría que `FlatList` crezca a su altura total y se recorte contra `panel`'s `overflow: 'hidden'`, reintroduciendo el bloqueo de scroll).
+
+**Solución determinista (Android API 35–37 edge-to-edge e iOS):**
+
+```mermaid
+flowchart TD
+    Metrics["useWindowDimensions() + useSafeAreaInsets() + Keyboard listener<br/>(keyboardDidShow/Hide en Android · keyboardWillShow/Hide en iOS)"]
+    Calc["Cálculo dinámico:<br/>maxPanelHeight = clamp(windowHeight - insets.top - max(insets.bottom, keyboardHeight) - márgenes)<br/>maxListHeight = maxPanelHeight - headerHeight - metaBarHeight"]
+    Panel["styles.panel (SIN flex: 1 · flexShrink: 1 · maxHeight: maxPanelHeight)<br/>Alineado arriba (justifyContent: 'flex-start') → deja visible y tocable el scrim inferior"]
+    Inline["Estados no-lista (Loading / Error / Hint / NoResults)<br/>LoadingState fullScreen={false} · EmptyState fullScreen={false} → tarjeta compacta"]
+    FlatList["FlatList virtualizado (SIN flex: 1 · flexGrow: 0 · style={{ maxHeight: maxListHeight }})<br/>Abraza 1–5 filas sin espacio vacío · Scrollea fluido con 6–50 filas sobre el teclado"]
+
+    Metrics --> Calc --> Panel
+    Panel --> Inline
+    Panel --> FlatList
+```
+
+- **Impacto departamental mínimo:** La capa de datos (`02-data` — `usePokemonSearch` ya entrega `50` resultados, `totalMatches` y `hasMore`) y plataforma (`04-platform` — `app.json` ya declara `"softwareKeyboardLayoutMode": "resize"` y las 175 llaves EN/ES están completas) **no requieren cambios**. Track 2 es ejecutado íntegramente por **`03-ui`** y validado por **`05-qa`**.
+
+---
+
+### 5.4 Tickets Atómicos Priorizados — Ciclo 2 / Track 2
+
+```mermaid
+flowchart LR
+    U3["B2-UI-03<br/>(03-ui — EmptyState inline)"]
+    U4["B2-UI-04<br/>(03-ui — Overlay altura dinámica)"]
+    Q2["B2-QA-02<br/>(05-qa — Gate Track 2)"]
+
+    U3 --> U4 --> Q2
+```
+
+#### `B2-UI-03` — [P1] Añadir soporte de modo inline (`fullScreen?: boolean`) en el primitivo compartido `EmptyState`
+- **Jurisdicción:** `src/shared/components/**`
+- **Dependencias:** Ninguna.
+- **Archivos en alcance:**
+  - `src/shared/components/EmptyState.tsx`
+- **Tareas:**
+  1. Añadir la prop opcional `fullScreen?: boolean` (valor por defecto **`true`** para 100% de retrocompatibilidad con `FavoritesView`, `PokemonListView`, `PokemonNewsSheet`, `TopTierView` y demás pantallas) alineando el contrato con `LoadingState.tsx`.
+  2. Separar `styles.container` en base (`justifyContent`, `alignItems`, `paddingHorizontal`) + variante `styles.fullScreen` (`flex: 1`, `paddingVertical: spacing.xxl`) y `styles.inline` (`paddingVertical: spacing.xl`, **sin `flex: 1`**).
+- **Criterios de aceptación:**
+  - `npx tsc --noEmit` en **0 errores** (`0` `any`, `0` colores hardcodeados).
+  - Ningún consumidor existente cambia su apariencia (default `fullScreen = true`).
+  - Con `fullScreen={false}`, `EmptyState` ajusta su altura estrictamente a su contenido.
+  - 100% comentarios bilingües EN/ES y barrel `src/shared/components/index.ts` intacto.
+
+#### `B2-UI-04` — [P0] Implementar altura dinámica ajustada al contenido con tope responsivo al teclado en `PokemonSearchOverlay`
+- **Jurisdicción:** `src/features/pokedex/components/**`
+- **Dependencias:** `B2-UI-03`.
+- **Archivos en alcance:**
+  - `src/features/pokedex/components/PokemonSearchOverlay.tsx`
+  - `src/features/pokedex/components/PokemonSearchOverlayBody.tsx`
+  - `src/features/pokedex/components/PokemonSearchOverlay.styles.ts`
+- **Tareas:**
+  1. **Eliminar `flex: 1` expansivo** en `styles.panel`, `styles.body` (usar `flexShrink: 1`) y `styles.resultsList` (usar `flexGrow: 0`), alineando `styles.keyboardAvoider` en la parte superior (`justifyContent: 'flex-start'`) para que el scrim oscurecido inferior quede visible y tocable debajo del panel.
+  2. **Calcular límites dinámicos de altura** en `PokemonSearchOverlay.tsx` combinando:
+     - `useWindowDimensions().height` y `useSafeAreaInsets()` (`top`, `bottom`).
+     - Suscripción a `Keyboard` (`keyboardDidShow`/`keyboardDidHide` en Android; `keyboardWillShow`/`keyboardWillHide` en iOS) que resetea `keyboardHeight` a `0` al cerrarse el modal (`!isOpen`) y limpia sus listeners en el *cleanup* de `useEffect`.
+     - Medición real de `headerHeight` y `metaBarHeight` vía `onLayout` (con constantes de respaldo nombradas, sin números mágicos) para derivar `maxPanelHeight` y `maxListHeight` (respetando un mínimo utilizable y un tope máximo proporcional del viewport disponible sobre el teclado).
+  3. **Propagar `maxListHeight: number` a `PokemonSearchOverlayBody.tsx`:**
+     - Aplicar `style={[styles.resultsList, { maxHeight: maxListHeight }]}` directamente en `<FlatList>` (junto con `keyboardShouldPersistTaps="handled"`, `keyboardDismissMode="on-drag"`, `showsVerticalScrollIndicator` y `expo-image`).
+     - Pasar `fullScreen={false}` a `LoadingState` y `EmptyState` (y opcionalmente un `iconSize` compacto `metrics.icons.xl`) para que los estados inicial, carga, error y sin resultados se muestren en una tarjeta compacta y balanceada.
+- **Criterios de aceptación:**
+  - **Sin consulta (estado inicial):** El panel blanco muestra solo el header + `searchHint` inline compacto, dejando visible el scrim oscurecido inferior.
+  - **Pocos resultados (ej. `"bul"`, 5 ítems):** El panel ajusta su altura exactamente a las 5 filas sin bloque blanco vacío debajo del último resultado; tocar el scrim exterior inferior cierra el modal.
+  - **Muchos resultados (ej. `"ka"`, 50 ítems):** El `FlatList` respeta `maxListHeight` encima del teclado y permite scroll vertical fluido hasta el ítem #50 en Android e iOS sin recorte táctil ni colisión con `PokemonNewsSheet`; al arrastrar y ocultarse el teclado (`keyboardDismissMode="on-drag"`), `maxListHeight` se expande suavemente.
+  - Cada archivo modificado ≤ **180 LOC** (extraer helper puro de cálculo de altura si hace falta para mantener cohesión SRP), `0` `any`, `0` colores hardcodeados, uso exclusivo de `expo-image`, `PokemonSearchOverlay` / `PokemonSearchOverlayBody` privados (0 exposición en barrels), comentarios 100% bilingües EN/ES.
+
+#### `B2-QA-02` — [P0] Gate QA de Cierre de Track 2 (`docs/audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md`)
+- **Jurisdicción:** `docs/audit/**` (solo lectura en `src/` y `app/`).
+- **Dependencias:** `B2-UI-03`, `B2-UI-04`.
+- **Protocolo de verificación obligatorio:**
+  1. **CLI estático:** `npx tsc --noEmit` (**0 errores**) y `npx expo-doctor --verbose` (**18/18 checks**).
+  2. **Auditoría arquitectónica y anti-regresión Track 1:**
+     - Confirmar ausencia de `flex: 1` en `styles.panel`, `styles.body` y `styles.resultsList`, y que `maxHeight` se aplica directamente al `FlatList` con `flexGrow: 0`.
+     - Confirmar `0` regresiones de Track 1 (`0` `ScrollView`, `0` `position: 'absolute'` en dropdown, `0` `onStartShouldSetResponder`, cleanup correcto de listeners de `Keyboard`).
+     - Confirmar retrocompatibilidad de `EmptyState` (`fullScreen = true` por defecto), ≤ 180 LOC por archivo modificado, `0` `any`, `0` colores hardcodeados, `33/33` barrels `.ts` puros, `0` deep imports y `100%` comentarios EN/ES.
+  3. **Matriz de validación visual y funcional en Android e iOS (Expo Go / Emulador SDK 54):**
+     - **Caso 1 (Estado inicial vacío):** Panel compacto (header + hint), scrim inferior visible y cierre al tocar fuera.
+     - **Caso 2 (Pocos resultados — `"bul"`):** Panel ajustado a 5 filas sin espacio blanco muerto debajo de `#938 Tadbulb`; selección navega al primer toque.
+     - **Caso 3 (Sin resultados — `"zzzz"` y carga):** Tarjeta compacta centrada sin vacío vertical.
+     - **Caso 4 (Muchos resultados — `"ka"` con teclado abierto y oculto):** Panel acotado sobre el teclado, scroll fluido hasta el ítem #50 sin bloqueo táctil ni colisión con `PokemonNewsSheet`, y reajuste correcto al ocultarse el teclado al hacer drag.
+     - **Caso 5 (Regresión en `Types`, `PokemonList` y pantallas con `EmptyState`):** Verificar búsqueda en `Types` / `PokemonList` y centrado a pantalla completa en `FavoritesView` / `NewsListContainer`.
+- **Entregable:** Emitir dictamen formal (`APROBADO` / `RECHAZADO`) en `docs/audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md`.
+
+---
+
+## 6. Criterios Globales del Ciclo 2
 
 Todo track que se añada al Ciclo 2 deberá respetar los mismos estándares innegociables consolidados en el Ciclo 1:
 - **0 errores** en `npx tsc --noEmit` (`strict: true`, `0` `any`).

@@ -1,7 +1,7 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-12
-- **Ciclo actual:** 🚀 **Ciclo 2 EN CURSO** (`docs/architecture/02_BLUEPRINT.md`) — ✅ **Track 1 COMPLETADO Y VALIDADO EN ANDROID** | ⏭️ Listo para planificar **Track 2**
+- **Ciclo actual:** 🚀 **Ciclo 2 EN CURSO** (`docs/architecture/02_BLUEPRINT.md`) — ✅ Track 1 COMPLETADO | ⏭️ Listo para ejecutar **Track 2** (Altura dinámica del Search Overlay Modal)
 - **Ciclo anterior:** ✅ **Ciclo 1 (Refactorización Feature-First) COMPLETADO Y APROBADO PARA RELEASE** (`docs/audit/04_PHASE3_FINAL_QA.md`)
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 175/175 llaves EN/ES | 33/33 barrels `.ts` puros
@@ -11,17 +11,24 @@
 ## 1. Ciclo 2 — En Curso (`docs/architecture/02_BLUEPRINT.md`)
 
 ### Planificación y Gobierno (`01-architect`)
-- [x] Diagnóstico de causa raíz (5 factores compuestos en Android) y creación del Blueprint del Ciclo 2 (`docs/architecture/02_BLUEPRINT.md`) con prefijos únicos `B2-`.
+- [x] **Track 1:** Diagnóstico de causa raíz (5 factores compuestos en Android) y plan `B2-` publicados en `docs/architecture/02_BLUEPRINT.md`.
+- [x] **Track 2:** Diagnóstico de layout Yoga (`flex: 1` expansivo en `panel`/`body`/`resultsList`/`EmptyState`) y diseño de altura dinámica responsiva al teclado agregados a `docs/architecture/02_BLUEPRINT.md`.
 
 ### ✅ Track 1 — Fix de Scroll y UX del Buscador Pokémon en Android (COMPLETADO — 2026-12-12)
 - [x] **`02-data` (`B2-DATA-01` — `9fd40bb`):** Elevado `MAX_SEARCH_RESULTS` a `50` y expuesto `PokemonSearchOutput` (`totalMatches` y `hasMore`) en `pokedex.adapter.ts` y `usePokemonSearch.ts`.
 - [x] **`04-platform` (`B2-PLAT-01` — `0afc95a`):** Configurado `"softwareKeyboardLayoutMode": "resize"` en `app.json` y añadidas las llaves `pokedex.searchHint`, `pokedex.searchResultsCount` y `pokedex.searchError` en `en.json` y `es.json` (175/175 llaves con paridad exacta).
 - [x] **`03-ui` (`B2-UI-01`, `B2-UI-02` — `c89ca18`):** Migrado `PokemonSearchBar` al patrón *Search Overlay Modal* privado (`PokemonSearchOverlay.tsx` + `PokemonSearchOverlayBody.tsx`) con `KeyboardAvoidingView`, `FlatList` virtualizado y `expo-image`; retirado el workaround `SEARCH_BAR_Z_INDEX` en `HomeView.styles.ts` (todos los componentes ≤ 168 LOC).
-- [x] **`05-qa` (`B2-QA-01` — `docs/audit/05_CYCLE2_SEARCH_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, 0 `ScrollView`/`position: 'absolute'`/`onStartShouldSetResponder` en búsqueda, 100% comentarios EN/ES).
+- [x] **`05-qa` (`B2-QA-01` — `docs/audit/05_CYCLE2_SEARCH_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, 100% comentarios EN/ES).
 - [x] **Validación manual en dispositivo Android (2026-12-12):** Confirmado scroll fluido hasta el final de los resultados (ej. `"ka"`), selección de ítems al primer toque sin colisión con `PokemonNewsSheet` ni teclado, y cierre nativo correcto.
 
-### ⏭️ Próximo Paso — Track 2 del Ciclo 2
-- [ ] Definir el siguiente bugfix o mejora funcional prioritaria para añadir **Track 2** a `docs/architecture/02_BLUEPRINT.md` (tickets `B2-*-02+`).
+### ⏭️ Track 2 — Altura Dinámica del *Search Overlay Modal* (Pendiente de Ejecución)
+*(Nota: `02-data` y `04-platform` no requieren cambios en este track.)*
+1. **Lanzar `03-ui` (`B2-UI-03`, `B2-UI-04`):**
+   - [ ] **`03-ui` (`B2-UI-03`):** Añadir prop opcional `fullScreen?: boolean` (default `true`) en `src/shared/components/EmptyState.tsx` para habilitar modo inline sin `flex: 1`.
+   - [ ] **`03-ui` (`B2-UI-04`):** Refactorizar `PokemonSearchOverlay.tsx`, `PokemonSearchOverlayBody.tsx` y `PokemonSearchOverlay.styles.ts` para ajustar la altura del panel al contenido real (sin bloque blanco vacío en estado inicial ni con pocos resultados como `"bul"`), con `maxHeight` dinámico responsivo al teclado directamente sobre el `FlatList` y `fullScreen={false}` en `LoadingState` / `EmptyState`.
+2. **Sincronizar `dept/ui` → `main` → todos los worktrees.**
+3. **Lanzar Gate QA de cierre:**
+   - [ ] **`05-qa` (`B2-QA-02`):** Ejecutar `npx tsc --noEmit`, `npx expo-doctor`, auditoría anti-regresión de Track 1 y matriz visual/funcional en Android e iOS (`docs/audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md`).
 
 ---
 
