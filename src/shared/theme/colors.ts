@@ -62,6 +62,7 @@ const rawPalette = {
   blackAlpha50: 'rgba(0, 0, 0, 0.5)',
   blackAlpha70: 'rgba(0, 0, 0, 0.7)',
   mintAlpha20: 'rgba(72, 208, 176, 0.2)',
+  coralRedAlpha10: 'rgba(252, 108, 109, 0.1)',
   transparent: 'transparent',
 } as const;
 
@@ -114,6 +115,7 @@ export interface ColorPalette {
   shadow: string;
   transparent: string;
   primary: string;
+  primarySoft: string;
   secondary: string;
   tertiary: string;
   quaternary: string;
@@ -156,6 +158,7 @@ export const lightColors: ColorPalette = {
   shadow: rawPalette.black,
   transparent: rawPalette.transparent,
   primary: rawPalette.coralRed,
+  primarySoft: rawPalette.coralRedAlpha10,
   secondary: rawPalette.mintGreen,
   tertiary: rawPalette.skyBlue,
   quaternary: rawPalette.sunYellow,
@@ -198,6 +201,7 @@ export const darkColors: ColorPalette = {
   shadow: rawPalette.black,
   transparent: rawPalette.transparent,
   primary: rawPalette.coralRed,
+  primarySoft: rawPalette.coralRedAlpha10,
   secondary: rawPalette.mintGreen,
   tertiary: rawPalette.skyBlue,
   quaternary: rawPalette.sunYellow,

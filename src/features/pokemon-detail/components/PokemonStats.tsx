@@ -1,0 +1,131 @@
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { colors, radii, spacing, typography } from '@/shared/theme';
+import { useTranslation } from '@/shared/i18n';
+import type { PokemonStatItem } from '../types';
+
+// English: Official Pokédex maximum single base stat cap used to compute progress bar percentages
+// Español: Tope oficial de estadística base individual usado para calcular los porcentajes de barra
+const MAX_BASE_STAT = 255;
+const PERCENT_SCALE = 100;
+const STAT_LABEL_WIDTH = 72;
+const STAT_VALUE_WIDTH = 42;
+const PROGRESS_BAR_HEIGHT = 6;
+const TOTAL_DIVIDER_HEIGHT = 1;
+
+// English: Strictly typed props for the pure presentational PokemonStats component
+// Español: Props estrictamente tipadas para el componente presentacional puro PokemonStats
+export interface PokemonStatsProps {
+  stats: readonly PokemonStatItem[];
+  totalStats: number;
+  accentColor: string;
+}
+
+// English: Clamps a base stat value into a safe 0-100 percentage width
+// Español: Acota un valor de estadística base dentro de un rango porcentual seguro de 0 a 100
+const computeStatPercentage = (value: number): number => {
+  const ratio = (value / MAX_BASE_STAT) * PERCENT_SCALE;
+  return Math.max(0, Math.min(PERCENT_SCALE, ratio));
+};
+
+// English: Pure presentational base stats progress bars with localized labels and total summary
+// Español: Barras de progreso presentacionales puras de estadísticas base con etiquetas localizadas y total
+const PokemonStatsComponent: React.FC<PokemonStatsProps> = ({
+  stats,
+  totalStats,
+  accentColor,
+}) => {
+  const { t } = useTranslation();
+
+  return (
+    <View style={styles.container}>
+      {stats.map((stat) => {
+        const fillPercentage = computeStatPercentage(stat.value);
+        const localizedLabel = t(`pokemonDetail.stats.${stat.key}`, {
+          defaultValue: stat.name,
+        });
+
+        return (
+          <View key={stat.key} style={styles.statRow}>
+            <Text style={styles.statName} numberOfLines={1}>
+              {localizedLabel}
+            </Text>
+            <Text style={styles.statValue}>{stat.value}</Text>
+            <View style={styles.progressTrack}>
+              <View
+                style={[
+                  styles.progressFill,
+                  {
+                    width: `${fillPercentage}%`,
+                    backgroundColor: accentColor,
+                  },
+                ]}
+              />
+            </View>
+          </View>
+        );
+      })}
+
+      <View style={styles.totalRow}>
+        <Text style={styles.totalLabel}>{t('pokemonDetail.stats.total')}</Text>
+        <Text style={[styles.totalValue, { color: accentColor }]}>
+          {totalStats}
+        </Text>
+      </View>
+    </View>
+  );
+};
+
+// English: Memoized export keeping stat bar rendering efficient
+// Español: Exportación memoizada que mantiene eficiente el renderizado de las barras de estadísticas
+export const PokemonStats = React.memo(PokemonStatsComponent);
+
+const styles = StyleSheet.create({
+  container: {
+    paddingVertical: spacing.xs,
+  },
+  statRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: spacing.base,
+  },
+  statName: {
+    ...typography.badge,
+    width: STAT_LABEL_WIDTH,
+    color: colors.textMuted,
+  },
+  statValue: {
+    ...typography.badge,
+    width: STAT_VALUE_WIDTH,
+    color: colors.textPrimary,
+    textAlign: 'right',
+    marginRight: spacing.md,
+  },
+  progressTrack: {
+    flex: 1,
+    height: PROGRESS_BAR_HEIGHT,
+    backgroundColor: colors.surfaceMuted,
+    borderRadius: radii.pill,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: PROGRESS_BAR_HEIGHT,
+    borderRadius: radii.pill,
+  },
+  totalRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: spacing.sm,
+    paddingTop: spacing.md,
+    borderTopWidth: TOTAL_DIVIDER_HEIGHT,
+    borderTopColor: colors.border,
+  },
+  totalLabel: {
+    ...typography.cardTitle,
+    color: colors.textPrimary,
+  },
+  totalValue: {
+    ...typography.cardTitle,
+  },
+});

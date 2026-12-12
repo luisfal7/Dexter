@@ -1,0 +1,123 @@
+import React, { useCallback, useMemo } from 'react';
+import { StyleSheet } from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { colors, getPokemonTypeColor, shadows } from '@/shared/theme';
+import { useTranslation } from '@/shared/i18n';
+import type { PokemonSummary } from '@/shared/types';
+import { usePokemonList } from '../hooks';
+import { PokemonListView } from './PokemonListView';
+import { PokemonSearchContainer } from './PokemonSearchContainer';
+
+// English: Strictly typed route search parameters supported by PokemonListContainer
+// Español: Parámetros de ruta estrictamente tipados soportados por PokemonListContainer
+type PokemonListRouteParams = {
+  type?: string;
+  generation?: string;
+  title?: string;
+};
+
+// English: Strictly typed props allowing direct injection from lightweight Expo Router wrappers
+// Español: Props estrictamente tipadas que permiten inyección directa desde envoltorios ligeros de Expo Router
+export interface PokemonListContainerProps {
+  type?: string;
+  generation?: number | string;
+  title?: string;
+}
+
+// English: Normalizes a route parameter that may arrive as a string array
+// Español: Normaliza un parámetro de ruta que puede llegar como un arreglo de cadenas
+const resolveParamValue = (
+  value: string | string[] | undefined
+): string | undefined => {
+  return Array.isArray(value) ? value[0] : value;
+};
+
+// English: Container connecting usePokemonList facade hook and Expo Router navigation with PokemonListView
+// Español: Contenedor que conecta el hook fachada usePokemonList y la navegación de Expo Router con PokemonListView
+export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
+  type: propType,
+  generation: propGeneration,
+  title: propTitle,
+}) => {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const routeParams = useLocalSearchParams<PokemonListRouteParams>();
+
+  const resolvedType = propType ?? resolveParamValue(routeParams.type);
+  const resolvedGeneration =
+    propGeneration ?? resolveParamValue(routeParams.generation);
+  const resolvedTitleParam = propTitle ?? resolveParamValue(routeParams.title);
+
+  const { pokemons, isLoading } = usePokemonList({
+    type: resolvedType,
+    generation: resolvedGeneration,
+  });
+
+  // English: Computes the localized screen header title based on active filter parameters
+  // Español: Calcula el título localizado de la cabecera según los parámetros de filtro activos
+  const screenTitle = useMemo<string>(() => {
+    if (resolvedTitleParam && resolvedTitleParam.trim().length > 0) {
+      return resolvedTitleParam;
+    }
+
+    if (resolvedType && resolvedType.trim().length > 0) {
+      const normalizedType = resolvedType.trim().toLowerCase();
+      const translatedType = t(`pokedex.types.${normalizedType}`, {
+        defaultValue:
+          normalizedType.charAt(0).toUpperCase() + normalizedType.slice(1),
+      });
+      return t('pokedex.typeHeaderTitle', { type: translatedType });
+    }
+
+    return t('pokedex.title');
+  }, [resolvedTitleParam, resolvedType, t]);
+
+  // English: Navigates to the detail route passing the resolved type accent color
+  // Español: Navega a la ruta de detalle pasando el color de acento resuelto del tipo
+  const handleSelectPokemon = useCallback(
+    (pokemon: PokemonSummary): void => {
+      const accentColor = resolvedType
+        ? getPokemonTypeColor(resolvedType)
+        : colors.primary;
+
+      router.push({
+        pathname: '/pokemon/[id]',
+        params: {
+          id: String(pokemon.id),
+          name: pokemon.name,
+          color: accentColor,
+        },
+      });
+    },
+    [resolvedType, router]
+  );
+
+  // English: Returns to the previous screen in the navigation stack
+  // Español: Regresa a la pantalla anterior en la pila de navegación
+  const handleBack = useCallback((): void => {
+    router.back();
+  }, [router]);
+
+  return (
+    <PokemonListView
+      pokemons={pokemons}
+      isLoading={isLoading}
+      title={screenTitle}
+      onSelectPokemon={handleSelectPokemon}
+      onBack={handleBack}
+      searchBar={
+        <PokemonSearchContainer
+          placeholder={t('common.search')}
+          inputContainerStyle={styles.searchInput}
+        />
+      }
+    />
+  );
+};
+
+const styles = StyleSheet.create({
+  searchInput: {
+    backgroundColor: colors.surface,
+    ...shadows.none,
+  },
+});
