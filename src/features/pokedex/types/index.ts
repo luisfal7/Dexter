@@ -3,6 +3,7 @@
 export type {
     GenerationInfo,
     GenerationStarter,
+    PokemonSearchOutput,
     PokemonSearchResult,
     PokemonTypeCatalogItem,
     UsePokemonListParams,

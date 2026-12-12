@@ -7,6 +7,7 @@ import type {
     TypeDetailDto,
 } from '../types/pokedex.dto';
 import type {
+    PokemonSearchOutput,
     PokemonSearchResult,
     PokemonTypeCatalogItem,
 } from '../types/pokedex.types';
@@ -16,9 +17,9 @@ import { CANONICAL_POKEMON_TYPES } from './generations.constants';
 // Español: Expresión regular segura que captura el ID numérico final de una URL de PokéAPI
 const POKEAPI_RESOURCE_ID_REGEX = /\/(\d+)\/?$/;
 
-// English: Maximum number of search dropdown results returned for smooth UI performance
-// Español: Número máximo de resultados de búsqueda devueltos para mantener un rendimiento fluido en la UI
-export const MAX_SEARCH_RESULTS = 20;
+// English: Maximum number of search results returned per query for virtualized list rendering
+// Español: Número máximo de resultados de búsqueda devueltos por consulta para el renderizado en lista virtualizada
+export const MAX_SEARCH_RESULTS = 50;
 
 // English: Lookup set for O(1) validation of canonical elemental Pokémon types
 // Español: Conjunto de búsqueda para validación O(1) de tipos elementales canónicos de Pokémon
@@ -143,16 +144,20 @@ export const adaptTypeListToCatalog = (
     return catalog;
 };
 
-// English: Filters Pokémon by name or numeric ID, prioritizes prefix matches, and caps results for performance
-// Español: Filtra Pokémon por nombre o ID numérico, prioriza coincidencias de prefijo y limita resultados por rendimiento
+// English: Filters Pokémon by name or numeric ID, ranks prefix matches first, and returns capped items with match metadata
+// Español: Filtra Pokémon por nombre o ID numérico, prioriza coincidencias de prefijo y retorna elementos limitados con metadatos
 export const filterAndRankSearchResults = (
     searchIndex: readonly PokemonSearchResult[],
     rawQuery: string,
     maxResults: number = MAX_SEARCH_RESULTS
-): PokemonSearchResult[] => {
+): PokemonSearchOutput => {
     const normalizedQuery = rawQuery.trim().toLowerCase();
     if (normalizedQuery.length === 0) {
-        return [];
+        return {
+            items: [],
+            totalMatches: 0,
+            hasMore: false,
+        };
     }
 
     const matching = searchIndex.filter((pokemon) => {
@@ -174,5 +179,13 @@ export const filterAndRankSearchResults = (
         return first.id - second.id;
     });
 
-    return ranked.slice(0, maxResults);
+    const safeLimit = Math.max(0, maxResults);
+    const items = ranked.slice(0, safeLimit);
+    const totalMatches = ranked.length;
+
+    return {
+        items,
+        totalMatches,
+        hasMore: totalMatches > items.length,
+    };
 };

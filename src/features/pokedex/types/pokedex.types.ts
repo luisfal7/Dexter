@@ -20,6 +20,14 @@ export interface GenerationInfo {
 // Español: Modelo público de resultado de búsqueda que reutiliza el contrato plano PokemonSummary
 export type PokemonSearchResult = PokemonSummary;
 
+// English: Structured search output containing capped results and total match metadata
+// Español: Salida estructurada de búsqueda que contiene los resultados limitados y metadatos de coincidencias totales
+export interface PokemonSearchOutput {
+    items: PokemonSearchResult[];
+    totalMatches: number;
+    hasMore: boolean;
+}
+
 // English: Public domain item representing an elemental Pokémon type in the catalog
 // Español: Elemento de dominio público que representa un tipo elemental Pokémon en el catálogo
 export interface PokemonTypeCatalogItem {
