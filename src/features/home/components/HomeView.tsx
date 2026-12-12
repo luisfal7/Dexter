@@ -1,0 +1,118 @@
+import React from 'react';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { CategoryCard } from '@/shared/components';
+import { colors } from '@/shared/theme';
+import { useTranslation } from '@/shared/i18n';
+import { styles } from './HomeView.styles';
+
+// English: Touch feedback opacity for the footer privacy policy link
+// Español: Opacidad de respuesta táctil para el enlace de política de privacidad al pie
+const POLICY_ACTIVE_OPACITY = 0.7;
+
+// English: Strictly typed props for the pure presentational HomeView dashboard
+// Español: Props estrictamente tipadas para el dashboard presentacional puro HomeView
+export interface HomeViewProps {
+  onOpenTypes: () => void;
+  onOpenGenerations: () => void;
+  onOpenFavorites: () => void;
+  onOpenTopTier: () => void;
+  onOpenPrivacyPolicy: () => void;
+  searchBar: React.ReactNode;
+  newsSheet: React.ReactNode;
+}
+
+// English: Pure presentational Home dashboard composing search, 2x2 category grid, policy link, and news sheet
+// Español: Dashboard presentacional puro de inicio que compone búsqueda, cuadrícula 2x2, enlace legal y hoja de noticias
+const HomeViewComponent: React.FC<HomeViewProps> = ({
+  onOpenTypes,
+  onOpenGenerations,
+  onOpenFavorites,
+  onOpenTopTier,
+  onOpenPrivacyPolicy,
+  searchBar,
+  newsSheet,
+}) => {
+  const { t } = useTranslation();
+
+  return (
+    <View style={styles.container}>
+      <StatusBar
+        style="light"
+        backgroundColor={colors.transparent}
+        translucent
+      />
+
+      {/* English: Curved brand header background with decorative Pokéball circle */}
+      {/* Español: Fondo curvo de cabecera de marca con círculo decorativo de Pokéball */}
+      <View style={styles.backgroundContainer} pointerEvents="none">
+        <View style={styles.heroCurve} />
+        <View style={styles.pokeballDecoration} />
+      </View>
+
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
+          <Text style={styles.headerTitle}>{t('home.title')}</Text>
+          <Text style={styles.subtitle}>{t('home.subtitle')}</Text>
+
+          <View style={styles.searchBarSlot}>{searchBar}</View>
+
+          <View style={styles.categoriesGrid}>
+            <View style={styles.row}>
+              <CategoryCard
+                title={t('home.categories.types')}
+                color={colors.categories.types}
+                style={styles.leftCard}
+                onPress={onOpenTypes}
+              />
+              <CategoryCard
+                title={t('home.categories.generations')}
+                color={colors.categories.generations}
+                style={styles.rightCard}
+                onPress={onOpenGenerations}
+              />
+            </View>
+
+            <View style={styles.row}>
+              <CategoryCard
+                title={t('home.categories.favorites')}
+                color={colors.categories.favorites}
+                iconName="heart"
+                style={styles.leftCard}
+                onPress={onOpenFavorites}
+              />
+              <CategoryCard
+                title={t('home.categories.topTier')}
+                color={colors.categories.topTier}
+                iconName="trophy"
+                style={styles.rightCard}
+                onPress={onOpenTopTier}
+              />
+            </View>
+          </View>
+
+          <TouchableOpacity
+            style={styles.policyButton}
+            activeOpacity={POLICY_ACTIVE_OPACITY}
+            onPress={onOpenPrivacyPolicy}
+            accessibilityRole="button"
+            accessibilityLabel={t('home.privacyPolicy')}
+          >
+            <Text style={styles.policyText}>{t('home.privacyPolicy')}</Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </SafeAreaView>
+
+      {newsSheet}
+    </View>
+  );
+};
+
+// English: Memoized export keeping dashboard layout stable across navigation updates
+// Español: Exportación memoizada que mantiene estable el layout del dashboard ante cambios de navegación
+export const HomeView = React.memo(HomeViewComponent);
