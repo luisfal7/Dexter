@@ -1,34 +1,17 @@
 import React from 'react';
-import { useRouter, Stack } from 'expo-router';
-import { usePokemonStore } from '../../src/store/usePokemonStore';
-import { FavoritesView } from '../../src/features/pokemon/components';
-import { colors } from '../../src/theme';
+import { Stack } from 'expo-router';
+import { FavoritesContainer } from '@/features/favorites';
+import { useTranslation } from '@/shared/i18n';
 
-const FavoritesRoute = () => {
-    const router = useRouter();
-    const { favorites } = usePokemonStore();
+// English: Lightweight route wrapper rendering the persisted favorites collection
+// Español: Envoltorio ligero de ruta que renderiza la colección persistida de favoritos
+export default function FavoritesRoute(): React.JSX.Element {
+  const { t } = useTranslation();
 
-    const handleSelectPokemon = (item: { id: number; name: string; url: string }) => {
-        router.push({
-            pathname: `/pokemon/${item.id}`,
-            params: {
-                name: item.name,
-                url: item.url,
-                color: colors.primary
-            }
-        });
-    };
-
-    return (
-        <>
-            <Stack.Screen options={{ headerShown: false }} />
-            <FavoritesView
-                favorites={favorites}
-                onSelectPokemon={handleSelectPokemon}
-                onBack={() => router.back()}
-            />
-        </>
-    );
-};
-
-export default FavoritesRoute;
+  return (
+    <>
+      <Stack.Screen options={{ title: t('screens.favorites'), headerShown: false }} />
+      <FavoritesContainer />
+    </>
+  );
+}

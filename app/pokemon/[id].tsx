@@ -1,41 +1,26 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
-import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
-import PokemonDetailContent from '../../src/features/pokemon/components/pokemonDetail/PokemonDetailContent';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { PokemonDetailContainer } from '@/features/pokemon-detail';
+import { useTranslation } from '@/shared/i18n';
 
-const PokemonDetailRoute = () => {
-    const router = useRouter();
-    const params = useLocalSearchParams();
-
-    // params contains id, name, url, color
-    // We need to reconstruct the pokemon object for the content component
-    const id = Array.isArray(params.id) ? params.id[0] : params.id;
-    const name = Array.isArray(params.name) ? params.name[0] : params.name;
-    const url = Array.isArray(params.url) ? params.url[0] : params.url;
-    const color = Array.isArray(params.color) ? params.color[0] : params.color;
-
-    const pokemon = {
-        id: parseInt(id || '0'),
-        name: name || '',
-        url: url || ''
-    };
-
-    return (
-        <View style={styles.container}>
-            <Stack.Screen options={{ headerShown: false }} />
-            <PokemonDetailContent
-                pokemon={pokemon}
-                color={color}
-                onBackPressed={() => router.back()}
-            />
-        </View>
-    );
+// English: Strictly typed dynamic route parameters for the Pokémon detail screen
+// Español: Parámetros dinámicos de ruta estrictamente tipados para la pantalla de detalle de Pokémon
+type PokemonDetailParams = {
+  id: string;
+  name?: string;
+  color?: string;
 };
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-    },
-});
+// English: Lightweight route wrapper passing typed dynamic params to PokemonDetailContainer
+// Español: Envoltorio ligero de ruta que pasa parámetros dinámicos tipados a PokemonDetailContainer
+export default function PokemonDetailRoute(): React.JSX.Element {
+  const { t } = useTranslation();
+  const { id, name, color } = useLocalSearchParams<PokemonDetailParams>();
 
-export default PokemonDetailRoute;
+  return (
+    <>
+      <Stack.Screen options={{ title: name ?? t('screens.pokemonDetail'), headerShown: false }} />
+      <PokemonDetailContainer id={id} name={name} color={color} />
+    </>
+  );
+}
