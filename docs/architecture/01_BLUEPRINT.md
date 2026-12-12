@@ -1,5 +1,6 @@
 # 01 — Blueprint de Arquitectura Feature-First y Plan de Tickets Atómicos
 
+- **Estado:** COMPLETADO Y ARCHIVADO — 2026-12-11
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documento base:** [01_INITIAL_AUDIT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/audit/01_INITIAL_AUDIT.md)
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
