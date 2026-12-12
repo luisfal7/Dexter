@@ -54,6 +54,9 @@
     "generationsTitle": "Generations",
     "searchPlaceholder": "Search Pokémon name or ID",
     "searchTypePlaceholder": "Search Type",
+    "searchHint": "Type a Pokémon name or #ID",
+    "searchResultsCount": "Showing {{shown}} of {{total}} matches",
+    "searchError": "Could not load Pokémon search index.",
     "typeHeaderTitle": "{{type}} Type",
     "emptyList": "No Pokémon found.",
     "types": {

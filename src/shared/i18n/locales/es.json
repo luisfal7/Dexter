@@ -54,6 +54,9 @@
     "generationsTitle": "Generaciones",
     "searchPlaceholder": "Buscar Pokémon por nombre o ID",
     "searchTypePlaceholder": "Buscar Tipo",
+    "searchHint": "Escribe el nombre o #ID de un Pokémon",
+    "searchResultsCount": "Mostrando {{shown}} de {{total}} coincidencias",
+    "searchError": "No se pudo cargar el índice de búsqueda Pokémon.",
     "typeHeaderTitle": "Tipo {{type}}",
     "emptyList": "No se encontraron Pokémon.",
     "types": {
