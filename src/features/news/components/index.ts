@@ -5,7 +5,3 @@ export {
   PokemonNewsSheet,
   type PokemonNewsSheetProps,
 } from './PokemonNewsSheet';
-
-// English: Temporary legacy alias preserving compile-time compatibility with legacy HomeScreen.tsx until UI-08
-// Español: Alias temporal heredado que preserva compatibilidad de compilación con el legacy HomeScreen.tsx hasta UI-08
-export { PokemonNewsSheet as PokemonNews } from './PokemonNewsSheet';

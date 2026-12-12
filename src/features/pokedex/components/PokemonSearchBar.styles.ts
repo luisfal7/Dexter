@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import {
   colors,
+  fontWeights,
   metrics,
   radii,
   shadows,
@@ -38,7 +39,7 @@ export const styles = StyleSheet.create({
     ...typography.subtitle,
     flex: 1,
     color: colors.textPrimary,
-    fontWeight: '400',
+    fontWeight: fontWeights.regular,
   },
   clearButton: {
     padding: spacing.xs,
