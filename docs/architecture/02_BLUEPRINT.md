@@ -1,6 +1,6 @@
 # 02 — Blueprint del Ciclo 2: Evolución, Estabilidad Móvil y Plan de Tickets (`B2-`)
 
-- **Estado:** EN CURSO — Iniciado 2026-12-11
+- **Estado:** EN CURSO — Iniciado 2026-12-11 · Track 1 COMPLETADO (2026-12-12)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documento precedente:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) *(COMPLETADO Y ARCHIVADO)* · [04_PHASE3_FINAL_QA.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/audit/04_PHASE3_FINAL_QA.md) *(Release Gate APROBADO)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -14,13 +14,15 @@ Con la arquitectura Feature-First saneada y certificada tras el Ciclo 1 (`src/sh
 
 ### Índice de Tracks del Ciclo 2
 
-| Track | Alcance | Prioridad | Tickets |
-|---|---|:---:|---|
-| **Track 1** | Fix definitivo de scroll y UX del buscador Pokémon en Android (Home, Types y PokemonList) | **P0** | `B2-DATA-01`, `B2-PLAT-01`, `B2-UI-01`, `B2-UI-02`, `B2-QA-01` |
+| Track | Alcance | Prioridad | Tickets | Estado |
+|---|---|:---:|---|:---:|
+| **Track 1** | Fix definitivo de scroll y UX del buscador Pokémon en Android (Home, Types y PokemonList) | **P0** | `B2-DATA-01`, `B2-PLAT-01`, `B2-UI-01`, `B2-UI-02`, `B2-QA-01` | ✅ **COMPLETADO** (`2026-12-12` · [05_CYCLE2_SEARCH_QA.md](../audit/05_CYCLE2_SEARCH_QA.md)) |
 
 ---
 
-## 2. Track 1 — Diagnóstico de Causa Raíz: Bloqueo de Scroll en el Buscador de Home (Android)
+## 2. Track 1 — Diagnóstico de Causa Raíz: Bloqueo de Scroll en el Buscador de Home (Android) — ✅ COMPLETADO
+
+> **Cierre de Track 1 (2026-12-12):** ✅ **COMPLETADO Y VERIFICADO.** Todos los tickets (`B2-DATA-01` `9fd40bb`, `B2-PLAT-01` `0afc95a`, `B2-UI-01` / `B2-UI-02` `c89ca18`) fueron integrados, aprobados por el Gate QA `B2-QA-01` en [05_CYCLE2_SEARCH_QA.md](../audit/05_CYCLE2_SEARCH_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, 175/175 llaves EN/ES, 33/33 barrels `.ts` puros) y **confirmados manualmente en dispositivo Android** (scroll fluido en resultados de búsqueda, navegación al primer toque y cierre nativo sin colisiones).
 
 ### 2.1 Síntoma Reportado
 En la pantalla principal (**Home**), al escribir letras en el buscador de Pokémon (por ejemplo `"ka"`), el desplegable de coincidencias aparece en pantalla, pero **en Android es imposible hacer scroll vertical** para ver el resto de los resultados.
@@ -124,7 +126,7 @@ flowchart LR
 
 ### 4.1 Departamento `02-data` (*Data & API Engineer*)
 
-#### `B2-DATA-01` — [P0] Enriquecer el contrato de búsqueda Pokémon con metadatos de conteo y límite apto para lista virtualizada
+#### `B2-DATA-01` — [P0] ✅ COMPLETADO (`9fd40bb`) — Enriquecer el contrato de búsqueda Pokémon con metadatos de conteo y límite apto para lista virtualizada
 - **Jurisdicción:** `src/features/pokedex/types/**`, `src/features/pokedex/services/**`, `src/features/pokedex/hooks/**`
 - **Dependencias:** Ninguna (puede ejecutarse en paralelo con `B2-PLAT-01`).
 - **Archivos en alcance:**
@@ -145,7 +147,7 @@ flowchart LR
 
 ### 4.2 Departamento `04-platform` (*Expo Platform Engineer*)
 
-#### `B2-PLAT-01` — [P0] Configurar modo de teclado Android en `app.json` y añadir llaves `i18next` de búsqueda
+#### `B2-PLAT-01` — [P0] ✅ COMPLETADO (`0afc95a`) — Configurar modo de teclado Android en `app.json` y añadir llaves `i18next` de búsqueda
 - **Jurisdicción:** `app.json`, `src/shared/i18n/**`
 - **Dependencias:** Ninguna (puede ejecutarse en paralelo con `B2-DATA-01`).
 - **Archivos en alcance:**
@@ -167,7 +169,7 @@ flowchart LR
 
 ### 4.3 Departamento `03-ui` (*UI/UX Specialist*)
 
-#### `B2-UI-01` — [P0] Migrar `PokemonSearchBar` al patrón *Search Overlay Modal* con `FlatList` virtualizado
+#### `B2-UI-01` — [P0] ✅ COMPLETADO (`c89ca18`) — Migrar `PokemonSearchBar` al patrón *Search Overlay Modal* con `FlatList` virtualizado
 - **Jurisdicción:** `src/features/pokedex/components/**`
 - **Dependencias:** `B2-DATA-01`, `B2-PLAT-01`.
 - **Archivos en alcance:**
@@ -195,7 +197,7 @@ flowchart LR
   - Cada archivo nuevo/modificado ≤ **180 LOC**, `0` `any`, `0` colores hardcodeados (solo tokens `@/shared/theme`), uso exclusivo de `expo-image`, `0` llamadas a API/TanStack Query en componentes presentacionales, comentarios 100% bilingües EN/ES.
   - `PokemonSearchOverlay` permanece privado (no re-exportado en `src/features/pokedex/index.ts`).
 
-#### `B2-UI-02` — [P1] Limpiar workarounds de apilamiento (`zIndex`) en pantallas anfitrionas del buscador
+#### `B2-UI-02` — [P1] ✅ COMPLETADO (`c89ca18`) — Limpiar workarounds de apilamiento (`zIndex`) en pantallas anfitrionas del buscador
 - **Jurisdicción:** `src/features/home/components/**`, `src/features/pokedex/components/**`
 - **Dependencias:** `B2-UI-01`.
 - **Archivos en alcance:**
@@ -214,7 +216,8 @@ flowchart LR
 
 ### 4.4 Departamento `05-qa` (*QA & Release Lead*)
 
-#### `B2-QA-01` — [P0] Gate QA de Cierre de Track 1 del Ciclo 2 (`docs/audit/05_CYCLE2_SEARCH_QA.md`)
+#### `B2-QA-01` — [P0] ✅ APROBADO (`docs/audit/05_CYCLE2_SEARCH_QA.md`) — Gate QA de Cierre de Track 1 del Ciclo 2
+- **Estado de cierre:** 🟢 **APROBADO** en [05_CYCLE2_SEARCH_QA.md](../audit/05_CYCLE2_SEARCH_QA.md) + **Confirmación manual en dispositivo Android completada (2026-12-12)**.
 - **Jurisdicción:** `docs/audit/**` (solo lectura en `src/` y `app/`).
 - **Dependencias:** `B2-DATA-01`, `B2-PLAT-01`, `B2-UI-01`, `B2-UI-02`.
 - **Protocolo de verificación obligatorio:**
