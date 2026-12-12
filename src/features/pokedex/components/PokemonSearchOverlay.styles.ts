@@ -29,9 +29,10 @@ export const styles = StyleSheet.create({
   },
   keyboardAvoider: {
     flex: 1,
+    justifyContent: 'flex-start',
   },
   panel: {
-    flex: 1,
+    flexShrink: 1,
     backgroundColor: colors.surface,
     marginHorizontal: spacing.base,
     marginTop: spacing.sm,
@@ -90,10 +91,10 @@ export const styles = StyleSheet.create({
     color: colors.textMuted,
   },
   body: {
-    flex: 1,
+    flexShrink: 1,
   },
   resultsList: {
-    flex: 1,
+    flexGrow: 0,
   },
   resultsContent: {
     paddingBottom: spacing.base,

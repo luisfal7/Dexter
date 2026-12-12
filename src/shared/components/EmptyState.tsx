@@ -28,12 +28,13 @@ export interface EmptyStateProps {
   iconColor?: string;
   imageSource?: ImageProps['source'];
   action?: React.ReactNode;
+  fullScreen?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }
 
-// English: Reusable presentational empty state supporting vector icons or expo-image illustrations
-// Español: Estado vacío presentacional reutilizable compatible con iconos vectoriales o ilustraciones con expo-image
+// English: Reusable presentational empty state supporting full-screen and inline layout modes
+// Español: Estado vacío presentacional reutilizable compatible con modos de pantalla completa y en línea
 const EmptyStateComponent: React.FC<EmptyStateProps> = ({
   title,
   description,
@@ -42,11 +43,19 @@ const EmptyStateComponent: React.FC<EmptyStateProps> = ({
   iconColor = colors.textSubtle,
   imageSource,
   action,
+  fullScreen = true,
   style,
   testID,
 }) => {
   return (
-    <View style={[styles.container, style]} testID={testID}>
+    <View
+      style={[
+        styles.container,
+        fullScreen ? styles.fullScreen : styles.inline,
+        style,
+      ]}
+      testID={testID}
+    >
       {imageSource ? (
         <Image
           source={imageSource}
@@ -80,11 +89,16 @@ export const EmptyState = React.memo(EmptyStateComponent);
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: spacing.xxl,
+  },
+  fullScreen: {
+    flex: 1,
     paddingVertical: spacing.xxl,
+  },
+  inline: {
+    paddingVertical: spacing.xl,
   },
   icon: {
     marginBottom: spacing.md,

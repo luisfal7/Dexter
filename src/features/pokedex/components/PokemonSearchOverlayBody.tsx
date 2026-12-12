@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { Image } from 'expo-image';
 import { EmptyState, LoadingState } from '@/shared/components';
+import { metrics } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonSearchResult } from '../types';
 import { styles } from './PokemonSearchOverlay.styles';
@@ -27,6 +28,7 @@ export interface PokemonSearchOverlayBodyProps {
   results: readonly PokemonSearchResult[];
   isLoading: boolean;
   isError: boolean;
+  maxListHeight: number;
   onRetry: () => void;
   onSelectPokemon: (pokemon: PokemonSearchResult) => void;
 }
@@ -42,11 +44,19 @@ const formatResultLabel = (pokemon: PokemonSearchResult): string => {
   return `#${paddedId} ${displayName}`;
 };
 
-// English: Private body renderer handling loading, error, hint, empty, and virtualized FlatList states
-// Español: Renderizador privado del cuerpo que gestiona estados de carga, error, pista, vacío y FlatList virtualizado
+// English: Private body renderer handling inline states and a bounded virtualized FlatList
+// Español: Renderizador privado del cuerpo que gestiona estados en línea y un FlatList virtualizado acotado
 const PokemonSearchOverlayBodyComponent: React.FC<
   PokemonSearchOverlayBodyProps
-> = ({ query, results, isLoading, isError, onRetry, onSelectPokemon }) => {
+> = ({
+  query,
+  results,
+  isLoading,
+  isError,
+  maxListHeight,
+  onRetry,
+  onSelectPokemon,
+}) => {
   const { t } = useTranslation();
   const trimmedQuery = query.trim();
 
@@ -84,10 +94,12 @@ const PokemonSearchOverlayBodyComponent: React.FC<
   return (
     <View style={styles.body}>
       {isLoading ? (
-        <LoadingState message={t('common.loading')} />
+        <LoadingState fullScreen={false} message={t('common.loading')} />
       ) : isError ? (
         <EmptyState
+          fullScreen={false}
           iconName="alert-circle-outline"
+          iconSize={metrics.icons.xl}
           title={t('pokedex.searchError')}
           action={
             <TouchableOpacity
@@ -102,12 +114,22 @@ const PokemonSearchOverlayBodyComponent: React.FC<
           }
         />
       ) : trimmedQuery.length === 0 ? (
-        <EmptyState iconName="search-outline" title={t('pokedex.searchHint')} />
+        <EmptyState
+          fullScreen={false}
+          iconName="search-outline"
+          iconSize={metrics.icons.xl}
+          title={t('pokedex.searchHint')}
+        />
       ) : results.length === 0 ? (
-        <EmptyState iconName="search-outline" title={t('common.noResults')} />
+        <EmptyState
+          fullScreen={false}
+          iconName="search-outline"
+          iconSize={metrics.icons.xl}
+          title={t('common.noResults')}
+        />
       ) : (
         <FlatList
-          style={styles.resultsList}
+          style={[styles.resultsList, { maxHeight: maxListHeight }]}
           contentContainerStyle={styles.resultsContent}
           data={results}
           renderItem={renderItem}

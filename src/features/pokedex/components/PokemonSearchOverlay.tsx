@@ -16,6 +16,7 @@ import { useTranslation } from '@/shared/i18n';
 import type { PokemonSearchResult } from '../types';
 import { styles } from './PokemonSearchOverlay.styles';
 import { PokemonSearchOverlayBody } from './PokemonSearchOverlayBody';
+import { useSearchOverlayHeight } from './useSearchOverlayHeight';
 
 // English: Strictly typed props for the private presentational PokemonSearchOverlay modal
 // Español: Props estrictamente tipadas para el modal presentacional privado PokemonSearchOverlay
@@ -35,8 +36,8 @@ export interface PokemonSearchOverlayProps {
   onSelectPokemon: (pokemon: PokemonSearchResult) => void;
 }
 
-// English: Private full-screen search overlay modal solving Android scroll clipping with bounded flex layout
-// Español: Modal privado de búsqueda a pantalla completa que resuelve el recorte de scroll en Android con layout flex real
+// English: Private content-hugging search overlay modal with keyboard-responsive max heights
+// Español: Modal privado de búsqueda ajustado al contenido con alturas máximas responsivas al teclado
 const PokemonSearchOverlayComponent: React.FC<PokemonSearchOverlayProps> = ({
   isOpen,
   query,
@@ -55,6 +56,11 @@ const PokemonSearchOverlayComponent: React.FC<PokemonSearchOverlayProps> = ({
   const { t } = useTranslation();
   const inputRef = useRef<TextInput>(null);
   const resolvedPlaceholder = placeholder ?? t('pokedex.searchPlaceholder');
+  const shouldShowMetaBar =
+    hasMore && !isLoading && !isError && results.length > 0;
+
+  const { maxPanelHeight, maxListHeight, onHeaderLayout, onMetaBarLayout } =
+    useSearchOverlayHeight(isOpen, shouldShowMetaBar);
 
   // English: Ensures TextInput regains focus reliably whenever the modal opens on Android
   // Español: Garantiza que el TextInput recupere el foco de forma confiable cada vez que se abre el modal en Android
@@ -87,8 +93,8 @@ const PokemonSearchOverlayComponent: React.FC<PokemonSearchOverlayProps> = ({
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             pointerEvents="box-none"
           >
-            <View style={styles.panel}>
-              <View style={styles.header}>
+            <View style={[styles.panel, { maxHeight: maxPanelHeight }]}>
+              <View style={styles.header} onLayout={onHeaderLayout}>
                 <View style={styles.inputContainer}>
                   <Ionicons
                     name="search"
@@ -136,8 +142,8 @@ const PokemonSearchOverlayComponent: React.FC<PokemonSearchOverlayProps> = ({
                 </TouchableOpacity>
               </View>
 
-              {hasMore && !isLoading && !isError && results.length > 0 ? (
-                <View style={styles.metaBar}>
+              {shouldShowMetaBar ? (
+                <View style={styles.metaBar} onLayout={onMetaBarLayout}>
                   <Text style={styles.metaText}>
                     {t('pokedex.searchResultsCount', {
                       shown: results.length,
@@ -152,6 +158,7 @@ const PokemonSearchOverlayComponent: React.FC<PokemonSearchOverlayProps> = ({
                 results={results}
                 isLoading={isLoading}
                 isError={isError}
+                maxListHeight={maxListHeight}
                 onRetry={onRetry}
                 onSelectPokemon={onSelectPokemon}
               />
