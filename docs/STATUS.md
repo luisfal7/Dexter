@@ -1,14 +1,27 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-18
-- **Estado actual:** ✅ **Ciclo 7 COMPLETADO Y ARCHIVADO** (`07_BLUEPRINT.md`) | ⏭️ Listo para iniciar **Ciclo 8 (`docs/architecture/08_BLUEPRINT.md`)**
+- **Estado actual:** 🚀 **Ciclo 8 INICIADO — Track 1 en planificación/ejecución** (`docs/architecture/08_BLUEPRINT.md`) | Paridad Total con los 10 Idiomas Oficiales de PokéAPI (`en`, `es`, `pt`, `fr`, `de`, `it`, `ja`, `ko`, `zh-Hans`, `zh-Hant`)
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 196/196/196 llaves EN/ES/PT | 36/36 barrels `.ts` puros
 
 ---
 
-## 1. Ciclo 7 — Internacionalización Total Automática (EN / ES / PT), Selector Persistido y Localización PokéAPI (COMPLETADO Y ARCHIVADO — 2026-12-18)
+## 1. Ciclo 8 — Paridad Total con los 10 Idiomas Oficiales de PokéAPI (EN CURSO)
+
+### 🚀 Track 1 — Expansión a 10 Idiomas (`fr`, `de`, `it`, `ja`, `ko`, `zh-Hans`, `zh-Hant`), `species.names`, News 10 Idiomas y Modal 11 Opciones (`docs/architecture/08_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de `src/shared/{types,store,i18n}/`, `src/features/{pokemon-detail,news,home}/` y creación de **`docs/architecture/08_BLUEPRINT.md`** con prefijos únicos `B8-`.
+- [ ] **`02-data` (`B8-DATA-01`):** Expandir `SUPPORTED_APP_LANGUAGES` a 10 idiomas, crear normalizador canónico `normalizeAppLanguage` (`zh-CN`/`zh-SG`/`zh` → `zh-Hans`, `zh-TW`/`zh-HK`/`zh-MO` → `zh-Hant`, `ja-JP`/`ja-Hrkt` → `ja`, etc.) y actualizar `useLanguageStore` a `version: 2` (`0` imports RN/Expo).
+- [ ] **`02-data` (`B8-DATA-02`):** Expandir PokéAPI a 10 idiomas con comparación case-insensitive y variantes de casing en GraphQL `v1beta2` (`ja-Hrkt`, `zh-Hans`, `zh-Hant`), exponer `localizedName` desde `species.names` (`detail-v4`, 0 peticiones extra, protegiendo `Favorites`), y actualizar News RSS (`zh-CN`/`zh-TW` + `宝可梦`/`寶可夢`) y respaldo offline a los 10 idiomas.
+- [ ] **`04-platform` (`B8-PLAT-01`):** Añadir los 7 nuevos diccionarios (`fr`, `de`, `it`, `ja`, `ko`, `zh-Hans`, `zh-Hant`) y ampliar `en`/`es`/`pt` con las 7 opciones de idioma hasta **paridad estricta 203/203 en 10 idiomas** (`0` dependencias npm nuevas).
+- [ ] **`04-platform` (`B8-PLAT-02`):** Registrar los 10 diccionarios en `i18n.ts` (`load: 'currentOnly'`, `supportedLngs`, detección `languageTag`-first) y expandir `localeResolution.ts` a las 10 regiones por defecto (`FR`, `DE`, `IT`, `JP`, `KR`, `CN`, `TW`) restaurando `npx tsc --noEmit` a 0 errores.
+- [ ] **`03-ui` (`B8-UI-01`):** Adaptar `LanguageSelectorModal` a **11 opciones** con `<ScrollView>` y `maxHeight` acotado (`0.78`), añadir mapa de etiquetas cortas en la píldora de `HomeContainer` (`EN`..`KO`, `简体`, `繁體`) y renderizar `localizedName` en `PokemonDetailView`/`PokemonHeader` y `PokemonQuickPreviewCard` (≤ 180 LOC).
+- [ ] **`05-qa` (`B8-QA-01`):** Gate QA (`docs/audit/12_CYCLE8_10_LANG_QA.md`) verificando `npx tsc --noEmit`, `npx expo-doctor`, **0 dependencias npm nuevas**, paridad estricta **203/203 en 10 diccionarios**, suite Node completa, smoke tests en vivo contra PokéAPI REST (`/pokemon-species/6`) + GraphQL `v1beta2` y matriz manual Android/iOS.
+
+---
+
+## 2. Ciclo 7 — Internacionalización Total Automática (EN / ES / PT), Selector Persistido y Localización PokéAPI (COMPLETADO Y ARCHIVADO — 2026-12-18)
 
 ### ✅ Track 1 — Detección Automática EN/ES/PT + Selector Persistido + Paridad 3 Idiomas + PokéAPI (`About` & `Moves`) (COMPLETADO)
 - [x] **`01-architect` (`977abd3`):** Auditoría en solo lectura de `src/` y `app/`, creación de `docs/architecture/07_BLUEPRINT.md` (archivado el `2026-12-18`) con prefijos únicos `B7-` y diseño DAG acíclico.
@@ -18,12 +31,6 @@
 - [x] **`03-ui` (`B7-UI-01` — `ff62253`):** Añadido botón de idioma en cabecera de `HomeView` + `LanguageSelectorModal` privado (4 opciones: Automático, Español, English, Português, ≤ 174 LOC); eliminado `textTransform: 'capitalize'` en `PokemonMoves`, traducidos tipos en `formatEvolutionTriggers`, normalizado idioma en Detail/QuickPreview y reactivado título de generación en `PokemonListContainer`.
 - [x] **`05-qa` (`B7-QA-01` — `docs/audit/11_CYCLE7_I18N_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **196/196/196 llaves EN/ES/PT**, 0 textos JSX hardcodeados vía AST en 53 `.tsx`, 5/5 bloques Node PASS, smoke test real GraphQL `v1beta2` con **938/938** movimientos, **36/36 barrels `.ts` puros**, 100% comentarios EN/ES).
 - [x] **Validación manual en emulador Android (2026-12-18):** Confirmados **EN/ES completos** en todas las pantallas (incluido `About`, `Moves` y Noticias RSS), selector persistido tras cierre forzado sin parpadeo y **respaldo limpio de PokéAPI en PT** (UI y noticias en portugués, descripciones/movimientos con fallback garantizado a inglés sin vacíos).
-
----
-
-## 2. Siguiente Etapa — Ciclo 8
-
-- [ ] Definir el siguiente requerimiento funcional o mejora prioritaria para redactar **`docs/architecture/08_BLUEPRINT.md`** con prefijos únicos `B8-`.
 
 ---
 
