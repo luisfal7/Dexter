@@ -1,14 +1,26 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-18
-- **Estado actual:** ✅ **Ciclo 6 COMPLETADO Y ARCHIVADO** (`06_BLUEPRINT.md`) | ⏭️ Listo para iniciar **Ciclo 7 (`docs/architecture/07_BLUEPRINT.md`)**
+- **Estado actual:** 🚀 **Ciclo 7 INICIADO — Track 1 en planificación/ejecución** (`docs/architecture/07_BLUEPRINT.md`) | Internacionalización Total Automática (EN / ES / PT), Selector Persistido y Localización PokéAPI (`About` y `Moves`)
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 187/187 llaves EN/ES | 36/36 barrels `.ts` puros
 
 ---
 
-## 1. Ciclo 6 — Quick Preview Card con Long Press, Sprite Clásico y Cry (COMPLETADO Y ARCHIVADO — 2026-12-18)
+## 1. Ciclo 7 — Internacionalización Total Automática (EN / ES / PT), Selector Persistido y Localización PokéAPI (EN CURSO)
+
+### 🚀 Track 1 — Detección Automática EN/ES/PT + Selector Persistido + Paridad 3 Idiomas + PokéAPI (`About` & `Moves`) (`docs/architecture/07_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de `src/shared/i18n/`, `src/features/news/`, `src/features/pokemon-detail/`, `src/features/home/`, `src/features/legal/` y `app/**`, y creación de **`docs/architecture/07_BLUEPRINT.md`** con prefijos únicos `B7-`.
+- [ ] **`02-data` (`B7-DATA-01`):** Crear `src/shared/types/language.types.ts` y `src/shared/store/useLanguageStore.ts` (Zustand v5 `persist`, `version: 1`, `partialize`, `migratePersistedLanguage`, `onRehydrateStorage` → `hasHydrated`, `0` imports RN/Expo).
+- [ ] **`04-platform` (`B7-PLAT-01`):** Añadir `src/shared/i18n/locales/pt.json` + llaves `language.*` con **paridad 100% EN/ES/PT**, soportar `'pt'` y `languageTag` en `i18n.ts`, crear `localeResolution.ts` y `useSyncAppLanguage.ts` / `useEffectiveLocale()`, e integrar arranque sin parpadeos en `app/_layout.tsx`.
+- [ ] **`02-data` (`B7-DATA-02`):** Conectar `usePokemonNews` a `useEffectiveLocale()` + respaldo offline `'pt'` en `news.adapter.ts`; reforzar cadena `pt-br` → `pt` → `en` en `cleanFlavorText` y añadir diccionario de movimientos localizados en 1 petición GraphQL `v1beta2` (`movenames`, caché 24h, `detail-v3`) en `pokemon-detail`.
+- [ ] **`03-ui` (`B7-UI-01`):** Añadir botón de idioma en cabecera de `HomeView` + `LanguageSelectorModal` (4 opciones: Automático, Español, English, Português, ≤ 180 LOC); quitar `textTransform: 'capitalize'` en `PokemonMoves`, traducir tipos en `formatEvolutionTriggers`, normalizar idioma en Detail/QuickPreview y reactivar título de generación en `PokemonListContainer`.
+- [ ] **`05-qa` (`B7-QA-01`):** Gate QA (`docs/audit/11_CYCLE7_I18N_QA.md`) con `npx tsc --noEmit`, `npx expo-doctor`, script de paridad estricta 3 idiomas (`en` = `es` = `pt`), pruebas Node de store/locale/GraphQL/fallback y validación manual en emulador Android/iOS.
+
+---
+
+## 2. Ciclo 6 — Quick Preview Card con Long Press, Sprite Clásico y Cry (COMPLETADO Y ARCHIVADO — 2026-12-18)
 
 ### ✅ Track 1 — Quick Preview Card (Long Press + Sprite Clásico + Cry) (COMPLETADO)
 - [x] **`01-architect` (`B6-ARCH-01` — `44c768e`):** Creación de `docs/architecture/06_BLUEPRINT.md` (archivado el `2026-12-18`) y registro de `src/shared/platform/**` bajo jurisdicción exclusiva de `04-platform` y checklist de `05-qa`.
@@ -17,12 +29,6 @@
 - [x] **`03-ui` (`B6-UI-01` — `1c54fd3`, `B6-UI-02` — `de51e85`):** Construidos `PokemonQuickPreviewModal` (público en `@/features/pokemon-detail`) y `PokemonQuickPreviewCard` + `.styles.ts` (privados); conectado `onLongPress` (`350ms`) + `triggerMediumImpact()` en **Pokédex**, **Favoritos** (solo `cardBody`) y **Top Tier** (manteniendo `TOP_TIER_ROW_STRIDE = 92` y todos los componentes ≤ 178 LOC).
 - [x] **`05-qa` (`B6-QA-01` — `docs/audit/10_CYCLE6_QUICK_PREVIEW_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, 7/7 casos `resolveClassicSpriteUrl`, 5/5 `resolvePokemonCryUrl`, guard iOS `.ogg` PASS, **36/36 barrels `.ts` puros**, 100% comentarios EN/ES).
 - [x] **Validación manual en emulador Android (2026-12-18):** Confirmado long press con háptica en Pokédex, Favoritos y Top Tier, despliegue del sprite clásico de debut, datos localizados, reproducción y limpieza del cry, y transición fluida a detalle reutilizando caché.
-
----
-
-## 2. Siguiente Etapa — Ciclo 7
-
-- [ ] Definir el siguiente requerimiento funcional o mejora prioritaria para redactar **`docs/architecture/07_BLUEPRINT.md`** con prefijos únicos `B7-`.
 
 ---
 
