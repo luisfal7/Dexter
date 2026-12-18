@@ -9,8 +9,9 @@ import {
     fetchPokemonDetail,
     normalizeDetailLanguage,
     resolveLocalizedMoveNames,
+    selectDetailHeroSprites,
 } from '../services';
-import type { PokemonDetail } from '../types';
+import type { PokemonDetail, PokemonSpriteItem } from '../types';
 
 // English: Default language code used when no locale is provided to the detail hook
 // Español: Código de idioma predeterminado usado cuando no se proporciona locale al hook de detalle
@@ -24,10 +25,16 @@ const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v5';
 // Español: Segmento de caché para el diccionario global de nombres de movimientos localizado por idioma (24h)
 const MOVE_NAMES_QUERY_CACHE_SEGMENT = 'move-names-v1';
 
+// English: Stable empty hero sprites array preventing new allocations across renders while loading
+// Español: Arreglo vacío estable de sprites del hero que evita nuevas asignaciones entre renders durante la carga
+const EMPTY_HERO_SPRITES: readonly PokemonSpriteItem[] = [];
+
 // English: Public return contract exposed by the Pokémon detail facade hook
 // Español: Contrato de retorno público expuesto por el hook fachada de detalle de Pokémon
 export interface UsePokemonDetailReturn {
     pokemon: PokemonDetail | null;
+    normalHeroSprites: readonly PokemonSpriteItem[];
+    shinyHeroSprites: readonly PokemonSpriteItem[];
     isLoading: boolean;
     isError: boolean;
     error: Error | null;
@@ -92,6 +99,34 @@ export const usePokemonDetail = (
         };
     }, [data, moveNamesMap]);
 
+    // English: Memoizes the Normal-mode detail hero sprite gallery (animated first) with stable empty fallback
+    // Español: Memoiza la galería del hero en modo Normal (animado primero) con respaldo vacío estable
+    const normalHeroSprites = useMemo<readonly PokemonSpriteItem[]>(() => {
+        if (!pokemon) {
+            return EMPTY_HERO_SPRITES;
+        }
+        return selectDetailHeroSprites(
+            pokemon.sprites,
+            false,
+            pokemon.artworkUrl,
+            pokemon.shinyArtworkUrl
+        );
+    }, [pokemon]);
+
+    // English: Memoizes the Shiny-mode detail hero sprite gallery (animated shiny first) with stable empty fallback
+    // Español: Memoiza la galería del hero en modo Shiny (animado shiny primero) con respaldo vacío estable
+    const shinyHeroSprites = useMemo<readonly PokemonSpriteItem[]>(() => {
+        if (!pokemon) {
+            return EMPTY_HERO_SPRITES;
+        }
+        return selectDetailHeroSprites(
+            pokemon.sprites,
+            true,
+            pokemon.artworkUrl,
+            pokemon.shinyArtworkUrl
+        );
+    }, [pokemon]);
+
     // English: Derive favorite flag reactively from the subscribed favorites collection
     // Español: Deriva el indicador de favorito reactivamente a partir de la colección suscrita de favoritos
     const isFavorite = useMemo<boolean>(() => {
@@ -126,6 +161,8 @@ export const usePokemonDetail = (
 
     return {
         pokemon,
+        normalHeroSprites,
+        shinyHeroSprites,
         isLoading,
         isError,
         error: error ?? null,

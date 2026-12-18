@@ -738,6 +738,131 @@ export const extractPokemonSprites = (
     return items;
 };
 
+// English: Lookup set of all shiny PokemonSpriteVariant values for strict Normal vs Shiny partitioning
+// Español: Conjunto de búsqueda de variantes PokemonSpriteVariant shiny para partición estricta Normal vs Shiny
+const SHINY_SPRITE_VARIANTS: ReadonlySet<PokemonSpriteVariant> = new Set<PokemonSpriteVariant>([
+    'shiny',
+    'shinyBack',
+    'shinyFemale',
+    'shinyFemaleBack',
+]);
+
+// English: Hero sprite priority tiers ensuring animated sprites open first, followed by HD artwork, pixel default, and classic eras
+// Español: Niveles de prioridad del hero asegurando que los sprites animados abran primero, seguidos de HD, pixel estándar y eras clásicas
+const HERO_PRIORITY_SHOWDOWN_PRIMARY = 0;
+const HERO_PRIORITY_GEN5_ANIMATED = 1;
+const HERO_PRIORITY_OTHER_ANIMATED_FRONT = 2;
+const HERO_PRIORITY_OTHER_ANIMATED = 3;
+const HERO_PRIORITY_OFFICIAL_ARTWORK = 4;
+const HERO_PRIORITY_HOME = 5;
+const HERO_PRIORITY_DEFAULT = 6;
+const HERO_PRIORITY_CLASSIC = 7;
+
+// English: Returns true when a sprite variant belongs to the Shiny collection
+// Español: Devuelve true cuando una variante de sprite pertenece a la colección Shiny
+export const isShinySpriteVariant = (variant: PokemonSpriteVariant): boolean => {
+    return SHINY_SPRITE_VARIANTS.has(variant);
+};
+
+// English: Computes deterministic hero display priority for a sprite item within its Normal or Shiny mode
+// Español: Calcula la prioridad determinista de visualización en el hero para un sprite dentro de su modo Normal o Shiny
+const getDetailHeroPriority = (item: PokemonSpriteItem, isShiny: boolean): number => {
+    if (item.category === 'animated') {
+        const primaryShowdownId = isShiny
+            ? 'animated-showdown-shiny'
+            : 'animated-showdown-front';
+        const primaryGen5Id = isShiny ? 'animated-gen5-shiny' : 'animated-gen5-front';
+
+        if (item.id === primaryShowdownId) {
+            return HERO_PRIORITY_SHOWDOWN_PRIMARY;
+        }
+        if (item.id === primaryGen5Id) {
+            return HERO_PRIORITY_GEN5_ANIMATED;
+        }
+        if (item.variant === 'front' || item.variant === 'shiny') {
+            return HERO_PRIORITY_OTHER_ANIMATED_FRONT;
+        }
+        return HERO_PRIORITY_OTHER_ANIMATED;
+    }
+
+    if (item.category === 'officialArtwork') {
+        return HERO_PRIORITY_OFFICIAL_ARTWORK;
+    }
+    if (item.category === 'home') {
+        return HERO_PRIORITY_HOME;
+    }
+    if (item.category === 'default') {
+        return HERO_PRIORITY_DEFAULT;
+    }
+
+    return HERO_PRIORITY_CLASSIC;
+};
+
+// English: Partitions and ranks detail sprites into strictly disjoint, URL-deduplicated Normal or Shiny hero collections
+// Español: Particiona y ordena los sprites de detalle en colecciones Normal o Shiny estrictamente disjuntas y sin URLs duplicadas
+export const selectDetailHeroSprites = (
+    sprites: readonly PokemonSpriteItem[],
+    isShiny: boolean,
+    fallbackArtworkUrl?: string,
+    fallbackShinyArtworkUrl?: string
+): PokemonSpriteItem[] => {
+    const seenUrls = new Set<string>();
+    const indexedCandidates: { item: PokemonSpriteItem; index: number }[] = [];
+
+    for (let index = 0; index < sprites.length; index += 1) {
+        const item = sprites[index];
+        if (isShinySpriteVariant(item.variant) !== isShiny) {
+            continue;
+        }
+
+        const normalizedUrl = item.url.trim();
+        if (normalizedUrl.length === 0 || seenUrls.has(normalizedUrl)) {
+            continue;
+        }
+
+        seenUrls.add(normalizedUrl);
+        indexedCandidates.push({
+            item: normalizedUrl === item.url ? item : { ...item, url: normalizedUrl },
+            index,
+        });
+    }
+
+    if (indexedCandidates.length > 0) {
+        indexedCandidates.sort((first, second) => {
+            const priorityDelta =
+                getDetailHeroPriority(first.item, isShiny) -
+                getDetailHeroPriority(second.item, isShiny);
+
+            if (priorityDelta !== 0) {
+                return priorityDelta;
+            }
+            return first.index - second.index;
+        });
+
+        return indexedCandidates.map((entry) => entry.item);
+    }
+
+    // English: Guaranteed HD officialArtwork fallback when no matching sprites exist for the requested mode
+    // Español: Respaldo HD officialArtwork garantizado cuando no existen sprites coincidentes para el modo solicitado
+    const fallbackUrl = isShiny
+        ? pickFirstNonEmptyUrl([fallbackShinyArtworkUrl, fallbackArtworkUrl])
+        : pickFirstNonEmptyUrl([fallbackArtworkUrl]);
+
+    if (fallbackUrl === null) {
+        return [];
+    }
+
+    return [
+        {
+            id: isShiny ? 'hero-fallback-shiny-artwork' : 'hero-fallback-artwork',
+            url: fallbackUrl,
+            category: 'officialArtwork',
+            variant: isShiny ? 'shiny' : 'front',
+            isAnimated: false,
+        },
+    ];
+};
+
 // English: Resolves the Pokémon cry audio URL prioritizing classic legacy sound over latest, or null if absent
 // Español: Resuelve la URL de audio del grito Pokémon priorizando el sonido clásico legacy sobre latest, o null si no existe
 export const resolvePokemonCryUrl = (
