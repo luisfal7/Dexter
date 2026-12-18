@@ -235,7 +235,29 @@
     "cryUnavailable": "Audio auf diesem Gerät nicht verfügbar",
     "classicSpriteLabel": "Klassischer Debüt-Sprite",
     "longPressHint": "Gedrückt halten für Vorschau von {{name}}",
-    "loadError": "Schnellvorschau konnte nicht geladen werden."
+    "loadError": "Schnellvorschau konnte nicht geladen werden.",
+    "sprites": {
+      "counter": "{{current}} / {{total}}",
+      "swipeHint": "Wische, um Sprites zu entdecken",
+      "previous": "Vorheriger Sprite",
+      "next": "Nächster Sprite",
+      "categories": {
+        "default": "Standard",
+        "animated": "Animiert",
+        "home": "Pokémon HOME",
+        "officialArtwork": "Offizielles Artwork"
+      },
+      "variants": {
+        "front": "Vorne",
+        "back": "Hinten",
+        "shiny": "Schillernd",
+        "shinyBack": "Schillernd Hinten",
+        "female": "Weiblich",
+        "femaleBack": "Weiblich Hinten",
+        "shinyFemale": "Schillernd Weiblich",
+        "shinyFemaleBack": "Schillernd Weiblich Hinten"
+      }
+    }
   },
   "language": {
     "buttonLabel": "Sprache ändern",

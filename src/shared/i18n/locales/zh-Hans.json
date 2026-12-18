@@ -235,7 +235,29 @@
     "cryUnavailable": "此设备不支持音频播放",
     "classicSpriteLabel": "经典初登场像素图",
     "longPressHint": "长按快速预览 {{name}}",
-    "loadError": "无法加载快速预览。"
+    "loadError": "无法加载快速预览。",
+    "sprites": {
+      "counter": "{{current}} / {{total}}",
+      "swipeHint": "左右滑动浏览精灵图",
+      "previous": "上一张精灵图",
+      "next": "下一张精灵图",
+      "categories": {
+        "default": "标准",
+        "animated": "动态",
+        "home": "Pokémon HOME",
+        "officialArtwork": "官方插画"
+      },
+      "variants": {
+        "front": "正面",
+        "back": "背面",
+        "shiny": "异色",
+        "shinyBack": "异色背面",
+        "female": "雌性",
+        "femaleBack": "雌性背面",
+        "shinyFemale": "异色雌性",
+        "shinyFemaleBack": "异色雌性背面"
+      }
+    }
   },
   "language": {
     "buttonLabel": "切换语言",

@@ -235,7 +235,29 @@
     "cryUnavailable": "Áudio indisponível neste dispositivo",
     "classicSpriteLabel": "Sprite clássico original",
     "longPressHint": "Segure para pré-visualizar {{name}}",
-    "loadError": "Não foi possível carregar a pré-visualização."
+    "loadError": "Não foi possível carregar a pré-visualização.",
+    "sprites": {
+      "counter": "{{current}} / {{total}}",
+      "swipeHint": "Deslize para explorar sprites",
+      "previous": "Sprite anterior",
+      "next": "Próximo sprite",
+      "categories": {
+        "default": "Padrão",
+        "animated": "Animado",
+        "home": "Pokémon HOME",
+        "officialArtwork": "Arte Oficial"
+      },
+      "variants": {
+        "front": "Frente",
+        "back": "Costas",
+        "shiny": "Brilhante",
+        "shinyBack": "Brilhante Costas",
+        "female": "Fêmea",
+        "femaleBack": "Fêmea Costas",
+        "shinyFemale": "Brilhante Fêmea",
+        "shinyFemaleBack": "Brilhante Fêmea Costas"
+      }
+    }
   },
   "language": {
     "buttonLabel": "Alterar idioma",

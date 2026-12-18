@@ -235,7 +235,29 @@
     "cryUnavailable": "この端末では音声を再生できません",
     "classicSpriteLabel": "初代ドット絵スプライト",
     "longPressHint": "長押しで{{name}}をプレビュー",
-    "loadError": "クイックプレビューを読み込めませんでした。"
+    "loadError": "クイックプレビューを読み込めませんでした。",
+    "sprites": {
+      "counter": "{{current}} / {{total}}",
+      "swipeHint": "スワイプしてスプライトを見る",
+      "previous": "前のスプライト",
+      "next": "次のスプライト",
+      "categories": {
+        "default": "通常",
+        "animated": "アニメーション",
+        "home": "Pokémon HOME",
+        "officialArtwork": "公式イラスト"
+      },
+      "variants": {
+        "front": "正面",
+        "back": "背面",
+        "shiny": "色違い",
+        "shinyBack": "色違い（背面）",
+        "female": "メスの姿",
+        "femaleBack": "メスの姿（背面）",
+        "shinyFemale": "色違い・メス",
+        "shinyFemaleBack": "色違い・メス（背面）"
+      }
+    }
   },
   "language": {
     "buttonLabel": "言語を変更",

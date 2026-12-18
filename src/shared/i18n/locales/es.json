@@ -235,7 +235,29 @@
     "cryUnavailable": "Audio no disponible en este dispositivo",
     "classicSpriteLabel": "Sprite clásico original",
     "longPressHint": "Mantén presionado para vista rápida de {{name}}",
-    "loadError": "No se pudo cargar la vista rápida."
+    "loadError": "No se pudo cargar la vista rápida.",
+    "sprites": {
+      "counter": "{{current}} / {{total}}",
+      "swipeHint": "Desliza para ver sprites",
+      "previous": "Sprite anterior",
+      "next": "Siguiente sprite",
+      "categories": {
+        "default": "Estándar",
+        "animated": "Animado",
+        "home": "Pokémon HOME",
+        "officialArtwork": "Arte Oficial"
+      },
+      "variants": {
+        "front": "Frente",
+        "back": "Espalda",
+        "shiny": "Variocolor",
+        "shinyBack": "Variocolor Espalda",
+        "female": "Hembra",
+        "femaleBack": "Hembra Espalda",
+        "shinyFemale": "Variocolor Hembra",
+        "shinyFemaleBack": "Variocolor Hembra Espalda"
+      }
+    }
   },
   "language": {
     "buttonLabel": "Cambiar idioma",
