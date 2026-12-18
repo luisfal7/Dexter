@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/api';
 import { useFavoritesStore } from '@/shared/store';
-import type { PokemonSummary } from '@/shared/types';
+import type { FavoritePokemon } from '@/shared/types';
 import { fetchPokemonDetail } from '../services';
 import type { PokemonDetail } from '../types';
 
@@ -51,19 +51,21 @@ export const usePokemonDetail = (
         return favorites.some((item) => item.id === pokemon.id);
     }, [favorites, pokemon]);
 
-    // English: Toggles favorite status using a clean PokemonSummary projection
-    // Español: Alterna el estado de favorito usando una proyección limpia PokemonSummary
+    // English: Toggles favorite status persisting full FavoritePokemon metadata (types and totalStats)
+    // Español: Alterna el estado de favorito persistiendo los metadatos completos de FavoritePokemon (tipos y totalStats)
     const toggleFavorite = useCallback((): void => {
         if (!pokemon) {
             return;
         }
 
-        const summary: PokemonSummary = {
+        const favoriteEntry: FavoritePokemon = {
             id: pokemon.id,
             name: pokemon.name,
             imageUrl: pokemon.artworkUrl,
+            types: pokemon.types,
+            totalStats: pokemon.totalStats,
         };
-        toggleStoreFavorite(summary);
+        toggleStoreFavorite(favoriteEntry);
     }, [pokemon, toggleStoreFavorite]);
 
     // English: Stable wrapper shielding UI consumers from TanStack Query observer return types

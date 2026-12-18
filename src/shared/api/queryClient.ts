@@ -50,4 +50,5 @@ export const queryKeys = {
     pokemonDetail: ['pokemon-detail'] as const,
     topTier: ['top-tier'] as const,
     news: ['news'] as const,
+    favorites: ['favorites'] as const,
 } as const;
