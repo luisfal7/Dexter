@@ -4,6 +4,7 @@ export {
     LANGUAGE_PREFERENCES,
     SUPPORTED_APP_LANGUAGES,
     isSupportedAppLanguage,
+    normalizeAppLanguage,
 } from './language.types';
 export type {
     LanguagePreference,
