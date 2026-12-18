@@ -1,32 +1,33 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-18
-- **Ciclo actual:** 🚀 **Ciclo 5 EN CURSO** (`docs/architecture/05_BLUEPRINT.md` — Track 1: Mejora integral de Favoritos)
-- **Ciclos anteriores:** ✅ **Ciclo 1** (`01_BLUEPRINT.md`) · ✅ **Ciclo 2** (`02_BLUEPRINT.md`) · ✅ **Ciclo 3** (`03_BLUEPRINT.md`) · ✅ **Ciclo 4** (`04_BLUEPRINT.md`) — *Todos ARCHIVADOS*
+- **Estado actual:** ✅ **Ciclo 5 COMPLETADO Y ARCHIVADO** (`05_BLUEPRINT.md`) | ⏭️ Listo para iniciar **Ciclo 6 (`docs/architecture/06_BLUEPRINT.md`)**
+- **Ciclos completados:** ✅ **Ciclo 1** (`01_BLUEPRINT.md`) · ✅ **Ciclo 2** (`02_BLUEPRINT.md`) · ✅ **Ciclo 3** (`03_BLUEPRINT.md`) · ✅ **Ciclo 4** (`04_BLUEPRINT.md`) · ✅ **Ciclo 5** (`05_BLUEPRINT.md`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
-- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 177/177 llaves EN/ES | 33/33 barrels `.ts` puros
+- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 181/181 llaves EN/ES | 35/35 barrels `.ts` puros
 
 ---
 
-## 1. Ciclo 5 — En Curso (`docs/architecture/05_BLUEPRINT.md`)
+## 1. Ciclo 5 — Mejora Integral de Favoritos (COMPLETADO Y ARCHIVADO — 2026-12-18)
 
-### Planificación y Gobierno (`01-architect`)
-- [x] Auditoría de persistencia (`useFavoritesStore`), `usePokemonDetail` y `FavoritesView`, y creación del Blueprint del Ciclo 5 (`docs/architecture/05_BLUEPRINT.md`) con prefijos únicos `B5-`.
-
-### ⏭️ Track 1 — Mejora Integral de Favoritos (Persistencia v2, Agrupación por Tipo/Stats y Borrado en Card)
-1. **Lanzar en paralelo `02-data` (`B5-DATA-01`, `B5-DATA-02`) y `04-platform` (`B5-PLAT-01`):**
-   - [ ] **`02-data` (`B5-DATA-01`):** Definir `FavoritePokemon` (`types` + `totalStats`), endurecer `useFavoritesStore` (`version: 2`, `partialize`, `onRehydrateStorage` → `hasHydrated`, `migrate` retrocompatible sin `any`, `hydrateFavoritesMetadata`), añadir `queryKeys.favorites` y guardar `types`/`totalStats` en `usePokemonDetail`.
-   - [ ] **`02-data` (`B5-DATA-02`):** Crear `src/features/favorites/{types,services}/` con enriquecimiento GraphQL/REST para favoritos legacy (`fetchFavoritesMetadataByIds`) y agrupación/ordenamiento puro (`groupAndSortFavorites`: tipo primario + `totalStats` DESC + `id` ASC), expuestos desde `useFavorites()`.
-   - [ ] **`04-platform` (`B5-PLAT-01`):** Añadir llaves `favorites.removeAction`, `favorites.unknownType`, `favorites.groupCount` y `favorites.statsLabel` con paridad exacta EN/ES en `en.json` y `es.json` (181/181 llaves).
-2. **Sincronizar `dept/data` y `dept/platform` → `main` → todos los worktrees.**
-3. **Lanzar `03-ui` (`B5-UI-01`):**
-   - [ ] **`03-ui` (`B5-UI-01`):** Crear `FavoritePokemonCard.tsx` privado (touchables hermanos para borrado directo en 1 toque sin navegar al detalle, `expo-image` con `recyclingKey`, `totalStats` y `TypeBadge`), rediseñar `FavoritesView` agrupado por tipo con `LoadingState` durante hidratación, conectar `FavoritesContainer` con color real del tipo primario y actualizar `src/features/favorites/index.ts`.
-4. **Sincronizar y ejecutar Gate QA de cierre:**
-   - [ ] **`05-qa` (`B5-QA-01`):** Ejecutar `npx tsc --noEmit`, `npx expo-doctor`, suite en memoria de migración/agrupación/enriquecimiento y matriz de persistencia/UX en Android e iOS (`docs/audit/09_CYCLE5_FAVORITES_QA.md`).
+### ✅ Track 1 — Persistencia v2, Agrupación por Tipo/Stats y Borrado Directo en Card (COMPLETADO)
+- [x] **`01-architect`:** Auditoría de persistencia (`useFavoritesStore`), `usePokemonDetail` y `FavoritesView`, y creación de `docs/architecture/05_BLUEPRINT.md` (archivado el `2026-12-18`).
+- [x] **`02-data` (`B5-DATA-01` — `eda4699`, `B5-DATA-02` — `6e566e9`):** Definido `FavoritePokemon`, endurecido `useFavoritesStore` (`version: 2`, `partialize`, `onRehydrateStorage` → `hasHydrated`, `migrate` retrocompatible sin `any`, `hydrateFavoritesMetadata`), guardado de `types`/`totalStats` en `usePokemonDetail`, enriquecimiento GraphQL 1-POST + fallback REST (`fetchFavoritesMetadataByIds`) y agrupación/ordenamiento puro `groupAndSortFavorites` (`0` imports RN/Expo).
+- [x] **`04-platform` (`B5-PLAT-01` — `dd3d7e6`):** Añadidas llaves `favorites.removeAction`, `favorites.unknownType`, `favorites.groupCount` y `favorites.statsLabel` con paridad exacta EN/ES (**181/181 llaves**).
+- [x] **`03-ui` (`B5-UI-01` — `b44fe6e`):** Creado `FavoritePokemonCard.tsx` privado con **2 touchables hermanos** (borrado en 1 toque sin navegar al detalle, `expo-image` con `recyclingKey` + `memory-disk`), rediseñado `FavoritesView` agrupado por tipo con `LoadingState` anti-parpadeo, actualizado `FavoritesContainer` (acento por tipo primario) y barrel `src/features/favorites/index.ts` (todos ≤ 138 LOC).
+- [x] **`05-qa` (`B5-QA-01` — `docs/audit/09_CYCLE5_FAVORITES_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, suite en memoria de migración/agrupación/enriquecimiento PASS, 35/35 barrels `.ts` puros, 100% comentarios EN/ES).
+- [x] **Hotfix post-QA (`02-data` — `4149ae5`):** `fix(data): resolve pokemon-species from species reference for alternate forms` en `pokemonDetail.service.ts` y `pokemonDetail.dto.ts`, asegurando la carga de especies y guardado en favoritos para formas alternativas (Megas, Eternamax, etc.).
+- [x] **Validación manual en emulador Android (2026-12-18):** Confirmada persistencia tras force-close/reinicios, agrupación por tipo y orden `totalStats` DESC, borrado en 1 toque sin navegar al detalle, navegación con color de tipo primario y soporte de formas alternativas.
 
 ---
 
-## 2. Historial Consolidado de Gates QA Aprobados
+## 2. Siguiente Etapa — Ciclo 6
+
+- [ ] Definir el siguiente requerimiento funcional o mejora prioritaria para redactar **`docs/architecture/06_BLUEPRINT.md`** con prefijos únicos `B6-`.
+
+---
+
+## 3. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -38,15 +39,16 @@
 | **Ciclo 2 — Track 2** | `B2-UI-03/04` (`678e4f8`) (`EmptyState` inline + altura dinámica responsiva al teclado + confirmación visual Android) | `docs/audit/06_CYCLE2_OVERLAY_HEIGHT_QA.md` | 🟢 **APROBADO Y VALIDADO EN ANDROID** |
 | **Ciclo 3 — Track 1** | `B3-PLAT-01` (`5ae16fb`), `B3-DATA-01` (`bc9422d`), `B3-UI-01` (`824efe8`) (Noticias RSS y fechas dinámicas + validación Android ES/PT/FR) | `docs/audit/07_CYCLE3_LOCALIZED_NEWS_QA.md` | 🟢 **APROBADO Y VALIDADO EN ANDROID** |
 | **Ciclo 4 — Track 1** | `B4-PLAT-01` (`4fb7afd`), `B4-DATA-01` (`f3e8eab`), `B4-UI-01` (`287276f`) (Top Tier GraphQL `v1beta2` + fallback REST + `FlatList` `O(1)` + validación Android) | `docs/audit/08_CYCLE4_TOP_TIER_PERF_QA.md` | 🟢 **APROBADO Y VALIDADO EN ANDROID** |
+| **Ciclo 5 — Track 1** | `B5-DATA-01` (`eda4699`), `B5-PLAT-01` (`dd3d7e6`), `B5-DATA-02` (`6e566e9`), `B5-UI-01` (`b44fe6e`), hotfix `4149ae5` (Favoritos v2 agrupados + borrado en card + validación Android) | `docs/audit/09_CYCLE5_FAVORITES_QA.md` | 🟢 **APROBADO Y VALIDADO EN ANDROID** |
 
 ### Estado Limpio de la Arquitectura Base
-- **Blueprints archivados:** `docs/architecture/01_BLUEPRINT.md` (Ciclo 1), `docs/architecture/02_BLUEPRINT.md` (Ciclo 2), `docs/architecture/03_BLUEPRINT.md` (Ciclo 3) y `docs/architecture/04_BLUEPRINT.md` (Ciclo 4).
+- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1), `02_BLUEPRINT.md` (Ciclo 2), `03_BLUEPRINT.md` (Ciclo 3), `04_BLUEPRINT.md` (Ciclo 4) y `05_BLUEPRINT.md` (Ciclo 5).
 - **Capas verificadas:** `src/shared/` (6 módulos: `api`, `components`, `i18n`, `store`, `theme`, `types`), `src/features/` (7 features: `favorites`, `home`, `legal`, `news`, `pokedex`, `pokemon-detail`, `top-tier`) y `app/` (`_layout.tsx` + 9 rutas wrapper ligeras).
-- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` `any`, `0` colores hardcodeados, `0` deep imports, **33/33 barrels `.ts` puros**, `expo-image` exclusivo, **177/177 llaves EN/ES** y **100% comentarios EN/ES**.
+- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` `any`, `0` colores hardcodeados, `0` deep imports, **35/35 barrels `.ts` puros**, `expo-image` exclusivo, **181/181 llaves EN/ES** y **100% comentarios EN/ES**.
 
 ---
 
-## 3. Comandos rápidos para retomar
+## 4. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash

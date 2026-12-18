@@ -1,6 +1,6 @@
 # 05 — Blueprint del Ciclo 5: Mejora Integral de Favoritos (`B5-`)
 
-- **Estado:** EN CURSO — Iniciado 2026-12-18
+- **Estado:** COMPLETADO Y ARCHIVADO — 2026-12-18 (Track 1 completado, hotfix `4149ae5` integrado y validado en emulador Android)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) · [03_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/03_BLUEPRINT.md) · [04_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/04_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -19,11 +19,13 @@ Evolucionar el feature **Favorites** de una lista plana básica hacia una colecc
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Persistencia blindada v2 + enriquecimiento automático de metadatos + agrupación por tipo y `totalStats` + borrado directo en card | **P0** | `B5-DATA-01`, `B5-DATA-02`, `B5-PLAT-01`, `B5-UI-01`, `B5-QA-01` | 🚀 **PLANIFICADO** (`2026-12-18`) |
+| **Track 1** | Persistencia blindada v2 + enriquecimiento automático de metadatos + agrupación por tipo y `totalStats` + borrado directo en card | **P0** | `B5-DATA-01`, `B5-DATA-02`, `B5-PLAT-01`, `B5-UI-01`, `B5-QA-01` | ✅ **COMPLETADO** (`2026-12-18` · [09_CYCLE5_FAVORITES_QA.md](../audit/09_CYCLE5_FAVORITES_QA.md) + hotfix `4149ae5`) |
 
 ---
 
-## 2. Track 1 — Auditoría Actual de Favorites (Solo Lectura)
+## 2. Track 1 — Auditoría Actual de Favorites (Solo Lectura) — ✅ COMPLETADO
+
+> **Cierre de Track 1 y Ciclo 5 (2026-12-18):** ✅ **COMPLETADO Y ARCHIVADO.** Los tickets `B5-DATA-01` (`eda4699`), `B5-PLAT-01` (`dd3d7e6`), `B5-DATA-02` (`6e566e9`) y `B5-UI-01` (`b44fe6e`) fueron integrados, aprobados por el Gate QA `B5-QA-01` en [09_CYCLE5_FAVORITES_QA.md](../audit/09_CYCLE5_FAVORITES_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, 181/181 llaves EN/ES, 35/35 barrels `.ts` puros, todos los componentes ≤ 138 LOC), complementados con el **hotfix `4149ae5`** (`fix(data): resolve pokemon-species from species reference for alternate forms`, que resuelve `pokemon-species` vía referencia `species` para formas alternativas al abrir detalle y guardar en favoritos) y **validados manualmente en emulador Android** (persistencia entre reinicios completos, agrupación por tipo y orden `totalStats` DESC, borrado en 1 toque sin navegar y navegación con acento de tipo primario).
 
 ### 2.1 Brechas Identificadas en el Código Actual
 
@@ -109,7 +111,7 @@ flowchart LR
 
 ### 4.1 Departamento `02-data` (*Data & API Engineer*)
 
-#### `B5-DATA-01` — [P0] Definir `FavoritePokemon`, endurecer persistencia Zustand v5 (`version: 2` + `migrate` + `hasHydrated`) y guardar metadatos desde `usePokemonDetail`
+#### `B5-DATA-01` — [P0] ✅ COMPLETADO (`eda4699`) — Definir `FavoritePokemon`, endurecer persistencia Zustand v5 (`version: 2` + `migrate` + `hasHydrated`) y guardar metadatos desde `usePokemonDetail`
 - **Jurisdicción:** `src/shared/types/**`, `src/shared/store/**`, `src/shared/api/queryClient.ts`, `src/features/pokemon-detail/hooks/**`
 - **Dependencias:** Ninguna (puede ejecutarse en paralelo con `B5-PLAT-01`).
 - **Archivos en alcance:**
@@ -131,7 +133,7 @@ flowchart LR
   - Registros `v0`/`v1` en `AsyncStorage` migran sin pérdida de datos ni excepciones.
   - Barrels `.ts` puros y 100% comentarios bilingües EN/ES.
 
-#### `B5-DATA-02` — [P0] Implementar enriquecimiento automático de favoritos legacy y agrupación/ordenamiento por tipo y `totalStats`
+#### `B5-DATA-02` — [P0] ✅ COMPLETADO (`6e566e9`) — Implementar enriquecimiento automático de favoritos legacy y agrupación/ordenamiento por tipo y `totalStats`
 - **Jurisdicción:** `src/features/favorites/{types,services,hooks}/**`
 - **Dependencias:** `B5-DATA-01`.
 - **Archivos en alcance:**
@@ -161,7 +163,7 @@ flowchart LR
 
 ### 4.2 Departamento `04-platform` (*Expo Platform Engineer*)
 
-#### `B5-PLAT-01` — [P1] Añadir llaves `i18next` para agrupación por tipo, puntaje y borrado rápido en Favorites
+#### `B5-PLAT-01` — [P1] ✅ COMPLETADO (`dd3d7e6`) — Añadir llaves `i18next` para agrupación por tipo, puntaje y borrado rápido en Favorites
 - **Jurisdicción:** `src/shared/i18n/**`
 - **Dependencias:** Ninguna (puede ejecutarse en paralelo con `B5-DATA-01`).
 - **Archivos en alcance:**
@@ -181,7 +183,7 @@ flowchart LR
 
 ### 4.3 Departamento `03-ui` (*UI/UX Specialist*)
 
-#### `B5-UI-01` — [P0] Rediseñar `Favorites` agrupado por tipo, ordenado por `totalStats` y con borrado directo en la card
+#### `B5-UI-01` — [P0] ✅ COMPLETADO (`b44fe6e`) — Rediseñar `Favorites` agrupado por tipo, ordenado por `totalStats` y con borrado directo en la card
 - **Jurisdicción:** `src/features/favorites/components/**`, `src/features/favorites/index.ts`
 - **Dependencias:** `B5-DATA-02`, `B5-PLAT-01`.
 - **Archivos en alcance:**
@@ -214,7 +216,8 @@ flowchart LR
 
 ### 4.4 Departamento `05-qa` (*QA & Release Lead*)
 
-#### `B5-QA-01` — [P0] Gate QA de Cierre de Track 1 del Ciclo 5 (`docs/audit/09_CYCLE5_FAVORITES_QA.md`)
+#### `B5-QA-01` — [P0] ✅ APROBADO (`docs/audit/09_CYCLE5_FAVORITES_QA.md`) — Gate QA de Cierre de Track 1 del Ciclo 5
+- **Estado de cierre:** 🟢 **APROBADO** en [09_CYCLE5_FAVORITES_QA.md](../audit/09_CYCLE5_FAVORITES_QA.md) + **Hotfix `4149ae5`** (`pokemon-species` para formas alternativas) + **Validación manual en emulador Android completada (2026-12-18)**.
 - **Jurisdicción:** `docs/audit/**` (solo lectura en `src/` y `app/`).
 - **Dependencias:** `B5-DATA-01`, `B5-DATA-02`, `B5-PLAT-01`, `B5-UI-01`.
 - **Protocolo de verificación obligatorio:**
