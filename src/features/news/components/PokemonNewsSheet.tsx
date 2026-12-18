@@ -42,7 +42,7 @@ export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
   const router = useRouter();
   const { t } = useTranslation();
   const bottomSheetRef = useRef<BottomSheet>(null);
-  const { articles, isLoading } = usePokemonNews(limit);
+  const { articles, localeTag, isLoading } = usePokemonNews(limit);
 
   const snapPoints = useMemo<string[]>(() => [...SHEET_SNAP_POINTS], []);
 
@@ -78,12 +78,13 @@ export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
     ({ item }: ListRenderItemInfo<NewsArticle>) => (
       <NewsCard
         article={item}
+        localeTag={localeTag}
         onPress={handleArticlePress}
         headlineLines={SHEET_HEADLINE_LINES}
         variant="sheetItem"
       />
     ),
-    [handleArticlePress]
+    [handleArticlePress, localeTag]
   );
 
   // English: Extracts stable unique keys from adapted NewsArticle identifiers

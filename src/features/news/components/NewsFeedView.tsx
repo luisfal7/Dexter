@@ -16,6 +16,7 @@ import { NewsCard } from './NewsCard';
 export interface NewsFeedViewProps {
   articles: readonly NewsArticle[];
   isLoading: boolean;
+  localeTag?: string;
   onArticlePress: (article: NewsArticle) => void;
   onBack: () => void;
 }
@@ -25,6 +26,7 @@ export interface NewsFeedViewProps {
 const NewsFeedViewComponent: React.FC<NewsFeedViewProps> = ({
   articles,
   isLoading,
+  localeTag,
   onArticlePress,
   onBack,
 }) => {
@@ -34,9 +36,14 @@ const NewsFeedViewComponent: React.FC<NewsFeedViewProps> = ({
   // Español: Renderiza una tarjeta reutilizable NewsCard dentro del feed vertical
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<NewsArticle>) => (
-      <NewsCard article={item} onPress={onArticlePress} variant="card" />
+      <NewsCard
+        article={item}
+        localeTag={localeTag}
+        onPress={onArticlePress}
+        variant="card"
+      />
     ),
-    [onArticlePress]
+    [localeTag, onArticlePress]
   );
 
   // English: Extracts stable unique keys from NewsArticle identifiers

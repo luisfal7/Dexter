@@ -9,7 +9,7 @@ import { NewsFeedView } from './NewsFeedView';
 // Español: Contenedor que conecta el hook fachada cacheado usePokemonNews con NewsFeedView
 export const NewsListContainer: React.FC = () => {
   const router = useRouter();
-  const { articles, isLoading } = usePokemonNews();
+  const { articles, localeTag, isLoading } = usePokemonNews();
 
   // English: Opens an external news article link safely after validating its URL
   // Español: Abre un enlace externo de noticia de forma segura tras validar su URL
@@ -29,6 +29,7 @@ export const NewsListContainer: React.FC = () => {
     <NewsFeedView
       articles={articles}
       isLoading={isLoading}
+      localeTag={localeTag}
       onArticlePress={handleArticlePress}
       onBack={handleBack}
     />

@@ -8,6 +8,7 @@ import {
   spacing,
   typography,
 } from '@/shared/theme';
+import { formatLocalizedDate } from '@/shared/i18n';
 import type { NewsArticle } from '../types';
 
 // English: Named layout constants for reusable news cards
@@ -29,31 +30,23 @@ export type NewsCardVariant = 'card' | 'sheetItem';
 export interface NewsCardProps {
   article: NewsArticle;
   onPress: (article: NewsArticle) => void;
+  localeTag?: string;
   headlineLines?: number;
   variant?: NewsCardVariant;
   testID?: string;
 }
-
-// English: Safely formats an ISO or RSS publication date string for display
-// Español: Formatea de forma segura una fecha de publicación ISO o RSS para su visualización
-const formatPublishedDate = (publishedAt: string): string => {
-  const parsed = new Date(publishedAt);
-  if (Number.isNaN(parsed.getTime())) {
-    return publishedAt;
-  }
-  return parsed.toDateString();
-};
 
 // English: Reusable presentational news card eliminating duplication between sheet and list views
 // Español: Tarjeta presentacional reutilizable de noticias que elimina la duplicación entre hoja y lista
 const NewsCardComponent: React.FC<NewsCardProps> = ({
   article,
   onPress,
+  localeTag,
   headlineLines = DEFAULT_HEADLINE_LINES,
   variant = 'card',
   testID,
 }) => {
-  const formattedDate = formatPublishedDate(article.publishedAt);
+  const formattedDate = formatLocalizedDate(article.publishedAt, localeTag);
 
   return (
     <TouchableOpacity
