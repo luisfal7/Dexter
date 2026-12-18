@@ -1,6 +1,6 @@
 # 03 — Blueprint del Ciclo 3: Experiencia Localizada Global y Plan de Tickets (`B3-`)
 
-- **Estado:** EN CURSO — Iniciado 2026-12-12
+- **Estado:** COMPLETADO Y ARCHIVADO — 2026-12-17 (Track 1 completado y validado en emulador Android)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) *(COMPLETADO Y ARCHIVADO)* · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) *(COMPLETADO Y ARCHIVADO)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -16,11 +16,13 @@ Tras completar la refactorización Feature-First (Ciclo 1) y resolver la usabili
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Noticias Pokémon dinámicas según el idioma/región del dispositivo con fallback a inglés y fechas localizadas | **P1** | `B3-PLAT-01`, `B3-DATA-01`, `B3-UI-01`, `B3-QA-01` | 🚀 **PLANIFICADO** (`2026-12-12`) |
+| **Track 1** | Noticias Pokémon dinámicas según el idioma/región del dispositivo con fallback a inglés y fechas localizadas | **P1** | `B3-PLAT-01`, `B3-DATA-01`, `B3-UI-01`, `B3-QA-01` | ✅ **COMPLETADO** (`2026-12-17` · [07_CYCLE3_LOCALIZED_NEWS_QA.md](../audit/07_CYCLE3_LOCALIZED_NEWS_QA.md)) |
 
 ---
 
-## 2. Track 1 — Diagnóstico: Noticias Pokémon Hardcodeadas en Inglés
+## 2. Track 1 — Diagnóstico: Noticias Pokémon Hardcodeadas en Inglés — ✅ COMPLETADO
+
+> **Cierre de Track 1 y Ciclo 3 (2026-12-17):** ✅ **COMPLETADO Y ARCHIVADO.** Los tickets `B3-PLAT-01` (`5ae16fb`), `B3-DATA-01` (`bc9422d`) y `B3-UI-01` (`824efe8`) fueron integrados, aprobados por el Gate QA `B3-QA-01` en [07_CYCLE3_LOCALIZED_NEWS_QA.md](../audit/07_CYCLE3_LOCALIZED_NEWS_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, 10/10 casos `buildGoogleNewsRssUrl`, 5/5 escenarios cascada `fetchPokemonNews`, 33/33 barrels `.ts` puros, todos los componentes ≤ 168 LOC) y **validados manualmente en emulador Android con español, portugués y francés** (titulares RSS y fechas localizadas dinámicamente sin contaminación de caché).
 
 ### 2.1 Comportamiento Actual Auditado (Solo Lectura)
 La sección de **Pokémon News** (tanto en `PokemonNewsSheet` de Home como en la pantalla completa `NewsListContainer` `/news`) siempre entrega titulares y fechas en inglés debido a **4 puntos de acoplamiento** en el código actual:
@@ -92,7 +94,7 @@ flowchart LR
 
 ### 4.1 Departamento `04-platform` (*Expo Platform Engineer*)
 
-#### `B3-PLAT-01` — [P0] Exponer detección del locale nativo del dispositivo (`useDeviceLocale`) y formateo localizado de fechas en `src/shared/i18n/`
+#### `B3-PLAT-01` — [P0] ✅ COMPLETADO (`5ae16fb`) — Exponer detección del locale nativo del dispositivo (`useDeviceLocale`) y formateo localizado de fechas en `src/shared/i18n/`
 - **Jurisdicción:** `src/shared/i18n/**`
 - **Dependencias:** Ninguna (primer ticket del Track 1).
 - **Archivos en alcance:**
@@ -123,7 +125,7 @@ flowchart LR
 
 ### 4.2 Departamento `02-data` (*Data & API Engineer*)
 
-#### `B3-DATA-01` — [P0] Parametrizar Google News RSS por locale con fallback en cascada a inglés y `queryKey` segmentada
+#### `B3-DATA-01` — [P0] ✅ COMPLETADO (`bc9422d`) — Parametrizar Google News RSS por locale con fallback en cascada a inglés y `queryKey` segmentada
 - **Jurisdicción:** `src/features/news/types/**`, `src/features/news/services/**`, `src/features/news/hooks/**`
 - **Dependencias:** `B3-PLAT-01`.
 - **Archivos en alcance:**
@@ -157,7 +159,7 @@ flowchart LR
 
 ### 4.3 Departamento `03-ui` (*UI/UX Specialist*)
 
-#### `B3-UI-01` — [P1] Localizar el formato de fechas en `NewsCard` y propagar `localeTag` desde los contenedores de noticias
+#### `B3-UI-01` — [P1] ✅ COMPLETADO (`824efe8`) — Localizar el formato de fechas en `NewsCard` y propagar `localeTag` desde los contenedores de noticias
 - **Jurisdicción:** `src/features/news/components/**`
 - **Dependencias:** `B3-PLAT-01`, `B3-DATA-01`.
 - **Archivos en alcance:**
@@ -182,7 +184,8 @@ flowchart LR
 
 ### 4.4 Departamento `05-qa` (*QA & Release Lead*)
 
-#### `B3-QA-01` — [P0] Gate QA de Cierre de Track 1 del Ciclo 3 (`docs/audit/07_CYCLE3_LOCALIZED_NEWS_QA.md`)
+#### `B3-QA-01` — [P0] ✅ APROBADO (`docs/audit/07_CYCLE3_LOCALIZED_NEWS_QA.md`) — Gate QA de Cierre de Track 1 del Ciclo 3
+- **Estado de cierre:** 🟢 **APROBADO** en [07_CYCLE3_LOCALIZED_NEWS_QA.md](../audit/07_CYCLE3_LOCALIZED_NEWS_QA.md) + **Validación manual en emulador Android completada con español, portugués y francés (2026-12-17)**.
 - **Jurisdicción:** `docs/audit/**` (solo lectura en `src/` y `app/`).
 - **Dependencias:** `B3-PLAT-01`, `B3-DATA-01`, `B3-UI-01`.
 - **Protocolo de verificación obligatorio:**
