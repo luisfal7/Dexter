@@ -34,3 +34,10 @@ export interface PokemonSummary {
     name: string;
     imageUrl: string;
 }
+
+// English: Persisted favorite Pokémon domain model enriched with elemental types and total base stats
+// Español: Modelo de dominio de Pokémon favorito persistido enriquecido con tipos elementales y estadísticas totales
+export interface FavoritePokemon extends PokemonSummary {
+    types: PokemonTypeName[];
+    totalStats: number | null;
+}
