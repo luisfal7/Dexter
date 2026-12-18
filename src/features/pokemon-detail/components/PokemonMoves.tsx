@@ -28,8 +28,8 @@ const PokemonMovesComponent: React.FC<PokemonMovesProps> = ({ moves }) => {
 
   return (
     <View style={styles.container}>
-      {visibleMoves.map((moveName) => (
-        <View key={moveName} style={styles.moveRow}>
+      {visibleMoves.map((moveName, index) => (
+        <View key={`${moveName}-${index}`} style={styles.moveRow}>
           <Text style={styles.moveText}>{moveName}</Text>
         </View>
       ))}
@@ -53,7 +53,6 @@ const styles = StyleSheet.create({
   moveText: {
     ...typography.body,
     color: colors.textPrimary,
-    textTransform: 'capitalize',
   },
   emptyText: {
     ...typography.body,

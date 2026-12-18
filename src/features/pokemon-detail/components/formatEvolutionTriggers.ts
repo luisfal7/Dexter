@@ -46,10 +46,14 @@ export const formatEvolutionCondition = (
       return t('pokemonDetail.evolution.triggers.knowsMove', {
         move: condition.move,
       });
-    case 'knowsMoveType':
-      return t('pokemonDetail.evolution.triggers.knowsMoveType', {
-        type: condition.type,
+    case 'knowsMoveType': {
+      const translatedType = t(`pokedex.types.${condition.type.toLowerCase()}`, {
+        defaultValue: condition.type,
       });
+      return t('pokemonDetail.evolution.triggers.knowsMoveType', {
+        type: translatedType,
+      });
+    }
     case 'location':
       return t('pokemonDetail.evolution.triggers.location', {
         location: condition.location,
@@ -74,10 +78,14 @@ export const formatEvolutionCondition = (
       return t('pokemonDetail.evolution.triggers.withSpecies', {
         species: condition.species,
       });
-    case 'withType':
-      return t('pokemonDetail.evolution.triggers.withType', {
-        type: condition.type,
+    case 'withType': {
+      const translatedType = t(`pokedex.types.${condition.type.toLowerCase()}`, {
+        defaultValue: condition.type,
       });
+      return t('pokemonDetail.evolution.triggers.withType', {
+        type: translatedType,
+      });
+    }
     case 'turnUpsideDown':
       return t('pokemonDetail.evolution.triggers.turnUpsideDown');
     case 'custom':

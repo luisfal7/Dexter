@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, metrics, spacing, typography } from '@/shared/theme';
+import { colors, metrics, radii, spacing, typography } from '@/shared/theme';
 
 // English: Named geometry constants for the curved red header and decorative Pokéball silhouette
 // Español: Constantes nombradas de geometría para la cabecera roja curva y la silueta decorativa de Pokéball
@@ -51,10 +51,31 @@ export const styles = StyleSheet.create({
     paddingTop: spacing.xxxl,
     paddingBottom: spacing.xxxl,
   },
+  headerTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.md,
+    marginTop: spacing.lg,
+  },
   headerTitle: {
     ...typography.hero,
     color: colors.textInverse,
-    marginTop: spacing.lg,
+    flexShrink: 1,
+  },
+  languageButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    backgroundColor: colors.overlayLight,
+    borderRadius: radii.pill,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    flexShrink: 0,
+  },
+  languageButtonText: {
+    ...typography.badge,
+    color: colors.textInverse,
   },
   subtitle: {
     ...typography.subtitle,

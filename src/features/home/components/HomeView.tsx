@@ -2,18 +2,21 @@ import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { CategoryCard } from '@/shared/components';
-import { colors } from '@/shared/theme';
+import { colors, metrics } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { styles } from './HomeView.styles';
 
-// English: Touch feedback opacity for the footer privacy policy link
-// Español: Opacidad de respuesta táctil para el enlace de política de privacidad al pie
-const POLICY_ACTIVE_OPACITY = 0.7;
+// English: Touch feedback opacity for interactive header and footer controls
+// Español: Opacidad de respuesta táctil para controles interactivos de cabecera y pie
+const CONTROL_ACTIVE_OPACITY = 0.7;
 
 // English: Strictly typed props for the pure presentational HomeView dashboard
 // Español: Props estrictamente tipadas para el dashboard presentacional puro HomeView
 export interface HomeViewProps {
+  activeLanguageBadge: string;
+  onOpenLanguageSelector: () => void;
   onOpenTypes: () => void;
   onOpenGenerations: () => void;
   onOpenFavorites: () => void;
@@ -21,11 +24,14 @@ export interface HomeViewProps {
   onOpenPrivacyPolicy: () => void;
   searchBar: React.ReactNode;
   newsSheet: React.ReactNode;
+  languageModal?: React.ReactNode;
 }
 
-// English: Pure presentational Home dashboard composing search, 2x2 category grid, policy link, and news sheet
-// Español: Dashboard presentacional puro de inicio que compone búsqueda, cuadrícula 2x2, enlace legal y hoja de noticias
+// English: Pure presentational Home dashboard composing language selector, search, 2x2 grid, and news sheet
+// Español: Dashboard presentacional puro de inicio que compone selector de idioma, búsqueda, cuadrícula 2x2 y noticias
 const HomeViewComponent: React.FC<HomeViewProps> = ({
+  activeLanguageBadge,
+  onOpenLanguageSelector,
   onOpenTypes,
   onOpenGenerations,
   onOpenFavorites,
@@ -33,6 +39,7 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
   onOpenPrivacyPolicy,
   searchBar,
   newsSheet,
+  languageModal,
 }) => {
   const { t } = useTranslation();
 
@@ -57,7 +64,30 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          <Text style={styles.headerTitle}>{t('home.title')}</Text>
+          <View style={styles.headerTopRow}>
+            <Text style={styles.headerTitle} numberOfLines={1}>
+              {t('home.title')}
+            </Text>
+
+            <TouchableOpacity
+              style={styles.languageButton}
+              activeOpacity={CONTROL_ACTIVE_OPACITY}
+              onPress={onOpenLanguageSelector}
+              hitSlop={metrics.hitSlop}
+              accessibilityRole="button"
+              accessibilityLabel={t('language.buttonLabel')}
+            >
+              <Ionicons
+                name="globe-outline"
+                size={metrics.icons.sm}
+                color={colors.textInverse}
+              />
+              <Text style={styles.languageButtonText}>
+                {activeLanguageBadge}
+              </Text>
+            </TouchableOpacity>
+          </View>
+
           <Text style={styles.subtitle}>{t('home.subtitle')}</Text>
 
           <View style={styles.searchBarSlot}>{searchBar}</View>
@@ -98,7 +128,7 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
 
           <TouchableOpacity
             style={styles.policyButton}
-            activeOpacity={POLICY_ACTIVE_OPACITY}
+            activeOpacity={CONTROL_ACTIVE_OPACITY}
             onPress={onOpenPrivacyPolicy}
             accessibilityRole="button"
             accessibilityLabel={t('home.privacyPolicy')}
@@ -109,6 +139,7 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
       </SafeAreaView>
 
       {newsSheet}
+      {languageModal}
     </View>
   );
 };

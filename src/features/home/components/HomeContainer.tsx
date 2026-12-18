@@ -1,15 +1,58 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { useTranslation } from '@/shared/i18n';
+import {
+  resolveActiveAppLanguage,
+  useDeviceLocale,
+  useEffectiveLocale,
+  useTranslation,
+} from '@/shared/i18n';
+import { useLanguageStore } from '@/shared/store';
+import type { LanguagePreference } from '@/shared/types';
 import { PokemonSearchContainer } from '@/features/pokedex';
 import { PokemonNewsSheet } from '@/features/news';
 import { HomeView } from './HomeView';
+import { LanguageSelectorModal } from './LanguageSelectorModal';
 
-// English: Container assembling navigation handlers, public search widget, and public news sheet into HomeView
-// Español: Contenedor que ensambla manejadores de navegación, widget público de búsqueda y hoja pública de noticias en HomeView
+// English: Container assembling navigation, persisted language selector, search, and news sheet into HomeView
+// Español: Contenedor que ensambla navegación, selector de idioma persistido, búsqueda y noticias en HomeView
 export const HomeContainer: React.FC = () => {
   const router = useRouter();
   const { t } = useTranslation();
+  const [isLanguageModalOpen, setIsLanguageModalOpen] = useState(false);
+
+  const preference = useLanguageStore((state) => state.preference);
+  const setPreference = useLanguageStore((state) => state.setPreference);
+  const effectiveLocale = useEffectiveLocale();
+  const deviceLocale = useDeviceLocale();
+
+  const detectedAppLanguage = resolveActiveAppLanguage('system', deviceLocale);
+  const detectedLanguageLabel = t(`language.options.${detectedAppLanguage}`);
+  const activeLanguageBadge =
+    preference === 'system'
+      ? t('language.systemBadge')
+      : effectiveLocale.languageCode.toUpperCase();
+
+  // English: Opens the language selector modal from the Home header pill button
+  // Español: Abre el modal selector de idioma desde el botón píldora de la cabecera de Home
+  const handleOpenLanguageSelector = useCallback((): void => {
+    setIsLanguageModalOpen(true);
+  }, []);
+
+  // English: Closes the language selector modal
+  // Español: Cierra el modal selector de idioma
+  const handleCloseLanguageSelector = useCallback((): void => {
+    setIsLanguageModalOpen(false);
+  }, []);
+
+  // English: Persists the chosen language preference and closes the selector immediately
+  // Español: Persiste la preferencia de idioma elegida y cierra el selector de inmediato
+  const handleSelectLanguage = useCallback(
+    (nextPreference: LanguagePreference): void => {
+      setPreference(nextPreference);
+      setIsLanguageModalOpen(false);
+    },
+    [setPreference]
+  );
 
   // English: Navigates to the elemental Pokémon types catalog
   // Español: Navega al catálogo de tipos elementales Pokémon
@@ -43,6 +86,8 @@ export const HomeContainer: React.FC = () => {
 
   return (
     <HomeView
+      activeLanguageBadge={activeLanguageBadge}
+      onOpenLanguageSelector={handleOpenLanguageSelector}
       onOpenTypes={handleOpenTypes}
       onOpenGenerations={handleOpenGenerations}
       onOpenFavorites={handleOpenFavorites}
@@ -52,6 +97,15 @@ export const HomeContainer: React.FC = () => {
         <PokemonSearchContainer placeholder={t('home.searchPlaceholder')} />
       }
       newsSheet={<PokemonNewsSheet />}
+      languageModal={
+        <LanguageSelectorModal
+          visible={isLanguageModalOpen}
+          selectedPreference={preference}
+          detectedLanguageLabel={detectedLanguageLabel}
+          onSelectPreference={handleSelectLanguage}
+          onClose={handleCloseLanguageSelector}
+        />
+      }
     />
   );
 };

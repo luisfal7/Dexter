@@ -62,7 +62,7 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
 
   const { pokemon, isLoading, isFavorite, toggleFavorite } = usePokemonDetail(
     resolvedId,
-    i18n.language
+    i18n.resolvedLanguage ?? i18n.language
   );
 
   const {

@@ -29,7 +29,7 @@ export const PokemonQuickPreviewModal: React.FC<
     isLoading,
     isError,
     refetch,
-  } = usePokemonDetail(pokemon?.id, i18n.language);
+  } = usePokemonDetail(pokemon?.id, i18n.resolvedLanguage ?? i18n.language);
 
   const { status: cryStatus, replay: replayCry } = usePokemonCryPlayer(
     detail?.cryUrl ?? null,

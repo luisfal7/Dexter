@@ -58,9 +58,23 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
     generation: resolvedGeneration,
   });
 
-  // English: Computes the localized screen header title based on active filter parameters
-  // Español: Calcula el título localizado de la cabecera según los parámetros de filtro activos
+  // English: Computes the localized screen header title reactively from generation, route title, or type
+  // Español: Calcula el título localizado de la cabecera reactivamente desde generación, título o tipo
   const screenTitle = useMemo<string>(() => {
+    if (
+      resolvedGeneration !== undefined &&
+      String(resolvedGeneration).trim().length > 0
+    ) {
+      const normalizedGeneration = String(resolvedGeneration).trim();
+      const fallbackTitle =
+        resolvedTitleParam && resolvedTitleParam.trim().length > 0
+          ? resolvedTitleParam
+          : t('pokedex.title');
+      return t(`pokedex.generations.${normalizedGeneration}.name`, {
+        defaultValue: fallbackTitle,
+      });
+    }
+
     if (resolvedTitleParam && resolvedTitleParam.trim().length > 0) {
       return resolvedTitleParam;
     }
@@ -75,7 +89,7 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
     }
 
     return t('pokedex.title');
-  }, [resolvedTitleParam, resolvedType, t]);
+  }, [resolvedGeneration, resolvedTitleParam, resolvedType, t]);
 
   // English: Navigates to the detail route passing the resolved type accent color
   // Español: Navega a la ruta de detalle pasando el color de acento resuelto del tipo
