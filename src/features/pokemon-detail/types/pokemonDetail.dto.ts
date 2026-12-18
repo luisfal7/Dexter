@@ -170,3 +170,34 @@ export interface TypeRelationsDetailDto {
     name: string;
     damage_relations: TypeDamageRelationsDto;
 }
+
+// English: Raw PokeAPI GraphQL v1beta2 localized move name entry
+// Español: Entrada cruda de nombre localizado de movimiento en PokéAPI GraphQL v1beta2
+export interface MoveLocalizedNameDto {
+    name: string;
+    language: {
+        name: string;
+    } | null;
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 move row mapping a canonical slug to localized names
+// Español: Fila cruda de movimiento en PokéAPI GraphQL v1beta2 que mapea un slug canónico a nombres localizados
+export interface MoveGraphQlRowDto {
+    name: string;
+    movenames: MoveLocalizedNameDto[];
+}
+
+// English: Raw GraphQL error descriptor returned when a move names query reports errors
+// Español: Descriptor crudo de error GraphQL devuelto cuando la consulta de nombres de movimientos reporta errores
+export interface MoveNamesGraphQlErrorDto {
+    message: string;
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 response envelope for localized move names
+// Español: Envoltorio crudo de respuesta de PokéAPI GraphQL v1beta2 para nombres localizados de movimientos
+export interface MoveNamesGraphQlResponseDto {
+    data?: {
+        move?: MoveGraphQlRowDto[];
+    } | null;
+    errors?: MoveNamesGraphQlErrorDto[];
+}

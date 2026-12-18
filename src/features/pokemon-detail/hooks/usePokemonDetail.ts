@@ -3,16 +3,26 @@ import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/api';
 import { useFavoritesStore } from '@/shared/store';
 import type { FavoritePokemon } from '@/shared/types';
-import { fetchPokemonDetail } from '../services';
+import {
+    MOVE_NAMES_STALE_TIME_MS,
+    fetchLocalizedMoveNamesMap,
+    fetchPokemonDetail,
+    normalizeDetailLanguage,
+    resolveLocalizedMoveNames,
+} from '../services';
 import type { PokemonDetail } from '../types';
 
 // English: Default language code used when no locale is provided to the detail hook
 // Español: Código de idioma predeterminado usado cuando no se proporciona locale al hook de detalle
 const DEFAULT_DETAIL_LANGUAGE = 'en';
 
-// English: Versioned cache segment isolating v2 entries (with classicSpriteUrl and cryUrl) from older cached payloads
-// Español: Segmento de caché versionado que aísla entradas v2 (con classicSpriteUrl y cryUrl) de cachés anteriores
-const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v2';
+// English: Versioned cache segment isolating v3 entries (with moveSlugs, classicSpriteUrl, and cryUrl) from older cached payloads
+// Español: Segmento de caché versionado que aísla entradas v3 (con moveSlugs, classicSpriteUrl y cryUrl) de cachés anteriores
+const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v3';
+
+// English: Cache segment for the global 24-hour localized move names dictionary per app language
+// Español: Segmento de caché para el diccionario global de nombres de movimientos localizado por idioma (24h)
+const MOVE_NAMES_QUERY_CACHE_SEGMENT = 'move-names-v1';
 
 // English: Public return contract exposed by the Pokémon detail facade hook
 // Español: Contrato de retorno público expuesto por el hook fachada de detalle de Pokémon
@@ -26,25 +36,61 @@ export interface UsePokemonDetailReturn {
     refetch: () => Promise<void>;
 }
 
-// English: TanStack Query facade hook combining adapted Pokémon detail/species data with favorites state
-// Español: Hook fachada de TanStack Query que combina detalle/especie adaptados del Pokémon con el estado de favoritos
+// English: TanStack Query facade hook combining adapted Pokémon detail, parallel localized move names, and favorites state
+// Español: Hook fachada de TanStack Query que combina detalle adaptado, nombres localizados de movimientos en paralelo y favoritos
 export const usePokemonDetail = (
     idOrName: number | string | undefined,
     language: string = DEFAULT_DETAIL_LANGUAGE
 ): UsePokemonDetailReturn => {
     const normalizedId =
         idOrName !== undefined ? String(idOrName).trim().toLowerCase() : '';
+    const normalizedLanguage = normalizeDetailLanguage(language);
 
     const favorites = useFavoritesStore((state) => state.favorites);
     const toggleStoreFavorite = useFavoritesStore((state) => state.toggleFavorite);
 
     const { data, isLoading, isError, error, refetch } = useQuery<PokemonDetail, Error>({
-        queryKey: [...queryKeys.pokemonDetail, DETAIL_QUERY_CACHE_SEGMENT, normalizedId, language],
-        queryFn: (): Promise<PokemonDetail> => fetchPokemonDetail(normalizedId, language),
+        queryKey: [
+            ...queryKeys.pokemonDetail,
+            DETAIL_QUERY_CACHE_SEGMENT,
+            normalizedId,
+            normalizedLanguage,
+        ],
+        queryFn: (): Promise<PokemonDetail> =>
+            fetchPokemonDetail(normalizedId, normalizedLanguage),
         enabled: normalizedId.length > 0,
     });
 
-    const pokemon = data ?? null;
+    // English: Parallel non-blocking query loading the 24h cached localized move dictionary for the active language
+    // Español: Consulta paralela no bloqueante que carga el diccionario localizado de movimientos cacheado 24h
+    const { data: moveNamesMap } = useQuery<Readonly<Record<string, string>>, Error>({
+        queryKey: [
+            ...queryKeys.pokemonDetail,
+            MOVE_NAMES_QUERY_CACHE_SEGMENT,
+            normalizedLanguage,
+        ],
+        queryFn: (): Promise<Readonly<Record<string, string>>> =>
+            fetchLocalizedMoveNamesMap(normalizedLanguage),
+        enabled: normalizedId.length > 0,
+        staleTime: MOVE_NAMES_STALE_TIME_MS,
+    });
+
+    // English: Merges localized move names into the detail model without blocking About, Stats, or Quick Preview
+    // Español: Combina los nombres localizados de movimientos en el detalle sin bloquear About, Stats ni Quick Preview
+    const pokemon = useMemo<PokemonDetail | null>(() => {
+        if (!data) {
+            return null;
+        }
+
+        if (!moveNamesMap || Object.keys(moveNamesMap).length === 0) {
+            return data;
+        }
+
+        return {
+            ...data,
+            moves: resolveLocalizedMoveNames(data.moveSlugs, moveNamesMap),
+        };
+    }, [data, moveNamesMap]);
 
     // English: Derive favorite flag reactively from the subscribed favorites collection
     // Español: Deriva el indicador de favorito reactivamente a partir de la colección suscrita de favoritos

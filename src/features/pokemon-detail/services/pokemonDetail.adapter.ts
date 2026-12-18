@@ -1,10 +1,15 @@
 import { getOfficialArtworkUrl } from '@/shared/api';
-import type { PokemonTypeName } from '@/shared/types';
+import {
+    isSupportedAppLanguage,
+    type PokemonTypeName,
+    type SupportedAppLanguage,
+} from '@/shared/types';
 import type {
     EvolutionChainNodeDto,
     EvolutionChainResponseDto,
     EvolutionDetailDto,
     FlavorTextEntryDto,
+    MoveGraphQlRowDto,
     PokemonCriesDto,
     PokemonDetailDto,
     PokemonSpeciesDto,
@@ -27,7 +32,15 @@ const HECTOGRAMS_PER_KILOGRAM = 10;
 
 // English: Default fallback language code when selecting Pokédex flavor descriptions
 // Español: Código de idioma de respaldo predeterminado al seleccionar descripciones de la Pokédex
-const FALLBACK_LANGUAGE_CODE = 'en';
+const FALLBACK_LANGUAGE_CODE: SupportedAppLanguage = 'en';
+
+// English: Ordered PokeAPI language fallback chains per supported application language
+// Español: Cadenas ordenadas de respaldo de idiomas en PokéAPI por cada idioma soportado de la app
+const POKEAPI_LANGUAGE_CHAINS: Readonly<Record<SupportedAppLanguage, readonly string[]>> = {
+    en: ['en'],
+    es: ['es', 'en'],
+    pt: ['pt-br', 'pt', 'en'],
+};
 
 // English: Safe regex extracting the trailing numeric ID from a PokeAPI species URL
 // Español: Expresión regular segura que extrae el ID numérico final de una URL de especie de PokéAPI
@@ -127,8 +140,38 @@ export const extractResourceIdFromUrl = (url: string): number | null => {
     return Number.isNaN(parsedId) ? null : parsedId;
 };
 
-// English: Selects the best localized flavor text entry and strips control/newline characters
-// Español: Selecciona la mejor descripción localizada y limpia caracteres de control y saltos de línea
+// English: Normalizes any raw locale tag (e.g., 'es-MX', 'pt_BR') to a canonical SupportedAppLanguage
+// Español: Normaliza cualquier etiqueta de locale cruda (ej. 'es-MX', 'pt_BR') a un SupportedAppLanguage canónico
+export const normalizeDetailLanguage = (language?: string): SupportedAppLanguage => {
+    if (!language) {
+        return FALLBACK_LANGUAGE_CODE;
+    }
+
+    const primarySubtag = language.trim().toLowerCase().replace(/_/g, '-').split('-')[0];
+    if (isSupportedAppLanguage(primarySubtag)) {
+        return primarySubtag;
+    }
+
+    return FALLBACK_LANGUAGE_CODE;
+};
+
+// English: Returns the ordered PokeAPI language priority chain for localized descriptions and moves
+// Español: Devuelve la cadena ordenada de prioridad de idiomas en PokéAPI para descripciones y movimientos
+export const getPokeApiLanguageChain = (language?: string): readonly string[] => {
+    return POKEAPI_LANGUAGE_CHAINS[normalizeDetailLanguage(language)];
+};
+
+// English: Strips line breaks, form feeds, and repeated whitespace from a raw Pokédex flavor entry
+// Español: Elimina saltos de línea, saltos de página y espacios repetidos de una descripción cruda de Pokédex
+const sanitizeFlavorText = (rawText: string): string => {
+    return rawText
+        .replace(/[\n\f\r]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+};
+
+// English: Selects the first non-empty localized flavor text following the PokeAPI language fallback chain
+// Español: Selecciona la primera descripción localizada no vacía siguiendo la cadena de respaldo de PokéAPI
 export const cleanFlavorText = (
     entries: readonly FlavorTextEntryDto[],
     preferredLanguage: string = FALLBACK_LANGUAGE_CODE
@@ -137,16 +180,86 @@ export const cleanFlavorText = (
         return '';
     }
 
-    const normalizedLang = preferredLanguage.toLowerCase().split('-')[0];
-    const matchedEntry =
-        entries.find((entry) => entry.language.name === normalizedLang) ??
-        entries.find((entry) => entry.language.name === FALLBACK_LANGUAGE_CODE) ??
-        entries[0];
+    const languageChain = getPokeApiLanguageChain(preferredLanguage);
 
-    return matchedEntry.flavor_text
-        .replace(/[\n\f\r]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
+    for (const candidateLang of languageChain) {
+        for (const entry of entries) {
+            const entryLang = entry.language.name.trim().toLowerCase();
+            if (entryLang !== candidateLang) {
+                continue;
+            }
+
+            const cleaned = sanitizeFlavorText(entry.flavor_text);
+            if (cleaned.length > 0) {
+                return cleaned;
+            }
+        }
+    }
+
+    for (const entry of entries) {
+        const cleaned = sanitizeFlavorText(entry.flavor_text);
+        if (cleaned.length > 0) {
+            return cleaned;
+        }
+    }
+
+    return '';
+};
+
+// English: Formats a kebab-case move slug into clean Title Case as a non-blocking offline fallback
+// Español: Formatea un slug de movimiento en kebab-case a Title Case limpio como respaldo no bloqueante offline
+export const formatMoveFallbackLabel = (slug: string): string => {
+    return slug
+        .trim()
+        .split('-')
+        .filter((word) => word.length > 0)
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join(' ');
+};
+
+// English: Adapts GraphQL v1beta2 move rows into a slug-to-localized-name lookup dictionary by language priority
+// Español: Adapta filas GraphQL v1beta2 de movimientos en un diccionario slug-a-nombre localizado según prioridad de idioma
+export const adaptGraphQlMoveNamesToMap = (
+    rows: readonly MoveGraphQlRowDto[],
+    languageChain: readonly string[]
+): Record<string, string> => {
+    const moveNamesMap: Record<string, string> = {};
+
+    for (const row of rows) {
+        const slug = row.name?.trim().toLowerCase();
+        if (!slug || !Array.isArray(row.movenames) || row.movenames.length === 0) {
+            continue;
+        }
+
+        for (const candidateLang of languageChain) {
+            const matched = row.movenames.find((entry) => {
+                const entryLang = entry.language?.name?.trim().toLowerCase();
+                return entryLang === candidateLang && entry.name.trim().length > 0;
+            });
+
+            if (matched) {
+                moveNamesMap[slug] = matched.name.trim();
+                break;
+            }
+        }
+    }
+
+    return moveNamesMap;
+};
+
+// English: Resolves canonical move slugs into localized display names with clean Title Case fallback
+// Español: Resuelve slugs canónicos de movimientos a nombres localizados con respaldo limpio en Title Case
+export const resolveLocalizedMoveNames = (
+    moveSlugs: readonly string[],
+    moveNamesMap?: Readonly<Record<string, string>>
+): string[] => {
+    return moveSlugs.map((slug) => {
+        const localized = moveNamesMap?.[slug]?.trim();
+        if (localized && localized.length > 0) {
+            return localized;
+        }
+        return formatMoveFallbackLabel(slug);
+    });
 };
 
 // English: Returns the first non-empty trimmed URL from an ordered list of nullable candidates
@@ -252,7 +365,10 @@ export const apiToPokemonDetail = (
         }
     }
 
-    const moves = detailDto.moves.map((moveItem) => formatSlugToLabel(moveItem.move.name));
+    const moveSlugs = detailDto.moves
+        .map((moveItem) => moveItem.move.name.trim().toLowerCase())
+        .filter((slug) => slug.length > 0);
+    const moves = resolveLocalizedMoveNames(moveSlugs);
 
     return {
         id: detailDto.id,
@@ -266,6 +382,7 @@ export const apiToPokemonDetail = (
         types,
         stats,
         totalStats,
+        moveSlugs,
         moves,
         artworkUrl: getOfficialArtworkUrl(detailDto.id, false),
         shinyArtworkUrl: getOfficialArtworkUrl(detailDto.id, true),

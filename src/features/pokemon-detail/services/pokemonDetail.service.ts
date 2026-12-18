@@ -1,7 +1,8 @@
-import { pokeApiClient } from '@/shared/api';
+import { pokeApiClient, pokeApiGraphQlClient } from '@/shared/api';
 import type { PokemonTypeName } from '@/shared/types';
 import type {
     EvolutionChainResponseDto,
+    MoveNamesGraphQlResponseDto,
     PokemonDetailDto,
     PokemonSpeciesDto,
     TypeRelationsDetailDto,
@@ -12,16 +13,46 @@ import type {
     TypeMatchupGroups,
 } from '../types/pokemonDetail.types';
 import {
+    adaptGraphQlMoveNamesToMap,
     apiToEvolutionPaths,
     apiToPokemonDetail,
     calculateTypeMatchups,
     createEmptyTypeMatchups,
     extractResourceIdFromUrl,
+    getPokeApiLanguageChain,
 } from './pokemonDetail.adapter';
 
 // English: PokeAPI ID threshold starting at which entries represent alternate forms without matching species IDs
 // Español: Umbral de ID de PokéAPI a partir del cual las entradas representan formas alternas sin ID de especie coincidente
 const ALTERNATE_FORM_MIN_ID = 10_000;
+
+// English: Time unit constants used to compose the 24-hour stale window for localized move names
+// Español: Constantes de unidades de tiempo usadas para componer la ventana de 24 horas para nombres de movimientos
+const MILLISECONDS_PER_SECOND = 1000;
+const SECONDS_PER_MINUTE = 60;
+const MINUTES_PER_HOUR = 60;
+const HOURS_PER_DAY = 24;
+
+// English: Long stale window (24 hours) for the cached global localized move names dictionary
+// Español: Ventana prolongada de vigencia (24 horas) para el diccionario global cacheado de nombres de movimientos
+export const MOVE_NAMES_STALE_TIME_MS =
+    HOURS_PER_DAY * MINUTES_PER_HOUR * SECONDS_PER_MINUTE * MILLISECONDS_PER_SECOND;
+
+// English: Single-request PokeAPI GraphQL v1beta2 query loading localized names for all ~938 moves
+// Español: Consulta única de PokéAPI GraphQL v1beta2 que carga nombres localizados para los ~938 movimientos
+const LOCALIZED_MOVE_NAMES_GRAPHQL_QUERY = `
+query LocalizedMoveNames($languages: [String!]!) {
+  move(order_by: { id: asc }) {
+    name
+    movenames(where: { language: { name: { _in: $languages } } }) {
+      name
+      language {
+        name
+      }
+    }
+  }
+}
+`.trim();
 
 // English: Resolves the canonical species identifier from a Pokémon detail payload (preferring species.url, then species.name)
 // Español: Resuelve el identificador canónico de especie desde el detalle de Pokémon (priorizando species.url y luego species.name)
@@ -89,6 +120,41 @@ export const fetchPokemonDetail = async (
             : undefined;
 
     return apiToPokemonDetail(detailDto, speciesDto, language);
+};
+
+// English: Fetches localized move names in 1 GraphQL POST per language with silent empty-map fallback on error
+// Español: Obtiene nombres localizados de movimientos en 1 POST GraphQL por idioma con respaldo silencioso a mapa vacío
+export const fetchLocalizedMoveNamesMap = async (
+    language: string
+): Promise<Readonly<Record<string, string>>> => {
+    const languageChain = getPokeApiLanguageChain(language);
+
+    try {
+        const response = await pokeApiGraphQlClient.post<MoveNamesGraphQlResponseDto>('', {
+            query: LOCALIZED_MOVE_NAMES_GRAPHQL_QUERY,
+            variables: { languages: [...languageChain] },
+        });
+
+        const payload = response.data;
+        if (payload?.errors && payload.errors.length > 0) {
+            if (typeof __DEV__ !== 'undefined' && __DEV__) {
+                const firstMessage = payload.errors[0]?.message ?? 'Unknown GraphQL error';
+                console.warn(`[PokemonDetailService] Move names GraphQL error: ${firstMessage}`);
+            }
+            return {};
+        }
+
+        const rows = payload?.data?.move ?? [];
+        return adaptGraphQlMoveNamesToMap(rows, languageChain);
+    } catch (error) {
+        if (typeof __DEV__ !== 'undefined' && __DEV__) {
+            const reason = error instanceof Error ? error.message : String(error);
+            console.warn(
+                `[PokemonDetailService] Move names fetch failed, using fallback labels: ${reason}`
+            );
+        }
+        return {};
+    }
 };
 
 // English: Fetches a PokeAPI evolution chain by URL and adapts it into flat root-to-leaf evolution paths

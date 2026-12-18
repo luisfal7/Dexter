@@ -7,9 +7,11 @@ import type { NewsArticle } from '../types/news.types';
 const DEFAULT_ARTICLE_TITLE = 'Pokémon News';
 const DEFAULT_ARTICLE_URL = 'https://www.pokemon.com/us';
 const SPANISH_POKEMON_URL = 'https://www.pokemon.com/es';
+const PORTUGUESE_POKEMON_URL = 'https://www.pokemon.com/br';
 const POKEMON_GO_URL = 'https://pokemongolive.com';
 const DEFAULT_NEWS_THUMBNAIL_ITEM = 'poke-ball';
 const SPANISH_LANGUAGE_CODE = 'es';
+const PORTUGUESE_LANGUAGE_CODE = 'pt';
 
 // English: Time offsets in milliseconds used to generate realistic fallback publication dates
 // Español: Desplazamientos de tiempo en milisegundos usados para generar fechas realistas de respaldo
@@ -25,8 +27,8 @@ interface FallbackArticleTemplate {
     readonly ageOffsetMs: number;
 }
 
-// English: Localized offline fallback article templates keyed by Spanish vs default English copy
-// Español: Plantillas localizadas de artículos de respaldo offline diferenciadas entre español e inglés por defecto
+// English: Localized offline fallback article templates for default English copy
+// Español: Plantillas localizadas de artículos de respaldo offline para inglés por defecto
 const ENGLISH_FALLBACK_TEMPLATES: readonly FallbackArticleTemplate[] = [
     {
         id: 'fallback-news-1',
@@ -48,8 +50,8 @@ const ENGLISH_FALLBACK_TEMPLATES: readonly FallbackArticleTemplate[] = [
     },
 ];
 
-// English: Spanish offline fallback article templates returned when the device language is Spanish
-// Español: Plantillas en español de artículos de respaldo offline devueltas cuando el idioma del dispositivo es español
+// English: Spanish offline fallback article templates returned when the active language is Spanish
+// Español: Plantillas en español de artículos de respaldo offline devueltas cuando el idioma activo es español
 const SPANISH_FALLBACK_TEMPLATES: readonly FallbackArticleTemplate[] = [
     {
         id: 'fallback-news-1',
@@ -66,6 +68,29 @@ const SPANISH_FALLBACK_TEMPLATES: readonly FallbackArticleTemplate[] = [
     {
         id: 'fallback-news-3',
         title: 'Resumen del Día de la Comunidad de Pokémon GO',
+        url: POKEMON_GO_URL,
+        ageOffsetMs: TWO_DAYS_MS,
+    },
+];
+
+// English: Portuguese offline fallback article templates returned when the active language is Portuguese
+// Español: Plantillas en portugués de artículos de respaldo offline devueltas cuando el idioma activo es portugués
+const PORTUGUESE_FALLBACK_TEMPLATES: readonly FallbackArticleTemplate[] = [
+    {
+        id: 'fallback-news-1',
+        title: 'Novidades oficiais de Pokémon Legends: Z-A',
+        url: PORTUGUESE_POKEMON_URL,
+        ageOffsetMs: 0,
+    },
+    {
+        id: 'fallback-news-2',
+        title: 'Novo código de Mystery Gift disponível para Scarlet e Violet',
+        url: PORTUGUESE_POKEMON_URL,
+        ageOffsetMs: MILLISECONDS_PER_DAY,
+    },
+    {
+        id: 'fallback-news-3',
+        title: 'Destaques do Dia Comunitário de Pokémon GO',
         url: POKEMON_GO_URL,
         ageOffsetMs: TWO_DAYS_MS,
     },
@@ -105,13 +130,27 @@ export const adaptRssFeedToNewsArticles = (feed: RssFeedDto): NewsArticle[] => {
     return rawItems.map((item, index) => adaptRssItemToNewsArticle(item, index));
 };
 
-// English: Builds localized offline fallback articles (Spanish for 'es', English for all other languages)
-// Español: Construye artículos de respaldo offline localizados (español para 'es', inglés para el resto de idiomas)
+// English: Selects the appropriate offline fallback template list for Spanish, Portuguese, or default English
+// Español: Selecciona la lista adecuada de plantillas offline para español, portugués o inglés por defecto
+const selectFallbackTemplates = (
+    languageCode?: string
+): readonly FallbackArticleTemplate[] => {
+    const primaryCode = languageCode?.trim().toLowerCase().replace(/_/g, '-').split('-')[0];
+    if (primaryCode === SPANISH_LANGUAGE_CODE) {
+        return SPANISH_FALLBACK_TEMPLATES;
+    }
+    if (primaryCode === PORTUGUESE_LANGUAGE_CODE) {
+        return PORTUGUESE_FALLBACK_TEMPLATES;
+    }
+    return ENGLISH_FALLBACK_TEMPLATES;
+};
+
+// English: Builds localized offline fallback articles ('es', 'pt', or default 'en')
+// Español: Construye artículos de respaldo offline localizados ('es', 'pt' o 'en' por defecto)
 export const buildFallbackNewsArticles = (languageCode?: string): NewsArticle[] => {
     const nowMs = Date.now();
     const thumbnailUrl = getDefaultNewsThumbnailUrl();
-    const isSpanish = languageCode?.trim().toLowerCase() === SPANISH_LANGUAGE_CODE;
-    const templates = isSpanish ? SPANISH_FALLBACK_TEMPLATES : ENGLISH_FALLBACK_TEMPLATES;
+    const templates = selectFallbackTemplates(languageCode);
 
     return templates.map((template) => ({
         id: template.id,

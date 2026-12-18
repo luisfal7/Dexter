@@ -29,6 +29,7 @@ export interface PokemonDetail {
     types: PokemonTypeName[];
     stats: PokemonStatItem[];
     totalStats: number;
+    moveSlugs: string[];
     moves: string[];
     artworkUrl: string;
     shinyArtworkUrl: string;
