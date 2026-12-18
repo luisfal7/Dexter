@@ -13,11 +13,13 @@ export {
     formatMoveFallbackLabel,
     formatSlugToLabel,
     getPokeApiLanguageChain,
+    isShinySpriteVariant,
     normalizeDetailLanguage,
     resolveClassicSpriteUrl,
     resolveLocalizedMoveNames,
     resolveLocalizedPokemonName,
     resolvePokemonCryUrl,
+    selectDetailHeroSprites,
 } from './pokemonDetail.adapter';
 export {
     MOVE_NAMES_STALE_TIME_MS,
