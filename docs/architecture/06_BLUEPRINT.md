@@ -89,7 +89,7 @@ Para garantizar que cada Pokémon muestre el primer sprite histórico con el que
 
 ## 4. Prerrequisito de Gobierno (`01-architect`)
 
-#### `B6-ARCH-01` — [P0] Registrar `src/shared/platform/**` en la jurisdicción de `04-platform` y en el checklist de `05-qa`
+#### `B6-ARCH-01` — [P0] ✅ COMPLETADO (2026-12-18) — Registrar `src/shared/platform/**` en la jurisdicción de `04-platform` y en el checklist de `05-qa`
 - **Jurisdicción:** `.agent/departments/04-platform.md` y `.agent/departments/05-qa.md` (exclusivo `01-architect`).
 - **Propósito:** Formalizar `src/shared/platform/**` (barrel `.ts` puro para wrappers nativos de Expo como `expo-audio` y `expo-haptics`) bajo escritura exclusiva de `04-platform`, asegurando que `02-data` conserve `0` imports de RN/Expo y `03-ui` nunca importe APIs nativas de audio/háptica directamente.
 

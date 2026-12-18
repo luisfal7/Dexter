@@ -12,18 +12,17 @@
 
 ### Planificación y Gobierno (`01-architect`)
 - [x] Auditoría de `pokemon-detail`, tarjetas de Pokédex/Favoritos/Top Tier y soporte de audio en Expo SDK 54 (`expo-audio` + `expo-haptics`), y creación del Blueprint del Ciclo 6 (`docs/architecture/06_BLUEPRINT.md`) con prefijos únicos `B6-`.
-- [ ] **`01-architect` (`B6-ARCH-01`):** Registrar `src/shared/platform/**` en la jurisdicción de `.agent/departments/04-platform.md` y en el checklist de `.agent/departments/05-qa.md`.
+- [x] **`01-architect` (`B6-ARCH-01`):** Registrado `src/shared/platform/**` en la jurisdicción exclusiva de `.agent/departments/04-platform.md` y añadida su validación en `.agent/departments/05-qa.md`.
 
 ### ⏭️ Track 1 — Quick Preview Card (Long Press + Sprite Clásico + Cry)
-1. **Ejecutar prerrequisito `01-architect` (`B6-ARCH-01`) y sincronizar.**
-2. **Lanzar en paralelo `04-platform` (`B6-PLAT-01`) y `02-data` (`B6-DATA-01`):**
+1. **Lanzar en paralelo `04-platform` (`B6-PLAT-01`) y `02-data` (`B6-DATA-01`)** *(prerrequisito `B6-ARCH-01` completado)*:
    - [ ] **`04-platform` (`B6-PLAT-01`):** Instalar `expo-audio` y `expo-haptics` (SDK 54, sin `expo-av`), crear `src/shared/platform/{audioPlayer.ts, haptics.ts, index.ts}` con auto-play, cleanup limpio y defensa `.ogg` en iOS, y añadir 6 llaves `quickPreview.*` en `en.json`/`es.json` (**187/187 llaves**).
    - [ ] **`02-data` (`B6-DATA-01`):** Ampliar `PokemonDetailDto`/`PokemonDetail` con `classicSpriteUrl` (resolución cronológica `generation-i` → `generation-vii` → `front_default` → `official-artwork`) y `cryUrl` (`cries.legacy ?? cries.latest`), y elevar `queryKey` a `'detail-v2'` compartida con la pantalla de detalle (`0` imports RN/Expo).
-3. **Sincronizar `dept/platform` y `dept/data` → `main` → todos los worktrees.**
-4. **Lanzar `03-ui` (`B6-UI-01`, `B6-UI-02`):**
+2. **Sincronizar `dept/platform` y `dept/data` → `main` → todos los worktrees.**
+3. **Lanzar `03-ui` (`B6-UI-01`, `B6-UI-02`):**
    - [ ] **`03-ui` (`B6-UI-01`):** Construir `PokemonQuickPreviewModal.tsx` (público en `@/features/pokemon-detail`) y `PokemonQuickPreviewCard.tsx` + `.styles.ts` (privados, ≤ 180 LOC) con sprite clásico, `#ID`, `TypeBadge`, descripción localizada, peso/altura, botón cry y CTA *"Ver detalle completo"*.
    - [ ] **`03-ui` (`B6-UI-02`):** Conectar `onLongPress` + `triggerMediumImpact()` + `PokemonQuickPreviewModal` en **Pokédex** (`PokemonCard`), **Favoritos** (`FavoritePokemonCard`, solo en `cardBody`) y **Top Tier** (`TopTierItem`, manteniendo `TOP_TIER_ROW_STRIDE = 92`).
-5. **Sincronizar y ejecutar Gate QA de cierre:**
+4. **Sincronizar y ejecutar Gate QA de cierre:**
    - [ ] **`05-qa` (`B6-QA-01`):** Ejecutar `npx tsc --noEmit`, `npx expo-doctor`, suite en memoria de `resolveClassicSpriteUrl`/`resolvePokemonCryUrl` y matriz funcional en Android/iOS (`docs/audit/10_CYCLE6_QUICK_PREVIEW_QA.md`).
 
 ---

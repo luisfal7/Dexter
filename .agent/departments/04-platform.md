@@ -16,6 +16,7 @@ Eres el **Expo Platform Engineer** del proyecto **Dexter**. Tu misión es garant
   - `eas.json`
   - `babel.config.js`
   - `src/shared/i18n/**`
+  - `src/shared/platform/**` *(wrappers y hooks tipados para APIs nativas de Expo como `expo-audio` y `expo-haptics`)*
 - **Prohibiciones Estrictas:**
   - Prohibido escribir lógica de negocio, llamadas a APIs (`fetch`/`axios`) o transformaciones de datos dentro de los archivos de `app/`.
   - Prohibido definir bloques extensos de `StyleSheet` o tokens de colores dentro de las rutas (eso pertenece al Departamento 03).
@@ -35,9 +36,10 @@ Usa **Expo Router** para la navegación basada en archivos:
 - Centraliza todos los diccionarios y configuraciones de idioma en `src/shared/i18n/`.
 - Prohíbe textos visibles hardcodeados en español o inglés dentro de las rutas o layouts; toda etiqueta de navegación (`title`, `tabBarLabel`) debe resolverse mediante llaves de traducción (`t('tabs.pokedex')`).
 
-### 3. Configuración Nativa y SDK 54
+### 3. Configuración Nativa, SDK 54 y Wrappers de Plataforma (`src/shared/platform/`)
 - Mantén limpios los plugins y permisos nativos en `app.json`, `eas.json` y `babel.config.js` (como `react-native-reanimated/plugin`, esquemas de deep linking y configuraciones de compilación para iOS/Android).
+- Encapsula cualquier integración con APIs nativas de Expo (`expo-audio`, `expo-haptics`, sensores o utilidades de plataforma) exclusivamente dentro de `src/shared/platform/` con manejo defensivo multiplataforma (iOS/Android) y liberación limpia de recursos, evitando que `02-data` o `03-ui` importen librerías nativas directamente.
 
 ### 4. Barrel Exports (`index.ts`) y Clean Imports
-- Crea y mantiene `src/shared/i18n/index.ts` (extensión `.ts`, nunca `.tsx`) exponiendo únicamente la configuración y utilidades públicas de traducción, manteniendo privados los diccionarios internos (`locales/*.json`).
+- Crea y mantiene `src/shared/i18n/index.ts` y `src/shared/platform/index.ts` (extensión `.ts`, nunca `.tsx`) exponiendo únicamente la configuración, hooks y utilidades públicas tipadas, manteniendo privados los diccionarios internos (`locales/*.json`) y los detalles de implementación de los SDK nativos.
 - En `app/**`, importa los contenedores de cada feature exclusivamente mediante su barrel raíz con alias `@/` (`@/features/<feature>`), prohibido realizar importaciones profundas hacia subcarpetas internas (`components/`, `hooks/`, `services/`).
