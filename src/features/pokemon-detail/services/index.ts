@@ -8,6 +8,8 @@ export {
     createEmptyTypeMatchups,
     extractResourceIdFromUrl,
     formatSlugToLabel,
+    resolveClassicSpriteUrl,
+    resolvePokemonCryUrl,
 } from './pokemonDetail.adapter';
 export {
     fetchPokemonDetail,

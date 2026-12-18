@@ -32,6 +32,8 @@ export interface PokemonDetail {
     moves: string[];
     artworkUrl: string;
     shinyArtworkUrl: string;
+    classicSpriteUrl: string;
+    cryUrl: string | null;
     evolutionChainUrl: string | null;
 }
 

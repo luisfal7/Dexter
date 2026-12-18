@@ -21,8 +21,49 @@ export interface PokemonMoveDto {
     move: NamedApiResource;
 }
 
-// English: Raw PokeAPI sprites payload containing official artwork references
-// Español: Carga cruda de sprites de PokéAPI que contiene referencias a ilustraciones oficiales
+// English: Raw PokeAPI game-version sprite entry supporting front_default and optional front_transparent
+// Español: Entrada cruda de sprite por versión de juego en PokéAPI con front_default y front_transparent opcional
+export interface PokemonVersionSpriteDto {
+    front_default?: string | null;
+    front_transparent?: string | null;
+}
+
+// English: Raw PokeAPI versioned sprites map covering classic debut generations (Gen I through Gen VII, excluding tiny icons)
+// Español: Mapa crudo de sprites por versión de PokéAPI cubriendo generaciones clásicas (Gen I a Gen VII, excluyendo íconos diminutos)
+export interface PokemonSpriteVersionsDto {
+    'generation-i'?: {
+        'red-blue'?: PokemonVersionSpriteDto;
+        yellow?: PokemonVersionSpriteDto;
+    };
+    'generation-ii'?: {
+        gold?: PokemonVersionSpriteDto;
+        silver?: PokemonVersionSpriteDto;
+        crystal?: PokemonVersionSpriteDto;
+    };
+    'generation-iii'?: {
+        'ruby-sapphire'?: PokemonVersionSpriteDto;
+        emerald?: PokemonVersionSpriteDto;
+        'firered-leafgreen'?: PokemonVersionSpriteDto;
+    };
+    'generation-iv'?: {
+        'diamond-pearl'?: PokemonVersionSpriteDto;
+        platinum?: PokemonVersionSpriteDto;
+        'heartgold-soulsilver'?: PokemonVersionSpriteDto;
+    };
+    'generation-v'?: {
+        'black-white'?: PokemonVersionSpriteDto;
+    };
+    'generation-vi'?: {
+        'x-y'?: PokemonVersionSpriteDto;
+        'omegaruby-alphasapphire'?: PokemonVersionSpriteDto;
+    };
+    'generation-vii'?: {
+        'ultra-sun-ultra-moon'?: PokemonVersionSpriteDto;
+    };
+}
+
+// English: Raw PokeAPI sprites payload containing default, official artwork, and versioned historical sprites
+// Español: Carga cruda de sprites de PokéAPI con sprite base, ilustraciones oficiales y sprites históricos por versión
 export interface PokemonSpritesDto {
     front_default: string | null;
     other?: {
@@ -31,6 +72,14 @@ export interface PokemonSpritesDto {
             front_shiny?: string | null;
         };
     };
+    versions?: PokemonSpriteVersionsDto;
+}
+
+// English: Raw PokeAPI cries payload containing legacy and latest Pokémon audio URLs (.ogg)
+// Español: Carga cruda de gritos de PokéAPI con URLs de audio legacy y latest (.ogg)
+export interface PokemonCriesDto {
+    latest: string | null;
+    legacy: string | null;
 }
 
 // English: Raw PokeAPI DTO returned by GET /pokemon/{idOrName}
@@ -45,6 +94,7 @@ export interface PokemonDetailDto {
     stats: PokemonStatDto[];
     moves: PokemonMoveDto[];
     sprites: PokemonSpritesDto;
+    cries?: PokemonCriesDto | null;
 }
 
 // English: Raw PokeAPI localized Pokédex flavor text entry
