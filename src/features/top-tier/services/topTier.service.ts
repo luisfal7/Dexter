@@ -1,19 +1,26 @@
-import { pokeApiClient } from '@/shared/api';
+import { pokeApiClient, pokeApiGraphQlClient } from '@/shared/api';
 import type { NamedApiResource } from '@/shared/types';
 import type {
+    TopTierGraphQlResponseDto,
     TopTierPokemonDetailDto,
     TopTierPokemonListResponseDto,
 } from '../types/topTier.dto';
-import type { TopTierPage, TopTierPokemon } from '../types/topTier.types';
-import { apiToTopTierPokemon } from './topTier.adapter';
+import type {
+    TopTierCatalogResult,
+    TopTierPokemon,
+} from '../types/topTier.types';
+import {
+    adaptGraphQlCatalogToTopTier,
+    apiToTopTierPokemon,
+} from './topTier.adapter';
 
-// English: Number of Pokémon fetched per paginated batch to avoid triggering massive uncontrolled requests
-// Español: Número de Pokémon obtenidos por lote paginado para evitar disparar peticiones masivas sin control
-export const TOP_TIER_PAGE_SIZE = 30;
+// English: Bounded number of Pokémon loaded when falling back to the REST API
+// Español: Cantidad acotada de Pokémon cargados cuando se activa el respaldo vía API REST
+export const FALLBACK_REST_LIMIT = 150;
 
-// English: Maximum number of concurrent detail requests dispatched inside a single page fetch
-// Español: Número máximo de peticiones concurrentes de detalle ejecutadas dentro de una sola página
-const MAX_CONCURRENT_REQUESTS = 10;
+// English: Maximum concurrent detail requests dispatched during the bounded REST fallback
+// Español: Número máximo de peticiones concurrentes de detalle ejecutadas durante el respaldo REST acotado
+const MAX_CONCURRENT_REQUESTS = 15;
 
 // English: Time constants used to configure a 24-hour stale window for static base-stat rankings
 // Español: Constantes de tiempo usadas para configurar una ventana de vigencia de 24 horas para rankings estáticos
@@ -27,8 +34,27 @@ const HOURS_PER_DAY = 24;
 export const TOP_TIER_STALE_TIME_MS =
     HOURS_PER_DAY * MINUTES_PER_HOUR * SECONDS_PER_MINUTE * MILLISECONDS_PER_SECOND;
 
-// English: Fetches a single Pokémon detail entry and adapts it, returning null on isolated failures
-// Español: Obtiene un detalle individual de Pokémon y lo adapta, retornando null ante fallos aislados
+// English: Minimal GraphQL v1beta2 projection fetching all Pokémon base stats and types in 1 HTTP request
+// Español: Proyección mínima GraphQL v1beta2 que obtiene estadísticas base y tipos de todos los Pokémon en 1 petición HTTP
+const TOP_TIER_CATALOG_GRAPHQL_QUERY = `
+query TopTierCatalog {
+  pokemon(order_by: { id: asc }) {
+    id
+    name
+    pokemonstats {
+      base_stat
+    }
+    pokemontypes(order_by: { slot: asc }) {
+      type {
+        name
+      }
+    }
+  }
+}
+`.trim();
+
+// English: Fetches a single Pokémon detail entry via REST and adapts it, returning null on isolated failures
+// Español: Obtiene un detalle individual de Pokémon vía REST y lo adapta, retornando null ante fallos aislados
 const fetchAdaptedDetailSafely = async (
     resource: NamedApiResource
 ): Promise<TopTierPokemon | null> => {
@@ -48,8 +74,8 @@ const fetchAdaptedDetailSafely = async (
     }
 };
 
-// English: Processes a slice of Pokémon resources in bounded concurrency chunks
-// Español: Procesa una porción de recursos Pokémon en bloques de concurrencia acotada
+// English: Processes a slice of Pokémon resources in bounded concurrency chunks for the REST fallback
+// Español: Procesa una porción de recursos Pokémon en bloques de concurrencia acotada para el respaldo REST
 const fetchDetailsInControlledChunks = async (
     resources: readonly NamedApiResource[]
 ): Promise<TopTierPokemon[]> => {
@@ -69,23 +95,70 @@ const fetchDetailsInControlledChunks = async (
     return adaptedItems;
 };
 
-// English: Fetches one paginated batch of Top Tier Pokémon with bounded concurrency
-// Español: Obtiene un lote paginado de Pokémon Top Tier con concurrencia acotada
-export const fetchTopTierPage = async (
-    offset: number = 0,
-    limit: number = TOP_TIER_PAGE_SIZE
-): Promise<TopTierPage> => {
-    const listResponse = await pokeApiClient.get<TopTierPokemonListResponseDto>(
-        `/pokemon?limit=${limit}&offset=${offset}`
-    );
+// English: Primary strategy loading the entire Top Tier catalog in a single PokeAPI GraphQL v1beta2 POST request
+// Español: Estrategia primaria que carga todo el catálogo Top Tier en una sola petición POST de PokéAPI GraphQL v1beta2
+export const fetchTopTierCatalogViaGraphQl = async (): Promise<TopTierCatalogResult> => {
+    const response = await pokeApiGraphQlClient.post<TopTierGraphQlResponseDto>('', {
+        query: TOP_TIER_CATALOG_GRAPHQL_QUERY,
+    });
 
-    const { count, next, results } = listResponse.data;
-    const items = await fetchDetailsInControlledChunks(results);
-    const nextOffset = next !== null ? offset + limit : null;
+    const payload = response.data;
+    if (payload?.errors && payload.errors.length > 0) {
+        const firstMessage = payload.errors[0]?.message ?? 'Unknown GraphQL error';
+        throw new Error(`PokeAPI GraphQL error: ${firstMessage}`);
+    }
+
+    const rawPokemonRows = payload?.data?.pokemon ?? [];
+    const items = adaptGraphQlCatalogToTopTier(rawPokemonRows);
+
+    if (items.length === 0) {
+        throw new Error('PokeAPI GraphQL returned an empty Top Tier catalog');
+    }
 
     return {
         items,
-        nextOffset,
-        totalCount: count,
+        totalCount: items.length,
+        isPartial: false,
+        source: 'graphql',
     };
+};
+
+// English: Automatic resilience fallback loading a bounded REST subset if the GraphQL endpoint fails
+// Español: Respaldo automático de resiliencia que carga un subconjunto acotado por REST si falla el endpoint GraphQL
+export const fetchTopTierFallbackViaRest = async (): Promise<TopTierCatalogResult> => {
+    const listResponse = await pokeApiClient.get<TopTierPokemonListResponseDto>(
+        `/pokemon?limit=${FALLBACK_REST_LIMIT}&offset=0`
+    );
+
+    const { count, results } = listResponse.data;
+    const items = await fetchDetailsInControlledChunks(results);
+
+    if (items.length === 0) {
+        throw new Error('REST fallback returned an empty Top Tier catalog');
+    }
+
+    const totalCount = Math.max(count, items.length);
+
+    return {
+        items,
+        totalCount,
+        isPartial: items.length < totalCount,
+        source: 'rest-fallback',
+    };
+};
+
+// English: Orchestrates Top Tier catalog loading with Level 1 GraphQL primary and Level 2 bounded REST fallback
+// Español: Orquesta la carga del catálogo Top Tier con Nivel 1 GraphQL primario y Nivel 2 respaldo REST acotado
+export const fetchTopTierCatalog = async (): Promise<TopTierCatalogResult> => {
+    try {
+        return await fetchTopTierCatalogViaGraphQl();
+    } catch (error) {
+        if (typeof __DEV__ !== 'undefined' && __DEV__) {
+            const reason = error instanceof Error ? error.message : String(error);
+            console.warn(
+                `[TopTierService] GraphQL catalog failed, activating REST fallback: ${reason}`
+            );
+        }
+        return fetchTopTierFallbackViaRest();
+    }
 };
