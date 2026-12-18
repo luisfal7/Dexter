@@ -16,7 +16,39 @@ import {
     apiToPokemonDetail,
     calculateTypeMatchups,
     createEmptyTypeMatchups,
+    extractResourceIdFromUrl,
 } from './pokemonDetail.adapter';
+
+// English: PokeAPI ID threshold starting at which entries represent alternate forms without matching species IDs
+// Español: Umbral de ID de PokéAPI a partir del cual las entradas representan formas alternas sin ID de especie coincidente
+const ALTERNATE_FORM_MIN_ID = 10_000;
+
+// English: Resolves the canonical species identifier from a Pokémon detail payload (preferring species.url, then species.name)
+// Español: Resuelve el identificador canónico de especie desde el detalle de Pokémon (priorizando species.url y luego species.name)
+export const resolveSpeciesIdentifier = (
+    detailDto: PokemonDetailDto
+): number | string | null => {
+    const speciesUrl = detailDto.species?.url?.trim();
+    if (speciesUrl && speciesUrl.length > 0) {
+        const speciesId = extractResourceIdFromUrl(speciesUrl);
+        if (speciesId !== null) {
+            return speciesId;
+        }
+    }
+
+    const speciesName = detailDto.species?.name?.trim().toLowerCase();
+    if (speciesName && speciesName.length > 0) {
+        return speciesName;
+    }
+
+    // English: Avoid guaranteed 404 requests when an alternate form omits species metadata
+    // Español: Evita peticiones 404 garantizadas cuando una forma alterna omite metadatos de especie
+    if (detailDto.id >= ALTERNATE_FORM_MIN_ID) {
+        return null;
+    }
+
+    return detailDto.id;
+};
 
 // English: Fetches raw Pokémon detail data from PokeAPI
 // Español: Obtiene los datos crudos de detalle de Pokémon desde PokéAPI
@@ -45,12 +77,16 @@ export const fetchPokemonDetail = async (
     language: string = 'en'
 ): Promise<PokemonDetail> => {
     const detailDto = await fetchPokemonDetailDto(idOrName);
+    const speciesIdentifier = resolveSpeciesIdentifier(detailDto);
 
-    // English: Gracefully tolerate alternate forms whose numeric ID does not have a matching species endpoint
-    // Español: Tolera de forma segura formas alternas cuyo ID numérico no tenga endpoint de especie equivalente
-    const speciesDto = await fetchPokemonSpeciesDto(detailDto.id).catch(
-        (): undefined => undefined
-    );
+    // English: Resolve species using the canonical species reference with defensive fallback so stats/types/sprites always render
+    // Español: Resuelve la especie usando la referencia canónica con respaldo defensivo para que stats/tipos/sprites siempre rendericen
+    const speciesDto =
+        speciesIdentifier !== null
+            ? await fetchPokemonSpeciesDto(speciesIdentifier).catch(
+                  (): undefined => undefined
+              )
+            : undefined;
 
     return apiToPokemonDetail(detailDto, speciesDto, language);
 };

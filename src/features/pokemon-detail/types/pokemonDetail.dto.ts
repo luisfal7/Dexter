@@ -40,6 +40,7 @@ export interface PokemonDetailDto {
     name: string;
     height: number;
     weight: number;
+    species?: NamedApiResource | null;
     types: PokemonTypeSlotDto[];
     stats: PokemonStatDto[];
     moves: PokemonMoveDto[];

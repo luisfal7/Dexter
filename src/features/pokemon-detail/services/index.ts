@@ -15,4 +15,5 @@ export {
     fetchPokemonEvolutionPaths,
     fetchPokemonSpeciesDto,
     fetchPokemonTypeMatchups,
+    resolveSpeciesIdentifier,
 } from './pokemonDetail.service';
