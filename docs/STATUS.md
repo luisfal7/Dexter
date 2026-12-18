@@ -1,14 +1,25 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-18
-- **Estado actual:** ✅ **Ciclo 9 COMPLETADO Y ARCHIVADO** (`09_BLUEPRINT.md`) | ⏭️ Listo para iniciar **Ciclo 10 (`docs/architecture/10_BLUEPRINT.md`)**
+- **Estado actual:** 🚀 **Ciclo 10 INICIADO — Track 1 en planificación/ejecución** (`docs/architecture/10_BLUEPRINT.md`) | Galería de Sprites con Swipe Circular Infinito en Hero de Detalle
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 219/219 llaves × 10 idiomas | 36/36 barrels `.ts` puros
 
 ---
 
-## 1. Ciclo 9 — Galería de Sprites con Gesto Swipe Circular en la Quick Preview Card (COMPLETADO Y ARCHIVADO — 2026-12-18)
+## 1. Ciclo 10 — Galería de Sprites con Swipe Circular Infinito en el Hero de Detalle (EN CURSO)
+
+### 🚀 Track 1 — Hero de Detalle Animado + Modo Normal/Shiny + Swipe Sin Flechas + Convivencia Parallax (`docs/architecture/10_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de `PokemonDetailView`, `usePokemonDetailParallax`, `PokemonHeader`, `useSpriteCarouselMotion` y `pokemonDetail.adapter`; diseño sin duplicación de imágenes en `ghostHeader`, pausa automática de GIFs y creación de **`docs/architecture/10_BLUEPRINT.md`** con prefijos únicos `B10-`.
+- [ ] **`02-data` (`B10-DATA-01`):** Implementar `isShinySpriteVariant` y `selectDetailHeroSprites` en `pokemonDetail.adapter.ts` (prioridad animado primero, partición disjunta Normal/Shiny con respaldo garantizado) y exponer `normalHeroSprites` / `shinyHeroSprites` vía `useMemo` en `usePokemonDetail.ts` reutilizando caché `detail-v5` (`0` req extra, `0` imports RN/Expo).
+- [ ] **`04-platform` (`B10-PLAT-01`):** Añadir las **2 llaves** `pokemonDetail.hero.{spriteCounter, swipeHint}` en los **10 diccionarios JSON** hasta **paridad estricta 221/221** (`0` dependencias npm nuevas).
+- [ ] **`03-ui` (`B10-UI-01`):** Parametrizar `useSpriteCarouselMotion` (`stageStep`, `resetKey`, `failOffsetY=12`), añadir `isHeroVisible` + `animatedCounterStyle` en `usePokemonDetailParallax`, crear `useDetailHeroGallery` + `PokemonDetailHeroGallery` privados (`O(1)` máx. 3 `<Image>`, sin flechas, sin nombres de sprite, contador discreto, `autoplay={isCenter && isHeroVisible && isScreenFocused}`), y eliminar el doble montaje de imágenes en `ghostHeader` (`PokemonHeader` + `PokemonDetailView` + `PokemonDetailContainer`, todos ≤ 180 LOC).
+- [ ] **`05-qa` (`B10-QA-01`):** Gate QA (`docs/audit/14_CYCLE10_DETAIL_SPRITE_GALLERY_QA.md`) verificando `npx tsc --noEmit`, `npx expo-doctor`, **0 dependencias npm nuevas**, paridad **221/221 × 10 idiomas**, auditoría de rendimiento/gestos (0 imágenes en `ghostHeader`, pausa GIFs, convivencia parallax), suite Node + smoke test real PokéAPI (`#25`, `#906`, `#10034`) y matriz manual Android/iOS.
+
+---
+
+## 2. Ciclo 9 — Galería de Sprites con Gesto Swipe Circular en la Quick Preview Card (COMPLETADO Y ARCHIVADO — 2026-12-18)
 
 ### ✅ Track 1 — Galería Completa de Sprites + Swipe Circular `O(1)` + Paridad 10 Idiomas (COMPLETADO)
 - [x] **`01-architect` (`a56b7be`):** Auditoría en solo lectura de `pokemon-detail`, `shared/platform` e `i18n`, diseño de carrusel circular `O(1)` (sin dependencias nuevas ni peticiones extra, fix `<GestureHandlerRootView>` en `<Modal>` Android) y creación de `docs/architecture/09_BLUEPRINT.md` (archivado el `2026-12-18`).
@@ -17,12 +28,6 @@
 - [x] **`03-ui` (`B9-UI-01` — `303f563`):** Envuelta la raíz de `<Modal>` en `PokemonQuickPreviewModal` con `<GestureHandlerRootView>`; creados `PokemonSpriteCarousel` (166 LOC), `useSpriteCarouselMotion` (163 LOC), `.styles.ts`, `spriteCarouselMath.ts` y `formatSpriteLabel.ts` privados (`O(1)` máx. 3 `<Image>`, `Gesture.Pan()` memoizado + `cancelAnimation`/`if (finished)`/`onFinalize`/candado `isTransitioning`, prefetch solo vecinos, GIF `autoplay={isCenter}`, flechas `<`/`>`, *windowed dots* máx. 5, contador y degradación limpia con 1 sprite) y conectados en `PokemonQuickPreviewCard` (152 LOC).
 - [x] **`05-qa` (`B9-QA-01` — `docs/audit/13_CYCLE9_SPRITE_GALLERY_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **0 dependencias npm nuevas**, **219/219 × 10 idiomas** con 16/16 llaves consumidas, 0 textos JSX hardcodeados vía AST en 54 `.tsx`, auditoría `O(1)` y `useSpriteCarouselMotion` PASS, 4/4 bloques Node PASS, smoke test real PokéAPI `#25` [34 sprites] / `#906` [15] / `#10034` [17], **36/36 barrels `.ts` puros**, 100% comentarios EN/ES).
 - [x] **Validación manual confirmada en emulador Android (2026-12-18):** Verificada la galería circular de sprites con swipe fluido en ambos sentidos, degradación limpia con 1 sprite, etiquetas localizadas en los 10 idiomas y cero regresiones en Cry, cierre y navegación al detalle.
-
----
-
-## 2. Siguiente Etapa — Ciclo 10
-
-- [ ] Definir el siguiente requerimiento funcional o mejora prioritaria para redactar **`docs/architecture/10_BLUEPRINT.md`** con prefijos únicos `B10-`.
 
 ---
 
