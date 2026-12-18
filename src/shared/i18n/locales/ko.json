@@ -161,6 +161,10 @@
       "resistant": "1/2 저항",
       "superResistant": "1/4 강한 저항",
       "immune": "0 무효"
+    },
+    "hero": {
+      "spriteCounter": "{{current}} / {{total}}",
+      "swipeHint": "좌우로 스와이프하여 스프라이트를 탐색하세요"
     }
   },
   "favorites": {

@@ -161,6 +161,10 @@
       "resistant": "1/2 Résistant",
       "superResistant": "1/4 Super résistant",
       "immune": "0 Immunisé"
+    },
+    "hero": {
+      "spriteCounter": "{{current}} sur {{total}}",
+      "swipeHint": "Glissez vers la gauche ou la droite pour parcourir les sprites"
     }
   },
   "favorites": {

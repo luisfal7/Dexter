@@ -161,6 +161,10 @@
       "resistant": "1/2 抵抗",
       "superResistant": "1/4 极抗",
       "immune": "0 免疫"
+    },
+    "hero": {
+      "spriteCounter": "{{current}} / {{total}}",
+      "swipeHint": "左右滑动以浏览精灵图"
     }
   },
   "favorites": {

@@ -161,6 +161,10 @@
       "resistant": "1/2 耐性",
       "superResistant": "1/4 強い耐性",
       "immune": "0 無効"
+    },
+    "hero": {
+      "spriteCounter": "{{current}} / {{total}}",
+      "swipeHint": "左右にスワイプしてスプライトを切り替え"
     }
   },
   "favorites": {
