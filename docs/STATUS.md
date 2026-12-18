@@ -1,33 +1,34 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-18
-- **Estado actual:** ✅ **Ciclo 5 COMPLETADO Y ARCHIVADO** (`05_BLUEPRINT.md`) | ⏭️ Listo para iniciar **Ciclo 6 (`docs/architecture/06_BLUEPRINT.md`)**
-- **Ciclos completados:** ✅ **Ciclo 1** (`01_BLUEPRINT.md`) · ✅ **Ciclo 2** (`02_BLUEPRINT.md`) · ✅ **Ciclo 3** (`03_BLUEPRINT.md`) · ✅ **Ciclo 4** (`04_BLUEPRINT.md`) · ✅ **Ciclo 5** (`05_BLUEPRINT.md`) — *Todos ARCHIVADOS*
+- **Ciclo actual:** 🚀 **Ciclo 6 EN CURSO** (`docs/architecture/06_BLUEPRINT.md` — Track 1: Quick Preview Card por Long Press con Sprite Clásico y Cry)
+- **Ciclos anteriores:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 181/181 llaves EN/ES | 35/35 barrels `.ts` puros
 
 ---
 
-## 1. Ciclo 5 — Mejora Integral de Favoritos (COMPLETADO Y ARCHIVADO — 2026-12-18)
+## 1. Ciclo 6 — En Curso (`docs/architecture/06_BLUEPRINT.md`)
 
-### ✅ Track 1 — Persistencia v2, Agrupación por Tipo/Stats y Borrado Directo en Card (COMPLETADO)
-- [x] **`01-architect`:** Auditoría de persistencia (`useFavoritesStore`), `usePokemonDetail` y `FavoritesView`, y creación de `docs/architecture/05_BLUEPRINT.md` (archivado el `2026-12-18`).
-- [x] **`02-data` (`B5-DATA-01` — `eda4699`, `B5-DATA-02` — `6e566e9`):** Definido `FavoritePokemon`, endurecido `useFavoritesStore` (`version: 2`, `partialize`, `onRehydrateStorage` → `hasHydrated`, `migrate` retrocompatible sin `any`, `hydrateFavoritesMetadata`), guardado de `types`/`totalStats` en `usePokemonDetail`, enriquecimiento GraphQL 1-POST + fallback REST (`fetchFavoritesMetadataByIds`) y agrupación/ordenamiento puro `groupAndSortFavorites` (`0` imports RN/Expo).
-- [x] **`04-platform` (`B5-PLAT-01` — `dd3d7e6`):** Añadidas llaves `favorites.removeAction`, `favorites.unknownType`, `favorites.groupCount` y `favorites.statsLabel` con paridad exacta EN/ES (**181/181 llaves**).
-- [x] **`03-ui` (`B5-UI-01` — `b44fe6e`):** Creado `FavoritePokemonCard.tsx` privado con **2 touchables hermanos** (borrado en 1 toque sin navegar al detalle, `expo-image` con `recyclingKey` + `memory-disk`), rediseñado `FavoritesView` agrupado por tipo con `LoadingState` anti-parpadeo, actualizado `FavoritesContainer` (acento por tipo primario) y barrel `src/features/favorites/index.ts` (todos ≤ 138 LOC).
-- [x] **`05-qa` (`B5-QA-01` — `docs/audit/09_CYCLE5_FAVORITES_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, suite en memoria de migración/agrupación/enriquecimiento PASS, 35/35 barrels `.ts` puros, 100% comentarios EN/ES).
-- [x] **Hotfix post-QA (`02-data` — `4149ae5`):** `fix(data): resolve pokemon-species from species reference for alternate forms` en `pokemonDetail.service.ts` y `pokemonDetail.dto.ts`, asegurando la carga de especies y guardado en favoritos para formas alternativas (Megas, Eternamax, etc.).
-- [x] **Validación manual en emulador Android (2026-12-18):** Confirmada persistencia tras force-close/reinicios, agrupación por tipo y orden `totalStats` DESC, borrado en 1 toque sin navegar al detalle, navegación con color de tipo primario y soporte de formas alternativas.
+### Planificación y Gobierno (`01-architect`)
+- [x] Auditoría de `pokemon-detail`, tarjetas de Pokédex/Favoritos/Top Tier y soporte de audio en Expo SDK 54 (`expo-audio` + `expo-haptics`), y creación del Blueprint del Ciclo 6 (`docs/architecture/06_BLUEPRINT.md`) con prefijos únicos `B6-`.
+- [ ] **`01-architect` (`B6-ARCH-01`):** Registrar `src/shared/platform/**` en la jurisdicción de `.agent/departments/04-platform.md` y en el checklist de `.agent/departments/05-qa.md`.
+
+### ⏭️ Track 1 — Quick Preview Card (Long Press + Sprite Clásico + Cry)
+1. **Ejecutar prerrequisito `01-architect` (`B6-ARCH-01`) y sincronizar.**
+2. **Lanzar en paralelo `04-platform` (`B6-PLAT-01`) y `02-data` (`B6-DATA-01`):**
+   - [ ] **`04-platform` (`B6-PLAT-01`):** Instalar `expo-audio` y `expo-haptics` (SDK 54, sin `expo-av`), crear `src/shared/platform/{audioPlayer.ts, haptics.ts, index.ts}` con auto-play, cleanup limpio y defensa `.ogg` en iOS, y añadir 6 llaves `quickPreview.*` en `en.json`/`es.json` (**187/187 llaves**).
+   - [ ] **`02-data` (`B6-DATA-01`):** Ampliar `PokemonDetailDto`/`PokemonDetail` con `classicSpriteUrl` (resolución cronológica `generation-i` → `generation-vii` → `front_default` → `official-artwork`) y `cryUrl` (`cries.legacy ?? cries.latest`), y elevar `queryKey` a `'detail-v2'` compartida con la pantalla de detalle (`0` imports RN/Expo).
+3. **Sincronizar `dept/platform` y `dept/data` → `main` → todos los worktrees.**
+4. **Lanzar `03-ui` (`B6-UI-01`, `B6-UI-02`):**
+   - [ ] **`03-ui` (`B6-UI-01`):** Construir `PokemonQuickPreviewModal.tsx` (público en `@/features/pokemon-detail`) y `PokemonQuickPreviewCard.tsx` + `.styles.ts` (privados, ≤ 180 LOC) con sprite clásico, `#ID`, `TypeBadge`, descripción localizada, peso/altura, botón cry y CTA *"Ver detalle completo"*.
+   - [ ] **`03-ui` (`B6-UI-02`):** Conectar `onLongPress` + `triggerMediumImpact()` + `PokemonQuickPreviewModal` en **Pokédex** (`PokemonCard`), **Favoritos** (`FavoritePokemonCard`, solo en `cardBody`) y **Top Tier** (`TopTierItem`, manteniendo `TOP_TIER_ROW_STRIDE = 92`).
+5. **Sincronizar y ejecutar Gate QA de cierre:**
+   - [ ] **`05-qa` (`B6-QA-01`):** Ejecutar `npx tsc --noEmit`, `npx expo-doctor`, suite en memoria de `resolveClassicSpriteUrl`/`resolvePokemonCryUrl` y matriz funcional en Android/iOS (`docs/audit/10_CYCLE6_QUICK_PREVIEW_QA.md`).
 
 ---
 
-## 2. Siguiente Etapa — Ciclo 6
-
-- [ ] Definir el siguiente requerimiento funcional o mejora prioritaria para redactar **`docs/architecture/06_BLUEPRINT.md`** con prefijos únicos `B6-`.
-
----
-
-## 3. Historial Consolidado de Gates QA Aprobados
+## 2. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -48,7 +49,7 @@
 
 ---
 
-## 4. Comandos rápidos para retomar
+## 3. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
