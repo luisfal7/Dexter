@@ -4,3 +4,7 @@ export {
   PokemonDetailContainer,
   type PokemonDetailContainerProps,
 } from './PokemonDetailContainer';
+export {
+  PokemonQuickPreviewModal,
+  type PokemonQuickPreviewModalProps,
+} from './PokemonQuickPreviewModal';
