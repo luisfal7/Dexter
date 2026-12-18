@@ -4,6 +4,7 @@ export {
     adaptGraphQlMoveNamesToMap,
     apiToEvolutionPaths,
     apiToPokemonDetail,
+    buildCaseTolerantGraphQlLanguages,
     calculateTypeMatchups,
     cleanFlavorText,
     createEmptyTypeMatchups,
@@ -14,6 +15,7 @@ export {
     normalizeDetailLanguage,
     resolveClassicSpriteUrl,
     resolveLocalizedMoveNames,
+    resolveLocalizedPokemonName,
     resolvePokemonCryUrl,
 } from './pokemonDetail.adapter';
 export {

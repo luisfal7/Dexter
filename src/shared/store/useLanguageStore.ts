@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import {
-    isSupportedAppLanguage,
+    normalizeAppLanguage,
     type LanguagePreference,
 } from '@/shared/types';
 
@@ -10,9 +10,9 @@ import {
 // Español: Clave persistente en AsyncStorage para almacenar la preferencia de idioma del usuario
 const LANGUAGE_STORAGE_KEY = 'dexter-language-storage';
 
-// English: Current persisted schema version for the language preference store
-// Español: Versión actual del esquema persistido para el store de preferencia de idioma
-export const LANGUAGE_STORE_VERSION = 1;
+// English: Current persisted schema version supporting all 10 PokeAPI languages (backwards-compatible with v1)
+// Español: Versión actual del esquema persistido con soporte para los 10 idiomas de PokéAPI (retrocompatible con v1)
+export const LANGUAGE_STORE_VERSION = 2;
 
 // English: Default language preference delegating detection to the operating system locale
 // Español: Preferencia de idioma por defecto que delega la detección al locale del sistema operativo
@@ -39,28 +39,23 @@ const isRecord = (value: unknown): value is Record<string, unknown> => {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
 };
 
-// English: Normalizes raw persisted or regional language strings into a valid LanguagePreference
-// Español: Normaliza cadenas crudas o variantes regionales de idioma en una LanguagePreference válida
+// English: Normalizes raw persisted or regional language strings into a valid LanguagePreference via normalizeAppLanguage
+// Español: Normaliza cadenas crudas o variantes regionales de idioma en una LanguagePreference válida mediante normalizeAppLanguage
 const normalizeLanguagePreference = (rawValue: unknown): LanguagePreference => {
     if (typeof rawValue !== 'string') {
         return DEFAULT_LANGUAGE_PREFERENCE;
     }
 
-    const normalized = rawValue.trim().toLowerCase().replace(/_/g, '-');
-    if (normalized === DEFAULT_LANGUAGE_PREFERENCE) {
+    const trimmedLower = rawValue.trim().toLowerCase();
+    if (trimmedLower === DEFAULT_LANGUAGE_PREFERENCE) {
         return DEFAULT_LANGUAGE_PREFERENCE;
     }
 
-    const primarySubtag = normalized.split('-')[0];
-    if (isSupportedAppLanguage(primarySubtag)) {
-        return primarySubtag;
-    }
-
-    return DEFAULT_LANGUAGE_PREFERENCE;
+    return normalizeAppLanguage(rawValue) ?? DEFAULT_LANGUAGE_PREFERENCE;
 };
 
-// English: Pure migration helper validating and normalizing persisted language payloads into v1 state
-// Español: Auxiliar puro de migración que valida y normaliza cargas persistidas de idioma a estado v1
+// English: Pure migration helper validating and normalizing v1/v2 persisted language payloads into v2 state
+// Español: Auxiliar puro de migración que valida y normaliza cargas persistidas v1/v2 de idioma a estado v2
 export const migratePersistedLanguage = (
     persistedState: unknown
 ): PersistedLanguageState => {
