@@ -4,6 +4,10 @@ import type { PokemonTypeName } from '@/shared/types';
 // Español: Direcciones de ordenamiento soportadas para el ranking de estadísticas Top Tier
 export type TopTierSortOrder = 'desc' | 'asc';
 
+// English: Origin data transport that produced the loaded Top Tier catalog
+// Español: Transporte de datos de origen que produjo el catálogo Top Tier cargado
+export type TopTierDataSource = 'graphql' | 'rest-fallback';
+
 // English: Flat camelCase domain model representing a Pokémon entry in the Top Tier ranking
 // Español: Modelo de dominio plano en camelCase que representa un Pokémon en el ranking Top Tier
 export interface TopTierPokemon {
@@ -14,10 +18,11 @@ export interface TopTierPokemon {
     totalStats: number;
 }
 
-// English: Paginated domain page returned by the controlled Top Tier service
-// Español: Página de dominio paginada devuelta por el servicio controlado de Top Tier
-export interface TopTierPage {
+// English: Complete or fallback Top Tier catalog result returned by the data service
+// Español: Resultado completo o de respaldo del catálogo Top Tier devuelto por el servicio de datos
+export interface TopTierCatalogResult {
     items: TopTierPokemon[];
-    nextOffset: number | null;
     totalCount: number;
+    isPartial: boolean;
+    source: TopTierDataSource;
 }
