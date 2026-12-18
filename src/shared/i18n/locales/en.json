@@ -177,7 +177,9 @@
     "sortAscending": "Sort ascending",
     "sortDescending": "Sort descending",
     "loadMore": "Load more",
-    "empty": "No Pokémon stats available."
+    "empty": "No Pokémon stats available.",
+    "error": "Could not load Pokémon ranking.",
+    "partialNotice": "Showing {{loaded}} of {{total}} Pokémon. Pull down to retry full catalog."
   },
   "news": {
     "title": "Pokémon News",
