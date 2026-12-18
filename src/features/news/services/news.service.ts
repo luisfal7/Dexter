@@ -1,4 +1,5 @@
 import * as rssParser from 'react-native-rss-parser';
+import { normalizeAppLanguage } from '@/shared/types';
 import type {
     NewsArticle,
     NewsLocaleParams,
@@ -20,8 +21,18 @@ const DEFAULT_NEWS_REGION = 'US';
 const DEFAULT_NEWS_LANGUAGE_TAG = 'en-US';
 const DEFAULT_NEWS_QUERY = 'Pokemon';
 
-// English: Strict validation patterns for ISO 639 language codes and ISO 3166-1 alpha-2 regions
-// Español: Patrones estrictos de validación para códigos de idioma ISO 639 y regiones ISO 3166-1 alpha-2
+// English: Chinese script identifiers and regional whitelists for Google News RSS parameters
+// Español: Identificadores de script chino y listas regionales permitidas para parámetros RSS de Google News
+const CHINESE_PRIMARY_SUBTAG = 'zh';
+const SIMPLIFIED_CHINESE_CODE = 'zh-Hans';
+const TRADITIONAL_CHINESE_CODE = 'zh-Hant';
+const SIMPLIFIED_CHINESE_DEFAULT_REGION = 'CN';
+const TRADITIONAL_CHINESE_DEFAULT_REGION = 'TW';
+const SIMPLIFIED_CHINESE_REGIONS: ReadonlySet<string> = new Set<string>(['CN', 'SG']);
+const TRADITIONAL_CHINESE_REGIONS: ReadonlySet<string> = new Set<string>(['TW', 'HK', 'MO']);
+
+// English: Strict validation patterns for standard ISO 639 language codes and ISO 3166-1 alpha-2 regions
+// Español: Patrones estrictos de validación para códigos estándar ISO 639 y regiones ISO 3166-1 alpha-2
 const LANGUAGE_CODE_PATTERN = /^[a-z]{2,3}$/;
 const REGION_CODE_PATTERN = /^[A-Z]{2}$/;
 
@@ -48,14 +59,18 @@ export const DEFAULT_REGION_BY_LANGUAGE: Readonly<Record<string, string>> = {
     pl: 'PL',
     ru: 'RU',
     tr: 'TR',
-    zh: 'TW',
+    'zh-Hans': SIMPLIFIED_CHINESE_DEFAULT_REGION,
+    'zh-Hant': TRADITIONAL_CHINESE_DEFAULT_REGION,
+    zh: TRADITIONAL_CHINESE_DEFAULT_REGION,
 };
 
-// English: Localized search keywords improving RSS relevance for non-Latin scripts
-// Español: Palabras clave de búsqueda localizadas que mejoran la relevancia RSS en alfabetos no latinos
+// English: Localized search keywords improving RSS relevance for CJK scripts (including Simplified vs Traditional Chinese)
+// Español: Palabras clave localizadas que mejoran la relevancia RSS en escrituras CJK (incluyendo chino simplificado y tradicional)
 export const NEWS_QUERY_BY_LANGUAGE: Readonly<Record<string, string>> = {
     ja: 'ポケモン',
     ko: '포켓몬',
+    'zh-Hans': '宝可梦',
+    'zh-Hant': '寶可夢',
     zh: '寶可夢',
 };
 
@@ -74,10 +89,60 @@ const NEWS_STALE_MINUTES = 15;
 export const NEWS_STALE_TIME_MS =
     NEWS_STALE_MINUTES * SECONDS_PER_MINUTE * MILLISECONDS_PER_SECOND;
 
-// English: Resolves and validates Google News RSS locale parameters with safe fallback to en-US
-// Español: Resuelve y valida los parámetros de locale de Google News RSS con respaldo seguro a en-US
+// English: Checks whether raw locale inputs represent a Chinese language tag or code
+// Español: Verifica si las entradas crudas de locale representan una etiqueta o código de idioma chino
+const isChineseLocaleInput = (rawLanguage: string, rawTag: string): boolean => {
+    const primaryLang = rawLanguage.replace(/_/g, '-').split('-')[0];
+    const primaryTag = rawTag.replace(/_/g, '-').split('-')[0];
+    return primaryLang === CHINESE_PRIMARY_SUBTAG || primaryTag === CHINESE_PRIMARY_SUBTAG;
+};
+
+// English: Resolves Google News RSS parameters specifically for Simplified (zh-Hans) and Traditional (zh-Hant) Chinese
+// Español: Resuelve los parámetros RSS de Google News específicamente para Chino Simplificado (zh-Hans) y Tradicional (zh-Hant)
+const resolveChineseNewsLocale = (
+    rawLanguage: string,
+    rawTag: string,
+    rawRegion: string
+): ResolvedNewsLocale => {
+    const normalizedChinese =
+        normalizeAppLanguage(rawTag || rawLanguage, rawRegion) ??
+        normalizeAppLanguage(rawLanguage, rawRegion);
+
+    const isTraditional = normalizedChinese === TRADITIONAL_CHINESE_CODE;
+    const canonicalCode = isTraditional ? TRADITIONAL_CHINESE_CODE : SIMPLIFIED_CHINESE_CODE;
+    const allowedRegions = isTraditional
+        ? TRADITIONAL_CHINESE_REGIONS
+        : SIMPLIFIED_CHINESE_REGIONS;
+    const defaultRegion = isTraditional
+        ? TRADITIONAL_CHINESE_DEFAULT_REGION
+        : SIMPLIFIED_CHINESE_DEFAULT_REGION;
+
+    const regionCode =
+        REGION_CODE_PATTERN.test(rawRegion) && allowedRegions.has(rawRegion)
+            ? rawRegion
+            : defaultRegion;
+
+    return {
+        languageCode: canonicalCode,
+        regionCode,
+        hl: `${CHINESE_PRIMARY_SUBTAG}-${regionCode}`,
+        gl: regionCode,
+        ceid: `${regionCode}:${canonicalCode}`,
+        isDefaultEnglish: false,
+    };
+};
+
+// English: Resolves and validates Google News RSS locale parameters (including zh-Hans/zh-Hant) with fallback to en-US
+// Español: Resuelve y valida los parámetros de locale de Google News RSS (incluyendo zh-Hans/zh-Hant) con respaldo a en-US
 export const resolveNewsLocale = (locale?: NewsLocaleParams): ResolvedNewsLocale => {
     const rawLanguage = locale?.languageCode?.trim().toLowerCase() ?? '';
+    const rawTag = locale?.languageTag?.trim().toLowerCase() ?? '';
+    const rawRegion = locale?.regionCode?.trim().toUpperCase() ?? '';
+
+    if (isChineseLocaleInput(rawLanguage, rawTag)) {
+        return resolveChineseNewsLocale(rawLanguage, rawTag, rawRegion);
+    }
+
     const isValidLanguage = LANGUAGE_CODE_PATTERN.test(rawLanguage);
 
     if (!isValidLanguage) {
@@ -91,7 +156,6 @@ export const resolveNewsLocale = (locale?: NewsLocaleParams): ResolvedNewsLocale
         };
     }
 
-    const rawRegion = locale?.regionCode?.trim().toUpperCase() ?? '';
     const regionCode = REGION_CODE_PATTERN.test(rawRegion)
         ? rawRegion
         : DEFAULT_REGION_BY_LANGUAGE[rawLanguage] ?? DEFAULT_NEWS_REGION;

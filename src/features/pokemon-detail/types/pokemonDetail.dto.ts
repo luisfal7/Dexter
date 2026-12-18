@@ -105,11 +105,19 @@ export interface FlavorTextEntryDto {
     version: NamedApiResource;
 }
 
+// English: Raw PokeAPI localized species name entry returned inside /pokemon-species/{id}
+// Español: Entrada cruda de nombre localizado de especie devuelta en /pokemon-species/{id}
+export interface PokemonSpeciesNameDto {
+    name: string;
+    language: NamedApiResource;
+}
+
 // English: Raw PokeAPI DTO returned by GET /pokemon-species/{idOrName}
 // Español: DTO crudo de PokéAPI devuelto por GET /pokemon-species/{idOrName}
 export interface PokemonSpeciesDto {
     id: number;
     name: string;
+    names?: PokemonSpeciesNameDto[];
     flavor_text_entries: FlavorTextEntryDto[];
     evolution_chain: {
         url: string;

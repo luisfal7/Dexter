@@ -1,17 +1,26 @@
 import { getItemSpriteUrl } from '@/shared/api';
+import {
+    normalizeAppLanguage,
+    type SupportedAppLanguage,
+} from '@/shared/types';
 import type { RssFeedDto, RssFeedItemDto } from '../types/news.dto';
 import type { NewsArticle } from '../types/news.types';
 
-// English: Default fallback values used when an RSS entry omits optional metadata
-// Español: Valores predeterminados de respaldo usados cuando una entrada RSS omite metadatos opcionales
+// English: Default fallback metadata and official regional Pokémon portals for all 10 supported languages
+// Español: Metadatos por defecto y portales oficiales regionales de Pokémon para los 10 idiomas soportados
 const DEFAULT_ARTICLE_TITLE = 'Pokémon News';
 const DEFAULT_ARTICLE_URL = 'https://www.pokemon.com/us';
 const SPANISH_POKEMON_URL = 'https://www.pokemon.com/es';
 const PORTUGUESE_POKEMON_URL = 'https://www.pokemon.com/br';
+const FRENCH_POKEMON_URL = 'https://www.pokemon.com/fr';
+const GERMAN_POKEMON_URL = 'https://www.pokemon.com/de';
+const ITALIAN_POKEMON_URL = 'https://www.pokemon.com/it';
+const JAPANESE_POKEMON_URL = 'https://www.pokemon.co.jp';
+const KOREAN_POKEMON_URL = 'https://pokemonkorea.co.kr';
+const SIMPLIFIED_CHINESE_POKEMON_URL = 'https://www.pokemon.cn';
+const TRADITIONAL_CHINESE_POKEMON_URL = 'https://tw.portal-pokemon.com';
 const POKEMON_GO_URL = 'https://pokemongolive.com';
 const DEFAULT_NEWS_THUMBNAIL_ITEM = 'poke-ball';
-const SPANISH_LANGUAGE_CODE = 'es';
-const PORTUGUESE_LANGUAGE_CODE = 'pt';
 
 // English: Time offsets in milliseconds used to generate realistic fallback publication dates
 // Español: Desplazamientos de tiempo en milisegundos usados para generar fechas realistas de respaldo
@@ -27,74 +36,212 @@ interface FallbackArticleTemplate {
     readonly ageOffsetMs: number;
 }
 
-// English: Localized offline fallback article templates for default English copy
-// Español: Plantillas localizadas de artículos de respaldo offline para inglés por defecto
-const ENGLISH_FALLBACK_TEMPLATES: readonly FallbackArticleTemplate[] = [
-    {
-        id: 'fallback-news-1',
-        title: 'Pokémon Legends: Z-A Official Updates',
-        url: DEFAULT_ARTICLE_URL,
-        ageOffsetMs: 0,
-    },
-    {
-        id: 'fallback-news-2',
-        title: 'New Mystery Gift Code Available for Scarlet & Violet',
-        url: DEFAULT_ARTICLE_URL,
-        ageOffsetMs: MILLISECONDS_PER_DAY,
-    },
-    {
-        id: 'fallback-news-3',
-        title: 'Pokémon GO Community Day Highlights',
-        url: POKEMON_GO_URL,
-        ageOffsetMs: TWO_DAYS_MS,
-    },
-];
-
-// English: Spanish offline fallback article templates returned when the active language is Spanish
-// Español: Plantillas en español de artículos de respaldo offline devueltas cuando el idioma activo es español
-const SPANISH_FALLBACK_TEMPLATES: readonly FallbackArticleTemplate[] = [
-    {
-        id: 'fallback-news-1',
-        title: 'Novedades oficiales de Leyendas Pokémon: Z-A',
-        url: SPANISH_POKEMON_URL,
-        ageOffsetMs: 0,
-    },
-    {
-        id: 'fallback-news-2',
-        title: 'Nuevo código de Regalo Misterioso disponible para Escarlata y Púrpura',
-        url: SPANISH_POKEMON_URL,
-        ageOffsetMs: MILLISECONDS_PER_DAY,
-    },
-    {
-        id: 'fallback-news-3',
-        title: 'Resumen del Día de la Comunidad de Pokémon GO',
-        url: POKEMON_GO_URL,
-        ageOffsetMs: TWO_DAYS_MS,
-    },
-];
-
-// English: Portuguese offline fallback article templates returned when the active language is Portuguese
-// Español: Plantillas en portugués de artículos de respaldo offline devueltas cuando el idioma activo es portugués
-const PORTUGUESE_FALLBACK_TEMPLATES: readonly FallbackArticleTemplate[] = [
-    {
-        id: 'fallback-news-1',
-        title: 'Novidades oficiais de Pokémon Legends: Z-A',
-        url: PORTUGUESE_POKEMON_URL,
-        ageOffsetMs: 0,
-    },
-    {
-        id: 'fallback-news-2',
-        title: 'Novo código de Mystery Gift disponível para Scarlet e Violet',
-        url: PORTUGUESE_POKEMON_URL,
-        ageOffsetMs: MILLISECONDS_PER_DAY,
-    },
-    {
-        id: 'fallback-news-3',
-        title: 'Destaques do Dia Comunitário de Pokémon GO',
-        url: POKEMON_GO_URL,
-        ageOffsetMs: TWO_DAYS_MS,
-    },
-];
+// English: Localized offline fallback article templates covering all 10 supported PokeAPI languages
+// Español: Plantillas localizadas de artículos de respaldo offline cubriendo los 10 idiomas oficiales de PokéAPI
+const FALLBACK_TEMPLATES_BY_LANGUAGE: Readonly<
+    Record<SupportedAppLanguage, readonly FallbackArticleTemplate[]>
+> = {
+    en: [
+        {
+            id: 'fallback-news-1',
+            title: 'Pokémon Legends: Z-A Official Updates',
+            url: DEFAULT_ARTICLE_URL,
+            ageOffsetMs: 0,
+        },
+        {
+            id: 'fallback-news-2',
+            title: 'New Mystery Gift Code Available for Scarlet & Violet',
+            url: DEFAULT_ARTICLE_URL,
+            ageOffsetMs: MILLISECONDS_PER_DAY,
+        },
+        {
+            id: 'fallback-news-3',
+            title: 'Pokémon GO Community Day Highlights',
+            url: POKEMON_GO_URL,
+            ageOffsetMs: TWO_DAYS_MS,
+        },
+    ],
+    es: [
+        {
+            id: 'fallback-news-1',
+            title: 'Novedades oficiales de Leyendas Pokémon: Z-A',
+            url: SPANISH_POKEMON_URL,
+            ageOffsetMs: 0,
+        },
+        {
+            id: 'fallback-news-2',
+            title: 'Nuevo código de Regalo Misterioso disponible para Escarlata y Púrpura',
+            url: SPANISH_POKEMON_URL,
+            ageOffsetMs: MILLISECONDS_PER_DAY,
+        },
+        {
+            id: 'fallback-news-3',
+            title: 'Resumen del Día de la Comunidad de Pokémon GO',
+            url: POKEMON_GO_URL,
+            ageOffsetMs: TWO_DAYS_MS,
+        },
+    ],
+    pt: [
+        {
+            id: 'fallback-news-1',
+            title: 'Novidades oficiais de Pokémon Legends: Z-A',
+            url: PORTUGUESE_POKEMON_URL,
+            ageOffsetMs: 0,
+        },
+        {
+            id: 'fallback-news-2',
+            title: 'Novo código de Mystery Gift disponível para Scarlet e Violet',
+            url: PORTUGUESE_POKEMON_URL,
+            ageOffsetMs: MILLISECONDS_PER_DAY,
+        },
+        {
+            id: 'fallback-news-3',
+            title: 'Destaques do Dia Comunitário de Pokémon GO',
+            url: POKEMON_GO_URL,
+            ageOffsetMs: TWO_DAYS_MS,
+        },
+    ],
+    fr: [
+        {
+            id: 'fallback-news-1',
+            title: 'Actualités officielles de Légendes Pokémon : Z-A',
+            url: FRENCH_POKEMON_URL,
+            ageOffsetMs: 0,
+        },
+        {
+            id: 'fallback-news-2',
+            title: 'Nouveau code Cadeau Mystère pour Pokémon Écarlate et Violet',
+            url: FRENCH_POKEMON_URL,
+            ageOffsetMs: MILLISECONDS_PER_DAY,
+        },
+        {
+            id: 'fallback-news-3',
+            title: 'Temps forts de la Journée Communauté Pokémon GO',
+            url: POKEMON_GO_URL,
+            ageOffsetMs: TWO_DAYS_MS,
+        },
+    ],
+    de: [
+        {
+            id: 'fallback-news-1',
+            title: 'Offizielle Neuigkeiten zu Pokémon-Legenden: Z-A',
+            url: GERMAN_POKEMON_URL,
+            ageOffsetMs: 0,
+        },
+        {
+            id: 'fallback-news-2',
+            title: 'Neuer Geheimgeschenk-Code für Pokémon Karmesin und Purpur',
+            url: GERMAN_POKEMON_URL,
+            ageOffsetMs: MILLISECONDS_PER_DAY,
+        },
+        {
+            id: 'fallback-news-3',
+            title: 'Highlights des Pokémon GO Community Day',
+            url: POKEMON_GO_URL,
+            ageOffsetMs: TWO_DAYS_MS,
+        },
+    ],
+    it: [
+        {
+            id: 'fallback-news-1',
+            title: 'Novità ufficiali su Leggende Pokémon: Z-A',
+            url: ITALIAN_POKEMON_URL,
+            ageOffsetMs: 0,
+        },
+        {
+            id: 'fallback-news-2',
+            title: 'Nuovo codice Dono Segreto per Pokémon Scarlatto e Violetto',
+            url: ITALIAN_POKEMON_URL,
+            ageOffsetMs: MILLISECONDS_PER_DAY,
+        },
+        {
+            id: 'fallback-news-3',
+            title: 'Momenti salienti del Community Day di Pokémon GO',
+            url: POKEMON_GO_URL,
+            ageOffsetMs: TWO_DAYS_MS,
+        },
+    ],
+    ja: [
+        {
+            id: 'fallback-news-1',
+            title: '『Pokémon LEGENDS Z-A』公式最新情報',
+            url: JAPANESE_POKEMON_URL,
+            ageOffsetMs: 0,
+        },
+        {
+            id: 'fallback-news-2',
+            title: '『ポケットモンスター スカーレット・バイオレット』ふしぎなおくりもの最新情報',
+            url: JAPANESE_POKEMON_URL,
+            ageOffsetMs: MILLISECONDS_PER_DAY,
+        },
+        {
+            id: 'fallback-news-3',
+            title: 'Pokémon GO コミュニティ・デイ最新ハイライト',
+            url: POKEMON_GO_URL,
+            ageOffsetMs: TWO_DAYS_MS,
+        },
+    ],
+    ko: [
+        {
+            id: 'fallback-news-1',
+            title: '포켓몬 레전즈 Z-A 공식 최신 소식',
+            url: KOREAN_POKEMON_URL,
+            ageOffsetMs: 0,
+        },
+        {
+            id: 'fallback-news-2',
+            title: '포켓몬스터 스칼렛·바이올렛 이상한 소포 코드 안내',
+            url: KOREAN_POKEMON_URL,
+            ageOffsetMs: MILLISECONDS_PER_DAY,
+        },
+        {
+            id: 'fallback-news-3',
+            title: '포켓몬 GO 커뮤니티 데이 주요 소식',
+            url: POKEMON_GO_URL,
+            ageOffsetMs: TWO_DAYS_MS,
+        },
+    ],
+    'zh-Hans': [
+        {
+            id: 'fallback-news-1',
+            title: '《宝可梦传说 Z-A》官方最新资讯',
+            url: SIMPLIFIED_CHINESE_POKEMON_URL,
+            ageOffsetMs: 0,
+        },
+        {
+            id: 'fallback-news-2',
+            title: '《宝可梦 朱／紫》神秘礼物最新领取码',
+            url: SIMPLIFIED_CHINESE_POKEMON_URL,
+            ageOffsetMs: MILLISECONDS_PER_DAY,
+        },
+        {
+            id: 'fallback-news-3',
+            title: 'Pokémon GO 社群日活动精选',
+            url: POKEMON_GO_URL,
+            ageOffsetMs: TWO_DAYS_MS,
+        },
+    ],
+    'zh-Hant': [
+        {
+            id: 'fallback-news-1',
+            title: '《寶可夢傳說 Z-A》官方最新消息',
+            url: TRADITIONAL_CHINESE_POKEMON_URL,
+            ageOffsetMs: 0,
+        },
+        {
+            id: 'fallback-news-2',
+            title: '《寶可夢 朱／紫》神秘禮物最新序號',
+            url: TRADITIONAL_CHINESE_POKEMON_URL,
+            ageOffsetMs: MILLISECONDS_PER_DAY,
+        },
+        {
+            id: 'fallback-news-3',
+            title: 'Pokémon GO 社群日活動精選',
+            url: POKEMON_GO_URL,
+            ageOffsetMs: TWO_DAYS_MS,
+        },
+    ],
+};
 
 // English: Resolves the shared Poké Ball item sprite URL used as default news thumbnail
 // Español: Resuelve la URL compartida del sprite de Poké Ball usada como miniatura predeterminada de noticias
@@ -130,23 +277,17 @@ export const adaptRssFeedToNewsArticles = (feed: RssFeedDto): NewsArticle[] => {
     return rawItems.map((item, index) => adaptRssItemToNewsArticle(item, index));
 };
 
-// English: Selects the appropriate offline fallback template list for Spanish, Portuguese, or default English
-// Español: Selecciona la lista adecuada de plantillas offline para español, portugués o inglés por defecto
+// English: Selects localized offline fallback templates for any of the 10 supported languages (defaulting to English)
+// Español: Selecciona las plantillas de respaldo offline localizadas para cualquiera de los 10 idiomas (respaldo inglés)
 const selectFallbackTemplates = (
     languageCode?: string
 ): readonly FallbackArticleTemplate[] => {
-    const primaryCode = languageCode?.trim().toLowerCase().replace(/_/g, '-').split('-')[0];
-    if (primaryCode === SPANISH_LANGUAGE_CODE) {
-        return SPANISH_FALLBACK_TEMPLATES;
-    }
-    if (primaryCode === PORTUGUESE_LANGUAGE_CODE) {
-        return PORTUGUESE_FALLBACK_TEMPLATES;
-    }
-    return ENGLISH_FALLBACK_TEMPLATES;
+    const normalized = normalizeAppLanguage(languageCode) ?? 'en';
+    return FALLBACK_TEMPLATES_BY_LANGUAGE[normalized];
 };
 
-// English: Builds localized offline fallback articles ('es', 'pt', or default 'en')
-// Español: Construye artículos de respaldo offline localizados ('es', 'pt' o 'en' por defecto)
+// English: Builds localized offline fallback articles covering all 10 supported app languages
+// Español: Construye artículos de respaldo offline localizados cubriendo los 10 idiomas soportados
 export const buildFallbackNewsArticles = (languageCode?: string): NewsArticle[] => {
     const nowMs = Date.now();
     const thumbnailUrl = getDefaultNewsThumbnailUrl();

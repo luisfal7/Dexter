@@ -16,6 +16,7 @@ import {
     adaptGraphQlMoveNamesToMap,
     apiToEvolutionPaths,
     apiToPokemonDetail,
+    buildCaseTolerantGraphQlLanguages,
     calculateTypeMatchups,
     createEmptyTypeMatchups,
     extractResourceIdFromUrl,
@@ -122,17 +123,18 @@ export const fetchPokemonDetail = async (
     return apiToPokemonDetail(detailDto, speciesDto, language);
 };
 
-// English: Fetches localized move names in 1 GraphQL POST per language with silent empty-map fallback on error
-// Español: Obtiene nombres localizados de movimientos en 1 POST GraphQL por idioma con respaldo silencioso a mapa vacío
+// English: Fetches localized move names in 1 GraphQL POST per language with case-tolerant filter variants
+// Español: Obtiene nombres localizados de movimientos en 1 POST GraphQL por idioma con variantes tolerantes a mayúsculas
 export const fetchLocalizedMoveNamesMap = async (
     language: string
 ): Promise<Readonly<Record<string, string>>> => {
     const languageChain = getPokeApiLanguageChain(language);
+    const graphQlLanguages = buildCaseTolerantGraphQlLanguages(languageChain);
 
     try {
         const response = await pokeApiGraphQlClient.post<MoveNamesGraphQlResponseDto>('', {
             query: LOCALIZED_MOVE_NAMES_GRAPHQL_QUERY,
-            variables: { languages: [...languageChain] },
+            variables: { languages: graphQlLanguages },
         });
 
         const payload = response.data;

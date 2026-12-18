@@ -1,6 +1,6 @@
 import { getOfficialArtworkUrl } from '@/shared/api';
 import {
-    isSupportedAppLanguage,
+    normalizeAppLanguage,
     type PokemonTypeName,
     type SupportedAppLanguage,
 } from '@/shared/types';
@@ -30,16 +30,27 @@ import type {
 const DECIMETERS_PER_METER = 10;
 const HECTOGRAMS_PER_KILOGRAM = 10;
 
-// English: Default fallback language code when selecting Pokédex flavor descriptions
-// Español: Código de idioma de respaldo predeterminado al seleccionar descripciones de la Pokédex
+// English: Default fallback language code when selecting Pokédex flavor descriptions and names
+// Español: Código de idioma de respaldo predeterminado al seleccionar descripciones y nombres de la Pokédex
 const FALLBACK_LANGUAGE_CODE: SupportedAppLanguage = 'en';
 
-// English: Ordered PokeAPI language fallback chains per supported application language
-// Español: Cadenas ordenadas de respaldo de idiomas en PokéAPI por cada idioma soportado de la app
+// English: PokeAPI ID threshold starting at which entries represent alternate forms
+// Español: Umbral de ID de PokéAPI a partir del cual las entradas representan formas alternas
+const ALTERNATE_FORM_ID_THRESHOLD = 10_000;
+
+// English: Ordered PokeAPI language fallback chains covering all 10 supported application languages
+// Español: Cadenas ordenadas de respaldo de idiomas en PokéAPI cubriendo los 10 idiomas soportados de la app
 const POKEAPI_LANGUAGE_CHAINS: Readonly<Record<SupportedAppLanguage, readonly string[]>> = {
     en: ['en'],
     es: ['es', 'en'],
     pt: ['pt-br', 'pt', 'en'],
+    fr: ['fr', 'en'],
+    de: ['de', 'en'],
+    it: ['it', 'en'],
+    ja: ['ja', 'ja-Hrkt', 'en'],
+    ko: ['ko', 'en'],
+    'zh-Hans': ['zh-Hans', 'en'],
+    'zh-Hant': ['zh-Hant', 'en'],
 };
 
 // English: Safe regex extracting the trailing numeric ID from a PokeAPI species URL
@@ -140,25 +151,45 @@ export const extractResourceIdFromUrl = (url: string): number | null => {
     return Number.isNaN(parsedId) ? null : parsedId;
 };
 
-// English: Normalizes any raw locale tag (e.g., 'es-MX', 'pt_BR') to a canonical SupportedAppLanguage
-// Español: Normaliza cualquier etiqueta de locale cruda (ej. 'es-MX', 'pt_BR') a un SupportedAppLanguage canónico
+// English: Normalizes any raw locale tag (including zh-Hans, zh-Hant, ja-JP) to a canonical SupportedAppLanguage
+// Español: Normaliza cualquier etiqueta de locale cruda (incluyendo zh-Hans, zh-Hant, ja-JP) a SupportedAppLanguage canónico
 export const normalizeDetailLanguage = (language?: string): SupportedAppLanguage => {
-    if (!language) {
-        return FALLBACK_LANGUAGE_CODE;
-    }
-
-    const primarySubtag = language.trim().toLowerCase().replace(/_/g, '-').split('-')[0];
-    if (isSupportedAppLanguage(primarySubtag)) {
-        return primarySubtag;
-    }
-
-    return FALLBACK_LANGUAGE_CODE;
+    return normalizeAppLanguage(language) ?? FALLBACK_LANGUAGE_CODE;
 };
 
-// English: Returns the ordered PokeAPI language priority chain for localized descriptions and moves
-// Español: Devuelve la cadena ordenada de prioridad de idiomas en PokéAPI para descripciones y movimientos
+// English: Returns the ordered PokeAPI language priority chain for localized descriptions, names, and moves
+// Español: Devuelve la cadena ordenada de prioridad de idiomas en PokéAPI para descripciones, nombres y movimientos
 export const getPokeApiLanguageChain = (language?: string): readonly string[] => {
     return POKEAPI_LANGUAGE_CHAINS[normalizeDetailLanguage(language)];
+};
+
+// English: Expands a PokeAPI language chain with deduplicated lowercase casing variants for case-sensitive GraphQL _in filters
+// Español: Expande una cadena de idiomas PokéAPI con variantes en minúsculas deduplicadas para filtros _in case-sensitive en GraphQL
+export const buildCaseTolerantGraphQlLanguages = (
+    languageChain: readonly string[]
+): string[] => {
+    const expanded: string[] = [];
+    const seen = new Set<string>();
+
+    for (const rawCode of languageChain) {
+        const trimmed = rawCode.trim();
+        if (trimmed.length === 0) {
+            continue;
+        }
+
+        if (!seen.has(trimmed)) {
+            seen.add(trimmed);
+            expanded.push(trimmed);
+        }
+
+        const lower = trimmed.toLowerCase();
+        if (!seen.has(lower)) {
+            seen.add(lower);
+            expanded.push(lower);
+        }
+    }
+
+    return expanded;
 };
 
 // English: Strips line breaks, form feeds, and repeated whitespace from a raw Pokédex flavor entry
@@ -170,8 +201,8 @@ const sanitizeFlavorText = (rawText: string): string => {
         .trim();
 };
 
-// English: Selects the first non-empty localized flavor text following the PokeAPI language fallback chain
-// Español: Selecciona la primera descripción localizada no vacía siguiendo la cadena de respaldo de PokéAPI
+// English: Selects the first non-empty localized flavor text following the PokeAPI language chain (case-insensitive)
+// Español: Selecciona la primera descripción localizada no vacía siguiendo la cadena de PokéAPI (sin distinción de mayúsculas)
 export const cleanFlavorText = (
     entries: readonly FlavorTextEntryDto[],
     preferredLanguage: string = FALLBACK_LANGUAGE_CODE
@@ -183,9 +214,11 @@ export const cleanFlavorText = (
     const languageChain = getPokeApiLanguageChain(preferredLanguage);
 
     for (const candidateLang of languageChain) {
+        const normalizedCandidate = candidateLang.trim().toLowerCase();
+
         for (const entry of entries) {
             const entryLang = entry.language.name.trim().toLowerCase();
-            if (entryLang !== candidateLang) {
+            if (entryLang !== normalizedCandidate) {
                 continue;
             }
 
@@ -206,8 +239,8 @@ export const cleanFlavorText = (
     return '';
 };
 
-// English: Formats a kebab-case move slug into clean Title Case as a non-blocking offline fallback
-// Español: Formatea un slug de movimiento en kebab-case a Title Case limpio como respaldo no bloqueante offline
+// English: Formats a kebab-case slug into clean Title Case as a readable fallback label
+// Español: Formatea un slug en kebab-case a Title Case limpio como etiqueta legible de respaldo
 export const formatMoveFallbackLabel = (slug: string): string => {
     return slug
         .trim()
@@ -217,8 +250,53 @@ export const formatMoveFallbackLabel = (slug: string): string => {
         .join(' ');
 };
 
-// English: Adapts GraphQL v1beta2 move rows into a slug-to-localized-name lookup dictionary by language priority
-// Español: Adapta filas GraphQL v1beta2 de movimientos en un diccionario slug-a-nombre localizado según prioridad de idioma
+// English: Resolves the official localized Pokémon display name from species.names while preserving alternate form suffixes
+// Español: Resuelve el nombre oficial localizado del Pokémon desde species.names preservando sufijos de formas alternas
+export const resolveLocalizedPokemonName = (
+    detailDto: PokemonDetailDto,
+    speciesDto?: PokemonSpeciesDto,
+    preferredLanguage: string = FALLBACK_LANGUAGE_CODE
+): string => {
+    const languageChain = getPokeApiLanguageChain(preferredLanguage);
+    const speciesNames = speciesDto?.names ?? [];
+    let localizedSpeciesName: string | null = null;
+
+    for (const candidateLang of languageChain) {
+        const normalizedCandidate = candidateLang.trim().toLowerCase();
+        const matched = speciesNames.find((entry) => {
+            const entryLang = entry.language.name.trim().toLowerCase();
+            return entryLang === normalizedCandidate && entry.name.trim().length > 0;
+        });
+
+        if (matched) {
+            localizedSpeciesName = matched.name.trim();
+            break;
+        }
+    }
+
+    if (!localizedSpeciesName) {
+        return formatMoveFallbackLabel(detailDto.name);
+    }
+
+    const detailSlug = detailDto.name.trim().toLowerCase();
+    const speciesSlug = speciesDto?.name?.trim().toLowerCase() ?? '';
+    const isAlternateForm =
+        detailDto.id >= ALTERNATE_FORM_ID_THRESHOLD ||
+        (speciesSlug.length > 0 && detailSlug !== speciesSlug);
+
+    if (isAlternateForm && speciesSlug.length > 0 && detailSlug.startsWith(`${speciesSlug}-`)) {
+        const formSuffix = detailSlug.slice(speciesSlug.length + 1);
+        const formattedSuffix = formatMoveFallbackLabel(formSuffix);
+        if (formattedSuffix.length > 0) {
+            return `${localizedSpeciesName} (${formattedSuffix})`;
+        }
+    }
+
+    return localizedSpeciesName;
+};
+
+// English: Adapts GraphQL v1beta2 move rows into a slug-to-localized-name dictionary using case-insensitive priority matching
+// Español: Adapta filas GraphQL v1beta2 de movimientos en un diccionario slug-a-nombre localizado usando prioridad case-insensitive
 export const adaptGraphQlMoveNamesToMap = (
     rows: readonly MoveGraphQlRowDto[],
     languageChain: readonly string[]
@@ -232,9 +310,10 @@ export const adaptGraphQlMoveNamesToMap = (
         }
 
         for (const candidateLang of languageChain) {
+            const normalizedCandidate = candidateLang.trim().toLowerCase();
             const matched = row.movenames.find((entry) => {
                 const entryLang = entry.language?.name?.trim().toLowerCase();
-                return entryLang === candidateLang && entry.name.trim().length > 0;
+                return entryLang === normalizedCandidate && entry.name.trim().length > 0;
             });
 
             if (matched) {
@@ -373,6 +452,7 @@ export const apiToPokemonDetail = (
     return {
         id: detailDto.id,
         name: detailDto.name,
+        localizedName: resolveLocalizedPokemonName(detailDto, speciesDto, preferredLanguage),
         heightInMeters: detailDto.height / DECIMETERS_PER_METER,
         weightInKg: detailDto.weight / HECTOGRAMS_PER_KILOGRAM,
         description: cleanFlavorText(

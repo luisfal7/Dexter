@@ -23,6 +23,7 @@ export interface PokemonStatItem {
 export interface PokemonDetail {
     id: number;
     name: string;
+    localizedName: string;
     heightInMeters: number;
     weightInKg: number;
     description: string;
