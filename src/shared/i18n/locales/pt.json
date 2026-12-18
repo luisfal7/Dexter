@@ -1,0 +1,253 @@
+{
+  "tabs": {
+    "home": "Início",
+    "pokedex": "Pokédex",
+    "types": "Tipos",
+    "generations": "Gerações",
+    "favorites": "Favoritos",
+    "topTier": "TOP Tier",
+    "news": "Notícias"
+  },
+  "screens": {
+    "home": "Pokédex",
+    "pokedex": "Pokédex",
+    "pokemonList": "Pokémon",
+    "pokemonDetail": "Detalhes do Pokémon",
+    "types": "Tipos",
+    "generations": "Gerações",
+    "favorites": "Favoritos",
+    "topTier": "Estatísticas Top Tier",
+    "news": "Notícias Pokémon",
+    "privacy": "Política de Privacidade"
+  },
+  "common": {
+    "loading": "Carregando...",
+    "error": "Algo deu errado",
+    "retry": "Tentar novamente",
+    "back": "Voltar",
+    "search": "Buscar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "empty": "Nenhum dado disponível",
+    "noResults": "Nenhum resultado encontrado",
+    "unknown": "Desconhecido",
+    "units": {
+      "meters": "{{value}} m",
+      "kilograms": "{{value}} kg"
+    }
+  },
+  "home": {
+    "title": "Pokédex",
+    "subtitle": "Encontre seu Pokémon favorito",
+    "searchPlaceholder": "Buscar Pokémon por nome ou ID",
+    "categories": {
+      "types": "Tipos",
+      "generations": "Gerações",
+      "favorites": "Favoritos",
+      "topTier": "TOP Tier"
+    },
+    "privacyPolicy": "Política de Privacidade"
+  },
+  "pokedex": {
+    "title": "Pokémon",
+    "typesTitle": "Tipos",
+    "generationsTitle": "Gerações",
+    "searchPlaceholder": "Buscar Pokémon por nome ou ID",
+    "searchTypePlaceholder": "Buscar Tipo",
+    "searchHint": "Digite o nome ou #ID de um Pokémon",
+    "searchResultsCount": "Mostrando {{shown}} de {{total}} resultados",
+    "searchError": "Não foi possível carregar o índice de busca Pokémon.",
+    "typeHeaderTitle": "Tipo {{type}}",
+    "emptyList": "Nenhum Pokémon encontrado.",
+    "types": {
+      "normal": "Normal",
+      "fire": "Fogo",
+      "water": "Água",
+      "electric": "Elétrico",
+      "grass": "Planta",
+      "ice": "Gelo",
+      "fighting": "Lutador",
+      "poison": "Venenoso",
+      "ground": "Terrestre",
+      "flying": "Voador",
+      "psychic": "Psíquico",
+      "bug": "Inseto",
+      "rock": "Pedra",
+      "ghost": "Fantasma",
+      "dragon": "Dragão",
+      "steel": "Aço",
+      "dark": "Sombrio",
+      "fairy": "Fada"
+    },
+    "generations": {
+      "1": { "name": "Geração I", "region": "Kanto" },
+      "2": { "name": "Geração II", "region": "Johto" },
+      "3": { "name": "Geração III", "region": "Hoenn" },
+      "4": { "name": "Geração IV", "region": "Sinnoh" },
+      "5": { "name": "Geração V", "region": "Unova" },
+      "6": { "name": "Geração VI", "region": "Kalos" },
+      "7": { "name": "Geração VII", "region": "Alola" },
+      "8": { "name": "Geração VIII", "region": "Galar" },
+      "9": { "name": "Geração IX", "region": "Paldea" }
+    }
+  },
+  "pokemonDetail": {
+    "tabs": {
+      "about": "Sobre",
+      "stats": "Estatísticas",
+      "moves": "Golpes"
+    },
+    "actions": {
+      "toggleShiny": "Alternar forma brilhante",
+      "addFavorite": "Adicionar aos favoritos",
+      "removeFavorite": "Remover dos favoritos"
+    },
+    "about": {
+      "height": "Altura",
+      "weight": "Peso",
+      "noDescription": "Nenhuma descrição disponível."
+    },
+    "stats": {
+      "title": "Estatísticas Base",
+      "total": "Total",
+      "hp": "PS",
+      "attack": "Ataque",
+      "defense": "Defesa",
+      "specialAttack": "Atq. Esp.",
+      "specialDefense": "Def. Esp.",
+      "speed": "Velocidade"
+    },
+    "moves": {
+      "title": "Golpes",
+      "empty": "Nenhum golpe disponível."
+    },
+    "evolution": {
+      "title": "Cadeia Evolutiva",
+      "noEvolution": "Este Pokémon não evolui.",
+      "triggers": {
+        "level": "Nv. {{level}}",
+        "useItem": "Usar {{item}}",
+        "trade": "Troca",
+        "tradeFor": "Por {{species}}",
+        "happiness": "Felicidade {{value}}",
+        "affection": "Afeição {{value}}",
+        "beauty": "Beleza {{value}}",
+        "holdItem": "Segurar {{item}}",
+        "knowsMove": "Conhece {{move}}",
+        "knowsMoveType": "Conhece golpe tipo {{type}}",
+        "location": "Em {{location}}",
+        "inRain": "Na chuva",
+        "atkGtDef": "Atq > Def",
+        "defGtAtk": "Def > Atq",
+        "atkEqDef": "Atq = Def",
+        "female": "Fêmea",
+        "male": "Macho",
+        "withSpecies": "Com {{species}}",
+        "withType": "Com tipo {{type}}",
+        "turnUpsideDown": "Virar de cabeça para baixo",
+        "timeOfDay": {
+          "day": "Dia",
+          "night": "Noite",
+          "dusk": "Anoitecer",
+          "fullMoon": "Lua cheia"
+        }
+      }
+    },
+    "matchups": {
+      "title": "Efetividade de Tipos",
+      "superWeak": "4x Super Fraco",
+      "weak": "2x Fraco",
+      "normal": "1x Normal",
+      "resistant": "1/2 Resistente",
+      "superResistant": "1/4 Super Resistente",
+      "immune": "0 Imune"
+    }
+  },
+  "favorites": {
+    "title": "Favoritos",
+    "emptyTitle": "Ainda sem favoritos!",
+    "emptySubtitle": "Toque no ícone de coração em qualquer Pokémon para salvá-lo aqui.",
+    "removeAction": "Remover {{name}} dos favoritos",
+    "unknownType": "Outros",
+    "groupCount": "{{count}} Pokémon",
+    "statsLabel": "Total: {{total}}"
+  },
+  "topTier": {
+    "title": "Estatísticas Top Tier",
+    "rankingInfo": "Classificação por Estatísticas Totais ({{count}} Pokémon)",
+    "totalStats": "Estatísticas Totais:",
+    "calculatingStats": "Calculando estatísticas... {{progress}}%",
+    "fetchingGenerations": "Buscando dados de todas as gerações",
+    "sortAscending": "Ordem crescente",
+    "sortDescending": "Ordem decrescente",
+    "loadMore": "Carregar mais",
+    "empty": "Nenhuma estatística de Pokémon disponível.",
+    "error": "Não foi possível carregar o ranking Pokémon.",
+    "partialNotice": "Mostrando {{loaded}} de {{total}} Pokémon. Puxe para baixo para tentar carregar o catálogo completo."
+  },
+  "news": {
+    "title": "Notícias Pokémon",
+    "viewAll": "Ver Todas",
+    "empty": "Nenhuma notícia disponível no momento.",
+    "error": "Não foi possível carregar as notícias Pokémon.",
+    "openError": "Não foi possível abrir este artigo."
+  },
+  "privacy": {
+    "title": "Política de Privacidade",
+    "lastUpdated": "Última atualização: 31 de dezembro de 2025",
+    "intro": "Esta Política de Privacidade descreve como os dados são tratados no Dexter App, desenvolvido por luisfal7.",
+    "sections": {
+      "collection": {
+        "title": "1. Coleta de Informações",
+        "body": "Nosso aplicativo é puramente informativo. Não coletamos, solicitamos nem armazenamos quaisquer informações pessoais identificáveis dos usuários (como nomes, e-mails, localizações ou arquivos do dispositivo)."
+      },
+      "thirdPartyApis": {
+        "title": "2. Uso de APIs de Terceiros",
+        "intro": "O aplicativo utiliza os seguintes serviços para funcionar, os quais possuem suas próprias políticas de privacidade:",
+        "pokeApiLabel": "PokeAPI:",
+        "pokeApiBody": "Utilizada para obter dados estatísticos sobre Pokémon.",
+        "googleNewsLabel": "Google News RSS:",
+        "googleNewsBody": "Utilizado para exibir notícias atuais. Ao tocar em uma notícia, o usuário é redirecionado para sites externos de terceiros.",
+        "githubLabel": "GitHub:",
+        "githubBody": "O código-fonte está hospedado no GitHub, mas não coletamos dados dos visitantes por meio do aplicativo."
+      },
+      "childrenPrivacy": {
+        "title": "3. Privacidade Infantil",
+        "body": "Cumprimos as normas de proteção infantil. Como não coletamos nenhum dado, o aplicativo é seguro para usuários de todas as idades, incluindo crianças menores de 13 anos."
+      },
+      "permissions": {
+        "title": "4. Permissões do Aplicativo",
+        "body": "O aplicativo requer apenas permissão de Acesso à Internet para baixar informações de Pokémon e notícias em tempo real."
+      },
+      "contact": {
+        "title": "5. Contato",
+        "body": "Se você tiver alguma dúvida sobre esta política, pode entrar em contato pelo meu perfil no GitHub:",
+        "developerLabel": "Desenvolvedor:",
+        "developerName": "luisfal7",
+        "projectLabel": "Projeto:",
+        "projectName": "Dexter-App"
+      }
+    }
+  },
+  "quickPreview": {
+    "viewDetails": "Ver detalhes completos",
+    "replayCry": "Reproduzir som do Pokémon",
+    "cryUnavailable": "Áudio indisponível neste dispositivo",
+    "classicSpriteLabel": "Sprite clássico original",
+    "longPressHint": "Segure para pré-visualizar {{name}}",
+    "loadError": "Não foi possível carregar a pré-visualização."
+  },
+  "language": {
+    "buttonLabel": "Alterar idioma",
+    "selectorTitle": "Idioma",
+    "selectorSubtitle": "Escolha o idioma do aplicativo",
+    "systemBadge": "AUTO",
+    "systemDetected": "Detectado: {{language}}",
+    "options": {
+      "system": "Automático (Sistema)",
+      "es": "Español",
+      "en": "English",
+      "pt": "Português"
+    }
+  }
+}

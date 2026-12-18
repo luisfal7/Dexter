@@ -236,5 +236,18 @@
     "classicSpriteLabel": "Classic debut sprite",
     "longPressHint": "Hold to preview {{name}}",
     "loadError": "Could not load quick preview."
+  },
+  "language": {
+    "buttonLabel": "Change language",
+    "selectorTitle": "Language",
+    "selectorSubtitle": "Choose your preferred app language",
+    "systemBadge": "AUTO",
+    "systemDetected": "Detected: {{language}}",
+    "options": {
+      "system": "Automatic (System)",
+      "es": "Español",
+      "en": "English",
+      "pt": "Português"
+    }
   }
 }

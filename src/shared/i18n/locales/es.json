@@ -236,5 +236,18 @@
     "classicSpriteLabel": "Sprite clásico original",
     "longPressHint": "Mantén presionado para vista rápida de {{name}}",
     "loadError": "No se pudo cargar la vista rápida."
+  },
+  "language": {
+    "buttonLabel": "Cambiar idioma",
+    "selectorTitle": "Idioma",
+    "selectorSubtitle": "Elige el idioma de la aplicación",
+    "systemBadge": "AUTO",
+    "systemDetected": "Detectado: {{language}}",
+    "options": {
+      "system": "Automático (Sistema)",
+      "es": "Español",
+      "en": "English",
+      "pt": "Português"
+    }
   }
 }
