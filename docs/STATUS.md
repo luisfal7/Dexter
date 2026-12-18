@@ -1,14 +1,25 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-18
-- **Estado actual:** ✅ **Ciclo 8 COMPLETADO Y ARCHIVADO** (`08_BLUEPRINT.md`) | ⏭️ Listo para iniciar **Ciclo 9 (`docs/architecture/09_BLUEPRINT.md`)**
+- **Estado actual:** 🚀 **Ciclo 9 INICIADO — Track 1 en planificación/ejecución** (`docs/architecture/09_BLUEPRINT.md`) | Galería de Sprites con Gesto Swipe Circular `O(1)` en Quick Preview Card
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 203/203 llaves × 10 idiomas | 36/36 barrels `.ts` puros
 
 ---
 
-## 1. Ciclo 8 — Paridad Total con los 10 Idiomas Oficiales de PokéAPI (COMPLETADO Y ARCHIVADO — 2026-12-18)
+## 1. Ciclo 9 — Galería de Sprites con Gesto Swipe Circular en la Quick Preview Card (EN CURSO)
+
+### 🚀 Track 1 — Galería Completa de Sprites + Swipe Circular `O(1)` + Paridad 10 Idiomas (`docs/architecture/09_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de `pokemon-detail`, `shared/platform` e `i18n`, diseño de carrusel circular `O(1)` (sin dependencias nuevas ni peticiones extra, fix `<GestureHandlerRootView>` en `<Modal>` Android) y creación de **`docs/architecture/09_BLUEPRINT.md`** con prefijos únicos `B9-`.
+- [ ] **`02-data` (`B9-DATA-01`):** Ampliar `PokemonSpritesDto`, definir `PokemonSpriteItem`/`Category`/`Variant` y `sprites` en `PokemonDetail`, implementar `extractPokemonSprites` (deduplicado, ordenado desde debut clásico, `sprites.length >= 1`) y elevar caché a `'detail-v5'` (`0` req extra, `0` imports RN/Expo).
+- [ ] **`04-platform` (`B9-PLAT-01`):** Añadir las **16 llaves** `quickPreview.sprites.*` en los **10 diccionarios JSON** hasta **paridad estricta 219/219** (`0` dependencias npm nuevas).
+- [ ] **`03-ui` (`B9-UI-01`):** Envolver raíz de `<Modal>` en `PokemonQuickPreviewModal` con `<GestureHandlerRootView>`; crear `PokemonSpriteCarousel` privado (`O(1)` 3 slots, `Gesture.Pan()` + Reanimated sin parpadeo, prefetch solo vecinos, GIF `autoplay={isCenter}`, flechas `<`/`>`, *windowed dots* máx. 5, contador y degradación limpia con 1 sprite) y conectarlo en `PokemonQuickPreviewCard` (todos ≤ 180 LOC).
+- [ ] **`05-qa` (`B9-QA-01`):** Gate QA (`docs/audit/13_CYCLE9_SPRITE_GALLERY_QA.md`) verificando `npx tsc --noEmit`, `npx expo-doctor`, **0 dependencias npm nuevas**, paridad **219/219 × 10 idiomas**, suite Node + smoke tests reales `/pokemon/25`, `/pokemon/906`, `/pokemon/10034`, auditoría de rendimiento `O(1)` y matriz manual Android/iOS.
+
+---
+
+## 2. Ciclo 8 — Paridad Total con los 10 Idiomas Oficiales de PokéAPI (COMPLETADO Y ARCHIVADO — 2026-12-18)
 
 ### ✅ Track 1 — Expansión a 10 Idiomas (`fr`, `de`, `it`, `ja`, `ko`, `zh-Hans`, `zh-Hant`), `species.names`, News 10 Idiomas y Modal 11 Opciones (COMPLETADO)
 - [x] **`01-architect` (`d609f3e`):** Auditoría en solo lectura de los módulos del Ciclo 7, detección de brechas de scripts BCP-47 (`zh-Hans`/`zh-Hant`) y casing de PokéAPI, y creación de `docs/architecture/08_BLUEPRINT.md` (archivado el `2026-12-18`).
@@ -18,12 +29,6 @@
 - [x] **`03-ui` (`B8-UI-01` — `b360577`):** Adaptado `LanguageSelectorModal` a **11 opciones** con `<ScrollView>` acotado (`0.78` viewport, scrim hermano), añadido `LANGUAGE_SHORT_BADGES` en `HomeContainer` (`EN`..`KO`, `简体`, `繁體`) y renderizado `localizedName` en `PokemonDetailView`/`PokemonHeader` y `PokemonQuickPreviewCard` (todos ≤ 176 LOC).
 - [x] **`05-qa` (`B8-QA-01` — `docs/audit/12_CYCLE8_10_LANG_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **0 dependencias npm nuevas**, **203/203 × 10 idiomas**, 0 textos JSX hardcodeados vía AST, 4/4 bloques Node PASS, smoke tests reales PokéAPI REST `/pokemon-species/6` 10/10 y GraphQL `v1beta2` **938/938** movimientos, **36/36 barrels `.ts` puros**, 100% comentarios EN/ES).
 - [x] **Validación manual confirmada en emulador Android (2026-12-18):** Verificados los **10 idiomas**, nombres localizados (`species.names`), descripciones (`About`), movimientos (`Moves`), modal scrollable de **11 opciones**, píldora compacta de Home y **Pokémon News** sincronizado.
-
----
-
-## 2. Siguiente Etapa — Ciclo 9
-
-- [ ] Definir el siguiente requerimiento funcional o mejora prioritaria para redactar **`docs/architecture/09_BLUEPRINT.md`** con prefijos únicos `B9-`.
 
 ---
 
