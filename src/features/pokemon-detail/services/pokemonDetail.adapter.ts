@@ -5,6 +5,7 @@ import type {
     EvolutionChainResponseDto,
     EvolutionDetailDto,
     FlavorTextEntryDto,
+    PokemonCriesDto,
     PokemonDetailDto,
     PokemonSpeciesDto,
     TypeRelationsDetailDto,
@@ -148,6 +149,79 @@ export const cleanFlavorText = (
         .trim();
 };
 
+// English: Returns the first non-empty trimmed URL from an ordered list of nullable candidates
+// Español: Devuelve la primera URL no vacía y recortada de una lista ordenada de candidatos anulables
+const pickFirstNonEmptyUrl = (
+    candidates: readonly (string | null | undefined)[]
+): string | null => {
+    for (const candidate of candidates) {
+        if (typeof candidate === 'string') {
+            const trimmed = candidate.trim();
+            if (trimmed.length > 0) {
+                return trimmed;
+            }
+        }
+    }
+    return null;
+};
+
+// English: Resolves the earliest historical debut sprite (Gen I -> Gen VII, skipping tiny icons), falling back to front_default and official artwork
+// Español: Resuelve el primer sprite histórico de debut (Gen I -> Gen VII, omitiendo íconos diminutos), respaldando en front_default e ilustración oficial
+export const resolveClassicSpriteUrl = (detailDto: PokemonDetailDto): string => {
+    const versions = detailDto.sprites?.versions;
+    const gen1 = versions?.['generation-i'];
+    const gen2 = versions?.['generation-ii'];
+    const gen3 = versions?.['generation-iii'];
+    const gen4 = versions?.['generation-iv'];
+    const gen5 = versions?.['generation-v'];
+    const gen6 = versions?.['generation-vi'];
+    const gen7 = versions?.['generation-vii'];
+
+    const orderedCandidates: readonly (string | null | undefined)[] = [
+        gen1?.['red-blue']?.front_transparent,
+        gen1?.['red-blue']?.front_default,
+        gen1?.yellow?.front_transparent,
+        gen1?.yellow?.front_default,
+        gen2?.gold?.front_transparent,
+        gen2?.gold?.front_default,
+        gen2?.silver?.front_transparent,
+        gen2?.silver?.front_default,
+        gen2?.crystal?.front_transparent,
+        gen2?.crystal?.front_default,
+        gen3?.['ruby-sapphire']?.front_default,
+        gen3?.emerald?.front_default,
+        gen3?.['firered-leafgreen']?.front_default,
+        gen4?.['diamond-pearl']?.front_default,
+        gen4?.platinum?.front_default,
+        gen4?.['heartgold-soulsilver']?.front_default,
+        gen5?.['black-white']?.front_default,
+        gen6?.['x-y']?.front_default,
+        gen6?.['omegaruby-alphasapphire']?.front_default,
+        gen7?.['ultra-sun-ultra-moon']?.front_default,
+        detailDto.sprites?.front_default,
+    ];
+
+    return pickFirstNonEmptyUrl(orderedCandidates) ?? getOfficialArtworkUrl(detailDto.id, false);
+};
+
+// English: Resolves the Pokémon cry audio URL prioritizing classic legacy sound over latest, or null if absent
+// Español: Resuelve la URL de audio del grito Pokémon priorizando el sonido clásico legacy sobre latest, o null si no existe
+export const resolvePokemonCryUrl = (
+    cries?: PokemonCriesDto | null
+): string | null => {
+    const legacyUrl = cries?.legacy?.trim();
+    if (legacyUrl && legacyUrl.length > 0) {
+        return legacyUrl;
+    }
+
+    const latestUrl = cries?.latest?.trim();
+    if (latestUrl && latestUrl.length > 0) {
+        return latestUrl;
+    }
+
+    return null;
+};
+
 // English: Maps raw PokeAPI detail and optional species DTOs into a flat camelCase PokemonDetail model
 // Español: Mapea los DTOs crudos de detalle y especie opcional de PokéAPI a un modelo plano PokemonDetail en camelCase
 export const apiToPokemonDetail = (
@@ -195,6 +269,8 @@ export const apiToPokemonDetail = (
         moves,
         artworkUrl: getOfficialArtworkUrl(detailDto.id, false),
         shinyArtworkUrl: getOfficialArtworkUrl(detailDto.id, true),
+        classicSpriteUrl: resolveClassicSpriteUrl(detailDto),
+        cryUrl: resolvePokemonCryUrl(detailDto.cries),
         evolutionChainUrl: speciesDto?.evolution_chain?.url ?? null,
     };
 };

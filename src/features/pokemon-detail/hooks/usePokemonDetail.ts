@@ -10,6 +10,10 @@ import type { PokemonDetail } from '../types';
 // Español: Código de idioma predeterminado usado cuando no se proporciona locale al hook de detalle
 const DEFAULT_DETAIL_LANGUAGE = 'en';
 
+// English: Versioned cache segment isolating v2 entries (with classicSpriteUrl and cryUrl) from older cached payloads
+// Español: Segmento de caché versionado que aísla entradas v2 (con classicSpriteUrl y cryUrl) de cachés anteriores
+const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v2';
+
 // English: Public return contract exposed by the Pokémon detail facade hook
 // Español: Contrato de retorno público expuesto por el hook fachada de detalle de Pokémon
 export interface UsePokemonDetailReturn {
@@ -35,7 +39,7 @@ export const usePokemonDetail = (
     const toggleStoreFavorite = useFavoritesStore((state) => state.toggleFavorite);
 
     const { data, isLoading, isError, error, refetch } = useQuery<PokemonDetail, Error>({
-        queryKey: [...queryKeys.pokemonDetail, 'detail', normalizedId, language],
+        queryKey: [...queryKeys.pokemonDetail, DETAIL_QUERY_CACHE_SEGMENT, normalizedId, language],
         queryFn: (): Promise<PokemonDetail> => fetchPokemonDetail(normalizedId, language),
         enabled: normalizedId.length > 0,
     });
