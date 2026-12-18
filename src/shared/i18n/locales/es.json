@@ -228,5 +228,13 @@
         "projectName": "Dexter-App"
       }
     }
+  },
+  "quickPreview": {
+    "viewDetails": "Ver detalle completo",
+    "replayCry": "Reproducir sonido del Pokémon",
+    "cryUnavailable": "Audio no disponible en este dispositivo",
+    "classicSpriteLabel": "Sprite clásico original",
+    "longPressHint": "Mantén presionado para vista rápida de {{name}}",
+    "loadError": "No se pudo cargar la vista rápida."
   }
 }

@@ -228,5 +228,13 @@
         "projectName": "Dexter-App"
       }
     }
+  },
+  "quickPreview": {
+    "viewDetails": "View full details",
+    "replayCry": "Play Pokémon cry",
+    "cryUnavailable": "Audio unavailable on this device",
+    "classicSpriteLabel": "Classic debut sprite",
+    "longPressHint": "Hold to preview {{name}}",
+    "loadError": "Could not load quick preview."
   }
 }
