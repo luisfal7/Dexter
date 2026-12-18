@@ -1,14 +1,14 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { TouchableOpacity, Text, View } from 'react-native';
-import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState, LoadingState, TypeBadge } from '@/shared/components';
 import { colors, getPokemonTypeColor, metrics } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { CryPlaybackStatus } from '@/shared/platform';
 import type { PokemonSummary } from '@/shared/types';
-import type { PokemonDetail } from '../types';
+import type { PokemonDetail, PokemonSpriteItem } from '../types';
 import { styles } from './PokemonQuickPreviewCard.styles';
+import { PokemonSpriteCarousel } from './PokemonSpriteCarousel';
 
 // English: Formatting and interaction constants for the quick preview card
 // Español: Constantes de formato e interacción para la tarjeta de vista rápida
@@ -42,8 +42,8 @@ const formatDisplayName = (value: string): string =>
     ? value.charAt(0).toUpperCase() + value.slice(1)
     : value;
 
-// English: Pure presentational classic Pokédex quick preview card with debut sprite and cry controls
-// Español: Tarjeta presentacional pura de vista rápida Pokédex con sprite clásico y controles de sonido
+// English: Pure presentational classic Pokédex quick preview card with circular sprite gallery and cry controls
+// Español: Tarjeta presentacional pura de vista rápida Pokédex con galería circular de sprites y controles de sonido
 const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> = ({
   pokemon, detail, isLoading, isError, cryStatus, onReplayCry, onRetry, onClose, onOpenDetail, testID,
 }) => {
@@ -60,6 +60,15 @@ const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> =
       ? detail.description
       : t('pokemonDetail.about.noDescription');
 
+  // English: Guarantees a safe single-sprite fallback array while full detail data is loading
+  // Español: Garantiza un arreglo seguro de un sprite de respaldo mientras los datos de detalle cargan
+  const carouselSprites = useMemo<readonly PokemonSpriteItem[]>(() => {
+    if (detail && detail.sprites.length > 0) {
+      return detail.sprites;
+    }
+    return [{ id: `loading-fallback-${pokemon.id}`, url: detail?.classicSpriteUrl ?? pokemon.imageUrl, category: 'classic', variant: 'front', isAnimated: false }];
+  }, [detail, pokemon.id, pokemon.imageUrl]);
+
   const retryAction = (
     <TouchableOpacity style={styles.retryButton} activeOpacity={BUTTON_ACTIVE_OPACITY} onPress={onRetry} accessibilityRole="button" accessibilityLabel={t('common.retry')}>
       <Text style={styles.retryButtonText}>{t('common.retry')}</Text>
@@ -73,22 +82,8 @@ const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> =
         <View style={styles.headerTopRow}>
           <Text style={styles.idText}>{formattedId}</Text>
           <View style={styles.headerActions}>
-            <TouchableOpacity
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
-              onPress={onReplayCry}
-              disabled={isCryDisabled}
-              hitSlop={metrics.hitSlop}
-              accessibilityRole="button"
-              accessibilityLabel={
-                isCryDisabled ? t('quickPreview.cryUnavailable') : t('quickPreview.replayCry')
-              }
-              style={[styles.headerIconButton, isCryDisabled && styles.headerIconButtonDisabled]}
-            >
-              <Ionicons
-                name={isCryDisabled ? 'volume-mute' : 'volume-high'}
-                size={metrics.icons.md}
-                color={cryIconColor}
-              />
+            <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} onPress={onReplayCry} disabled={isCryDisabled} hitSlop={metrics.hitSlop} accessibilityRole="button" accessibilityLabel={isCryDisabled ? t('quickPreview.cryUnavailable') : t('quickPreview.replayCry')} style={[styles.headerIconButton, isCryDisabled && styles.headerIconButtonDisabled]}>
+              <Ionicons name={isCryDisabled ? 'volume-mute' : 'volume-high'} size={metrics.icons.md} color={cryIconColor} />
             </TouchableOpacity>
             <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} onPress={onClose} hitSlop={metrics.hitSlop} accessibilityRole="button" accessibilityLabel={t('common.close')} style={styles.headerIconButton}>
               <Ionicons name="close" size={metrics.icons.md} color={colors.textInverse} />
@@ -100,42 +95,23 @@ const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> =
         </Text>
       </View>
 
-      <View style={styles.spriteSection}>
-        <View style={styles.spriteMedallion}>
-          <Image
-            source={{ uri: detail?.classicSpriteUrl ?? pokemon.imageUrl }}
-            recyclingKey={String(displayId)}
-            cachePolicy="memory-disk"
-            style={styles.classicSprite}
-            contentFit="contain"
-            accessibilityLabel={`${displayName} — ${t('quickPreview.classicSpriteLabel')}`}
-          />
-        </View>
-        <Text style={styles.spriteCaption}>{t('quickPreview.classicSpriteLabel')}</Text>
-      </View>
+      <PokemonSpriteCarousel
+        pokemonId={displayId}
+        pokemonDisplayName={displayName}
+        sprites={carouselSprites}
+        accentColor={accentColor}
+      />
 
       <View style={styles.body}>
         {isLoading && !detail ? (
           <LoadingState fullScreen={false} message={t('common.loading')} />
         ) : isError && !detail ? (
-          <EmptyState
-            fullScreen={false}
-            iconName="alert-circle-outline"
-            iconSize={metrics.icons.xl}
-            title={t('quickPreview.loadError')}
-            action={retryAction}
-          />
+          <EmptyState fullScreen={false} iconName="alert-circle-outline" iconSize={metrics.icons.xl} title={t('quickPreview.loadError')} action={retryAction} />
         ) : detail ? (
           <>
             <View style={styles.typesRow}>
               {detail.types.map((typeName) => (
-                <TypeBadge
-                  key={typeName}
-                  type={typeName}
-                  label={t(`pokedex.types.${typeName}`, { defaultValue: formatDisplayName(typeName) })}
-                  variant="pill"
-                  size="sm"
-                />
+                <TypeBadge key={typeName} type={typeName} label={t(`pokedex.types.${typeName}`, { defaultValue: formatDisplayName(typeName) })} variant="pill" size="sm" />
               ))}
             </View>
             <Text style={styles.description} numberOfLines={DESCRIPTION_MAX_LINES}>

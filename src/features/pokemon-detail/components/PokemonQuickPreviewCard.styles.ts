@@ -14,10 +14,6 @@ const HEADER_BUTTON_SIZE = 36;
 const DISABLED_BUTTON_OPACITY = 0.45;
 const POKEBALL_DECORATION_SIZE = 120;
 const POKEBALL_DECORATION_OFFSET = -30;
-const SPRITE_MEDALLION_SIZE = 112;
-const SPRITE_MEDALLION_OVERLAP = -40;
-const SPRITE_MEDALLION_BORDER = 4;
-const CLASSIC_SPRITE_SIZE = 88;
 const METRIC_DIVIDER_WIDTH = 1;
 
 // English: Extracted styles for PokemonQuickPreviewCard using shared design tokens
@@ -76,31 +72,6 @@ export const styles = StyleSheet.create({
   name: {
     ...typography.sectionTitle,
     color: colors.textInverse,
-  },
-  spriteSection: {
-    alignItems: 'center',
-    marginTop: SPRITE_MEDALLION_OVERLAP,
-    marginBottom: spacing.sm,
-  },
-  spriteMedallion: {
-    width: SPRITE_MEDALLION_SIZE,
-    height: SPRITE_MEDALLION_SIZE,
-    borderRadius: radii.pill,
-    backgroundColor: colors.surface,
-    borderWidth: SPRITE_MEDALLION_BORDER,
-    borderColor: colors.surfaceSubtle,
-    justifyContent: 'center',
-    alignItems: 'center',
-    ...shadows.md,
-  },
-  classicSprite: {
-    width: CLASSIC_SPRITE_SIZE,
-    height: CLASSIC_SPRITE_SIZE,
-  },
-  spriteCaption: {
-    ...typography.micro,
-    color: colors.textSubtle,
-    marginTop: spacing.xs,
   },
   body: {
     paddingHorizontal: spacing.lg,

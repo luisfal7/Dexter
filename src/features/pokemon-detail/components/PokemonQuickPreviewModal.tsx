@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { colors, spacing } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { usePokemonCryPlayer } from '@/shared/platform';
@@ -59,7 +60,9 @@ export const PokemonQuickPreviewModal: React.FC<
       onRequestClose={onClose}
       testID={testID}
     >
-      <View style={styles.modalRoot}>
+      {/* English: Dedicated GestureHandlerRootView required so Android Modal dialogs process pan gestures */}
+      {/* Español: GestureHandlerRootView dedicado requerido para que los diálogos Modal de Android procesen gestos pan */}
+      <GestureHandlerRootView style={styles.modalRoot}>
         {/* English: Outer backdrop scrim dismissing the preview without intercepting card touches */}
         {/* Español: Fondo oscurecido exterior que cierra la vista rápida sin interceptar toques de la tarjeta */}
         <Pressable
@@ -82,7 +85,7 @@ export const PokemonQuickPreviewModal: React.FC<
             onOpenDetail={onOpenDetail ? handleOpenDetail : undefined}
           />
         ) : null}
-      </View>
+      </GestureHandlerRootView>
     </Modal>
   );
 };
