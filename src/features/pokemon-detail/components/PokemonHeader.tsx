@@ -35,10 +35,14 @@ export interface PokemonHeaderProps {
   imageStyle?: StyleProp<AnimatedStyle<ImageStyle>>;
 }
 
-// English: Formats a Pokémon name with an uppercase initial letter
-// Español: Formatea el nombre de un Pokémon con la primera letra en mayúscula
+// English: Matches a leading lowercase ASCII letter used by raw fallback slugs
+// Español: Coincide con una letra inicial ASCII minúscula usada por slugs de respaldo crudos
+const LEADING_LOWERCASE_ASCII_PATTERN = /^[a-z]/;
+
+// English: Capitalizes only a leading lowercase ASCII letter while preserving official localized and CJK casing
+// Español: Capitaliza solo una letra inicial ASCII minúscula preservando la capitalización oficial localizada y CJK
 const formatDisplayName = (name: string): string => {
-  if (name.length === 0) {
+  if (name.length === 0 || !LEADING_LOWERCASE_ASCII_PATTERN.test(name)) {
     return name;
   }
   return name.charAt(0).toUpperCase() + name.slice(1);

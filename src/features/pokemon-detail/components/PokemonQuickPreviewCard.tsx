@@ -31,10 +31,16 @@ export interface PokemonQuickPreviewCardProps {
   testID?: string;
 }
 
-// English: Formats a Pokémon name or type slug with an uppercase initial letter
-// Español: Formatea un nombre de Pokémon o tipo con la primera letra en mayúscula
+// English: Matches a leading lowercase ASCII letter used by raw fallback slugs
+// Español: Coincide con una letra inicial ASCII minúscula usada por slugs de respaldo crudos
+const LEADING_LOWERCASE_ASCII_PATTERN = /^[a-z]/;
+
+// English: Capitalizes only a leading lowercase ASCII letter while preserving official localized and CJK casing
+// Español: Capitaliza solo una letra inicial ASCII minúscula preservando la capitalización oficial localizada y CJK
 const formatDisplayName = (value: string): string =>
-  value.length > 0 ? value.charAt(0).toUpperCase() + value.slice(1) : value;
+  value.length > 0 && LEADING_LOWERCASE_ASCII_PATTERN.test(value)
+    ? value.charAt(0).toUpperCase() + value.slice(1)
+    : value;
 
 // English: Pure presentational classic Pokédex quick preview card with debut sprite and cry controls
 // Español: Tarjeta presentacional pura de vista rápida Pokédex con sprite clásico y controles de sonido
@@ -43,7 +49,7 @@ const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> =
 }) => {
   const { t } = useTranslation();
   const displayId = detail?.id ?? pokemon.id;
-  const displayName = formatDisplayName(detail?.name ?? pokemon.name);
+  const displayName = detail?.localizedName ?? formatDisplayName(pokemon.name);
   const formattedId = `#${String(displayId).padStart(POKEDEX_ID_PAD_LENGTH, '0')}`;
   const accentColor =
     detail && detail.types.length > 0 ? getPokemonTypeColor(detail.types[0]) : colors.primary;
@@ -89,7 +95,9 @@ const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> =
             </TouchableOpacity>
           </View>
         </View>
-        <Text style={styles.name} numberOfLines={1}>{displayName}</Text>
+        <Text style={styles.name} numberOfLines={1} accessibilityRole="header" accessibilityLabel={displayName}>
+          {displayName}
+        </Text>
       </View>
 
       <View style={styles.spriteSection}>
@@ -100,7 +108,7 @@ const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> =
             cachePolicy="memory-disk"
             style={styles.classicSprite}
             contentFit="contain"
-            accessibilityLabel={t('quickPreview.classicSpriteLabel')}
+            accessibilityLabel={`${displayName} — ${t('quickPreview.classicSpriteLabel')}`}
           />
         </View>
         <Text style={styles.spriteCaption}>{t('quickPreview.classicSpriteLabel')}</Text>

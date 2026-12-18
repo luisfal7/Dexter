@@ -80,7 +80,7 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
 
   const headerProps = {
     id: pokemon?.id ?? fallbackId,
-    name: pokemon?.name ?? fallbackName,
+    name: pokemon?.localizedName ?? fallbackName,
     artworkUrl: pokemon?.artworkUrl ?? '',
     shinyArtworkUrl: pokemon?.shinyArtworkUrl ?? '',
     types: pokemon?.types ?? [],

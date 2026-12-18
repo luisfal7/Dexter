@@ -40,6 +40,7 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-start',
     justifyContent: 'space-between',
     marginBottom: spacing.base,
+    flexShrink: 0,
   },
   headerTextGroup: {
     flex: 1,
@@ -59,8 +60,13 @@ export const styles = StyleSheet.create({
     borderRadius: radii.pill,
     backgroundColor: colors.surfaceMuted,
   },
+  optionsScroll: {
+    flexGrow: 0,
+    flexShrink: 1,
+  },
   optionsList: {
     gap: spacing.sm,
+    paddingBottom: spacing.xxs,
   },
   optionRow: {
     flexDirection: 'row',

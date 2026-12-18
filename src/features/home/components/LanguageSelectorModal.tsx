@@ -2,8 +2,10 @@ import React from 'react';
 import {
   Modal,
   Pressable,
+  ScrollView,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,18 +14,26 @@ import { useTranslation } from '@/shared/i18n';
 import type { LanguagePreference } from '@/shared/types';
 import { styles } from './LanguageSelectorModal.styles';
 
-// English: Ordered language options presented inside the selector modal
-// Español: Opciones ordenadas de idioma presentadas dentro del modal selector
+// English: Ordered language options presented inside the selector modal (system + all 10 official PokeAPI languages)
+// Español: Opciones ordenadas de idioma presentadas dentro del modal selector (sistema + los 10 idiomas oficiales de PokéAPI)
 const ORDERED_LANGUAGE_OPTIONS: readonly LanguagePreference[] = [
   'system',
-  'es',
   'en',
+  'es',
   'pt',
+  'fr',
+  'de',
+  'it',
+  'ja',
+  'ko',
+  'zh-Hans',
+  'zh-Hant',
 ] as const;
 
-// English: Touch feedback opacity for interactive modal controls
-// Español: Opacidad de respuesta táctil para los controles interactivos del modal
+// English: Touch feedback opacity and viewport height ratio capping the scrollable modal card
+// Español: Opacidad de respuesta táctil y proporción de altura de pantalla que acota la tarjeta modal desplazable
 const CONTROL_ACTIVE_OPACITY = 0.75;
+const MODAL_MAX_HEIGHT_RATIO = 0.78;
 
 // English: Strictly typed props for the private LanguageSelectorModal component
 // Español: Props estrictamente tipadas para el componente privado LanguageSelectorModal
@@ -36,8 +46,8 @@ export interface LanguageSelectorModalProps {
   testID?: string;
 }
 
-// English: Private modal allowing users to switch between system-detected language and ES/EN/PT overrides
-// Español: Modal privado que permite cambiar entre el idioma automático del sistema y los overrides ES/EN/PT
+// English: Private modal allowing users to switch between system-detected language and all 10 official language overrides
+// Español: Modal privado que permite cambiar entre el idioma automático del sistema y los 10 idiomas oficiales
 const LanguageSelectorModalComponent: React.FC<LanguageSelectorModalProps> = ({
   visible,
   selectedPreference,
@@ -47,6 +57,8 @@ const LanguageSelectorModalComponent: React.FC<LanguageSelectorModalProps> = ({
   testID,
 }) => {
   const { t } = useTranslation();
+  const { height: windowHeight } = useWindowDimensions();
+  const maxModalHeight = Math.round(windowHeight * MODAL_MAX_HEIGHT_RATIO);
 
   return (
     <Modal
@@ -67,7 +79,7 @@ const LanguageSelectorModalComponent: React.FC<LanguageSelectorModalProps> = ({
           accessibilityLabel={t('common.close')}
         />
 
-        <View style={styles.card}>
+        <View style={[styles.card, { maxHeight: maxModalHeight }]}>
           <View style={styles.headerRow}>
             <View style={styles.headerTextGroup}>
               <Text style={styles.title}>{t('language.selectorTitle')}</Text>
@@ -92,7 +104,12 @@ const LanguageSelectorModalComponent: React.FC<LanguageSelectorModalProps> = ({
             </TouchableOpacity>
           </View>
 
-          <View style={styles.optionsList} accessibilityRole="radiogroup">
+          <ScrollView
+            style={styles.optionsScroll}
+            contentContainerStyle={styles.optionsList}
+            showsVerticalScrollIndicator
+            accessibilityRole="radiogroup"
+          >
             {ORDERED_LANGUAGE_OPTIONS.map((option) => {
               const isSelected = selectedPreference === option;
               const optionLabel = t(`language.options.${option}`);
@@ -142,7 +159,7 @@ const LanguageSelectorModalComponent: React.FC<LanguageSelectorModalProps> = ({
                 </TouchableOpacity>
               );
             })}
-          </View>
+          </ScrollView>
         </View>
       </View>
     </Modal>
