@@ -1,56 +1,106 @@
 import React, { useCallback } from 'react';
 import {
-  StyleSheet,
+  View,
+  Text,
   FlatList,
   type ListRenderItemInfo,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { EmptyState, ScreenHeader } from '@/shared/components';
-import { colors, metrics, spacing } from '@/shared/theme';
+import {
+  EmptyState,
+  LoadingState,
+  ScreenHeader,
+  TypeBadge,
+} from '@/shared/components';
 import { useTranslation } from '@/shared/i18n';
-import type { PokemonSummary } from '@/shared/types';
-import { PokemonCard } from '@/features/pokedex';
-
-// English: Grid column count constant for the favorites Pokémon collection
-// Español: Constante de número de columnas para la cuadrícula de Pokémon favoritos
-const FAVORITES_GRID_COLUMNS = 2;
+import type { FavoritePokemon } from '@/shared/types';
+import type { FavoriteGroupKey, FavoriteTypeGroup } from '../types';
+import { FavoritePokemonCard } from './FavoritePokemonCard';
+import { styles } from './FavoritesView.styles';
 
 // English: Strictly typed props for the pure presentational FavoritesView component
 // Español: Props estrictamente tipadas para el componente presentacional puro FavoritesView
 export interface FavoritesViewProps {
-  favorites: readonly PokemonSummary[];
-  onSelectPokemon: (pokemon: PokemonSummary) => void;
+  groupedFavorites: readonly FavoriteTypeGroup[];
+  totalCount: number;
+  isHydrating: boolean;
+  onSelectPokemon: (pokemon: FavoritePokemon) => void;
+  onRemoveFavorite: (pokemonId: number) => void;
   onBack: () => void;
 }
 
-// English: Pure presentational favorites grid using shared header, empty state, and PokemonCard
-// Español: Cuadrícula presentacional pura de favoritos usando cabecera, estado vacío y PokemonCard compartidos
+// English: Formats a canonical type key as fallback title text
+// Español: Formatea una clave de tipo canónica como texto de título de respaldo
+const formatGroupFallbackLabel = (typeKey: FavoriteGroupKey): string => {
+  return typeKey.charAt(0).toUpperCase() + typeKey.slice(1);
+};
+
+// English: Pure presentational favorites screen grouped by primary type and sorted by totalStats
+// Español: Pantalla presentacional pura de favoritos agrupada por tipo primario y ordenada por totalStats
 const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
-  favorites,
+  groupedFavorites,
+  totalCount,
+  isHydrating,
   onSelectPokemon,
+  onRemoveFavorite,
   onBack,
 }) => {
   const { t } = useTranslation();
 
-  // English: Renders a single memoized Pokémon card from the favorites collection
-  // Español: Renderiza una tarjeta memoizada de Pokémon de la colección de favoritos
-  const renderItem = useCallback(
-    ({ item }: ListRenderItemInfo<PokemonSummary>) => (
-      <PokemonCard
-        id={item.id}
-        name={item.name}
-        imageUrl={item.imageUrl}
-        style={styles.card}
-        onPress={() => onSelectPokemon(item)}
-      />
-    ),
-    [onSelectPokemon]
+  // English: Renders a single type section header followed by its two-column favorite cards grid
+  // Español: Renderiza la cabecera de una sección de tipo seguida por su cuadrícula de tarjetas en dos columnas
+  const renderGroup = useCallback(
+    ({ item: group }: ListRenderItemInfo<FavoriteTypeGroup>) => {
+      const isCanonicalType = group.type !== 'unknown';
+      const groupTitle = isCanonicalType
+        ? t(`pokedex.types.${group.type}`, {
+            defaultValue: formatGroupFallbackLabel(group.type),
+          })
+        : t('favorites.unknownType');
+
+      return (
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <View style={styles.sectionTitleGroup}>
+              {isCanonicalType ? (
+                <TypeBadge
+                  type={group.type}
+                  variant="icon"
+                  size="md"
+                  accessibilityLabel={groupTitle}
+                  style={styles.sectionBadge}
+                />
+              ) : null}
+              <Text style={styles.sectionTitle} numberOfLines={1}>
+                {groupTitle}
+              </Text>
+            </View>
+
+            <Text style={styles.sectionCount}>
+              {t('favorites.groupCount', { count: group.items.length })}
+            </Text>
+          </View>
+
+          <View style={styles.cardsGrid}>
+            {group.items.map((pokemon) => (
+              <FavoritePokemonCard
+                key={pokemon.id}
+                pokemon={pokemon}
+                onPress={onSelectPokemon}
+                onRemove={onRemoveFavorite}
+              />
+            ))}
+          </View>
+        </View>
+      );
+    },
+    [onRemoveFavorite, onSelectPokemon, t]
   );
 
-  // English: Extracts stable unique keys from numeric Pokémon identifiers
-  // Español: Extrae claves únicas estables a partir de los identificadores numéricos de Pokémon
+  // English: Extracts stable unique keys from primary type group identifiers
+  // Español: Extrae claves únicas estables a partir de los identificadores de grupo de tipo primario
   const keyExtractor = useCallback(
-    (item: PokemonSummary): string => String(item.id),
+    (group: FavoriteTypeGroup): string => group.type,
     []
   );
 
@@ -62,7 +112,9 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
         backAccessibilityLabel={t('common.back')}
       />
 
-      {favorites.length === 0 ? (
+      {isHydrating ? (
+        <LoadingState message={t('common.loading')} />
+      ) : totalCount === 0 ? (
         <EmptyState
           iconName="heart-dislike-outline"
           title={t('favorites.emptyTitle')}
@@ -70,12 +122,10 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
         />
       ) : (
         <FlatList
-          data={favorites}
-          renderItem={renderItem}
+          data={groupedFavorites}
+          renderItem={renderGroup}
           keyExtractor={keyExtractor}
-          numColumns={FAVORITES_GRID_COLUMNS}
           contentContainerStyle={styles.listContent}
-          columnWrapperStyle={styles.columnWrapper}
           showsVerticalScrollIndicator={false}
         />
       )}
@@ -83,24 +133,6 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
   );
 };
 
-// English: Memoized export preventing redundant favorites grid re-renders
-// Español: Exportación memoizada que evita re-renderizados redundantes de la cuadrícula de favoritos
+// English: Memoized export preventing redundant grouped section re-renders
+// Español: Exportación memoizada que evita re-renderizados redundantes de las secciones agrupadas
 export const FavoritesView = React.memo(FavoritesViewComponent);
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.surfaceSubtle,
-  },
-  listContent: {
-    paddingHorizontal: metrics.screenHorizontalPadding,
-    paddingBottom: spacing.lg,
-    paddingTop: spacing.sm,
-  },
-  columnWrapper: {
-    gap: spacing.sm,
-  },
-  card: {
-    flex: 1,
-  },
-});
