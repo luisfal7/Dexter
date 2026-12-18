@@ -1,6 +1,6 @@
 # 06 — Blueprint del Ciclo 6: Quick Preview Card con Long Press, Sprite Clásico y Cry (`B6-`)
 
-- **Estado:** EN CURSO — Iniciado 2026-12-18
+- **Estado:** COMPLETADO Y ARCHIVADO — 2026-12-18 (Track 1 completado y validado en emulador Android)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) · [03_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/03_BLUEPRINT.md) · [04_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/04_BLUEPRINT.md) · [05_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/05_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -19,11 +19,13 @@ Incorporar una experiencia clásica e inmediata de Pokédex mediante una **Quick
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Quick Preview Card por Long Press en Pokédex, Favoritos y Top Tier con sprite clásico de debut, descripción/medidas y Cry vía `expo-audio` | **P1** | `B6-ARCH-01`, `B6-PLAT-01`, `B6-DATA-01`, `B6-UI-01`, `B6-UI-02`, `B6-QA-01` | 🚀 **PLANIFICADO** (`2026-12-18`) |
+| **Track 1** | Quick Preview Card por Long Press en Pokédex, Favoritos y Top Tier con sprite clásico de debut, descripción/medidas y Cry vía `expo-audio` | **P1** | `B6-ARCH-01`, `B6-PLAT-01`, `B6-DATA-01`, `B6-UI-01`, `B6-UI-02`, `B6-QA-01` | ✅ **COMPLETADO** (`2026-12-18` · [10_CYCLE6_QUICK_PREVIEW_QA.md](../audit/10_CYCLE6_QUICK_PREVIEW_QA.md)) |
 
 ---
 
-## 2. Auditoría Previa y Evaluación Técnica (Solo Lectura)
+## 2. Auditoría Previa y Evaluación Técnica (Solo Lectura) — ✅ TRACK 1 COMPLETADO
+
+> **Cierre de Track 1 y Ciclo 6 (2026-12-18):** ✅ **COMPLETADO Y ARCHIVADO.** Los tickets `B6-ARCH-01` (`44c768e`), `B6-DATA-01` (`18310a2`), `B6-PLAT-01` (`465b4db`), `B6-UI-01` (`1c54fd3`) y `B6-UI-02` (`de51e85`) fueron integrados, aprobados por el Gate QA `B6-QA-01` en [10_CYCLE6_QUICK_PREVIEW_QA.md](../audit/10_CYCLE6_QUICK_PREVIEW_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, `0` `expo-av`, `expo-audio`/`expo-haptics` encapsulados en `src/shared/platform/`, 187/187 llaves EN/ES, 36/36 barrels `.ts` puros, todos los componentes ≤ 178 LOC) y **validados manualmente en emulador Android** (long press con háptica en Pokédex, Favoritos y Top Tier, sprite clásico de debut, reproducción y limpieza del cry y navegación al detalle reutilizando caché).
 
 ### 2.1 Estado Actual de `pokemon-detail`, Cards y Dependencias
 1. **Reutilización directa de `usePokemonDetail` y caché de TanStack Query:**
@@ -89,7 +91,7 @@ Para garantizar que cada Pokémon muestre el primer sprite histórico con el que
 
 ## 4. Prerrequisito de Gobierno (`01-architect`)
 
-#### `B6-ARCH-01` — [P0] ✅ COMPLETADO (2026-12-18) — Registrar `src/shared/platform/**` en la jurisdicción de `04-platform` y en el checklist de `05-qa`
+#### `B6-ARCH-01` — [P0] ✅ COMPLETADO (`44c768e`) — Registrar `src/shared/platform/**` en la jurisdicción de `04-platform` y en el checklist de `05-qa`
 - **Jurisdicción:** `.agent/departments/04-platform.md` y `.agent/departments/05-qa.md` (exclusivo `01-architect`).
 - **Propósito:** Formalizar `src/shared/platform/**` (barrel `.ts` puro para wrappers nativos de Expo como `expo-audio` y `expo-haptics`) bajo escritura exclusiva de `04-platform`, asegurando que `02-data` conserve `0` imports de RN/Expo y `03-ui` nunca importe APIs nativas de audio/háptica directamente.
 
@@ -118,7 +120,7 @@ flowchart LR
 
 ### 5.1 Departamento `04-platform` (*Expo Platform Engineer*)
 
-#### `B6-PLAT-01` — [P0] Instalar `expo-audio` + `expo-haptics`, crear `src/shared/platform/` y añadir llaves `i18next` de Quick Preview
+#### `B6-PLAT-01` — [P0] ✅ COMPLETADO (`465b4db`) — Instalar `expo-audio` + `expo-haptics`, crear `src/shared/platform/` y añadir llaves `i18next` de Quick Preview
 - **Jurisdicción:** `package.json`, `app.json`, `src/shared/platform/**`, `src/shared/i18n/**`
 - **Dependencias:** `B6-ARCH-01` (puede ejecutarse en paralelo con `B6-DATA-01`).
 - **Archivos en alcance:**
@@ -151,7 +153,7 @@ flowchart LR
 
 ### 5.2 Departamento `02-data` (*Data & API Engineer*)
 
-#### `B6-DATA-01` — [P0] Extraer `classicSpriteUrl` (sprite clásico de debut) y `cryUrl` (`legacy ?? latest`) en `pokemon-detail`
+#### `B6-DATA-01` — [P0] ✅ COMPLETADO (`18310a2`) — Extraer `classicSpriteUrl` (sprite clásico de debut) y `cryUrl` (`legacy ?? latest`) en `pokemon-detail`
 - **Jurisdicción:** `src/features/pokemon-detail/{types,services,hooks}/**`
 - **Dependencias:** Ninguna (puede ejecutarse en paralelo con `B6-PLAT-01`).
 - **Archivos en alcance:**
@@ -177,7 +179,7 @@ flowchart LR
 
 ### 5.3 Departamento `03-ui` (*UI/UX Specialist*)
 
-#### `B6-UI-01` — [P0] Construir `PokemonQuickPreviewModal` y `PokemonQuickPreviewCard` en `src/features/pokemon-detail/components/`
+#### `B6-UI-01` — [P0] ✅ COMPLETADO (`1c54fd3`) — Construir `PokemonQuickPreviewModal` y `PokemonQuickPreviewCard` en `src/features/pokemon-detail/components/`
 - **Jurisdicción:** `src/features/pokemon-detail/components/**`
 - **Dependencias:** `B6-PLAT-01`, `B6-DATA-01`.
 - **Archivos en alcance:**
@@ -202,7 +204,7 @@ flowchart LR
 - **Criterios de aceptación:**
   - Ningún archivo supera **180 LOC**, `0` `any`, `0` colores hardcodeados, uso exclusivo de `expo-image`, `0` imports directos de `expo-audio`/`expo-haptics` en `components/`, comentarios 100% bilingües EN/ES.
 
-#### `B6-UI-02` — [P1] Conectar `onLongPress` + háptica + `PokemonQuickPreviewModal` en Pokédex, Favoritos y Top Tier
+#### `B6-UI-02` — [P1] ✅ COMPLETADO (`de51e85`) — Conectar `onLongPress` + háptica + `PokemonQuickPreviewModal` en Pokédex, Favoritos y Top Tier
 - **Jurisdicción:** `src/features/{pokedex,favorites,top-tier}/components/**`
 - **Dependencias:** `B6-UI-01`.
 - **Archivos en alcance:**
@@ -227,7 +229,8 @@ flowchart LR
 
 ### 5.4 Departamento `05-qa` (*QA & Release Lead*)
 
-#### `B6-QA-01` — [P0] Gate QA de Cierre de Track 1 del Ciclo 6 (`docs/audit/10_CYCLE6_QUICK_PREVIEW_QA.md`)
+#### `B6-QA-01` — [P0] ✅ APROBADO (`docs/audit/10_CYCLE6_QUICK_PREVIEW_QA.md`) — Gate QA de Cierre de Track 1 del Ciclo 6
+- **Estado de cierre:** 🟢 **APROBADO** en [10_CYCLE6_QUICK_PREVIEW_QA.md](../audit/10_CYCLE6_QUICK_PREVIEW_QA.md) + **Validación manual en emulador Android completada (2026-12-18)**.
 - **Jurisdicción:** `docs/audit/**` (solo lectura en `src/` y `app/`).
 - **Dependencias:** `B6-ARCH-01`, `B6-PLAT-01`, `B6-DATA-01`, `B6-UI-01`, `B6-UI-02`.
 - **Protocolo de verificación obligatorio:**
