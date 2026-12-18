@@ -5,25 +5,27 @@ import { useTopTierPokemon } from '../hooks';
 import type { TopTierPokemon } from '../types';
 import { TopTierView } from './TopTierView';
 
-// English: Container connecting the paginated useTopTierPokemon facade hook with TopTierView
-// Español: Contenedor que conecta el hook fachada paginado useTopTierPokemon con TopTierView
+// English: Container connecting the full-catalog useTopTierPokemon facade hook with TopTierView
+// Español: Contenedor que conecta el hook fachada de catálogo completo useTopTierPokemon con TopTierView
 export const TopTierContainer: React.FC = () => {
   const router = useRouter();
   const {
     pokemonList,
+    totalAvailable,
+    isPartial,
     sortOrder,
     toggleSortOrder,
     isLoading,
-    isFetchingNextPage,
-    hasNextPage,
-    loadMore,
+    isRefetching,
+    isError,
+    refetch,
   } = useTopTierPokemon();
 
-  // English: Triggers paginated loading of the next ranking batch
-  // Español: Dispara la carga paginada del siguiente lote del ranking
-  const handleLoadMore = useCallback((): void => {
-    void loadMore();
-  }, [loadMore]);
+  // English: Triggers pull-to-refresh or manual error retry on the cached catalog query
+  // Español: Dispara la recarga pull-to-refresh o el reintento manual tras error en la consulta del catálogo
+  const handleRefresh = useCallback((): void => {
+    void refetch();
+  }, [refetch]);
 
   // English: Navigates to the Pokémon detail screen passing its primary elemental accent color
   // Español: Navega a la pantalla de detalle del Pokémon pasando el color de acento de su tipo primario
@@ -55,12 +57,14 @@ export const TopTierContainer: React.FC = () => {
   return (
     <TopTierView
       pokemonList={pokemonList}
+      totalAvailable={totalAvailable}
+      isPartial={isPartial}
       sortOrder={sortOrder}
       isLoading={isLoading}
-      isFetchingNextPage={isFetchingNextPage}
-      hasNextPage={hasNextPage}
+      isRefetching={isRefetching}
+      isError={isError}
       onToggleSortOrder={toggleSortOrder}
-      onLoadMore={handleLoadMore}
+      onRefresh={handleRefresh}
       onSelectPokemon={handleSelectPokemon}
       onBack={handleBack}
     />

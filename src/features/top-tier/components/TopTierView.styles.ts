@@ -7,6 +7,10 @@ import {
   typography,
 } from '@/shared/theme';
 
+// English: Border width constant for the discrete partial-catalog notice banner
+// Español: Constante de grosor de borde para el aviso discreto de catálogo parcial
+const BANNER_BORDER_WIDTH = 1;
+
 // English: Extracted styles for TopTierView using shared design tokens
 // Español: Estilos extraídos para TopTierView usando tokens compartidos del sistema de diseño
 export const styles = StyleSheet.create({
@@ -27,18 +31,31 @@ export const styles = StyleSheet.create({
     flex: 1,
     marginRight: spacing.sm,
   },
+  partialBanner: {
+    marginHorizontal: metrics.screenHorizontalPadding,
+    marginBottom: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    backgroundColor: colors.surface,
+    borderRadius: radii.md,
+    borderWidth: BANNER_BORDER_WIDTH,
+    borderColor: colors.border,
+  },
+  partialBannerText: {
+    ...typography.caption,
+    color: colors.textMuted,
+    textAlign: 'center',
+  },
   listContent: {
     paddingBottom: spacing.xl,
   },
-  loadMoreButton: {
-    alignSelf: 'center',
+  retryButton: {
     backgroundColor: colors.accentPurple,
     paddingHorizontal: spacing.xl,
     paddingVertical: spacing.md,
     borderRadius: radii.pill,
-    marginTop: spacing.md,
   },
-  loadMoreLabel: {
+  retryLabel: {
     ...typography.bodyBold,
     color: colors.textInverse,
   },

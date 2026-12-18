@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import {
   View,
   Text,
@@ -11,53 +11,75 @@ import { EmptyState, LoadingState, ScreenHeader } from '@/shared/components';
 import { colors } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { TopTierPokemon, TopTierSortOrder } from '../types';
-import { TopTierItem } from './TopTierItem';
+import { TOP_TIER_ROW_STRIDE, TopTierItem } from './TopTierItem';
 import { TopTierSortButton } from './TopTierSortButton';
 import { styles } from './TopTierView.styles';
 
-// English: Pagination scroll threshold and button feedback constants
-// Español: Umbral de desplazamiento para paginación y constantes de interacción de botón
-const LOAD_MORE_THRESHOLD = 0.4;
-const LOAD_MORE_ACTIVE_OPACITY = 0.8;
+// English: Virtualization tuning constants for 1,300+ row FlatList rendering at 60fps
+// Español: Constantes de ajuste de virtualización para renderizar más de 1,300 filas en FlatList a 60fps
+const INITIAL_NUM_TO_RENDER = 12;
+const MAX_TO_RENDER_PER_BATCH = 15;
+const LIST_WINDOW_SIZE = 7;
+const UPDATE_CELLS_BATCHING_PERIOD_MS = 50;
+const RETRY_ACTIVE_OPACITY = 0.8;
 
 // English: Strictly typed props for the pure presentational TopTierView component
 // Español: Props estrictamente tipadas para el componente presentacional puro TopTierView
 export interface TopTierViewProps {
   pokemonList: readonly TopTierPokemon[];
+  totalAvailable: number;
+  isPartial: boolean;
   sortOrder: TopTierSortOrder;
   isLoading: boolean;
-  isFetchingNextPage: boolean;
-  hasNextPage: boolean;
+  isRefetching: boolean;
+  isError: boolean;
   onToggleSortOrder: () => void;
-  onLoadMore: () => void;
+  onRefresh: () => void;
   onSelectPokemon: (pokemon: TopTierPokemon) => void;
   onBack: () => void;
 }
 
-// English: Pure presentational paginated Top Tier ranking screen without route header coupling
-// Español: Pantalla presentacional pura del ranking paginado Top Tier sin acoplamiento al header de ruta
+// English: O(1) deterministic row layout calculator avoiding dynamic measurement jitter
+// Español: Calculador determinista O(1) de layout de filas que evita saltos de medición dinámica
+const getItemLayout = (
+  _data: ArrayLike<TopTierPokemon> | null | undefined,
+  index: number
+): { length: number; offset: number; index: number } => ({
+  length: TOP_TIER_ROW_STRIDE,
+  offset: TOP_TIER_ROW_STRIDE * index,
+  index,
+});
+
+// English: Pure presentational full-catalog Top Tier ranking view with O(1) virtualization and pull-to-refresh
+// Español: Vista presentacional pura del ranking Top Tier completo con virtualización O(1) y pull-to-refresh
 const TopTierViewComponent: React.FC<TopTierViewProps> = ({
   pokemonList,
+  totalAvailable,
+  isPartial,
   sortOrder,
   isLoading,
-  isFetchingNextPage,
-  hasNextPage,
+  isRefetching,
+  isError,
   onToggleSortOrder,
-  onLoadMore,
+  onRefresh,
   onSelectPokemon,
   onBack,
 }) => {
   const { t } = useTranslation();
+  const listRef = useRef<FlatList<TopTierPokemon>>(null);
 
-  // English: Renders an individual ranked Pokémon row
-  // Español: Renderiza una fila individual de Pokémon clasificado
+  // English: Alternates sort direction and scrolls back to rank #1 cleanly
+  // Español: Alterna la dirección de ordenamiento y desplaza suavemente al puesto #1
+  const handleToggleSortOrder = useCallback((): void => {
+    onToggleSortOrder();
+    listRef.current?.scrollToOffset({ offset: 0, animated: true });
+  }, [onToggleSortOrder]);
+
+  // English: Renders an individual memoized row without inline press closures
+  // Español: Renderiza una fila memoizada individual sin closures inline en onPress
   const renderItem = useCallback(
     ({ item, index }: ListRenderItemInfo<TopTierPokemon>) => (
-      <TopTierItem
-        item={item}
-        rank={index + 1}
-        onPress={() => onSelectPokemon(item)}
-      />
+      <TopTierItem item={item} rank={index + 1} onPress={onSelectPokemon} />
     ),
     [onSelectPokemon]
   );
@@ -68,36 +90,6 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
     (item: TopTierPokemon): string => String(item.id),
     []
   );
-
-  // English: Renders pagination loading indicator or manual load-more CTA at the bottom of the list
-  // Español: Renderiza el indicador de carga paginada o el botón manual de cargar más al final de la lista
-  const renderFooter = useCallback(() => {
-    if (isFetchingNextPage) {
-      return (
-        <LoadingState
-          fullScreen={false}
-          size="small"
-          color={colors.accentPurple}
-        />
-      );
-    }
-
-    if (!hasNextPage) {
-      return null;
-    }
-
-    return (
-      <TouchableOpacity
-        style={styles.loadMoreButton}
-        activeOpacity={LOAD_MORE_ACTIVE_OPACITY}
-        onPress={onLoadMore}
-        accessibilityRole="button"
-        accessibilityLabel={t('topTier.loadMore')}
-      >
-        <Text style={styles.loadMoreLabel}>{t('topTier.loadMore')}</Text>
-      </TouchableOpacity>
-    );
-  }, [hasNextPage, isFetchingNextPage, onLoadMore, t]);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -111,8 +103,22 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
         <Text style={styles.infoText}>
           {t('topTier.rankingInfo', { count: pokemonList.length })}
         </Text>
-        <TopTierSortButton sortOrder={sortOrder} onPress={onToggleSortOrder} />
+        <TopTierSortButton
+          sortOrder={sortOrder}
+          onPress={handleToggleSortOrder}
+        />
       </View>
+
+      {isPartial && pokemonList.length > 0 ? (
+        <View style={styles.partialBanner}>
+          <Text style={styles.partialBannerText}>
+            {t('topTier.partialNotice', {
+              loaded: pokemonList.length,
+              total: totalAvailable,
+            })}
+          </Text>
+        </View>
+      ) : null}
 
       {isLoading ? (
         <LoadingState
@@ -120,16 +126,38 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
           message={t('common.loading')}
           subtitle={t('topTier.fetchingGenerations')}
         />
+      ) : isError && pokemonList.length === 0 ? (
+        <EmptyState
+          iconName="alert-circle-outline"
+          title={t('topTier.error')}
+          action={
+            <TouchableOpacity
+              style={styles.retryButton}
+              activeOpacity={RETRY_ACTIVE_OPACITY}
+              onPress={onRefresh}
+              accessibilityRole="button"
+              accessibilityLabel={t('common.retry')}
+            >
+              <Text style={styles.retryLabel}>{t('common.retry')}</Text>
+            </TouchableOpacity>
+          }
+        />
       ) : pokemonList.length === 0 ? (
         <EmptyState iconName="trophy-outline" title={t('topTier.empty')} />
       ) : (
         <FlatList
+          ref={listRef}
           data={pokemonList}
           keyExtractor={keyExtractor}
           renderItem={renderItem}
-          ListFooterComponent={renderFooter}
-          onEndReached={hasNextPage ? onLoadMore : undefined}
-          onEndReachedThreshold={LOAD_MORE_THRESHOLD}
+          getItemLayout={getItemLayout}
+          initialNumToRender={INITIAL_NUM_TO_RENDER}
+          maxToRenderPerBatch={MAX_TO_RENDER_PER_BATCH}
+          windowSize={LIST_WINDOW_SIZE}
+          updateCellsBatchingPeriod={UPDATE_CELLS_BATCHING_PERIOD_MS}
+          removeClippedSubviews
+          refreshing={isRefetching}
+          onRefresh={onRefresh}
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
         />
