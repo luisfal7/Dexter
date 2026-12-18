@@ -8,6 +8,7 @@ export {
     calculateTypeMatchups,
     cleanFlavorText,
     createEmptyTypeMatchups,
+    extractPokemonSprites,
     extractResourceIdFromUrl,
     formatMoveFallbackLabel,
     formatSlugToLabel,
