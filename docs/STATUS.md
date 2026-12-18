@@ -1,32 +1,32 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-18
-- **Estado actual:** ✅ **Ciclo 4 COMPLETADO Y ARCHIVADO** (`04_BLUEPRINT.md`) | ⏭️ Listo para iniciar **Ciclo 5 (`docs/architecture/05_BLUEPRINT.md`)**
-- **Ciclos completados:** ✅ **Ciclo 1** (`01_BLUEPRINT.md`) · ✅ **Ciclo 2** (`02_BLUEPRINT.md`) · ✅ **Ciclo 3** (`03_BLUEPRINT.md`) · ✅ **Ciclo 4** (`04_BLUEPRINT.md`) — *Todos ARCHIVADOS*
+- **Ciclo actual:** 🚀 **Ciclo 5 EN CURSO** (`docs/architecture/05_BLUEPRINT.md` — Track 1: Mejora integral de Favoritos)
+- **Ciclos anteriores:** ✅ **Ciclo 1** (`01_BLUEPRINT.md`) · ✅ **Ciclo 2** (`02_BLUEPRINT.md`) · ✅ **Ciclo 3** (`03_BLUEPRINT.md`) · ✅ **Ciclo 4** (`04_BLUEPRINT.md`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 177/177 llaves EN/ES | 33/33 barrels `.ts` puros
 
 ---
 
-## 1. Ciclo 4 — Rendimiento y Carga Masiva en Top Tier (COMPLETADO Y ARCHIVADO — 2026-12-18)
+## 1. Ciclo 5 — En Curso (`docs/architecture/05_BLUEPRINT.md`)
 
-### ✅ Track 1 — Carga Masiva de Catálogo Completo y Virtualización `O(1)` en Top Tier (COMPLETADO)
-- [x] **`01-architect`:** Auditoría de cuellos de botella N+1 REST (30 en 30) y virtualización de Top Tier, y creación de `docs/architecture/04_BLUEPRINT.md` (archivado el `2026-12-18`).
-- [x] **`04-platform` (`B4-PLAT-01` — `4fb7afd`):** Añadidas llaves `topTier.error` y `topTier.partialNotice` con paridad exacta EN/ES en `en.json` y `es.json` (**177/177 llaves**).
-- [x] **`02-data` (`B4-DATA-01` — `f3e8eab`):** Creado Singleton `src/shared/api/pokeApiGraphQlClient.ts` (`https://graphql.pokeapi.co/v1beta2`, `0` nuevas dependencias npm), migrado `top-tier` a carga completa del catálogo en **1 POST GraphQL** con fallback automático a REST controlado (`isPartial`) y caché persistida de 24h en `useQuery` (`0` imports de RN/Expo).
-- [x] **`03-ui` (`B4-UI-01` — `287276f`):** Optimizados `TopTierItem` (altura fija `TOP_TIER_ROW_STRIDE = 92`, `recyclingKey` + `cachePolicy="memory-disk"` en `expo-image`, `onPress(item)` sin closures inline), `TopTierView` (`getItemLayout` `O(1)`, `removeClippedSubviews`, `scrollToOffset(0)` al cambiar orden, *pull-to-refresh*, banner parcial y estado de error con reintento) y `TopTierContainer` (todos ≤ 176 LOC).
-- [x] **`05-qa` (`B4-QA-01` — `docs/audit/08_CYCLE4_TOP_TIER_PERF_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, `sortTopTierPokemon` en `< 0.4 ms` sobre 1,350 ítems, 3/3 escenarios GraphQL + fallback REST, 100% comentarios EN/ES).
-- [x] **Validación manual en emulador Android (2026-12-18):** Confirmada carga rápida del catálogo completo desde `#1`, caché persistida, scroll rápido fluido sin parpadeo de sprites y toggle `desc` ↔ `asc` con desplazamiento automático al inicio.
+### Planificación y Gobierno (`01-architect`)
+- [x] Auditoría de persistencia (`useFavoritesStore`), `usePokemonDetail` y `FavoritesView`, y creación del Blueprint del Ciclo 5 (`docs/architecture/05_BLUEPRINT.md`) con prefijos únicos `B5-`.
+
+### ⏭️ Track 1 — Mejora Integral de Favoritos (Persistencia v2, Agrupación por Tipo/Stats y Borrado en Card)
+1. **Lanzar en paralelo `02-data` (`B5-DATA-01`, `B5-DATA-02`) y `04-platform` (`B5-PLAT-01`):**
+   - [ ] **`02-data` (`B5-DATA-01`):** Definir `FavoritePokemon` (`types` + `totalStats`), endurecer `useFavoritesStore` (`version: 2`, `partialize`, `onRehydrateStorage` → `hasHydrated`, `migrate` retrocompatible sin `any`, `hydrateFavoritesMetadata`), añadir `queryKeys.favorites` y guardar `types`/`totalStats` en `usePokemonDetail`.
+   - [ ] **`02-data` (`B5-DATA-02`):** Crear `src/features/favorites/{types,services}/` con enriquecimiento GraphQL/REST para favoritos legacy (`fetchFavoritesMetadataByIds`) y agrupación/ordenamiento puro (`groupAndSortFavorites`: tipo primario + `totalStats` DESC + `id` ASC), expuestos desde `useFavorites()`.
+   - [ ] **`04-platform` (`B5-PLAT-01`):** Añadir llaves `favorites.removeAction`, `favorites.unknownType`, `favorites.groupCount` y `favorites.statsLabel` con paridad exacta EN/ES en `en.json` y `es.json` (181/181 llaves).
+2. **Sincronizar `dept/data` y `dept/platform` → `main` → todos los worktrees.**
+3. **Lanzar `03-ui` (`B5-UI-01`):**
+   - [ ] **`03-ui` (`B5-UI-01`):** Crear `FavoritePokemonCard.tsx` privado (touchables hermanos para borrado directo en 1 toque sin navegar al detalle, `expo-image` con `recyclingKey`, `totalStats` y `TypeBadge`), rediseñar `FavoritesView` agrupado por tipo con `LoadingState` durante hidratación, conectar `FavoritesContainer` con color real del tipo primario y actualizar `src/features/favorites/index.ts`.
+4. **Sincronizar y ejecutar Gate QA de cierre:**
+   - [ ] **`05-qa` (`B5-QA-01`):** Ejecutar `npx tsc --noEmit`, `npx expo-doctor`, suite en memoria de migración/agrupación/enriquecimiento y matriz de persistencia/UX en Android e iOS (`docs/audit/09_CYCLE5_FAVORITES_QA.md`).
 
 ---
 
-## 2. Siguiente Etapa — Ciclo 5
-
-- [ ] Definir el siguiente requerimiento funcional o mejora prioritaria para redactar **`docs/architecture/05_BLUEPRINT.md`** con prefijos únicos `B5-`.
-
----
-
-## 3. Historial Consolidado de Gates QA Aprobados
+## 2. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -46,7 +46,7 @@
 
 ---
 
-## 4. Comandos rápidos para retomar
+## 3. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
