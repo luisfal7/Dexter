@@ -10,3 +10,13 @@ export type {
     FavoritesStore,
     PersistedFavoritesState,
 } from './useFavoritesStore';
+export {
+    DEFAULT_LANGUAGE_PREFERENCE,
+    LANGUAGE_STORE_VERSION,
+    migratePersistedLanguage,
+    useLanguageStore,
+} from './useLanguageStore';
+export type {
+    LanguageStore,
+    PersistedLanguageState,
+} from './useLanguageStore';
