@@ -1,9 +1,11 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { colors, getPokemonTypeColor, shadows } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
+import { triggerMediumImpact } from '@/shared/platform';
 import type { PokemonSummary } from '@/shared/types';
+import { PokemonQuickPreviewModal } from '@/features/pokemon-detail';
 import { usePokemonList } from '../hooks';
 import { PokemonListView } from './PokemonListView';
 import { PokemonSearchContainer } from './PokemonSearchContainer';
@@ -32,8 +34,8 @@ const resolveParamValue = (
   return Array.isArray(value) ? value[0] : value;
 };
 
-// English: Container connecting usePokemonList facade hook and Expo Router navigation with PokemonListView
-// Español: Contenedor que conecta el hook fachada usePokemonList y la navegación de Expo Router con PokemonListView
+// English: Container connecting usePokemonList, quick preview modal, and navigation with PokemonListView
+// Español: Contenedor que conecta usePokemonList, el modal de vista rápida y navegación con PokemonListView
 export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
   type: propType,
   generation: propGeneration,
@@ -42,6 +44,9 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
   const router = useRouter();
   const { t } = useTranslation();
   const routeParams = useLocalSearchParams<PokemonListRouteParams>();
+  const [previewPokemon, setPreviewPokemon] = useState<PokemonSummary | null>(
+    null
+  );
 
   const resolvedType = propType ?? resolveParamValue(routeParams.type);
   const resolvedGeneration =
@@ -92,6 +97,29 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
     [resolvedType, router]
   );
 
+  // English: Triggers haptic feedback and opens the quick preview modal on card long press
+  // Español: Dispara respuesta háptica y abre el modal de vista rápida al mantener presionada una tarjeta
+  const handleLongPressPokemon = useCallback((pokemon: PokemonSummary): void => {
+    triggerMediumImpact();
+    setPreviewPokemon(pokemon);
+  }, []);
+
+  // English: Closes the active quick preview modal
+  // Español: Cierra el modal de vista rápida activo
+  const handleClosePreview = useCallback((): void => {
+    setPreviewPokemon(null);
+  }, []);
+
+  // English: Closes the quick preview modal and opens the full detail screen
+  // Español: Cierra el modal de vista rápida y abre la pantalla de detalle completo
+  const handleOpenPreviewDetail = useCallback(
+    (pokemon: PokemonSummary): void => {
+      setPreviewPokemon(null);
+      handleSelectPokemon(pokemon);
+    },
+    [handleSelectPokemon]
+  );
+
   // English: Returns to the previous screen in the navigation stack
   // Español: Regresa a la pantalla anterior en la pila de navegación
   const handleBack = useCallback((): void => {
@@ -99,19 +127,27 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
   }, [router]);
 
   return (
-    <PokemonListView
-      pokemons={pokemons}
-      isLoading={isLoading}
-      title={screenTitle}
-      onSelectPokemon={handleSelectPokemon}
-      onBack={handleBack}
-      searchBar={
-        <PokemonSearchContainer
-          placeholder={t('common.search')}
-          inputContainerStyle={styles.searchInput}
-        />
-      }
-    />
+    <>
+      <PokemonListView
+        pokemons={pokemons}
+        isLoading={isLoading}
+        title={screenTitle}
+        onSelectPokemon={handleSelectPokemon}
+        onLongPressPokemon={handleLongPressPokemon}
+        onBack={handleBack}
+        searchBar={
+          <PokemonSearchContainer
+            placeholder={t('common.search')}
+            inputContainerStyle={styles.searchInput}
+          />
+        }
+      />
+      <PokemonQuickPreviewModal
+        pokemon={previewPokemon}
+        onClose={handleClosePreview}
+        onOpenDetail={handleOpenPreviewDetail}
+      />
+    </>
   );
 };
 

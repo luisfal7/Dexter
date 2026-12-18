@@ -1,12 +1,14 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { colors, getPokemonTypeColor } from '@/shared/theme';
+import { triggerMediumImpact } from '@/shared/platform';
+import { PokemonQuickPreviewModal } from '@/features/pokemon-detail';
 import { useTopTierPokemon } from '../hooks';
 import type { TopTierPokemon } from '../types';
 import { TopTierView } from './TopTierView';
 
-// English: Container connecting the full-catalog useTopTierPokemon facade hook with TopTierView
-// Español: Contenedor que conecta el hook fachada de catálogo completo useTopTierPokemon con TopTierView
+// English: Container connecting the full-catalog useTopTierPokemon hook and quick preview modal with TopTierView
+// Español: Contenedor que conecta el hook de catálogo completo useTopTierPokemon y el modal de vista rápida con TopTierView
 export const TopTierContainer: React.FC = () => {
   const router = useRouter();
   const {
@@ -20,6 +22,9 @@ export const TopTierContainer: React.FC = () => {
     isError,
     refetch,
   } = useTopTierPokemon();
+  const [previewPokemon, setPreviewPokemon] = useState<TopTierPokemon | null>(
+    null
+  );
 
   // English: Triggers pull-to-refresh or manual error retry on the cached catalog query
   // Español: Dispara la recarga pull-to-refresh o el reintento manual tras error en la consulta del catálogo
@@ -48,6 +53,33 @@ export const TopTierContainer: React.FC = () => {
     [router]
   );
 
+  // English: Triggers haptic feedback and opens the quick preview modal on row long press
+  // Español: Dispara respuesta háptica y abre el modal de vista rápida al mantener presionada una fila
+  const handleLongPressPokemon = useCallback(
+    (pokemon: TopTierPokemon): void => {
+      triggerMediumImpact();
+      setPreviewPokemon(pokemon);
+    },
+    []
+  );
+
+  // English: Closes the active quick preview modal
+  // Español: Cierra el modal de vista rápida activo
+  const handleClosePreview = useCallback((): void => {
+    setPreviewPokemon(null);
+  }, []);
+
+  // English: Closes the quick preview modal and navigates preserving the primary elemental type color
+  // Español: Cierra el modal de vista rápida y navega preservando el color real del tipo elemental primario
+  const handleOpenPreviewDetail = useCallback((): void => {
+    if (!previewPokemon) {
+      return;
+    }
+    const targetPokemon = previewPokemon;
+    setPreviewPokemon(null);
+    handleSelectPokemon(targetPokemon);
+  }, [handleSelectPokemon, previewPokemon]);
+
   // English: Returns to the previous screen in the navigation stack
   // Español: Regresa a la pantalla anterior en la pila de navegación
   const handleBack = useCallback((): void => {
@@ -55,18 +87,26 @@ export const TopTierContainer: React.FC = () => {
   }, [router]);
 
   return (
-    <TopTierView
-      pokemonList={pokemonList}
-      totalAvailable={totalAvailable}
-      isPartial={isPartial}
-      sortOrder={sortOrder}
-      isLoading={isLoading}
-      isRefetching={isRefetching}
-      isError={isError}
-      onToggleSortOrder={toggleSortOrder}
-      onRefresh={handleRefresh}
-      onSelectPokemon={handleSelectPokemon}
-      onBack={handleBack}
-    />
+    <>
+      <TopTierView
+        pokemonList={pokemonList}
+        totalAvailable={totalAvailable}
+        isPartial={isPartial}
+        sortOrder={sortOrder}
+        isLoading={isLoading}
+        isRefetching={isRefetching}
+        isError={isError}
+        onToggleSortOrder={toggleSortOrder}
+        onRefresh={handleRefresh}
+        onSelectPokemon={handleSelectPokemon}
+        onLongPressPokemon={handleLongPressPokemon}
+        onBack={handleBack}
+      />
+      <PokemonQuickPreviewModal
+        pokemon={previewPokemon}
+        onClose={handleClosePreview}
+        onOpenDetail={handleOpenPreviewDetail}
+      />
+    </>
   );
 };

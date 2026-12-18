@@ -1,30 +1,28 @@
 import React, { useCallback } from 'react';
-import { TouchableOpacity, Text, StyleSheet, View } from 'react-native';
+import { TouchableOpacity, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { TypeBadge } from '@/shared/components';
-import {
-  colors,
-  metrics,
-  radii,
-  shadows,
-  spacing,
-  typography,
-} from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { TopTierPokemon } from '../types';
+import {
+  TOP_TIER_ITEM_HEIGHT,
+  TOP_TIER_ITEM_MARGIN_BOTTOM,
+  TOP_TIER_ROW_STRIDE,
+  styles,
+} from './TopTierItem.styles';
 
-// English: Deterministic row geometry exported for O(1) FlatList getItemLayout calculations
-// Español: Geometría determinista de fila exportada para cálculos O(1) de getItemLayout en FlatList
-export const TOP_TIER_ITEM_HEIGHT = 84;
-export const TOP_TIER_ITEM_MARGIN_BOTTOM = spacing.sm;
-export const TOP_TIER_ROW_STRIDE =
-  TOP_TIER_ITEM_HEIGHT + TOP_TIER_ITEM_MARGIN_BOTTOM;
+// English: Re-export deterministic row geometry constants privately for TopTierView O(1) layout
+// Español: Re-exporta constantes deterministas de geometría de fila de forma privada para el layout O(1) de TopTierView
+export {
+  TOP_TIER_ITEM_HEIGHT,
+  TOP_TIER_ITEM_MARGIN_BOTTOM,
+  TOP_TIER_ROW_STRIDE,
+};
 
-// English: Layout constants for Top Tier ranking cards
-// Español: Constantes de diseño para las tarjetas de ranking Top Tier
+// English: Touch feedback and long-press gesture constants for Top Tier ranking rows
+// Español: Constantes de respuesta táctil y gesto long-press para filas del ranking Top Tier
 const CARD_ACTIVE_OPACITY = 0.8;
-const RANK_COLUMN_WIDTH = 44;
-const ARTWORK_SIZE = 60;
+const LONG_PRESS_DELAY_MS = 350;
 
 // English: Strictly typed props for the pure presentational TopTierItem component
 // Español: Props estrictamente tipadas para el componente presentacional puro TopTierItem
@@ -32,6 +30,7 @@ export interface TopTierItemProps {
   item: TopTierPokemon;
   rank: number;
   onPress: (pokemon: TopTierPokemon) => void;
+  onLongPress?: (pokemon: TopTierPokemon) => void;
   testID?: string;
 }
 
@@ -44,12 +43,13 @@ const formatPokemonName = (name: string): string => {
   return name.charAt(0).toUpperCase() + name.slice(1);
 };
 
-// English: Pure fixed-height ranking row with expo-image recyclingKey and stable press callback
-// Español: Fila pura de ranking con altura fija, recyclingKey en expo-image y callback de pulsación estable
+// English: Pure fixed-height ranking row with expo-image recyclingKey and stable press/long-press callbacks
+// Español: Fila pura de ranking con altura fija, recyclingKey en expo-image y callbacks estables de toque y long-press
 const TopTierItemComponent: React.FC<TopTierItemProps> = ({
   item,
   rank,
   onPress,
+  onLongPress,
   testID,
 }) => {
   const { t } = useTranslation();
@@ -61,12 +61,25 @@ const TopTierItemComponent: React.FC<TopTierItemProps> = ({
     onPress(item);
   }, [item, onPress]);
 
+  // English: Invokes parent quick-preview handler without breaking React.memo in renderItem
+  // Español: Invoca el manejador de vista rápida del padre sin romper React.memo en renderItem
+  const handleLongPress = useCallback((): void => {
+    onLongPress?.(item);
+  }, [item, onLongPress]);
+
   return (
     <TouchableOpacity
       activeOpacity={CARD_ACTIVE_OPACITY}
       onPress={handlePress}
+      onLongPress={onLongPress ? handleLongPress : undefined}
+      delayLongPress={LONG_PRESS_DELAY_MS}
       accessibilityRole="button"
       accessibilityLabel={`#${rank} ${displayName}`}
+      accessibilityHint={
+        onLongPress
+          ? t('quickPreview.longPressHint', { name: displayName })
+          : undefined
+      }
       testID={testID}
       style={styles.container}
     >
@@ -116,61 +129,3 @@ const TopTierItemComponent: React.FC<TopTierItemProps> = ({
 // English: Memoized export keeping 1,300+ row ranking scrolls at 60fps
 // Español: Exportación memoizada que mantiene el scroll de más de 1,300 filas a 60fps
 export const TopTierItem = React.memo(TopTierItemComponent);
-
-const styles = StyleSheet.create({
-  container: {
-    height: TOP_TIER_ITEM_HEIGHT,
-    flexDirection: 'row',
-    backgroundColor: colors.surface,
-    borderRadius: radii.md,
-    paddingHorizontal: spacing.md,
-    marginBottom: TOP_TIER_ITEM_MARGIN_BOTTOM,
-    marginHorizontal: metrics.screenHorizontalPadding,
-    alignItems: 'center',
-    ...shadows.md,
-  },
-  rankContainer: {
-    width: RANK_COLUMN_WIDTH,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  rankText: {
-    ...typography.cardTitle,
-    color: colors.textMuted,
-  },
-  artwork: {
-    width: ARTWORK_SIZE,
-    height: ARTWORK_SIZE,
-    marginRight: spacing.md,
-  },
-  info: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  name: {
-    ...typography.cardTitle,
-    color: colors.textPrimary,
-    marginBottom: spacing.xxs,
-  },
-  statsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  statsLabel: {
-    ...typography.body,
-    color: colors.textMuted,
-    marginRight: spacing.xs,
-  },
-  statsValue: {
-    ...typography.cardTitle,
-    color: colors.primary,
-  },
-  typesContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginLeft: spacing.xs,
-  },
-  typeBadge: {
-    marginLeft: spacing.xs,
-  },
-});

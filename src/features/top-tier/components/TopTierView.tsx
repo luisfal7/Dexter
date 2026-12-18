@@ -36,6 +36,7 @@ export interface TopTierViewProps {
   onToggleSortOrder: () => void;
   onRefresh: () => void;
   onSelectPokemon: (pokemon: TopTierPokemon) => void;
+  onLongPressPokemon?: (pokemon: TopTierPokemon) => void;
   onBack: () => void;
 }
 
@@ -63,6 +64,7 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
   onToggleSortOrder,
   onRefresh,
   onSelectPokemon,
+  onLongPressPokemon,
   onBack,
 }) => {
   const { t } = useTranslation();
@@ -75,13 +77,18 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
     listRef.current?.scrollToOffset({ offset: 0, animated: true });
   }, [onToggleSortOrder]);
 
-  // English: Renders an individual memoized row without inline press closures
-  // Español: Renderiza una fila memoizada individual sin closures inline en onPress
+  // English: Renders an individual memoized row without inline press or long-press closures
+  // Español: Renderiza una fila memoizada individual sin closures inline en onPress ni onLongPress
   const renderItem = useCallback(
     ({ item, index }: ListRenderItemInfo<TopTierPokemon>) => (
-      <TopTierItem item={item} rank={index + 1} onPress={onSelectPokemon} />
+      <TopTierItem
+        item={item}
+        rank={index + 1}
+        onPress={onSelectPokemon}
+        onLongPress={onLongPressPokemon}
+      />
     ),
-    [onSelectPokemon]
+    [onLongPressPokemon, onSelectPokemon]
   );
 
   // English: Extracts stable unique keys from numeric Pokémon identifiers

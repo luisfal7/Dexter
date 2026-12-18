@@ -15,13 +15,15 @@ import {
   spacing,
   typography,
 } from '@/shared/theme';
+import { useTranslation } from '@/shared/i18n';
 
-// English: Layout constants for Pokédex grid cards
-// Español: Constantes de diseño para las tarjetas de la cuadrícula de Pokédex
+// English: Layout and gesture constants for Pokédex grid cards
+// Español: Constantes de diseño y gestos para las tarjetas de la cuadrícula de Pokédex
 const CARD_ACTIVE_OPACITY = 0.8;
 const CARD_GRID_FLEX = 0.48;
 const POKEMON_ARTWORK_SIZE = 100;
 const ID_PAD_LENGTH = 3;
+const LONG_PRESS_DELAY_MS = 350;
 
 // English: Strictly typed props for the pure presentational PokemonCard component
 // Español: Props estrictamente tipadas para el componente presentacional puro PokemonCard
@@ -30,6 +32,7 @@ export interface PokemonCardProps {
   name: string;
   imageUrl: string;
   onPress: () => void;
+  onLongPress?: () => void;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }
@@ -50,9 +53,11 @@ const PokemonCardComponent: React.FC<PokemonCardProps> = ({
   name,
   imageUrl,
   onPress,
+  onLongPress,
   style,
   testID,
 }) => {
+  const { t } = useTranslation();
   const formattedId = `#${String(id).padStart(ID_PAD_LENGTH, '0')}`;
   const displayName = formatPokemonName(name);
 
@@ -60,8 +65,15 @@ const PokemonCardComponent: React.FC<PokemonCardProps> = ({
     <TouchableOpacity
       activeOpacity={CARD_ACTIVE_OPACITY}
       onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={LONG_PRESS_DELAY_MS}
       accessibilityRole="button"
       accessibilityLabel={`${displayName} ${formattedId}`}
+      accessibilityHint={
+        onLongPress
+          ? t('quickPreview.longPressHint', { name: displayName })
+          : undefined
+      }
       testID={testID}
       style={[styles.container, style]}
     >

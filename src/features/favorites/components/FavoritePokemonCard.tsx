@@ -13,12 +13,14 @@ import { styles } from './FavoritePokemonCard.styles';
 const ID_PAD_LENGTH = 3;
 const CARD_ACTIVE_OPACITY = 0.8;
 const REMOVE_ACTIVE_OPACITY = 0.7;
+const LONG_PRESS_DELAY_MS = 350;
 
 // English: Strictly typed props for the private FavoritePokemonCard subcomponent
 // Español: Props estrictamente tipadas para el subcomponente privado FavoritePokemonCard
 export interface FavoritePokemonCardProps {
   pokemon: FavoritePokemon;
   onPress: (pokemon: FavoritePokemon) => void;
+  onLongPress?: (pokemon: FavoritePokemon) => void;
   onRemove: (pokemonId: number) => void;
   testID?: string;
 }
@@ -37,6 +39,7 @@ const formatPokemonName = (name: string): string => {
 const FavoritePokemonCardComponent: React.FC<FavoritePokemonCardProps> = ({
   pokemon,
   onPress,
+  onLongPress,
   onRemove,
   testID,
 }) => {
@@ -49,6 +52,12 @@ const FavoritePokemonCardComponent: React.FC<FavoritePokemonCardProps> = ({
   const handlePress = useCallback((): void => {
     onPress(pokemon);
   }, [onPress, pokemon]);
+
+  // English: Opens quick preview when the card body is long pressed without affecting removeButton
+  // Español: Abre la vista rápida al mantener presionado el cuerpo de la tarjeta sin afectar a removeButton
+  const handleLongPress = useCallback((): void => {
+    onLongPress?.(pokemon);
+  }, [onLongPress, pokemon]);
 
   // English: Removes this Pokémon from persisted favorites without propagating to cardBody
   // Español: Elimina este Pokémon de los favoritos persistidos sin propagar el toque a cardBody
@@ -63,8 +72,15 @@ const FavoritePokemonCardComponent: React.FC<FavoritePokemonCardProps> = ({
       <TouchableOpacity
         activeOpacity={CARD_ACTIVE_OPACITY}
         onPress={handlePress}
+        onLongPress={onLongPress ? handleLongPress : undefined}
+        delayLongPress={LONG_PRESS_DELAY_MS}
         accessibilityRole="button"
         accessibilityLabel={`${displayName} ${formattedId}`}
+        accessibilityHint={
+          onLongPress
+            ? t('quickPreview.longPressHint', { name: displayName })
+            : undefined
+        }
         style={styles.cardBody}
       >
         <View style={styles.topRow}>

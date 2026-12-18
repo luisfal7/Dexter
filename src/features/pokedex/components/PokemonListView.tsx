@@ -30,6 +30,7 @@ export interface PokemonListViewProps {
   isLoading: boolean;
   title: string;
   onSelectPokemon: (pokemon: PokemonSummary) => void;
+  onLongPressPokemon?: (pokemon: PokemonSummary) => void;
   onBack: () => void;
   searchBar?: React.ReactNode;
   emptyMessage?: string;
@@ -42,6 +43,7 @@ const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
   isLoading,
   title,
   onSelectPokemon,
+  onLongPressPokemon,
   onBack,
   searchBar,
   emptyMessage,
@@ -58,9 +60,12 @@ const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
         imageUrl={item.imageUrl}
         style={styles.card}
         onPress={() => onSelectPokemon(item)}
+        onLongPress={
+          onLongPressPokemon ? () => onLongPressPokemon(item) : undefined
+        }
       />
     ),
-    [onSelectPokemon]
+    [onLongPressPokemon, onSelectPokemon]
   );
 
   // English: Extracts stable unique keys from numeric Pokémon identifiers

@@ -25,6 +25,7 @@ export interface FavoritesViewProps {
   totalCount: number;
   isHydrating: boolean;
   onSelectPokemon: (pokemon: FavoritePokemon) => void;
+  onLongPressPokemon?: (pokemon: FavoritePokemon) => void;
   onRemoveFavorite: (pokemonId: number) => void;
   onBack: () => void;
 }
@@ -42,6 +43,7 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
   totalCount,
   isHydrating,
   onSelectPokemon,
+  onLongPressPokemon,
   onRemoveFavorite,
   onBack,
 }) => {
@@ -87,6 +89,7 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
                 key={pokemon.id}
                 pokemon={pokemon}
                 onPress={onSelectPokemon}
+                onLongPress={onLongPressPokemon}
                 onRemove={onRemoveFavorite}
               />
             ))}
@@ -94,7 +97,7 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
         </View>
       );
     },
-    [onRemoveFavorite, onSelectPokemon, t]
+    [onLongPressPokemon, onRemoveFavorite, onSelectPokemon, t]
   );
 
   // English: Extracts stable unique keys from primary type group identifiers
