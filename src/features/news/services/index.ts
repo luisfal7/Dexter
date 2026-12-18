@@ -6,8 +6,12 @@ export {
     buildFallbackNewsArticles,
 } from './news.adapter';
 export {
-    GOOGLE_NEWS_RSS_URL,
+    DEFAULT_NEWS_LOCALE,
+    DEFAULT_REGION_BY_LANGUAGE,
+    NEWS_QUERY_BY_LANGUAGE,
     NEWS_STALE_TIME_MS,
     NEWS_TIMEOUT_MS,
+    buildGoogleNewsRssUrl,
     fetchPokemonNews,
+    resolveNewsLocale,
 } from './news.service';

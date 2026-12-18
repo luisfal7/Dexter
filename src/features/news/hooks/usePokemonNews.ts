@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/api';
+import { useDeviceLocale } from '@/shared/i18n';
 import { NEWS_STALE_TIME_MS, fetchPokemonNews } from '../services';
 import type { NewsArticle } from '../types';
 
@@ -8,21 +9,24 @@ import type { NewsArticle } from '../types';
 // Español: Contrato de retorno público expuesto por el hook fachada de noticias Pokémon
 export interface UsePokemonNewsReturn {
     articles: NewsArticle[];
+    localeTag: string;
     isLoading: boolean;
     isError: boolean;
     error: Error | null;
     refetch: () => Promise<void>;
 }
 
-// English: TanStack Query facade hook sharing one cached RSS feed across BottomSheet and NewsList views
-// Español: Hook fachada de TanStack Query que comparte una sola caché RSS entre las vistas BottomSheet y NewsList
+// English: TanStack Query facade hook sharing a locale-segmented RSS cache across BottomSheet and NewsList views
+// Español: Hook fachada de TanStack Query que comparte una caché RSS segmentada por locale entre BottomSheet y NewsList
 export const usePokemonNews = (limit?: number): UsePokemonNewsReturn => {
+    const deviceLocale = useDeviceLocale();
+
     const { data, isLoading, isError, error, refetch } = useQuery<
         NewsArticle[],
         Error
     >({
-        queryKey: [...queryKeys.news, 'articles'],
-        queryFn: fetchPokemonNews,
+        queryKey: [...queryKeys.news, 'articles', deviceLocale.cacheKey],
+        queryFn: (): Promise<NewsArticle[]> => fetchPokemonNews(deviceLocale),
         staleTime: NEWS_STALE_TIME_MS,
     });
 
@@ -44,6 +48,7 @@ export const usePokemonNews = (limit?: number): UsePokemonNewsReturn => {
 
     return {
         articles,
+        localeTag: deviceLocale.languageTag,
         isLoading,
         isError,
         error: error ?? null,
