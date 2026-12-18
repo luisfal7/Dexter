@@ -1,6 +1,6 @@
 # 08 — Blueprint del Ciclo 8: Paridad Total con los 10 Idiomas Oficiales de PokéAPI (`B8-`)
 
-- **Estado:** EN PLANIFICACIÓN / LISTO PARA EJECUCIÓN — 2026-12-18 (Track 1)
+- **Estado:** COMPLETADO Y ARCHIVADO — 2026-12-18 (Track 1 completado y validado en emulador Android)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) · [03_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/03_BLUEPRINT.md) · [04_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/04_BLUEPRINT.md) · [05_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/05_BLUEPRINT.md) · [06_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/06_BLUEPRINT.md) · [07_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/07_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -31,11 +31,13 @@ Expandir la plataforma multilingüe certificada en el Ciclo 7 manteniendo intact
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Expansión a 10 idiomas oficiales de PokéAPI (`en`, `es`, `pt`, `fr`, `de`, `it`, `ja`, `ko`, `zh-Hans`, `zh-Hant`), `species.names` en Detalle y Quick Preview, News RSS + offline en 10 idiomas y `LanguageSelectorModal` scrollable con 11 opciones | **P0** | `B8-DATA-01`, `B8-DATA-02`, `B8-PLAT-01`, `B8-PLAT-02`, `B8-UI-01`, `B8-QA-01` | ⏳ **PENDIENTE** |
+| **Track 1** | Expansión a 10 idiomas oficiales de PokéAPI (`en`, `es`, `pt`, `fr`, `de`, `it`, `ja`, `ko`, `zh-Hans`, `zh-Hant`), `species.names` en Detalle y Quick Preview, News RSS + offline en 10 idiomas y `LanguageSelectorModal` scrollable con 11 opciones | **P0** | `B8-DATA-01`, `B8-DATA-02`, `B8-PLAT-01`, `B8-PLAT-02`, `B8-UI-01`, `B8-QA-01` | ✅ **COMPLETADO** (`2026-12-18` · [12_CYCLE8_10_LANG_QA.md](../audit/12_CYCLE8_10_LANG_QA.md)) |
 
 ---
 
-## 2. Auditoría Previa en Solo Lectura (Brechas Críticas para Códigos con Script y 10 Idiomas)
+## 2. Auditoría Previa en Solo Lectura (Brechas Críticas para Códigos con Script y 10 Idiomas) — ✅ TRACK 1 COMPLETADO
+
+> **Cierre de Track 1 y Ciclo 8 (2026-12-18):** ✅ **COMPLETADO Y ARCHIVADO.** Los tickets `B8-DATA-01` (`52e9cea`), `B8-PLAT-01` (`5e9b37e`), `B8-DATA-02` (`8dbbb9a`), `B8-PLAT-02` (`5d750ba`) y `B8-UI-01` (`b360577`) fueron integrados, aprobados por el Gate QA `B8-QA-01` en [12_CYCLE8_10_LANG_QA.md](../audit/12_CYCLE8_10_LANG_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks con 0 dependencias npm nuevas, paridad estricta **203/203 llaves en los 10 diccionarios JSON**, 0 textos JSX hardcodeados vía AST, 4/4 bloques Node PASS, smoke tests en vivo PokéAPI REST `/pokemon-species/6` 10/10 y GraphQL `v1beta2` con 938/938 movimientos, 36/36 barrels `.ts` puros, todos los UI ≤ 176 LOC y 100% comentarios EN/ES) y **validados manualmente en emulador Android**, confirmando los **10 idiomas**, nombres localizados (`species.names`), descripciones (`About`), movimientos (`Moves`), modal scrollable de 11 opciones y Pokémon News sincronizado.
 
 Se auditaron todos los archivos introducidos o modificados en el Ciclo 7 (`language.types.ts`, `useLanguageStore.ts`, `i18n.ts`, `localeResolution.ts`, `useSyncAppLanguage.ts`, `pokemonDetail.{dto,types,adapter,service}.ts`, `usePokemonDetail.ts`, `news.{service,adapter}.ts`, `HomeContainer.tsx`, `HomeView.tsx`, `LanguageSelectorModal.tsx`, `PokemonHeader.tsx`, `PokemonQuickPreviewCard.tsx`).
 
