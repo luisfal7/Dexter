@@ -4,18 +4,26 @@ import { initReactI18next } from 'react-i18next';
 import {
   SUPPORTED_APP_LANGUAGES,
   isSupportedAppLanguage,
+  normalizeAppLanguage,
   type SupportedAppLanguage,
 } from '@/shared/types';
+import de from './locales/de.json';
 import en from './locales/en.json';
 import es from './locales/es.json';
+import fr from './locales/fr.json';
+import it from './locales/it.json';
+import ja from './locales/ja.json';
+import ko from './locales/ko.json';
 import pt from './locales/pt.json';
+import zhHans from './locales/zh-Hans.json';
+import zhHant from './locales/zh-Hant.json';
 
 // English: Supported application language codes re-exported under the historical i18n alias
 // Español: Códigos de idioma soportados por la aplicación re-exportados bajo el alias histórico de i18n
 export const SUPPORTED_LANGUAGES = SUPPORTED_APP_LANGUAGES;
 
-// English: Union type of all supported language codes
-// Español: Tipo unión de todos los códigos de idioma soportados
+// English: Union type of all supported language codes across all 10 official PokeAPI languages
+// Español: Tipo unión de todos los códigos de idioma soportados en los 10 idiomas oficiales de PokéAPI
 export type SupportedLanguage = SupportedAppLanguage;
 
 // English: Default fallback language when device locale is unsupported
@@ -36,8 +44,8 @@ type DeepStringDictionary<T> = {
 // Español: Esquema canónico de diccionario de traducciones derivado del idioma inglés
 export type TranslationDictionary = DeepStringDictionary<typeof en>;
 
-// English: Strongly typed map of i18next translation resources across EN, ES, and PT
-// Español: Mapa estrictamente tipado de recursos de traducción para i18next en EN, ES y PT
+// English: Strongly typed map of i18next translation resources across all 10 supported languages
+// Español: Mapa estrictamente tipado de recursos de traducción para i18next en los 10 idiomas soportados
 export type TranslationResources = {
   readonly [L in SupportedLanguage]: {
     readonly [DEFAULT_NAMESPACE]: TranslationDictionary;
@@ -56,17 +64,31 @@ declare module 'i18next' {
   }
 }
 
-// English: Validates at compile time that Spanish and Portuguese dictionaries match the English key structure
-// Español: Valida en compilación que los diccionarios de español y portugués coincidan con la estructura en inglés
+// English: Validates at compile time that all 9 secondary dictionaries match the English key structure
+// Español: Valida en compilación que los 9 diccionarios secundarios coincidan con la estructura de llaves en inglés
 const esDictionary: TranslationDictionary = es;
 const ptDictionary: TranslationDictionary = pt;
+const frDictionary: TranslationDictionary = fr;
+const deDictionary: TranslationDictionary = de;
+const itDictionary: TranslationDictionary = it;
+const jaDictionary: TranslationDictionary = ja;
+const koDictionary: TranslationDictionary = ko;
+const zhHansDictionary: TranslationDictionary = zhHans;
+const zhHantDictionary: TranslationDictionary = zhHant;
 
-// English: Static in-memory translation resources bundled with the app
-// Español: Recursos estáticos de traducción en memoria empaquetados con la aplicación
+// English: Static in-memory translation resources bundled with the app for all 10 official languages
+// Español: Recursos estáticos de traducción en memoria empaquetados con la aplicación para los 10 idiomas oficiales
 const resources: TranslationResources = {
   en: { [DEFAULT_NAMESPACE]: en },
   es: { [DEFAULT_NAMESPACE]: esDictionary },
   pt: { [DEFAULT_NAMESPACE]: ptDictionary },
+  fr: { [DEFAULT_NAMESPACE]: frDictionary },
+  de: { [DEFAULT_NAMESPACE]: deDictionary },
+  it: { [DEFAULT_NAMESPACE]: itDictionary },
+  ja: { [DEFAULT_NAMESPACE]: jaDictionary },
+  ko: { [DEFAULT_NAMESPACE]: koDictionary },
+  'zh-Hans': { [DEFAULT_NAMESPACE]: zhHansDictionary },
+  'zh-Hant': { [DEFAULT_NAMESPACE]: zhHantDictionary },
 };
 
 // English: Type guard verifying whether a language code is supported by Dexter
@@ -77,33 +99,19 @@ export const isSupportedLanguage = (
   return isSupportedAppLanguage(languageCode);
 };
 
-// English: Extracts the leading lowercase language subtag from a BCP-47 or underscore-delimited tag
-// Español: Extrae el subtag inicial de idioma en minúsculas de una etiqueta BCP-47 o separada por guion bajo
-const extractLeadingLanguageSubtag = (rawTag: string | null | undefined): string | null => {
-  if (!rawTag) {
-    return null;
-  }
-
-  const normalizedTag = rawTag.trim().replace(/_/g, '-');
-  const leadSubtag = normalizedTag.split('-')[0]?.toLowerCase();
-  return leadSubtag && leadSubtag.length > 0 ? leadSubtag : null;
-};
-
-// English: Resolves the best matching supported UI language from ordered device locales, falling back to English
-// Español: Resuelve el idioma de interfaz soportado más adecuado según los locales ordenados del dispositivo, con respaldo en inglés
+// English: Resolves the best matching supported UI language from ordered device locales, inspecting languageTag first to preserve scripts (e.g. zh-Hant-US)
+// Español: Resuelve el idioma de interfaz soportado desde los locales ordenados del dispositivo, evaluando languageTag primero para preservar scripts (ej. zh-Hant-US)
 export const detectDeviceLanguage = (): SupportedLanguage => {
   try {
     const deviceLocales = Localization.getLocales();
 
     for (const locale of deviceLocales) {
-      const normalizedCode = locale.languageCode?.trim().toLowerCase();
-      if (isSupportedLanguage(normalizedCode)) {
-        return normalizedCode;
-      }
+      const resolvedLanguage =
+        normalizeAppLanguage(locale.languageTag, locale.regionCode) ??
+        normalizeAppLanguage(locale.languageCode, locale.regionCode);
 
-      const tagLeadSubtag = extractLeadingLanguageSubtag(locale.languageTag);
-      if (isSupportedLanguage(tagLeadSubtag)) {
-        return tagLeadSubtag;
+      if (resolvedLanguage) {
+        return resolvedLanguage;
       }
     }
   } catch {
@@ -115,14 +123,16 @@ export const detectDeviceLanguage = (): SupportedLanguage => {
   return DEFAULT_LANGUAGE;
 };
 
-// English: Initializes the shared i18next instance idempotently for React Native and Expo
-// Español: Inicializa de forma idempotente la instancia compartida de i18next para React Native y Expo
+// English: Initializes the shared i18next instance idempotently preserving hyphenated script codes (zh-Hans, zh-Hant)
+// Español: Inicializa de forma idempotente la instancia compartida de i18next preservando códigos con script (zh-Hans, zh-Hant)
 export const initI18n = (): I18nInstance => {
   if (!i18next.isInitialized) {
     void i18next.use(initReactI18next).init({
       resources,
       lng: detectDeviceLanguage(),
       fallbackLng: DEFAULT_LANGUAGE,
+      supportedLngs: [...SUPPORTED_APP_LANGUAGES],
+      load: 'currentOnly',
       defaultNS: DEFAULT_NAMESPACE,
       ns: [DEFAULT_NAMESPACE],
       returnNull: false,
@@ -148,13 +158,11 @@ export const changeLanguage = async (language: SupportedLanguage): Promise<void>
   await initI18n().changeLanguage(language);
 };
 
-// English: Returns the currently active supported language code
-// Español: Devuelve el código de idioma soportado actualmente activo
+// English: Returns the currently active supported language code preserving script-tagged Chinese codes
+// Español: Devuelve el código de idioma soportado actualmente activo preservando los códigos chinos con script
 export const getCurrentLanguage = (): SupportedLanguage => {
   const activeLanguage = i18next.resolvedLanguage ?? i18next.language;
-  const baseCode = extractLeadingLanguageSubtag(activeLanguage);
-
-  return isSupportedLanguage(baseCode) ? baseCode : DEFAULT_LANGUAGE;
+  return normalizeAppLanguage(activeLanguage) ?? DEFAULT_LANGUAGE;
 };
 
 // English: Shared initialized i18next singleton instance

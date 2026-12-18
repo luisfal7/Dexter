@@ -1,5 +1,5 @@
 import {
-  isSupportedAppLanguage,
+  normalizeAppLanguage,
   type LanguagePreference,
   type SupportedAppLanguage,
 } from '@/shared/types';
@@ -17,12 +17,19 @@ const SYSTEM_PREFERENCE: LanguagePreference = 'system';
 // Español: Patrón de validación para códigos de región canónicos ISO 3166-1 alpha-2
 const REGION_CODE_PATTERN = /^[A-Z]{2}$/;
 
-// English: Default region code applied when a manual language override does not match the device language
-// Español: Código de región por defecto aplicado cuando un idioma manual no coincide con el idioma del dispositivo
+// English: Default region code applied across all 10 languages when a manual override does not match the device language
+// Español: Código de región por defecto aplicado en los 10 idiomas cuando un override manual no coincide con el idioma del dispositivo
 export const DEFAULT_REGION_BY_APP_LANGUAGE: Readonly<Record<SupportedAppLanguage, string>> = {
   en: 'US',
   es: 'ES',
   pt: 'BR',
+  fr: 'FR',
+  de: 'DE',
+  it: 'IT',
+  ja: 'JP',
+  ko: 'KR',
+  'zh-Hans': 'CN',
+  'zh-Hant': 'TW',
 };
 
 // English: Extracts and normalizes a valid two-letter uppercase region code when available
@@ -36,8 +43,8 @@ const normalizeRegionOrNull = (rawRegion: string | null | undefined): string | n
   return REGION_CODE_PATTERN.test(normalized) ? normalized : null;
 };
 
-// English: Resolves the active UI language from user preference and device locale with safe fallback to English
-// Español: Resuelve el idioma activo de interfaz desde la preferencia del usuario y el locale del dispositivo con respaldo en inglés
+// English: Resolves the active UI language from user preference and device locale, evaluating languageTag first to preserve scripts
+// Español: Resuelve el idioma activo de interfaz desde la preferencia y el locale del dispositivo, evaluando languageTag primero para preservar scripts
 export const resolveActiveAppLanguage = (
   preference: LanguagePreference,
   deviceLocale: DeviceLocale,
@@ -46,21 +53,15 @@ export const resolveActiveAppLanguage = (
     return preference;
   }
 
-  const normalizedCode = deviceLocale.languageCode.trim().toLowerCase();
-  if (isSupportedAppLanguage(normalizedCode)) {
-    return normalizedCode;
-  }
-
-  const tagLeadSubtag = deviceLocale.languageTag.trim().replace(/_/g, '-').split('-')[0]?.toLowerCase();
-  if (isSupportedAppLanguage(tagLeadSubtag)) {
-    return tagLeadSubtag;
-  }
-
-  return DEFAULT_APP_LANGUAGE;
+  return (
+    normalizeAppLanguage(deviceLocale.languageTag, deviceLocale.regionCode) ??
+    normalizeAppLanguage(deviceLocale.languageCode, deviceLocale.regionCode) ??
+    DEFAULT_APP_LANGUAGE
+  );
 };
 
-// English: Resolves the effective locale for News RSS and date formatting honoring manual overrides and regional precision
-// Español: Resuelve el locale efectivo para noticias RSS y formato de fechas respetando overrides manuales y precisión regional
+// English: Resolves the effective locale for News RSS and date formatting honoring manual overrides and matching device regions
+// Español: Resuelve el locale efectivo para noticias RSS y formato de fechas respetando overrides manuales y regiones coincidentes del dispositivo
 export const resolveEffectiveLocale = (
   preference: LanguagePreference,
   deviceLocale: DeviceLocale,
@@ -69,10 +70,12 @@ export const resolveEffectiveLocale = (
     return deviceLocale;
   }
 
-  const normalizedDeviceLanguage = deviceLocale.languageCode.trim().toLowerCase();
+  const resolvedDeviceLanguage =
+    normalizeAppLanguage(deviceLocale.languageTag, deviceLocale.regionCode) ??
+    normalizeAppLanguage(deviceLocale.languageCode, deviceLocale.regionCode);
   const normalizedDeviceRegion = normalizeRegionOrNull(deviceLocale.regionCode);
   const resolvedRegion =
-    normalizedDeviceLanguage === preference && normalizedDeviceRegion !== null
+    resolvedDeviceLanguage === preference && normalizedDeviceRegion !== null
       ? normalizedDeviceRegion
       : DEFAULT_REGION_BY_APP_LANGUAGE[preference];
 
