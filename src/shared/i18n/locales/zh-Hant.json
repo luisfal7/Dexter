@@ -1,0 +1,260 @@
+{
+  "tabs": {
+    "home": "首頁",
+    "pokedex": "寶可夢圖鑑",
+    "types": "屬性",
+    "generations": "世代",
+    "favorites": "收藏",
+    "topTier": "TOP Tier",
+    "news": "資訊"
+  },
+  "screens": {
+    "home": "寶可夢圖鑑",
+    "pokedex": "寶可夢圖鑑",
+    "pokemonList": "寶可夢",
+    "pokemonDetail": "寶可夢詳情",
+    "types": "屬性",
+    "generations": "世代",
+    "favorites": "收藏",
+    "topTier": "種族值排行",
+    "news": "寶可夢資訊",
+    "privacy": "隱私權政策"
+  },
+  "common": {
+    "loading": "載入中...",
+    "error": "發生錯誤",
+    "retry": "重試",
+    "back": "返回",
+    "search": "搜尋",
+    "cancel": "取消",
+    "close": "關閉",
+    "empty": "尚無可用資料",
+    "noResults": "找不到相符結果",
+    "unknown": "未知",
+    "units": {
+      "meters": "{{value}} m",
+      "kilograms": "{{value}} kg"
+    }
+  },
+  "home": {
+    "title": "寶可夢圖鑑",
+    "subtitle": "尋找你最喜愛的寶可夢",
+    "searchPlaceholder": "依名稱或編號搜尋寶可夢",
+    "categories": {
+      "types": "屬性",
+      "generations": "世代",
+      "favorites": "收藏",
+      "topTier": "TOP Tier"
+    },
+    "privacyPolicy": "隱私權政策"
+  },
+  "pokedex": {
+    "title": "寶可夢",
+    "typesTitle": "屬性",
+    "generationsTitle": "世代",
+    "searchPlaceholder": "依名稱或編號搜尋寶可夢",
+    "searchTypePlaceholder": "搜尋屬性",
+    "searchHint": "輸入寶可夢名稱或 #ID",
+    "searchResultsCount": "顯示 {{shown}} / {{total}} 筆相符結果",
+    "searchError": "無法載入寶可夢搜尋索引。",
+    "typeHeaderTitle": "{{type}}屬性",
+    "emptyList": "找不到寶可夢。",
+    "types": {
+      "normal": "一般",
+      "fire": "火",
+      "water": "水",
+      "electric": "電",
+      "grass": "草",
+      "ice": "冰",
+      "fighting": "格鬥",
+      "poison": "毒",
+      "ground": "地面",
+      "flying": "飛行",
+      "psychic": "超能力",
+      "bug": "蟲",
+      "rock": "岩石",
+      "ghost": "幽靈",
+      "dragon": "龍",
+      "steel": "鋼",
+      "dark": "惡",
+      "fairy": "妖精"
+    },
+    "generations": {
+      "1": { "name": "第一世代", "region": "關都" },
+      "2": { "name": "第二世代", "region": "城都" },
+      "3": { "name": "第三世代", "region": "豐緣" },
+      "4": { "name": "第四世代", "region": "神奧" },
+      "5": { "name": "第五世代", "region": "合眾" },
+      "6": { "name": "第六世代", "region": "卡洛斯" },
+      "7": { "name": "第七世代", "region": "阿羅拉" },
+      "8": { "name": "第八世代", "region": "伽勒爾" },
+      "9": { "name": "第九世代", "region": "帕底亞" }
+    }
+  },
+  "pokemonDetail": {
+    "tabs": {
+      "about": "簡介",
+      "stats": "種族值",
+      "moves": "招式"
+    },
+    "actions": {
+      "toggleShiny": "切換異色形態",
+      "addFavorite": "加入收藏",
+      "removeFavorite": "從收藏移除"
+    },
+    "about": {
+      "height": "身高",
+      "weight": "體重",
+      "noDescription": "尚無簡介。"
+    },
+    "stats": {
+      "title": "基礎種族值",
+      "total": "總和",
+      "hp": "HP",
+      "attack": "攻擊",
+      "defense": "防禦",
+      "specialAttack": "特攻",
+      "specialDefense": "特防",
+      "speed": "速度"
+    },
+    "moves": {
+      "title": "招式",
+      "empty": "尚無可用招式。"
+    },
+    "evolution": {
+      "title": "進化鏈",
+      "noEvolution": "這隻寶可夢不會進化。",
+      "triggers": {
+        "level": "Lv.{{level}}",
+        "useItem": "使用 {{item}}",
+        "trade": "連線交換",
+        "tradeFor": "與 {{species}} 交換",
+        "happiness": "親密度 {{value}}",
+        "affection": "友好度 {{value}}",
+        "beauty": "美麗度 {{value}}",
+        "holdItem": "攜帶 {{item}}",
+        "knowsMove": "學會 {{move}}",
+        "knowsMoveType": "學會{{type}}屬性招式",
+        "location": "在 {{location}}",
+        "inRain": "下雨時",
+        "atkGtDef": "攻擊 > 防禦",
+        "defGtAtk": "防禦 > 攻擊",
+        "atkEqDef": "攻擊 = 防禦",
+        "female": "雌性",
+        "male": "雄性",
+        "withSpecies": "隊伍中有 {{species}}",
+        "withType": "隊伍中有{{type}}屬性",
+        "turnUpsideDown": "倒置裝置",
+        "timeOfDay": {
+          "day": "白天",
+          "night": "夜晚",
+          "dusk": "黃昏",
+          "fullMoon": "滿月"
+        }
+      }
+    },
+    "matchups": {
+      "title": "屬性相剋",
+      "superWeak": "4倍 極弱",
+      "weak": "2倍 較弱",
+      "normal": "1倍 普通",
+      "resistant": "1/2 抵抗",
+      "superResistant": "1/4 極抗",
+      "immune": "0 免疫"
+    }
+  },
+  "favorites": {
+    "title": "收藏",
+    "emptyTitle": "還沒有收藏！",
+    "emptySubtitle": "點擊任意寶可夢的愛心圖示即可儲存在這裡。",
+    "removeAction": "從收藏移除 {{name}}",
+    "unknownType": "其他",
+    "groupCount": "{{count}} 隻寶可夢",
+    "statsLabel": "總和：{{total}}"
+  },
+  "topTier": {
+    "title": "種族值排行",
+    "rankingInfo": "依總種族值排名（{{count}} 隻寶可夢）",
+    "totalStats": "總種族值：",
+    "calculatingStats": "正在計算種族值... {{progress}}%",
+    "fetchingGenerations": "正在取得所有世代的資料",
+    "sortAscending": "遞增排序",
+    "sortDescending": "遞減排序",
+    "loadMore": "載入更多",
+    "empty": "尚無寶可夢種族值資料。",
+    "error": "無法載入寶可夢排行榜。",
+    "partialNotice": "目前顯示 {{loaded}} / {{total}} 隻寶可夢。下拉重試載入完整圖鑑。"
+  },
+  "news": {
+    "title": "寶可夢資訊",
+    "viewAll": "查看全部",
+    "empty": "目前尚無可用資訊。",
+    "error": "無法載入寶可夢資訊。",
+    "openError": "無法開啟此文章。"
+  },
+  "privacy": {
+    "title": "隱私權政策",
+    "lastUpdated": "最後更新：2025年12月31日",
+    "intro": "本隱私權政策說明由 luisfal7 開發的 Dexter App 如何處理資料。",
+    "sections": {
+      "collection": {
+        "title": "1. 資訊收集",
+        "body": "本應用程式僅供資訊查詢。我們不會收集、索取或儲存使用者的任何個人身分資訊（例如姓名、電子郵件、位置或裝置檔案）。"
+      },
+      "thirdPartyApis": {
+        "title": "2. 第三方 API 的使用",
+        "intro": "本應用程式使用以下服務以提供功能，各服務均擁有其自身的隱私權政策：",
+        "pokeApiLabel": "PokeAPI：",
+        "pokeApiBody": "用於取得寶可夢圖鑑與種族值資料。",
+        "googleNewsLabel": "Google News RSS：",
+        "googleNewsBody": "用於顯示最新資訊。點擊資訊項目後，使用者將被導向外部第三方網站。",
+        "githubLabel": "GitHub：",
+        "githubBody": "原始碼託管於 GitHub，我們不會透過本應用程式收集訪客資料。"
+      },
+      "childrenPrivacy": {
+        "title": "3. 兒童隱私權保護",
+        "body": "我們遵守兒童隱私保護相關法規。由於不收集任何資料，本應用程式適合包括 13 歲以下兒童在內的所有年齡層使用者安全使用。"
+      },
+      "permissions": {
+        "title": "4. 應用程式權限",
+        "body": "本應用程式僅需要網路存取權限，用於下載寶可夢資訊與即時資訊。"
+      },
+      "contact": {
+        "title": "5. 聯絡方式",
+        "body": "若對本政策有任何疑問，可透過我的 GitHub 個人檔案與我聯繫：",
+        "developerLabel": "開發者：",
+        "developerName": "luisfal7",
+        "projectLabel": "專案：",
+        "projectName": "Dexter-App"
+      }
+    }
+  },
+  "quickPreview": {
+    "viewDetails": "查看完整詳情",
+    "replayCry": "播放寶可夢叫聲",
+    "cryUnavailable": "此裝置不支援音訊播放",
+    "classicSpriteLabel": "經典初登場像素圖",
+    "longPressHint": "長按快速預覽 {{name}}",
+    "loadError": "無法載入快速預覽。"
+  },
+  "language": {
+    "buttonLabel": "切換語言",
+    "selectorTitle": "語言",
+    "selectorSubtitle": "選擇應用程式顯示語言",
+    "systemBadge": "AUTO",
+    "systemDetected": "已偵測：{{language}}",
+    "options": {
+      "system": "自動（跟隨系統）",
+      "es": "Español",
+      "en": "English",
+      "pt": "Português",
+      "fr": "Français",
+      "de": "Deutsch",
+      "it": "Italiano",
+      "ja": "日本語",
+      "ko": "한국어",
+      "zh-Hans": "简体中文",
+      "zh-Hant": "繁體中文"
+    }
+  }
+}

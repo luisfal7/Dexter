@@ -1,0 +1,260 @@
+{
+  "tabs": {
+    "home": "ホーム",
+    "pokedex": "ポケモン図鑑",
+    "types": "タイプ",
+    "generations": "世代",
+    "favorites": "お気に入り",
+    "topTier": "TOP Tier",
+    "news": "ニュース"
+  },
+  "screens": {
+    "home": "ポケモン図鑑",
+    "pokedex": "ポケモン図鑑",
+    "pokemonList": "ポケモン",
+    "pokemonDetail": "ポケモン詳細",
+    "types": "タイプ",
+    "generations": "世代",
+    "favorites": "お気に入り",
+    "topTier": "種族値ランキング",
+    "news": "ポケモンニュース",
+    "privacy": "プライバシーポリシー"
+  },
+  "common": {
+    "loading": "読み込み中...",
+    "error": "エラーが発生しました",
+    "retry": "再試行",
+    "back": "戻る",
+    "search": "検索",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "empty": "データがありません",
+    "noResults": "一致する結果が見つかりません",
+    "unknown": "不明",
+    "units": {
+      "meters": "{{value}} m",
+      "kilograms": "{{value}} kg"
+    }
+  },
+  "home": {
+    "title": "ポケモン図鑑",
+    "subtitle": "お気に入りのポケモンを見つけよう",
+    "searchPlaceholder": "ポケモンの名前または図鑑番号で検索",
+    "categories": {
+      "types": "タイプ",
+      "generations": "世代",
+      "favorites": "お気に入り",
+      "topTier": "TOP Tier"
+    },
+    "privacyPolicy": "プライバシーポリシー"
+  },
+  "pokedex": {
+    "title": "ポケモン",
+    "typesTitle": "タイプ",
+    "generationsTitle": "世代",
+    "searchPlaceholder": "ポケモンの名前または図鑑番号で検索",
+    "searchTypePlaceholder": "タイプを検索",
+    "searchHint": "ポケモンの名前または#IDを入力",
+    "searchResultsCount": "{{total}}件中 {{shown}}件を表示",
+    "searchError": "ポケモン検索インデックスを読み込めませんでした。",
+    "typeHeaderTitle": "{{type}}タイプ",
+    "emptyList": "ポケモンが見つかりませんでした。",
+    "types": {
+      "normal": "ノーマル",
+      "fire": "ほのお",
+      "water": "みず",
+      "electric": "でんき",
+      "grass": "くさ",
+      "ice": "こおり",
+      "fighting": "かくとう",
+      "poison": "どく",
+      "ground": "じめん",
+      "flying": "ひこう",
+      "psychic": "エスパー",
+      "bug": "むし",
+      "rock": "いわ",
+      "ghost": "ゴースト",
+      "dragon": "ドラゴン",
+      "steel": "はがね",
+      "dark": "あく",
+      "fairy": "フェアリー"
+    },
+    "generations": {
+      "1": { "name": "第1世代", "region": "カントー" },
+      "2": { "name": "第2世代", "region": "ジョウト" },
+      "3": { "name": "第3世代", "region": "ホウエン" },
+      "4": { "name": "第4世代", "region": "シンオウ" },
+      "5": { "name": "第5世代", "region": "イッシュ" },
+      "6": { "name": "第6世代", "region": "カロス" },
+      "7": { "name": "第7世代", "region": "アローラ" },
+      "8": { "name": "第8世代", "region": "ガラル" },
+      "9": { "name": "第9世代", "region": "パルデア" }
+    }
+  },
+  "pokemonDetail": {
+    "tabs": {
+      "about": "概要",
+      "stats": "種族値",
+      "moves": "わざ"
+    },
+    "actions": {
+      "toggleShiny": "色違いを切り替え",
+      "addFavorite": "お気に入りに追加",
+      "removeFavorite": "お気に入りから削除"
+    },
+    "about": {
+      "height": "高さ",
+      "weight": "重さ",
+      "noDescription": "説明文がありません。"
+    },
+    "stats": {
+      "title": "種族値",
+      "total": "合計",
+      "hp": "HP",
+      "attack": "こうげき",
+      "defense": "ぼうぎょ",
+      "specialAttack": "とくこう",
+      "specialDefense": "とくぼう",
+      "speed": "すばやさ"
+    },
+    "moves": {
+      "title": "わざ",
+      "empty": "表示できるわざがありません。"
+    },
+    "evolution": {
+      "title": "進化チェーン",
+      "noEvolution": "このポケモンは進化しません。",
+      "triggers": {
+        "level": "Lv.{{level}}",
+        "useItem": "{{item}}を使う",
+        "trade": "通信交換",
+        "tradeFor": "{{species}}と交換",
+        "happiness": "なつき度 {{value}}",
+        "affection": "なかよし度 {{value}}",
+        "beauty": "うつくしさ {{value}}",
+        "holdItem": "{{item}}を持たせる",
+        "knowsMove": "{{move}}を覚えている",
+        "knowsMoveType": "{{type}}タイプのわざを覚えている",
+        "location": "{{location}}でレベルアップ",
+        "inRain": "雨のとき",
+        "atkGtDef": "こうげき > ぼうぎょ",
+        "defGtAtk": "ぼうぎょ > こうげき",
+        "atkEqDef": "こうげき = ぼうぎょ",
+        "female": "メス",
+        "male": "オス",
+        "withSpecies": "手持ちに{{species}}",
+        "withType": "手持ちに{{type}}タイプ",
+        "turnUpsideDown": "本体を逆さにする",
+        "timeOfDay": {
+          "day": "昼",
+          "night": "夜",
+          "dusk": "夕方",
+          "fullMoon": "満月"
+        }
+      }
+    },
+    "matchups": {
+      "title": "タイプ相性",
+      "superWeak": "4倍 とても弱い",
+      "weak": "2倍 弱い",
+      "normal": "1倍 等倍",
+      "resistant": "1/2 耐性",
+      "superResistant": "1/4 強い耐性",
+      "immune": "0 無効"
+    }
+  },
+  "favorites": {
+    "title": "お気に入り",
+    "emptyTitle": "まだお気に入りがありません",
+    "emptySubtitle": "ポケモンのハートアイコンをタップして保存しましょう。",
+    "removeAction": "{{name}}をお気に入りから削除",
+    "unknownType": "その他",
+    "groupCount": "{{count}}匹",
+    "statsLabel": "合計: {{total}}"
+  },
+  "topTier": {
+    "title": "種族値ランキング",
+    "rankingInfo": "合計種族値ランキング（{{count}}匹）",
+    "totalStats": "合計種族値:",
+    "calculatingStats": "種族値を計算中... {{progress}}%",
+    "fetchingGenerations": "全世代のデータを取得しています",
+    "sortAscending": "昇順に並び替え",
+    "sortDescending": "降順に並び替え",
+    "loadMore": "もっと読み込む",
+    "empty": "表示できる種族値データがありません。",
+    "error": "ポケモンランキングを読み込めませんでした。",
+    "partialNotice": "{{total}}匹中 {{loaded}}匹を表示中。下に引いて全図鑑を再読み込みしてください。"
+  },
+  "news": {
+    "title": "ポケモンニュース",
+    "viewAll": "すべて見る",
+    "empty": "現在表示できるニュースはありません。",
+    "error": "ポケモンニュースを読み込めませんでした。",
+    "openError": "この記事を開けませんでした。"
+  },
+  "privacy": {
+    "title": "プライバシーポリシー",
+    "lastUpdated": "最終更新日: 2025年12月31日",
+    "intro": "本プライバシーポリシーは、luisfal7が開発したDexter Appにおけるデータの取り扱いについて説明します。",
+    "sections": {
+      "collection": {
+        "title": "1. 情報の収集",
+        "body": "本アプリは情報閲覧専用です。ユーザーの氏名、メールアドレス、位置情報、端末内ファイルなどの個人を特定できる情報は一切収集・要求・保存しません。"
+      },
+      "thirdPartyApis": {
+        "title": "2. サードパーティAPIの利用",
+        "intro": "本アプリは機能提供のため、独自のプライバシーポリシーを持つ以下のサービスを利用しています。",
+        "pokeApiLabel": "PokeAPI:",
+        "pokeApiBody": "ポケモンの図鑑・種族値データを取得するために使用します。",
+        "googleNewsLabel": "Google News RSS:",
+        "googleNewsBody": "最新ニュースを表示するために使用します。記事をタップすると外部のサードパーティサイトへ移動します。",
+        "githubLabel": "GitHub:",
+        "githubBody": "ソースコードはGitHub上で公開していますが、アプリを通じて訪問者のデータを収集することはありません。"
+      },
+      "childrenPrivacy": {
+        "title": "3. お子様のプライバシー",
+        "body": "児童保護に関する規定を遵守しています。一切のデータを収集しないため、13歳未満のお子様を含むすべての年齢の方に安全にご利用いただけます。"
+      },
+      "permissions": {
+        "title": "4. アプリの権限",
+        "body": "本アプリはポケモン情報および最新ニュースを取得するためのインターネットアクセス権限のみを使用します。"
+      },
+      "contact": {
+        "title": "5. お問い合わせ",
+        "body": "本ポリシーに関するご質問は、GitHubプロフィールよりお問い合わせください。",
+        "developerLabel": "開発者:",
+        "developerName": "luisfal7",
+        "projectLabel": "プロジェクト:",
+        "projectName": "Dexter-App"
+      }
+    }
+  },
+  "quickPreview": {
+    "viewDetails": "詳細を見る",
+    "replayCry": "鳴き声を再生",
+    "cryUnavailable": "この端末では音声を再生できません",
+    "classicSpriteLabel": "初代ドット絵スプライト",
+    "longPressHint": "長押しで{{name}}をプレビュー",
+    "loadError": "クイックプレビューを読み込めませんでした。"
+  },
+  "language": {
+    "buttonLabel": "言語を変更",
+    "selectorTitle": "言語",
+    "selectorSubtitle": "アプリの表示言語を選択してください",
+    "systemBadge": "AUTO",
+    "systemDetected": "検出された言語: {{language}}",
+    "options": {
+      "system": "自動（システム設定）",
+      "es": "Español",
+      "en": "English",
+      "pt": "Português",
+      "fr": "Français",
+      "de": "Deutsch",
+      "it": "Italiano",
+      "ja": "日本語",
+      "ko": "한국어",
+      "zh-Hans": "简体中文",
+      "zh-Hant": "繁體中文"
+    }
+  }
+}
