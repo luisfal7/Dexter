@@ -20,6 +20,9 @@ import type {
     EvolutionTimeOfDay,
     EvolutionTriggerCondition,
     PokemonDetail,
+    PokemonSpriteCategory,
+    PokemonSpriteItem,
+    PokemonSpriteVariant,
     PokemonStatItem,
     PokemonStatKey,
     TypeMatchupGroups,
@@ -341,6 +344,15 @@ export const resolveLocalizedMoveNames = (
     });
 };
 
+// English: Internal descriptor representing a single historical game-edition sprite candidate
+// Español: Descriptor interno que representa un candidato individual de sprite de edición histórica
+interface HistoricEraSpriteCandidate {
+    readonly id: string;
+    readonly url: string | null;
+    readonly generationNumber: number;
+    readonly gameTag: string;
+}
+
 // English: Returns the first non-empty trimmed URL from an ordered list of nullable candidates
 // Español: Devuelve la primera URL no vacía y recortada de una lista ordenada de candidatos anulables
 const pickFirstNonEmptyUrl = (
@@ -357,9 +369,36 @@ const pickFirstNonEmptyUrl = (
     return null;
 };
 
-// English: Resolves the earliest historical debut sprite (Gen I -> Gen VII, skipping tiny icons), falling back to front_default and official artwork
-// Español: Resuelve el primer sprite histórico de debut (Gen I -> Gen VII, omitiendo íconos diminutos), respaldando en front_default e ilustración oficial
-export const resolveClassicSpriteUrl = (detailDto: PokemonDetailDto): string => {
+// English: Validates that a sprite URL is non-empty raster/GIF media, excluding SVG dream_world, tiny icons, and gray boxes
+// Español: Valida que una URL de sprite sea media raster/GIF no vacía, excluyendo SVGs dream_world, íconos diminutos y cajas grises
+const normalizeUsableSpriteUrl = (rawUrl: string | null | undefined): string | null => {
+    if (typeof rawUrl !== 'string') {
+        return null;
+    }
+
+    const trimmed = rawUrl.trim();
+    if (trimmed.length === 0) {
+        return null;
+    }
+
+    const normalizedPath = trimmed.toLowerCase().split('?')[0];
+    if (
+        normalizedPath.endsWith('.svg') ||
+        normalizedPath.includes('/dream-world/') ||
+        normalizedPath.includes('/icons/') ||
+        normalizedPath.includes('/gray/')
+    ) {
+        return null;
+    }
+
+    return trimmed;
+};
+
+// English: Collects curated historical era sprite candidates (Gen I -> Gen VII) sharing priority with resolveClassicSpriteUrl
+// Español: Recolecta los candidatos de sprites históricos (Gen I -> Gen VII) compartiendo prioridad con resolveClassicSpriteUrl
+const collectHistoricEraCandidates = (
+    detailDto: PokemonDetailDto
+): readonly HistoricEraSpriteCandidate[] => {
     const versions = detailDto.sprites?.versions;
     const gen1 = versions?.['generation-i'];
     const gen2 = versions?.['generation-ii'];
@@ -369,31 +408,334 @@ export const resolveClassicSpriteUrl = (detailDto: PokemonDetailDto): string => 
     const gen6 = versions?.['generation-vi'];
     const gen7 = versions?.['generation-vii'];
 
+    return [
+        {
+            id: 'classic-gen1-red-blue',
+            url: pickFirstNonEmptyUrl([
+                gen1?.['red-blue']?.front_transparent,
+                gen1?.['red-blue']?.front_default,
+            ]),
+            generationNumber: 1,
+            gameTag: 'Red / Blue',
+        },
+        {
+            id: 'classic-gen1-yellow',
+            url: pickFirstNonEmptyUrl([
+                gen1?.yellow?.front_transparent,
+                gen1?.yellow?.front_default,
+            ]),
+            generationNumber: 1,
+            gameTag: 'Yellow',
+        },
+        {
+            id: 'classic-gen2-gold',
+            url: pickFirstNonEmptyUrl([
+                gen2?.gold?.front_transparent,
+                gen2?.gold?.front_default,
+            ]),
+            generationNumber: 2,
+            gameTag: 'Gold',
+        },
+        {
+            id: 'classic-gen2-silver',
+            url: pickFirstNonEmptyUrl([
+                gen2?.silver?.front_transparent,
+                gen2?.silver?.front_default,
+            ]),
+            generationNumber: 2,
+            gameTag: 'Silver',
+        },
+        {
+            id: 'classic-gen2-crystal',
+            url: pickFirstNonEmptyUrl([
+                gen2?.crystal?.front_transparent,
+                gen2?.crystal?.front_default,
+            ]),
+            generationNumber: 2,
+            gameTag: 'Crystal',
+        },
+        {
+            id: 'classic-gen3-ruby-sapphire',
+            url: pickFirstNonEmptyUrl([gen3?.['ruby-sapphire']?.front_default]),
+            generationNumber: 3,
+            gameTag: 'Ruby / Sapphire',
+        },
+        {
+            id: 'classic-gen3-emerald',
+            url: pickFirstNonEmptyUrl([gen3?.emerald?.front_default]),
+            generationNumber: 3,
+            gameTag: 'Emerald',
+        },
+        {
+            id: 'classic-gen3-firered-leafgreen',
+            url: pickFirstNonEmptyUrl([gen3?.['firered-leafgreen']?.front_default]),
+            generationNumber: 3,
+            gameTag: 'FireRed / LeafGreen',
+        },
+        {
+            id: 'classic-gen4-diamond-pearl',
+            url: pickFirstNonEmptyUrl([gen4?.['diamond-pearl']?.front_default]),
+            generationNumber: 4,
+            gameTag: 'Diamond / Pearl',
+        },
+        {
+            id: 'classic-gen4-platinum',
+            url: pickFirstNonEmptyUrl([gen4?.platinum?.front_default]),
+            generationNumber: 4,
+            gameTag: 'Platinum',
+        },
+        {
+            id: 'classic-gen4-heartgold-soulsilver',
+            url: pickFirstNonEmptyUrl([gen4?.['heartgold-soulsilver']?.front_default]),
+            generationNumber: 4,
+            gameTag: 'HeartGold / SoulSilver',
+        },
+        {
+            id: 'classic-gen5-black-white',
+            url: pickFirstNonEmptyUrl([gen5?.['black-white']?.front_default]),
+            generationNumber: 5,
+            gameTag: 'Black / White',
+        },
+        {
+            id: 'classic-gen6-x-y',
+            url: pickFirstNonEmptyUrl([gen6?.['x-y']?.front_default]),
+            generationNumber: 6,
+            gameTag: 'X / Y',
+        },
+        {
+            id: 'classic-gen6-oras',
+            url: pickFirstNonEmptyUrl([gen6?.['omegaruby-alphasapphire']?.front_default]),
+            generationNumber: 6,
+            gameTag: 'OR / AS',
+        },
+        {
+            id: 'classic-gen7-usum',
+            url: pickFirstNonEmptyUrl([gen7?.['ultra-sun-ultra-moon']?.front_default]),
+            generationNumber: 7,
+            gameTag: 'US / UM',
+        },
+    ];
+};
+
+// English: Resolves the earliest historical debut sprite (Gen I -> Gen VII, skipping tiny icons), falling back to front_default and official artwork
+// Español: Resuelve el primer sprite histórico de debut (Gen I -> Gen VII, omitiendo íconos diminutos), respaldando en front_default e ilustración oficial
+export const resolveClassicSpriteUrl = (detailDto: PokemonDetailDto): string => {
+    const historicUrls = collectHistoricEraCandidates(detailDto).map((entry) => entry.url);
     const orderedCandidates: readonly (string | null | undefined)[] = [
-        gen1?.['red-blue']?.front_transparent,
-        gen1?.['red-blue']?.front_default,
-        gen1?.yellow?.front_transparent,
-        gen1?.yellow?.front_default,
-        gen2?.gold?.front_transparent,
-        gen2?.gold?.front_default,
-        gen2?.silver?.front_transparent,
-        gen2?.silver?.front_default,
-        gen2?.crystal?.front_transparent,
-        gen2?.crystal?.front_default,
-        gen3?.['ruby-sapphire']?.front_default,
-        gen3?.emerald?.front_default,
-        gen3?.['firered-leafgreen']?.front_default,
-        gen4?.['diamond-pearl']?.front_default,
-        gen4?.platinum?.front_default,
-        gen4?.['heartgold-soulsilver']?.front_default,
-        gen5?.['black-white']?.front_default,
-        gen6?.['x-y']?.front_default,
-        gen6?.['omegaruby-alphasapphire']?.front_default,
-        gen7?.['ultra-sun-ultra-moon']?.front_default,
+        ...historicUrls,
         detailDto.sprites?.front_default,
     ];
 
-    return pickFirstNonEmptyUrl(orderedCandidates) ?? getOfficialArtworkUrl(detailDto.id, false);
+    for (const candidate of orderedCandidates) {
+        const usable = normalizeUsableSpriteUrl(candidate);
+        if (usable !== null) {
+            return usable;
+        }
+    }
+
+    return getOfficialArtworkUrl(detailDto.id, false);
+};
+
+// English: Extracts a curated, deterministic, URL-deduplicated sprite gallery with index 0 matching resolveClassicSpriteUrl
+// Español: Extrae una galería de sprites curada, determinista y deduplicada por URL con índice 0 idéntico a resolveClassicSpriteUrl
+export const extractPokemonSprites = (
+    detailDto: PokemonDetailDto
+): PokemonSpriteItem[] => {
+    const items: PokemonSpriteItem[] = [];
+    const seenUrls = new Set<string>();
+
+    const appendSprite = (
+        id: string,
+        rawUrl: string | null | undefined,
+        category: PokemonSpriteCategory,
+        variant: PokemonSpriteVariant,
+        isAnimated: boolean,
+        generationNumber?: number,
+        gameTag?: string
+    ): boolean => {
+        const url = normalizeUsableSpriteUrl(rawUrl);
+        if (url === null || seenUrls.has(url)) {
+            return false;
+        }
+
+        seenUrls.add(url);
+        items.push({
+            id,
+            url,
+            category,
+            variant,
+            ...(generationNumber !== undefined ? { generationNumber } : {}),
+            ...(gameTag !== undefined ? { gameTag } : {}),
+            isAnimated,
+        });
+        return true;
+    };
+
+    const spritesDto = detailDto.sprites;
+    const historicEras = collectHistoricEraCandidates(detailDto);
+
+    // English: Position 0 — Guaranteed classic debut sprite matching resolveClassicSpriteUrl
+    // Español: Posición 0 — Sprite clásico de debut garantizado coincidente con resolveClassicSpriteUrl
+    let addedDebut = false;
+    for (const era of historicEras) {
+        if (
+            appendSprite(
+                era.id,
+                era.url,
+                'classic',
+                'front',
+                false,
+                era.generationNumber,
+                era.gameTag
+            )
+        ) {
+            addedDebut = true;
+            break;
+        }
+    }
+
+    if (!addedDebut) {
+        addedDebut = appendSprite(
+            'default-front',
+            spritesDto?.front_default,
+            'default',
+            'front',
+            false
+        );
+    }
+
+    if (!addedDebut) {
+        appendSprite(
+            'official-artwork-front',
+            getOfficialArtworkUrl(detailDto.id, false),
+            'officialArtwork',
+            'front',
+            false
+        );
+    }
+
+    // English: Group 1 — Standard root sprites and shiny/back/female variants
+    // Español: Grupo 1 — Sprites raíz estándar y variantes shiny/espalda/hembra
+    appendSprite('default-front', spritesDto?.front_default, 'default', 'front', false);
+    appendSprite('default-back', spritesDto?.back_default, 'default', 'back', false);
+    appendSprite('default-shiny', spritesDto?.front_shiny, 'default', 'shiny', false);
+    appendSprite('default-shiny-back', spritesDto?.back_shiny, 'default', 'shinyBack', false);
+    appendSprite('default-female', spritesDto?.front_female, 'default', 'female', false);
+    appendSprite('default-female-back', spritesDto?.back_female, 'default', 'femaleBack', false);
+    appendSprite(
+        'default-shiny-female',
+        spritesDto?.front_shiny_female,
+        'default',
+        'shinyFemale',
+        false
+    );
+    appendSprite(
+        'default-shiny-female-back',
+        spritesDto?.back_shiny_female,
+        'default',
+        'shinyFemaleBack',
+        false
+    );
+
+    // English: Group 2 — Animated GIF sprites (Gen V Black/White and Showdown)
+    // Español: Grupo 2 — Sprites GIF animados (Gen V Black/White y Showdown)
+    const gen5Animated = spritesDto?.versions?.['generation-v']?.['black-white']?.animated;
+    appendSprite(
+        'animated-gen5-front',
+        gen5Animated?.front_default,
+        'animated',
+        'front',
+        true,
+        5,
+        'Black / White'
+    );
+    appendSprite(
+        'animated-gen5-shiny',
+        gen5Animated?.front_shiny,
+        'animated',
+        'shiny',
+        true,
+        5,
+        'Black / White'
+    );
+
+    const showdown = spritesDto?.other?.showdown;
+    appendSprite(
+        'animated-showdown-front',
+        showdown?.front_default,
+        'animated',
+        'front',
+        true,
+        undefined,
+        'Showdown'
+    );
+    appendSprite(
+        'animated-showdown-shiny',
+        showdown?.front_shiny,
+        'animated',
+        'shiny',
+        true,
+        undefined,
+        'Showdown'
+    );
+    appendSprite(
+        'animated-showdown-back',
+        showdown?.back_default,
+        'animated',
+        'back',
+        true,
+        undefined,
+        'Showdown'
+    );
+    appendSprite(
+        'animated-showdown-shiny-back',
+        showdown?.back_shiny,
+        'animated',
+        'shinyBack',
+        true,
+        undefined,
+        'Showdown'
+    );
+
+    // English: Group 3 — Remaining distinct historical game eras (Gen I -> Gen VII)
+    // Español: Grupo 3 — Eras históricas restantes distintas (Gen I -> Gen VII)
+    for (const era of historicEras) {
+        appendSprite(
+            era.id,
+            era.url,
+            'classic',
+            'front',
+            false,
+            era.generationNumber,
+            era.gameTag
+        );
+    }
+
+    // English: Group 4 — Modern Pokémon HOME renders and Official Artwork
+    // Español: Grupo 4 — Renders modernos de Pokémon HOME e Ilustración Oficial
+    const home = spritesDto?.other?.home;
+    appendSprite('home-front', home?.front_default, 'home', 'front', false);
+    appendSprite('home-shiny', home?.front_shiny, 'home', 'shiny', false);
+    appendSprite('home-female', home?.front_female, 'home', 'female', false);
+    appendSprite('home-shiny-female', home?.front_shiny_female, 'home', 'shinyFemale', false);
+
+    const officialArtwork = spritesDto?.other?.['official-artwork'];
+    appendSprite(
+        'official-artwork-front',
+        officialArtwork?.front_default ?? getOfficialArtworkUrl(detailDto.id, false),
+        'officialArtwork',
+        'front',
+        false
+    );
+    appendSprite(
+        'official-artwork-shiny',
+        officialArtwork?.front_shiny,
+        'officialArtwork',
+        'shiny',
+        false
+    );
+
+    return items;
 };
 
 // English: Resolves the Pokémon cry audio URL prioritizing classic legacy sound over latest, or null if absent
@@ -448,6 +790,7 @@ export const apiToPokemonDetail = (
         .map((moveItem) => moveItem.move.name.trim().toLowerCase())
         .filter((slug) => slug.length > 0);
     const moves = resolveLocalizedMoveNames(moveSlugs);
+    const sprites = extractPokemonSprites(detailDto);
 
     return {
         id: detailDto.id,
@@ -466,7 +809,8 @@ export const apiToPokemonDetail = (
         moves,
         artworkUrl: getOfficialArtworkUrl(detailDto.id, false),
         shinyArtworkUrl: getOfficialArtworkUrl(detailDto.id, true),
-        classicSpriteUrl: resolveClassicSpriteUrl(detailDto),
+        classicSpriteUrl: sprites[0].url,
+        sprites,
         cryUrl: resolvePokemonCryUrl(detailDto.cries),
         evolutionChainUrl: speciesDto?.evolution_chain?.url ?? null,
     };

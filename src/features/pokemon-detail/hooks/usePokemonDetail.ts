@@ -16,9 +16,9 @@ import type { PokemonDetail } from '../types';
 // Español: Código de idioma predeterminado usado cuando no se proporciona locale al hook de detalle
 const DEFAULT_DETAIL_LANGUAGE = 'en';
 
-// English: Versioned cache segment isolating v4 entries (with localizedName, moveSlugs, classicSpriteUrl, and cryUrl)
-// Español: Segmento de caché versionado que aísla entradas v4 (con localizedName, moveSlugs, classicSpriteUrl y cryUrl)
-const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v4';
+// English: Versioned cache segment isolating v5 entries (with sprites gallery, localizedName, moveSlugs, classicSpriteUrl, and cryUrl)
+// Español: Segmento de caché versionado que aísla entradas v5 (con galería sprites, localizedName, moveSlugs, classicSpriteUrl y cryUrl)
+const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v5';
 
 // English: Cache segment for the global 24-hour localized move names dictionary per app language
 // Español: Segmento de caché para el diccionario global de nombres de movimientos localizado por idioma (24h)

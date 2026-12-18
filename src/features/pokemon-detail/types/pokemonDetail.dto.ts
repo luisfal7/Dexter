@@ -28,6 +28,37 @@ export interface PokemonVersionSpriteDto {
     front_transparent?: string | null;
 }
 
+// English: Raw PokeAPI Generation V Black/White sprite entry including animated GIF references
+// Español: Entrada cruda de sprite de Generación V Black/White en PokéAPI con referencias GIF animadas
+export interface PokemonBlackWhiteSpriteDto extends PokemonVersionSpriteDto {
+    animated?: {
+        front_default?: string | null;
+        front_shiny?: string | null;
+    };
+}
+
+// English: Raw PokeAPI Pokémon HOME sprite renders
+// Español: Renders crudos de sprites de Pokémon HOME en PokéAPI
+export interface PokemonHomeSpritesDto {
+    front_default?: string | null;
+    front_shiny?: string | null;
+    front_female?: string | null;
+    front_shiny_female?: string | null;
+}
+
+// English: Raw PokeAPI Showdown animated GIF sprite variants
+// Español: Variantes crudas de sprites GIF animados de Showdown en PokéAPI
+export interface PokemonShowdownSpritesDto {
+    front_default?: string | null;
+    back_default?: string | null;
+    front_shiny?: string | null;
+    back_shiny?: string | null;
+    front_female?: string | null;
+    back_female?: string | null;
+    front_shiny_female?: string | null;
+    back_shiny_female?: string | null;
+}
+
 // English: Raw PokeAPI versioned sprites map covering classic debut generations (Gen I through Gen VII, excluding tiny icons)
 // Español: Mapa crudo de sprites por versión de PokéAPI cubriendo generaciones clásicas (Gen I a Gen VII, excluyendo íconos diminutos)
 export interface PokemonSpriteVersionsDto {
@@ -51,7 +82,7 @@ export interface PokemonSpriteVersionsDto {
         'heartgold-soulsilver'?: PokemonVersionSpriteDto;
     };
     'generation-v'?: {
-        'black-white'?: PokemonVersionSpriteDto;
+        'black-white'?: PokemonBlackWhiteSpriteDto;
     };
     'generation-vi'?: {
         'x-y'?: PokemonVersionSpriteDto;
@@ -62,15 +93,24 @@ export interface PokemonSpriteVersionsDto {
     };
 }
 
-// English: Raw PokeAPI sprites payload containing default, official artwork, and versioned historical sprites
-// Español: Carga cruda de sprites de PokéAPI con sprite base, ilustraciones oficiales y sprites históricos por versión
+// English: Raw PokeAPI sprites payload containing root variants, HOME, Showdown, official artwork, and versioned historical sprites
+// Español: Carga cruda de sprites de PokéAPI con variantes raíz, HOME, Showdown, ilustraciones oficiales y sprites históricos por versión
 export interface PokemonSpritesDto {
     front_default: string | null;
+    back_default?: string | null;
+    front_shiny?: string | null;
+    back_shiny?: string | null;
+    front_female?: string | null;
+    back_female?: string | null;
+    front_shiny_female?: string | null;
+    back_shiny_female?: string | null;
     other?: {
         'official-artwork'?: {
             front_default: string | null;
             front_shiny?: string | null;
         };
+        home?: PokemonHomeSpritesDto;
+        showdown?: PokemonShowdownSpritesDto;
     };
     versions?: PokemonSpriteVersionsDto;
 }

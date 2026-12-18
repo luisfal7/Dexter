@@ -18,6 +18,39 @@ export interface PokemonStatItem {
     value: number;
 }
 
+// English: Semantic sprite gallery category used for localized compositional labels
+// Español: Categoría semántica de la galería de sprites usada para etiquetas localizadas composicionales
+export type PokemonSpriteCategory =
+    | 'classic'
+    | 'default'
+    | 'animated'
+    | 'home'
+    | 'officialArtwork';
+
+// English: Semantic sprite variant identifying orientation, shiny status, and gender differences
+// Español: Variante semántica de sprite que identifica orientación, estado shiny y diferencias de género
+export type PokemonSpriteVariant =
+    | 'front'
+    | 'back'
+    | 'shiny'
+    | 'shinyBack'
+    | 'female'
+    | 'femaleBack'
+    | 'shinyFemale'
+    | 'shinyFemaleBack';
+
+// English: Flat camelCase domain item representing a single curated sprite in the Quick Preview gallery
+// Español: Elemento de dominio plano en camelCase que representa un sprite curado en la galería Quick Preview
+export interface PokemonSpriteItem {
+    readonly id: string;
+    readonly url: string;
+    readonly category: PokemonSpriteCategory;
+    readonly variant: PokemonSpriteVariant;
+    readonly generationNumber?: number;
+    readonly gameTag?: string;
+    readonly isAnimated: boolean;
+}
+
 // English: Flat camelCase domain model representing full Pokémon detail information
 // Español: Modelo de dominio plano en camelCase que representa el detalle completo de un Pokémon
 export interface PokemonDetail {
@@ -35,6 +68,7 @@ export interface PokemonDetail {
     artworkUrl: string;
     shinyArtworkUrl: string;
     classicSpriteUrl: string;
+    sprites: PokemonSpriteItem[];
     cryUrl: string | null;
     evolutionChainUrl: string | null;
 }
