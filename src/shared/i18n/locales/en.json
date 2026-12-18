@@ -166,7 +166,11 @@
   "favorites": {
     "title": "Favorites",
     "emptyTitle": "No favorites yet!",
-    "emptySubtitle": "Tap the heart icon on any Pokémon to save it here."
+    "emptySubtitle": "Tap the heart icon on any Pokémon to save it here.",
+    "removeAction": "Remove {{name}} from favorites",
+    "unknownType": "Other",
+    "groupCount": "{{count}} Pokémon",
+    "statsLabel": "Total: {{total}}"
   },
   "topTier": {
     "title": "Top Tier Stats",

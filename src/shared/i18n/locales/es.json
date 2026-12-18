@@ -166,7 +166,11 @@
   "favorites": {
     "title": "Favoritos",
     "emptyTitle": "¡Aún no tienes favoritos!",
-    "emptySubtitle": "Toca el ícono de corazón en cualquier Pokémon para guardarlo aquí."
+    "emptySubtitle": "Toca el ícono de corazón en cualquier Pokémon para guardarlo aquí.",
+    "removeAction": "Quitar a {{name}} de favoritos",
+    "unknownType": "Otros",
+    "groupCount": "{{count}} Pokémon",
+    "statsLabel": "Total: {{total}}"
   },
   "topTier": {
     "title": "Estadísticas Top Tier",
