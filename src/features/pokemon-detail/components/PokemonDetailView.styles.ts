@@ -35,6 +35,11 @@ export const styles = StyleSheet.create({
     width: '100%',
     opacity: 0,
   },
+  heroGestureZone: {
+    flex: 1,
+    width: '100%',
+    backgroundColor: colors.transparent,
+  },
   sheetSurface: {
     backgroundColor: colors.surface,
     borderTopLeftRadius: SHEET_BORDER_RADIUS,

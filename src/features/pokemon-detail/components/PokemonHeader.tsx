@@ -33,6 +33,9 @@ export interface PokemonHeaderProps {
   isFavorite: boolean;
   onToggleFavorite: () => void;
   imageStyle?: StyleProp<AnimatedStyle<ImageStyle>>;
+  showHeroMedia?: boolean;
+  heroContent?: React.ReactNode;
+  heroGestureOverlay?: React.ReactNode;
 }
 
 // English: Matches a leading lowercase ASCII letter used by raw fallback slugs
@@ -51,17 +54,9 @@ const formatDisplayName = (name: string): string => {
 // English: Pure presentational detail hero header consuming flat adapted artwork URLs and types
 // Español: Cabecera principal presentacional pura que consume URLs de ilustraciones y tipos ya adaptados
 const PokemonHeaderComponent: React.FC<PokemonHeaderProps> = ({
-  id,
-  name,
-  artworkUrl,
-  shinyArtworkUrl,
-  types,
-  isShiny,
-  onToggleShiny,
-  onBackPressed,
-  isFavorite,
-  onToggleFavorite,
-  imageStyle,
+  id, name, artworkUrl, shinyArtworkUrl, types, isShiny, onToggleShiny,
+  onBackPressed, isFavorite, onToggleFavorite, imageStyle,
+  showHeroMedia = true, heroContent, heroGestureOverlay,
 }) => {
   const { t } = useTranslation();
   const formattedId = `#${String(id).padStart(POKEDEX_ID_PAD_LENGTH, '0')}`;
@@ -71,34 +66,13 @@ const PokemonHeaderComponent: React.FC<PokemonHeaderProps> = ({
     <View style={styles.container}>
       <SafeAreaView style={styles.header}>
         <View style={styles.topNav}>
-          <TouchableOpacity
-            onPress={onBackPressed}
-            activeOpacity={ACTION_ACTIVE_OPACITY}
-            hitSlop={metrics.hitSlop}
-            accessibilityRole="button"
-            accessibilityLabel={t('common.back')}
-          >
-            <Ionicons
-              name="arrow-back"
-              size={metrics.icons.xl}
-              color={colors.textInverse}
-            />
+          <TouchableOpacity onPress={onBackPressed} activeOpacity={ACTION_ACTIVE_OPACITY} hitSlop={metrics.hitSlop} accessibilityRole="button" accessibilityLabel={t('common.back')}>
+            <Ionicons name="arrow-back" size={metrics.icons.xl} color={colors.textInverse} />
           </TouchableOpacity>
 
           <View style={styles.rightNav}>
-            <TouchableOpacity
-              style={styles.shinyButton}
-              onPress={onToggleShiny}
-              activeOpacity={ACTION_ACTIVE_OPACITY}
-              hitSlop={metrics.hitSlop}
-              accessibilityRole="button"
-              accessibilityLabel={t('pokemonDetail.actions.toggleShiny')}
-            >
-              <Ionicons
-                name={isShiny ? 'sunny' : 'sunny-outline'}
-                size={metrics.icons.lg}
-                color={isShiny ? colors.shinyGold : colors.textInverse}
-              />
+            <TouchableOpacity style={styles.shinyButton} onPress={onToggleShiny} activeOpacity={ACTION_ACTIVE_OPACITY} hitSlop={metrics.hitSlop} accessibilityRole="button" accessibilityLabel={t('pokemonDetail.actions.toggleShiny')}>
+              <Ionicons name={isShiny ? 'sunny' : 'sunny-outline'} size={metrics.icons.lg} color={isShiny ? colors.shinyGold : colors.textInverse} />
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -106,17 +80,9 @@ const PokemonHeaderComponent: React.FC<PokemonHeaderProps> = ({
               activeOpacity={ACTION_ACTIVE_OPACITY}
               hitSlop={metrics.hitSlop}
               accessibilityRole="button"
-              accessibilityLabel={
-                isFavorite
-                  ? t('pokemonDetail.actions.removeFavorite')
-                  : t('pokemonDetail.actions.addFavorite')
-              }
+              accessibilityLabel={isFavorite ? t('pokemonDetail.actions.removeFavorite') : t('pokemonDetail.actions.addFavorite')}
             >
-              <Ionicons
-                name={isFavorite ? 'heart' : 'heart-outline'}
-                size={metrics.icons.xl}
-                color={colors.textInverse}
-              />
+              <Ionicons name={isFavorite ? 'heart' : 'heart-outline'} size={metrics.icons.xl} color={colors.textInverse} />
             </TouchableOpacity>
           </View>
         </View>
@@ -148,16 +114,28 @@ const PokemonHeaderComponent: React.FC<PokemonHeaderProps> = ({
         <View style={styles.pokeballDecoration} pointerEvents="none" />
       </SafeAreaView>
 
-      {/* English: Floating animated official artwork */}
-      {/* Español: Ilustración oficial flotante animada */}
-      {activeArtworkUrl.length > 0 ? (
-        <View style={styles.imageContainer} pointerEvents="none">
-          <AnimatedExpoImage
-            source={{ uri: activeArtworkUrl }}
-            style={[styles.image, imageStyle]}
-            contentFit="contain"
-          />
-        </View>
+      {/* English: Floating hero visual stage mounted exclusively in the visible headerLayer */}
+      {/* Español: Escenario visual flotante del hero montado exclusivamente en headerLayer visible */}
+      {showHeroMedia ? (
+        heroContent !== undefined ? (
+          <View style={styles.imageContainer} pointerEvents="none">
+            {heroContent}
+          </View>
+        ) : activeArtworkUrl.length > 0 ? (
+          <View style={styles.imageContainer} pointerEvents="none">
+            <AnimatedExpoImage
+              source={{ uri: activeArtworkUrl }}
+              style={[styles.image, imageStyle]}
+              contentFit="contain"
+            />
+          </View>
+        ) : null
+      ) : null}
+
+      {/* English: Transparent swipe touch zone mounted strictly below topNav and headerContent in ghostHeader */}
+      {/* Español: Zona táctil transparente de swipe montada estrictamente debajo de topNav y headerContent en ghostHeader */}
+      {heroGestureOverlay ? (
+        <View style={styles.heroGestureContainer}>{heroGestureOverlay}</View>
       ) : null}
     </View>
   );

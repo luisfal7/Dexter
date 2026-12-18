@@ -60,10 +60,14 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
   const resolvedColor = propColor ?? resolveParamValue(routeParams.color);
   const numericFallbackId = parseNumericId(resolvedId);
 
-  const { pokemon, isLoading, isFavorite, toggleFavorite } = usePokemonDetail(
-    resolvedId,
-    i18n.resolvedLanguage ?? i18n.language
-  );
+  const {
+    pokemon,
+    normalHeroSprites,
+    shinyHeroSprites,
+    isLoading,
+    isFavorite,
+    toggleFavorite,
+  } = usePokemonDetail(resolvedId, i18n.resolvedLanguage ?? i18n.language);
 
   const {
     chains: evolutionChains,
@@ -104,6 +108,8 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
   return (
     <PokemonDetailView
       pokemon={pokemon}
+      normalHeroSprites={normalHeroSprites}
+      shinyHeroSprites={shinyHeroSprites}
       fallbackId={numericFallbackId}
       fallbackName={resolvedName}
       fallbackColor={resolvedColor}

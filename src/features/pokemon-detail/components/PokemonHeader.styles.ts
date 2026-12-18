@@ -13,6 +13,7 @@ const HERO_IMAGE_SIZE = 250;
 // Español: Estilos extraídos para PokemonHeader usando tokens compartidos del sistema de diseño
 export const styles = StyleSheet.create({
   container: {
+    flex: 1,
     zIndex: 1,
   },
   header: {
@@ -80,5 +81,9 @@ export const styles = StyleSheet.create({
   image: {
     width: HERO_IMAGE_SIZE,
     height: HERO_IMAGE_SIZE,
+  },
+  heroGestureContainer: {
+    flex: 1,
+    width: '100%',
   },
 });

@@ -9,41 +9,50 @@ import {
 } from 'react-native-reanimated';
 import { SPRITE_STAGE_STEP } from './PokemonSpriteCarousel.styles';
 
-// English: Gesture recognition and timing constants for the circular sprite track
-// Español: Constantes de reconocimiento de gestos y duración para la pista circular de sprites
-const PAN_ACTIVE_OFFSET_X = 12;
-const PAN_FAIL_OFFSET_Y = 20;
+// English: Default gesture recognition and timing constants preserving Cycle 9 Quick Preview behavior
+// Español: Constantes por defecto de reconocimiento de gestos y duración que preservan el comportamiento del Ciclo 9
+const DEFAULT_PAN_ACTIVE_OFFSET_X = 12;
+const DEFAULT_PAN_FAIL_OFFSET_Y = 20;
 const SWIPE_DISTANCE_THRESHOLD = 36;
 const SWIPE_VELOCITY_THRESHOLD = 450;
 const SLIDE_DURATION_MS = 180;
 const SNAP_BACK_DURATION_MS = 140;
 
-// English: Direction step for advancing (+1) or reversing (-1) the circular sprite gallery
-// Español: Paso de dirección para avanzar (+1) o retroceder (-1) en la galería circular de sprites
+// English: Direction step for advancing (+1) or reversing (-1) a circular sprite gallery
+// Español: Paso de dirección para avanzar (+1) o retroceder (-1) en una galería circular de sprites
 export type SpriteStepDirection = 1 | -1;
 
-// English: Strictly typed parameters for the private useSpriteCarouselMotion UI animation hook
-// Español: Parámetros estrictamente tipados para el hook privado de animación UI useSpriteCarouselMotion
+// English: Strictly typed parameters for the private reusable useSpriteCarouselMotion UI animation hook
+// Español: Parámetros estrictamente tipados para el hook privado reutilizable de animación UI useSpriteCarouselMotion
 export interface UseSpriteCarouselMotionParams {
   pokemonId: number;
+  resetKey?: string | number;
   activeIndex: number;
   hasMultipleSprites: boolean;
   onCommitStep: (direction: SpriteStepDirection) => void;
+  stageStep?: number;
+  activeOffsetX?: number;
+  failOffsetY?: number;
 }
 
-// English: Pure UI Reanimated/GestureHandler hook synchronizing circular pan gestures, arrow taps, and zero-flash resets
-// Español: Hook puro de UI con Reanimated/GestureHandler que sincroniza gestos pan circulares, flechas y reinicios sin parpadeo
+// English: Pure UI Reanimated/GestureHandler hook synchronizing circular pan gestures, taps, and zero-flash resets
+// Español: Hook puro de UI con Reanimated/GestureHandler que sincroniza gestos pan circulares, toques y reinicios sin parpadeo
 export const useSpriteCarouselMotion = ({
   pokemonId,
+  resetKey,
   activeIndex,
   hasMultipleSprites,
   onCommitStep,
+  stageStep = SPRITE_STAGE_STEP,
+  activeOffsetX = DEFAULT_PAN_ACTIVE_OFFSET_X,
+  failOffsetY = DEFAULT_PAN_FAIL_OFFSET_Y,
 }: UseSpriteCarouselMotionParams) => {
   const translateX = useSharedValue(0);
   const isTransitioning = useSharedValue(false);
+  const resolvedResetKey = resetKey ?? pokemonId;
 
-  // English: Cancels active slide animations and clears offsets when Pokémon changes or component unmounts
-  // Español: Cancela animaciones deslizantes activas y limpia desplazamientos al cambiar de Pokémon o desmontar
+  // English: Cancels active slide animations and clears offsets when resetKey changes or component unmounts
+  // Español: Cancela animaciones deslizantes activas y limpia desplazamientos al cambiar resetKey o desmontar
   useEffect(() => {
     cancelAnimation(translateX);
     translateX.value = 0;
@@ -51,7 +60,7 @@ export const useSpriteCarouselMotion = ({
     return () => {
       cancelAnimation(translateX);
     };
-  }, [isTransitioning, pokemonId, translateX]);
+  }, [isTransitioning, resolvedResetKey, translateX]);
 
   // English: Resets track translation synchronously before paint after activeIndex updates for zero-flash cycling
   // Español: Restablece la traslación de la pista síncronamente antes del pintado tras actualizar activeIndex sin parpadeo
@@ -71,7 +80,7 @@ export const useSpriteCarouselMotion = ({
 
       isTransitioning.value = true;
       translateX.value = withTiming(
-        -direction * SPRITE_STAGE_STEP,
+        -direction * stageStep,
         { duration: SLIDE_DURATION_MS },
         (finished) => {
           if (finished) {
@@ -83,7 +92,7 @@ export const useSpriteCarouselMotion = ({
         }
       );
     },
-    [hasMultipleSprites, isTransitioning, onCommitStep, translateX]
+    [hasMultipleSprites, isTransitioning, onCommitStep, stageStep, translateX]
   );
 
   // English: Memoized UI-thread pan gesture with shared transition lock and interrupted-drag recovery
@@ -92,41 +101,31 @@ export const useSpriteCarouselMotion = ({
     () =>
       Gesture.Pan()
         .enabled(hasMultipleSprites)
-        .activeOffsetX([-PAN_ACTIVE_OFFSET_X, PAN_ACTIVE_OFFSET_X])
-        .failOffsetY([-PAN_FAIL_OFFSET_Y, PAN_FAIL_OFFSET_Y])
+        .activeOffsetX([-activeOffsetX, activeOffsetX])
+        .failOffsetY([-failOffsetY, failOffsetY])
         .onUpdate((event) => {
           'worklet';
           if (isTransitioning.value) {
             return;
           }
-          translateX.value = Math.max(
-            -SPRITE_STAGE_STEP,
-            Math.min(SPRITE_STAGE_STEP, event.translationX)
-          );
+          translateX.value = Math.max(-stageStep, Math.min(stageStep, event.translationX));
         })
         .onEnd((event) => {
           'worklet';
           if (isTransitioning.value) {
             return;
           }
-
-          const passedDistance =
-            Math.abs(event.translationX) >= SWIPE_DISTANCE_THRESHOLD;
-          const passedVelocity =
-            Math.abs(event.velocityX) >= SWIPE_VELOCITY_THRESHOLD;
+          const passedDistance = Math.abs(event.translationX) >= SWIPE_DISTANCE_THRESHOLD;
+          const passedVelocity = Math.abs(event.velocityX) >= SWIPE_VELOCITY_THRESHOLD;
 
           if (passedDistance || passedVelocity) {
             const direction: SpriteStepDirection = passedDistance
-              ? event.translationX < 0
-                ? 1
-                : -1
-              : event.velocityX < 0
-                ? 1
-                : -1;
+              ? event.translationX < 0 ? 1 : -1
+              : event.velocityX < 0 ? 1 : -1;
 
             isTransitioning.value = true;
             translateX.value = withTiming(
-              -direction * SPRITE_STAGE_STEP,
+              -direction * stageStep,
               { duration: SLIDE_DURATION_MS },
               (finished) => {
                 if (finished) {
@@ -138,20 +137,16 @@ export const useSpriteCarouselMotion = ({
               }
             );
           } else {
-            translateX.value = withTiming(0, {
-              duration: SNAP_BACK_DURATION_MS,
-            });
+            translateX.value = withTiming(0, { duration: SNAP_BACK_DURATION_MS });
           }
         })
         .onFinalize((_event, success) => {
           'worklet';
           if (!success && !isTransitioning.value && translateX.value !== 0) {
-            translateX.value = withTiming(0, {
-              duration: SNAP_BACK_DURATION_MS,
-            });
+            translateX.value = withTiming(0, { duration: SNAP_BACK_DURATION_MS });
           }
         }),
-    [hasMultipleSprites, isTransitioning, onCommitStep, translateX]
+    [activeOffsetX, failOffsetY, hasMultipleSprites, isTransitioning, onCommitStep, stageStep, translateX]
   );
 
   const trackAnimatedStyle = useAnimatedStyle(() => ({
