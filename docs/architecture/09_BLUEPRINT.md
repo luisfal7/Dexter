@@ -1,6 +1,6 @@
 # 09 — Blueprint del Ciclo 9: Galería de Sprites con Gesto Swipe Circular en la Quick Preview Card (`B9-`)
 
-- **Estado:** EN PLANIFICACIÓN / LISTO PARA EJECUCIÓN — 2026-12-18 (Track 1)
+- **Estado:** COMPLETADO Y ARCHIVADO — 2026-12-18 (Track 1 completado y validado en emulador Android)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) · [03_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/03_BLUEPRINT.md) · [04_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/04_BLUEPRINT.md) · [05_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/05_BLUEPRINT.md) · [06_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/06_BLUEPRINT.md) · [07_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/07_BLUEPRINT.md) · [08_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/08_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -20,11 +20,13 @@ Evolucionar la **Quick Preview Card** (activada por *Long Press* en Pokédex, Fa
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Galería de sprites en Quick Preview Card con extracción deduplicada (`0` req extra), motor circular `O(1)` en Reanimated/GestureHandler (`0` deps nuevas), paridad 10 idiomas y validación de rendimiento | **P0** | `B9-DATA-01`, `B9-PLAT-01`, `B9-UI-01`, `B9-QA-01` | ⏳ **PENDIENTE** |
+| **Track 1** | Galería de sprites en Quick Preview Card con extracción deduplicada (`0` req extra), motor circular `O(1)` en Reanimated/GestureHandler (`0` deps nuevas), paridad 10 idiomas y validación de rendimiento | **P0** | `B9-DATA-01`, `B9-PLAT-01`, `B9-UI-01`, `B9-QA-01` | ✅ **COMPLETADO** (`2026-12-18` · [13_CYCLE9_SPRITE_GALLERY_QA.md](../audit/13_CYCLE9_SPRITE_GALLERY_QA.md)) |
 
 ---
 
-## 2. Auditoría Previa en Solo Lectura (Diagnóstico Exacto)
+## 2. Auditoría Previa en Solo Lectura (Diagnóstico Exacto) — ✅ TRACK 1 COMPLETADO
+
+> **Cierre de Track 1 y Ciclo 9 (2026-12-18):** ✅ **COMPLETADO Y ARCHIVADO.** Los tickets `B9-DATA-01` (`0b7baa7`), `B9-PLAT-01` (`9d44a06`) y `B9-UI-01` (`303f563`) fueron integrados, aprobados por el Gate QA `B9-QA-01` en [13_CYCLE9_SPRITE_GALLERY_QA.md](../audit/13_CYCLE9_SPRITE_GALLERY_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks con 0 dependencias npm nuevas desde `blueprint-08-complete`, paridad estricta **219/219 llaves en los 10 idiomas** con 16/16 llaves nuevas consumidas, 0 textos JSX hardcodeados vía AST en 54 `.tsx`, auditoría de rendimiento `O(1)` y `useSpriteCarouselMotion.ts` PASS, 4/4 bloques Node PASS, smoke test real PokéAPI `#25`/`#906`/`#10034` PASS, 36/36 barrels `.ts` puros, todos los UI ≤ 166 LOC y 100% comentarios EN/ES) y **validados manualmente en emulador Android**, confirmando la galería circular de sprites con swipe fluido, degradación limpia con 1 sprite, etiquetas en los 10 idiomas y cero regresiones en Cry, cierre y navegación al detalle.
 
 Se auditaron `PokemonQuickPreviewModal.tsx`, `PokemonQuickPreviewCard.tsx`, `PokemonQuickPreviewCard.styles.ts`, `pokemonDetail.{dto,types,adapter}.ts`, `usePokemonDetail.ts`, `src/shared/platform/{haptics,index}.ts`, `src/shared/i18n/locales/en.json` y `package.json`:
 
