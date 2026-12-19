@@ -1,17 +1,22 @@
 // English: Internal barrel export for pokemon-detail services and adapters
 // Español: Barrel interno de exportación para los servicios y adaptadores de pokemon-detail
 export {
+    STATIC_TYPE_DEFENSE_CHART,
     adaptGraphQlMoveCatalogToMap,
     adaptGraphQlMoveNamesToMap,
     apiToEvolutionPaths,
     apiToPokemonDetail,
     apiToPokemonMoveDetail,
     buildCaseTolerantGraphQlLanguages,
+    calculateStaticTypeMatchups,
     calculateTypeMatchups,
     cleanFlavorText,
     createEmptyTypeMatchups,
+    extractPokemonAbilities,
+    extractPokemonBreedingProfile,
     extractPokemonMoveEntries,
     extractPokemonSprites,
+    extractPokemonTrainingProfile,
     extractResourceIdFromUrl,
     formatMoveFallbackLabel,
     formatSlugToLabel,
@@ -23,6 +28,8 @@ export {
     resolveLocalizedMoveNames,
     resolveLocalizedPokemonName,
     resolvePokemonCryUrl,
+    resolveSpeciesGenus,
+    resolveSpeciesSpecialKind,
     selectDetailHeroSprites,
 } from './pokemonDetail.adapter';
 export {

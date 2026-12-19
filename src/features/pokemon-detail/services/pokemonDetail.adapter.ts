@@ -25,18 +25,25 @@ import type {
     MoveMechanicsDetail,
     MoveStatChangeItem,
     MoveStatKey,
+    PokemonAbilitySlot,
+    PokemonBreedingProfile,
     PokemonDetail,
+    PokemonEggGroupKey,
+    PokemonEvYieldItem,
+    PokemonGrowthRateKey,
     PokemonMoveCatalogEntry,
     PokemonMoveDamageClass,
     PokemonMoveDetail,
     PokemonMoveLearnEntry,
     PokemonMoveLearnMethod,
     PokemonMoveSummary,
+    PokemonSpeciesSpecialKind,
     PokemonSpriteCategory,
     PokemonSpriteItem,
     PokemonSpriteVariant,
     PokemonStatItem,
     PokemonStatKey,
+    PokemonTrainingProfile,
     TypeMatchupGroups,
 } from '../types/pokemonDetail.types';
 
@@ -153,6 +160,167 @@ const EFFECT_CHANCE_PLACEHOLDER_REGEX = /\$effect_chance/g;
 // English: Default fallback numeric value for absent or non-finite move mechanic counters
 // Español: Valor numérico predeterminado de respaldo para contadores de mecánicas ausentes o no finitos
 const DEFAULT_NUMERIC_MECHANIC = 0;
+
+// English: Constants used to normalize capture rate percentage, gender distribution, EV yields, and egg hatch steps
+// Español: Constantes usadas para normalizar porcentaje de captura, distribución de género, EVs y pasos de eclosión
+const MAX_CAPTURE_RATE = 255;
+const CAPTURE_RATE_PERCENT_SCALE = 1000;
+const CAPTURE_RATE_PERCENT_DIVISOR = 10;
+const GENDERLESS_RATE = -1;
+const MIN_GENDER_RATE = 0;
+const MAX_GENDER_RATE = 8;
+const FULL_PERCENT = 100;
+const HATCH_STEPS_PER_CYCLE = 255;
+const HATCH_CYCLE_OFFSET = 1;
+const MIN_VALID_EV_EFFORT = 1;
+const NO_EGGS_GROUP_KEY: PokemonEggGroupKey = 'noEggs';
+
+// English: Mapping from PokeAPI growth_rate slugs to normalized camelCase i18n keys
+// Español: Mapeo desde slugs growth_rate de PokéAPI a claves i18n normalizadas en camelCase
+const GROWTH_RATE_KEY_MAP: Readonly<Record<string, PokemonGrowthRateKey>> = {
+    slow: 'slow',
+    medium: 'medium',
+    fast: 'fast',
+    'medium-slow': 'mediumSlow',
+    'slow-then-very-fast': 'slowThenVeryFast',
+    'fast-then-very-slow': 'fastThenVerySlow',
+};
+
+// English: Mapping from the 15 canonical PokeAPI egg_group slugs to normalized camelCase i18n keys
+// Español: Mapeo desde los 15 slugs canónicos egg_group de PokéAPI a claves i18n normalizadas en camelCase
+const EGG_GROUP_KEY_MAP: Readonly<Record<string, PokemonEggGroupKey>> = {
+    monster: 'monster',
+    water1: 'water1',
+    bug: 'bug',
+    flying: 'flying',
+    ground: 'ground',
+    fairy: 'fairy',
+    plant: 'plant',
+    humanshape: 'humanshape',
+    water3: 'water3',
+    mineral: 'mineral',
+    indeterminate: 'indeterminate',
+    water2: 'water2',
+    ditto: 'ditto',
+    dragon: 'dragon',
+    'no-eggs': 'noEggs',
+};
+
+// English: Defensive type relation lists for a single defending elemental type in the static Gen VI–IX matrix
+// Español: Listas de relaciones defensivas para un tipo elemental defensor en la matriz estática Gen VI–IX
+interface StaticTypeDefenseRelations {
+    readonly doubleDamageFrom: readonly PokemonTypeName[];
+    readonly halfDamageFrom: readonly PokemonTypeName[];
+    readonly noDamageFrom: readonly PokemonTypeName[];
+}
+
+// English: Immutable official Gen VI–IX defensive type effectiveness chart covering all 18 canonical Pokémon types
+// Español: Tabla oficial inmutable de efectividad defensiva Gen VI–IX cubriendo los 18 tipos canónicos de Pokémon
+export const STATIC_TYPE_DEFENSE_CHART: Readonly<
+    Record<PokemonTypeName, StaticTypeDefenseRelations>
+> = {
+    normal: {
+        doubleDamageFrom: ['fighting'],
+        halfDamageFrom: [],
+        noDamageFrom: ['ghost'],
+    },
+    fire: {
+        doubleDamageFrom: ['water', 'ground', 'rock'],
+        halfDamageFrom: ['fire', 'grass', 'ice', 'bug', 'steel', 'fairy'],
+        noDamageFrom: [],
+    },
+    water: {
+        doubleDamageFrom: ['electric', 'grass'],
+        halfDamageFrom: ['fire', 'water', 'ice', 'steel'],
+        noDamageFrom: [],
+    },
+    electric: {
+        doubleDamageFrom: ['ground'],
+        halfDamageFrom: ['electric', 'flying', 'steel'],
+        noDamageFrom: [],
+    },
+    grass: {
+        doubleDamageFrom: ['fire', 'ice', 'poison', 'flying', 'bug'],
+        halfDamageFrom: ['water', 'electric', 'grass', 'ground'],
+        noDamageFrom: [],
+    },
+    ice: {
+        doubleDamageFrom: ['fire', 'fighting', 'rock', 'steel'],
+        halfDamageFrom: ['ice'],
+        noDamageFrom: [],
+    },
+    fighting: {
+        doubleDamageFrom: ['flying', 'psychic', 'fairy'],
+        halfDamageFrom: ['bug', 'rock', 'dark'],
+        noDamageFrom: [],
+    },
+    poison: {
+        doubleDamageFrom: ['ground', 'psychic'],
+        halfDamageFrom: ['grass', 'fighting', 'poison', 'bug', 'fairy'],
+        noDamageFrom: [],
+    },
+    ground: {
+        doubleDamageFrom: ['water', 'grass', 'ice'],
+        halfDamageFrom: ['poison', 'rock'],
+        noDamageFrom: ['electric'],
+    },
+    flying: {
+        doubleDamageFrom: ['electric', 'ice', 'rock'],
+        halfDamageFrom: ['grass', 'fighting', 'bug'],
+        noDamageFrom: ['ground'],
+    },
+    psychic: {
+        doubleDamageFrom: ['bug', 'ghost', 'dark'],
+        halfDamageFrom: ['fighting', 'psychic'],
+        noDamageFrom: [],
+    },
+    bug: {
+        doubleDamageFrom: ['fire', 'flying', 'rock'],
+        halfDamageFrom: ['grass', 'fighting', 'ground'],
+        noDamageFrom: [],
+    },
+    rock: {
+        doubleDamageFrom: ['water', 'grass', 'fighting', 'ground', 'steel'],
+        halfDamageFrom: ['normal', 'fire', 'poison', 'flying'],
+        noDamageFrom: [],
+    },
+    ghost: {
+        doubleDamageFrom: ['ghost', 'dark'],
+        halfDamageFrom: ['poison', 'bug'],
+        noDamageFrom: ['normal', 'fighting'],
+    },
+    dragon: {
+        doubleDamageFrom: ['ice', 'dragon', 'fairy'],
+        halfDamageFrom: ['fire', 'water', 'electric', 'grass'],
+        noDamageFrom: [],
+    },
+    dark: {
+        doubleDamageFrom: ['fighting', 'bug', 'fairy'],
+        halfDamageFrom: ['ghost', 'dark'],
+        noDamageFrom: ['psychic'],
+    },
+    steel: {
+        doubleDamageFrom: ['fire', 'fighting', 'ground'],
+        halfDamageFrom: [
+            'normal',
+            'grass',
+            'ice',
+            'flying',
+            'psychic',
+            'bug',
+            'rock',
+            'dragon',
+            'steel',
+            'fairy',
+        ],
+        noDamageFrom: ['poison'],
+    },
+    fairy: {
+        doubleDamageFrom: ['poison', 'steel'],
+        halfDamageFrom: ['fighting', 'bug', 'dark'],
+        noDamageFrom: ['dragon'],
+    },
+};
 
 // English: Mapping from PokeAPI time_of_day strings to normalized i18n-aligned EvolutionTimeOfDay values
 // Español: Mapeo desde cadenas time_of_day de PokéAPI a valores normalizados de EvolutionTimeOfDay alineados con i18n
@@ -1155,6 +1323,225 @@ export const resolvePokemonCryUrl = (
     return null;
 };
 
+// English: Resolves the localized species genus/category from species.genera following the PokeAPI language chain
+// Español: Resuelve la categoría/género localizado de la especie desde species.genera siguiendo la cadena de idiomas
+export const resolveSpeciesGenus = (
+    speciesDto?: PokemonSpeciesDto,
+    preferredLanguage: string = FALLBACK_LANGUAGE_CODE
+): string => {
+    const genera = speciesDto?.genera ?? [];
+    if (genera.length === 0) {
+        return '';
+    }
+
+    const languageChain = getPokeApiLanguageChain(preferredLanguage);
+
+    for (const candidateLang of languageChain) {
+        const normalizedCandidate = candidateLang.trim().toLowerCase();
+        for (const entry of genera) {
+            const entryLang = entry.language?.name?.trim().toLowerCase();
+            if (entryLang !== normalizedCandidate) {
+                continue;
+            }
+
+            const cleaned = sanitizeFlavorText(entry.genus);
+            if (cleaned.length > 0) {
+                return cleaned;
+            }
+        }
+    }
+
+    for (const entry of genera) {
+        const cleaned = sanitizeFlavorText(entry.genus);
+        if (cleaned.length > 0) {
+            return cleaned;
+        }
+    }
+
+    return '';
+};
+
+// English: Resolves the special taxonomic classification using strict Mythical -> Legendary -> Baby precedence
+// Español: Resuelve la clasificación taxonómica especial con precedencia estricta Singular -> Legendario -> Bebé
+export const resolveSpeciesSpecialKind = (
+    speciesDto?: PokemonSpeciesDto
+): PokemonSpeciesSpecialKind | null => {
+    if (speciesDto?.is_mythical === true) {
+        return 'mythical';
+    }
+    if (speciesDto?.is_legendary === true) {
+        return 'legendary';
+    }
+    if (speciesDto?.is_baby === true) {
+        return 'baby';
+    }
+    return null;
+};
+
+// English: Extracts structured training metrics (EV yields, capture rate, base exp, happiness, growth rate)
+// Español: Extrae las métricas estructuradas de entrenamiento (EVs, ratio de captura, exp. base, amistad y crecimiento)
+export const extractPokemonTrainingProfile = (
+    detailDto: PokemonDetailDto,
+    speciesDto?: PokemonSpeciesDto
+): PokemonTrainingProfile => {
+    const evYields: PokemonEvYieldItem[] = [];
+
+    for (const statItem of detailDto.stats) {
+        const statKey = STAT_KEY_MAP[statItem.stat.name];
+        if (
+            statKey &&
+            typeof statItem.effort === 'number' &&
+            Number.isFinite(statItem.effort) &&
+            statItem.effort >= MIN_VALID_EV_EFFORT
+        ) {
+            evYields.push({
+                statKey,
+                value: statItem.effort,
+            });
+        }
+    }
+
+    const rawCaptureRate = speciesDto?.capture_rate;
+    const captureRate =
+        typeof rawCaptureRate === 'number' &&
+        Number.isFinite(rawCaptureRate) &&
+        rawCaptureRate >= 0 &&
+        rawCaptureRate <= MAX_CAPTURE_RATE
+            ? rawCaptureRate
+            : null;
+
+    const captureRatePercent =
+        captureRate !== null
+            ? Math.round(
+                  (captureRate / MAX_CAPTURE_RATE) * CAPTURE_RATE_PERCENT_SCALE
+              ) / CAPTURE_RATE_PERCENT_DIVISOR
+            : null;
+
+    const rawBaseExp = detailDto.base_experience;
+    const baseExperience =
+        typeof rawBaseExp === 'number' && Number.isFinite(rawBaseExp) && rawBaseExp >= 0
+            ? rawBaseExp
+            : null;
+
+    const rawHappiness = speciesDto?.base_happiness;
+    const baseHappiness =
+        typeof rawHappiness === 'number' &&
+        Number.isFinite(rawHappiness) &&
+        rawHappiness >= 0
+            ? rawHappiness
+            : null;
+
+    const rawGrowthRate = speciesDto?.growth_rate?.name?.trim().toLowerCase() ?? '';
+    const growthRate = GROWTH_RATE_KEY_MAP[rawGrowthRate] ?? null;
+
+    return {
+        evYields,
+        captureRate,
+        captureRatePercent,
+        baseExperience,
+        baseHappiness,
+        growthRate,
+    };
+};
+
+// English: Extracts breeding and gender ratios safely handling genderless species and non-breeding egg groups
+// Español: Extrae ratios de crianza y género manejando con seguridad especies sin género y grupos que no crían
+export const extractPokemonBreedingProfile = (
+    speciesDto?: PokemonSpeciesDto
+): PokemonBreedingProfile => {
+    const rawGenderRate = speciesDto?.gender_rate;
+    let isGenderless = false;
+    let malePercent: number | null = null;
+    let femalePercent: number | null = null;
+
+    if (typeof rawGenderRate === 'number' && Number.isFinite(rawGenderRate)) {
+        if (rawGenderRate === GENDERLESS_RATE) {
+            isGenderless = true;
+        } else if (
+            rawGenderRate >= MIN_GENDER_RATE &&
+            rawGenderRate <= MAX_GENDER_RATE
+        ) {
+            femalePercent = (rawGenderRate / MAX_GENDER_RATE) * FULL_PERCENT;
+            malePercent = FULL_PERCENT - femalePercent;
+        }
+    }
+
+    const eggGroups: PokemonEggGroupKey[] = [];
+    const seenEggGroups = new Set<PokemonEggGroupKey>();
+
+    for (const rawGroup of speciesDto?.egg_groups ?? []) {
+        const normalizedSlug = rawGroup.name?.trim().toLowerCase() ?? '';
+        const mappedKey = EGG_GROUP_KEY_MAP[normalizedSlug];
+        if (mappedKey && !seenEggGroups.has(mappedKey)) {
+            seenEggGroups.add(mappedKey);
+            eggGroups.push(mappedKey);
+        }
+    }
+
+    const canBreed = eggGroups.length > 0 && !seenEggGroups.has(NO_EGGS_GROUP_KEY);
+    const rawHatchCounter = speciesDto?.hatch_counter;
+    const hatchCycles =
+        canBreed &&
+        typeof rawHatchCounter === 'number' &&
+        Number.isFinite(rawHatchCounter) &&
+        rawHatchCounter >= 0
+            ? rawHatchCounter
+            : null;
+
+    const hatchSteps =
+        hatchCycles !== null
+            ? (hatchCycles + HATCH_CYCLE_OFFSET) * HATCH_STEPS_PER_CYCLE
+            : null;
+
+    return {
+        isGenderless,
+        malePercent,
+        femalePercent,
+        eggGroups,
+        canBreed,
+        hatchCycles,
+        hatchSteps,
+    };
+};
+
+// English: Extracts ordered deduplicated ability slots placing normal abilities before hidden abilities by ascending slot
+// Español: Extrae slots de habilidades ordenados y deduplicados colocando normales antes que ocultas por slot ascendente
+export const extractPokemonAbilities = (
+    detailDto: PokemonDetailDto
+): PokemonAbilitySlot[] => {
+    const rawAbilities = detailDto.abilities ?? [];
+    if (rawAbilities.length === 0) {
+        return [];
+    }
+
+    const sortedCandidates = [...rawAbilities].sort((first, second) => {
+        const hiddenDelta = Number(first.is_hidden) - Number(second.is_hidden);
+        if (hiddenDelta !== 0) {
+            return hiddenDelta;
+        }
+        return first.slot - second.slot;
+    });
+
+    const slots: PokemonAbilitySlot[] = [];
+    const seenSlugs = new Set<string>();
+
+    for (const entry of sortedCandidates) {
+        const slug = entry.ability?.name?.trim().toLowerCase() ?? '';
+        if (slug.length === 0 || seenSlugs.has(slug)) {
+            continue;
+        }
+
+        seenSlugs.add(slug);
+        slots.push({
+            slug,
+            isHidden: Boolean(entry.is_hidden),
+            slot: entry.slot,
+        });
+    }
+
+    return slots;
+};
+
 // English: Maps raw PokeAPI detail and optional species DTOs into a flat camelCase PokemonDetail model
 // Español: Mapea los DTOs crudos de detalle y especie opcional de PokéAPI a un modelo plano PokemonDetail en camelCase
 export const apiToPokemonDetail = (
@@ -1194,6 +1581,8 @@ export const apiToPokemonDetail = (
         id: detailDto.id,
         name: detailDto.name,
         localizedName: resolveLocalizedPokemonName(detailDto, speciesDto, preferredLanguage),
+        genus: resolveSpeciesGenus(speciesDto, preferredLanguage),
+        specialKind: resolveSpeciesSpecialKind(speciesDto),
         heightInMeters: detailDto.height / DECIMETERS_PER_METER,
         weightInKg: detailDto.weight / HECTOGRAMS_PER_KILOGRAM,
         description: cleanFlavorText(
@@ -1203,6 +1592,9 @@ export const apiToPokemonDetail = (
         types,
         stats,
         totalStats,
+        training: extractPokemonTrainingProfile(detailDto, speciesDto),
+        breeding: extractPokemonBreedingProfile(speciesDto),
+        abilities: extractPokemonAbilities(detailDto),
         moveSlugs,
         moves,
         moveEntries,
@@ -1383,8 +1775,88 @@ export const createEmptyTypeMatchups = (): TypeMatchupGroups => ({
     immune: [],
 });
 
-// English: Calculates combined defensive damage multipliers across all types of a Pokémon
-// Español: Calcula los multiplicadores combinados de daño defensivo para todos los tipos de un Pokémon
+// English: Initializes a neutral 1x damage multiplier map covering all 18 canonical attacking types
+// Español: Inicializa un mapa de multiplicadores neutrales 1x cubriendo los 18 tipos atacantes canónicos
+const createNeutralDamageMultipliers = (): Record<PokemonTypeName, number> => {
+    return ALL_POKEMON_TYPES.reduce<Record<PokemonTypeName, number>>(
+        (accumulator, typeName) => {
+            accumulator[typeName] = MULTIPLIER_NORMAL;
+            return accumulator;
+        },
+        {} as Record<PokemonTypeName, number>
+    );
+};
+
+// English: Groups finalized damage multipliers into the 6 defensive effectiveness buckets
+// Español: Agrupa los multiplicadores finales de daño en los 6 grupos de efectividad defensiva
+const bucketDamageMultipliers = (
+    damageMultipliers: Readonly<Record<PokemonTypeName, number>>
+): TypeMatchupGroups => {
+    const groups = createEmptyTypeMatchups();
+
+    for (const attackingType of ALL_POKEMON_TYPES) {
+        const multiplier = damageMultipliers[attackingType];
+
+        if (multiplier === MULTIPLIER_SUPER_WEAK) {
+            groups.superWeak.push(attackingType);
+        } else if (multiplier === MULTIPLIER_WEAK) {
+            groups.weak.push(attackingType);
+        } else if (multiplier === MULTIPLIER_NORMAL) {
+            groups.normal.push(attackingType);
+        } else if (multiplier === MULTIPLIER_RESISTANT) {
+            groups.resistant.push(attackingType);
+        } else if (multiplier === MULTIPLIER_SUPER_RESISTANT) {
+            groups.superResistant.push(attackingType);
+        } else if (multiplier === MULTIPLIER_IMMUNE) {
+            groups.immune.push(attackingType);
+        }
+    }
+
+    return groups;
+};
+
+// English: Synchronously computes combined defensive type matchups from the static Gen VI–IX 18x18 chart (0 HTTP calls)
+// Español: Calcula síncronamente las defensas combinadas desde la matriz estática 18x18 Gen VI–IX (0 llamadas HTTP)
+export const calculateStaticTypeMatchups = (
+    types: readonly PokemonTypeName[]
+): TypeMatchupGroups => {
+    const uniqueTypes: PokemonTypeName[] = [];
+    const seenTypes = new Set<PokemonTypeName>();
+
+    for (const typeName of types) {
+        if (isCanonicalPokemonType(typeName) && !seenTypes.has(typeName)) {
+            seenTypes.add(typeName);
+            uniqueTypes.push(typeName);
+        }
+    }
+
+    if (uniqueTypes.length === 0) {
+        return createEmptyTypeMatchups();
+    }
+
+    const damageMultipliers = createNeutralDamageMultipliers();
+
+    for (const defendingType of uniqueTypes) {
+        const relations = STATIC_TYPE_DEFENSE_CHART[defendingType];
+
+        for (const sourceType of relations.doubleDamageFrom) {
+            damageMultipliers[sourceType] *= DOUBLE_DAMAGE_FACTOR;
+        }
+
+        for (const sourceType of relations.halfDamageFrom) {
+            damageMultipliers[sourceType] *= HALF_DAMAGE_FACTOR;
+        }
+
+        for (const sourceType of relations.noDamageFrom) {
+            damageMultipliers[sourceType] *= NO_DAMAGE_FACTOR;
+        }
+    }
+
+    return bucketDamageMultipliers(damageMultipliers);
+};
+
+// English: Calculates combined defensive damage multipliers across all types of a Pokémon from raw PokeAPI DTOs
+// Español: Calcula los multiplicadores combinados de daño defensivo para todos los tipos desde DTOs crudos de PokéAPI
 export const calculateTypeMatchups = (
     typeRelationsList: readonly TypeRelationsDetailDto[]
 ): TypeMatchupGroups => {
@@ -1392,15 +1864,7 @@ export const calculateTypeMatchups = (
         return createEmptyTypeMatchups();
     }
 
-    // English: Initialize every canonical attacking type at 1x neutral damage
-    // Español: Inicializa cada tipo atacante canónico con daño neutral 1x
-    const damageMultipliers = ALL_POKEMON_TYPES.reduce<Record<PokemonTypeName, number>>(
-        (accumulator, typeName) => {
-            accumulator[typeName] = MULTIPLIER_NORMAL;
-            return accumulator;
-        },
-        {} as Record<PokemonTypeName, number>
-    );
+    const damageMultipliers = createNeutralDamageMultipliers();
 
     for (const typeDetail of typeRelationsList) {
         const { double_damage_from, half_damage_from, no_damage_from } =
@@ -1425,27 +1889,7 @@ export const calculateTypeMatchups = (
         }
     }
 
-    const groups = createEmptyTypeMatchups();
-
-    for (const attackingType of ALL_POKEMON_TYPES) {
-        const multiplier = damageMultipliers[attackingType];
-
-        if (multiplier === MULTIPLIER_SUPER_WEAK) {
-            groups.superWeak.push(attackingType);
-        } else if (multiplier === MULTIPLIER_WEAK) {
-            groups.weak.push(attackingType);
-        } else if (multiplier === MULTIPLIER_NORMAL) {
-            groups.normal.push(attackingType);
-        } else if (multiplier === MULTIPLIER_RESISTANT) {
-            groups.resistant.push(attackingType);
-        } else if (multiplier === MULTIPLIER_SUPER_RESISTANT) {
-            groups.superResistant.push(attackingType);
-        } else if (multiplier === MULTIPLIER_IMMUNE) {
-            groups.immune.push(attackingType);
-        }
-    }
-
-    return groups;
+    return bucketDamageMultipliers(damageMultipliers);
 };
 
 // English: Returns a finite number as-is or null when absent or non-finite

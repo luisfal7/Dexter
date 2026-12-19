@@ -23,9 +23,9 @@ import type {
 // Español: Código de idioma predeterminado usado cuando no se proporciona locale al hook de detalle
 const DEFAULT_DETAIL_LANGUAGE = 'en';
 
-// English: Versioned cache segment isolating v6 entries (with moveEntries, sprites gallery, localizedName, classicSpriteUrl, and cryUrl)
-// Español: Segmento de caché versionado que aísla entradas v6 (con moveEntries, galería sprites, localizedName, classicSpriteUrl y cryUrl)
-const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v6';
+// English: Versioned cache segment isolating v7 entries (adding genus, specialKind, training, breeding, and abilities)
+// Español: Segmento de caché versionado que aísla entradas v7 (añadiendo genus, specialKind, training, breeding y abilities)
+const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v7';
 
 // English: Cache segment for the global 24-hour enriched move catalog dictionary per app language
 // Español: Segmento de caché para el diccionario global enriquecido del catálogo de movimientos por idioma (24h)

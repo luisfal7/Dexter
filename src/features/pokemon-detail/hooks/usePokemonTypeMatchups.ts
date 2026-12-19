@@ -1,16 +1,20 @@
-import { useCallback, useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/api';
+import { useMemo } from 'react';
 import type { PokemonTypeName } from '@/shared/types';
 import {
+    calculateStaticTypeMatchups,
     createEmptyTypeMatchups,
-    fetchPokemonTypeMatchups,
 } from '../services';
 import type { TypeMatchupGroups } from '../types';
 
-// English: Stable empty matchups fallback preventing new object allocations during loading states
-// Español: Respaldo estable de enfrentamientos vacíos que evita nuevas asignaciones de objetos durante la carga
+// English: Stable empty matchups fallback preventing new object allocations when no types are provided
+// Español: Respaldo estable de enfrentamientos vacíos que evita nuevas asignaciones cuando no hay tipos
 const EMPTY_TYPE_MATCHUPS: TypeMatchupGroups = createEmptyTypeMatchups();
+
+// English: Stable no-op refetch preserving UsePokemonTypeMatchupsReturn compatibility without HTTP calls
+// Español: Refetch estable sin operación que preserva el contrato UsePokemonTypeMatchupsReturn sin llamadas HTTP
+const NOOP_REFETCH = async (): Promise<void> => {
+    return;
+};
 
 // English: Public return contract exposed by the Pokémon defensive type matchups facade hook
 // Español: Contrato de retorno público expuesto por el hook fachada de enfrentamientos defensivos de tipos
@@ -22,42 +26,34 @@ export interface UsePokemonTypeMatchupsReturn {
     refetch: () => Promise<void>;
 }
 
-// English: TanStack Query facade hook computing and caching defensive type effectiveness buckets
-// Español: Hook fachada de TanStack Query que calcula y cachea los grupos de efectividad defensiva de tipos
+// English: Synchronous facade hook computing defensive type effectiveness from the static Gen VI–IX 18x18 chart (0 HTTP calls)
+// Español: Hook fachada síncrono que calcula la efectividad defensiva desde la matriz estática 18x18 Gen VI–IX (0 llamadas HTTP)
 export const usePokemonTypeMatchups = (
     types: readonly PokemonTypeName[] | undefined
 ): UsePokemonTypeMatchupsReturn => {
-    // English: Deduplicate and sort types to share identical cache keys across dual-type combinations
-    // Español: Deduplica y ordena los tipos para compartir claves de caché idénticas en combinaciones de doble tipo
-    const normalizedTypes = useMemo<PokemonTypeName[]>(() => {
+    // English: Deduplicate and sort types before computing matchups so dual-type combinations stay deterministic
+    // Español: Deduplica y ordena los tipos antes de calcular defensas para mantener combinaciones dobles deterministas
+    const normalizedTypes = useMemo<readonly PokemonTypeName[]>(() => {
         if (!types || types.length === 0) {
             return [];
         }
         return Array.from(new Set<PokemonTypeName>(types)).sort();
     }, [types]);
 
-    const { data, isLoading, isError, error, refetch } = useQuery<
-        TypeMatchupGroups,
-        Error
-    >({
-        queryKey: [...queryKeys.pokemonDetail, 'matchups', ...normalizedTypes],
-        queryFn: (): Promise<TypeMatchupGroups> =>
-            fetchPokemonTypeMatchups(normalizedTypes),
-        enabled: normalizedTypes.length > 0,
-        staleTime: Infinity,
-    });
-
-    // English: Stable wrapper shielding UI consumers from TanStack Query observer return types
-    // Español: Envoltorio estable que aísla a los consumidores de UI de los tipos internos de TanStack Query
-    const handleRefetch = useCallback(async (): Promise<void> => {
-        await refetch();
-    }, [refetch]);
+    // English: Instantaneous synchronous computation replacing legacy /type/{name} network requests
+    // Español: Cálculo síncrono instantáneo que reemplaza las peticiones de red legacy a /type/{name}
+    const matchups = useMemo<TypeMatchupGroups>(() => {
+        if (normalizedTypes.length === 0) {
+            return EMPTY_TYPE_MATCHUPS;
+        }
+        return calculateStaticTypeMatchups(normalizedTypes);
+    }, [normalizedTypes]);
 
     return {
-        matchups: data ?? EMPTY_TYPE_MATCHUPS,
-        isLoading,
-        isError,
-        error: error ?? null,
-        refetch: handleRefetch,
+        matchups,
+        isLoading: false,
+        isError: false,
+        error: null,
+        refetch: NOOP_REFETCH,
     };
 };
