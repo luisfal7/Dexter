@@ -310,6 +310,16 @@
         "ingrain": "Enraizar",
         "tar-shot": "Disparo de Piche"
       }
+    },
+    "abilities": {
+      "title": "Habilidades",
+      "normalBadge": "Normal",
+      "hiddenBadge": "Oculta",
+      "tapHint": "Toque para ver os detalhes da habilidade",
+      "debutGeneration": "Estreia",
+      "effectTitle": "Efeito",
+      "noDescription": "Nenhuma descrição disponível para esta habilidade.",
+      "loadError": "Não foi possível carregar os detalhes da habilidade."
     }
   },
   "favorites": {

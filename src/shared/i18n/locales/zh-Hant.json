@@ -310,6 +310,16 @@
         "ingrain": "扎根",
         "tar-shot": "瀝青射擊"
       }
+    },
+    "abilities": {
+      "title": "特性",
+      "normalBadge": "普通",
+      "hiddenBadge": "隱藏",
+      "tapHint": "點擊查看特性詳情",
+      "debutGeneration": "初次登場",
+      "effectTitle": "效果",
+      "noDescription": "尚無此特性的描述。",
+      "loadError": "無法載入特性詳情。"
     }
   },
   "favorites": {

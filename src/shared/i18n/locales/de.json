@@ -310,6 +310,16 @@
         "ingrain": "Verwurzler",
         "tar-shot": "Teerschuss"
       }
+    },
+    "abilities": {
+      "title": "Fähigkeiten",
+      "normalBadge": "Normal",
+      "hiddenBadge": "Versteckt",
+      "tapHint": "Tippen, um Fähigkeitsdetails anzuzeigen",
+      "debutGeneration": "Debüt",
+      "effectTitle": "Effekt",
+      "noDescription": "Keine Beschreibung für diese Fähigkeit verfügbar.",
+      "loadError": "Fähigkeitsdetails konnten nicht geladen werden."
     }
   },
   "favorites": {

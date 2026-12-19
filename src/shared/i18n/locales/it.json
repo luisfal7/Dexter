@@ -310,6 +310,16 @@
         "ingrain": "Radicamento",
         "tar-shot": "Catramina"
       }
+    },
+    "abilities": {
+      "title": "Abilità",
+      "normalBadge": "Normale",
+      "hiddenBadge": "Nascosta",
+      "tapHint": "Tocca per vedere i dettagli dell'abilità",
+      "debutGeneration": "Debutto",
+      "effectTitle": "Effetto",
+      "noDescription": "Nessuna descrizione disponibile per questa abilità.",
+      "loadError": "Impossibile caricare i dettagli dell'abilità."
     }
   },
   "favorites": {

@@ -310,6 +310,16 @@
         "ingrain": "뿌리박기",
         "tar-shot": "타르숏"
       }
+    },
+    "abilities": {
+      "title": "특성",
+      "normalBadge": "일반",
+      "hiddenBadge": "숨겨진",
+      "tapHint": "탭하여 특성 상세 정보를 확인하세요",
+      "debutGeneration": "첫 등장",
+      "effectTitle": "효과",
+      "noDescription": "이 특성에 대한 설명이 없습니다.",
+      "loadError": "특성 상세 정보를 불러올 수 없습니다."
     }
   },
   "favorites": {

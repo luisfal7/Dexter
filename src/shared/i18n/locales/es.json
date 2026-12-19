@@ -310,6 +310,16 @@
         "ingrain": "Arraigo",
         "tar-shot": "Alquitranazo"
       }
+    },
+    "abilities": {
+      "title": "Habilidades",
+      "normalBadge": "Estándar",
+      "hiddenBadge": "Oculta",
+      "tapHint": "Toca para ver los detalles de la habilidad",
+      "debutGeneration": "Debut",
+      "effectTitle": "Efecto",
+      "noDescription": "No hay descripción disponible para esta habilidad.",
+      "loadError": "No se pudieron cargar los detalles de la habilidad."
     }
   },
   "favorites": {

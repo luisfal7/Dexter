@@ -310,6 +310,16 @@
         "ingrain": "ねをはる",
         "tar-shot": "タールショット"
       }
+    },
+    "abilities": {
+      "title": "とくせい",
+      "normalBadge": "通常",
+      "hiddenBadge": "隠れ",
+      "tapHint": "タップしてとくせいの詳細を表示",
+      "debutGeneration": "初登場",
+      "effectTitle": "効果",
+      "noDescription": "このとくせいの説明文がありません。",
+      "loadError": "とくせいの詳細を読み込めませんでした。"
     }
   },
   "favorites": {

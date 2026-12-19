@@ -310,6 +310,16 @@
         "ingrain": "Racines",
         "tar-shot": "Goudronnage"
       }
+    },
+    "abilities": {
+      "title": "Talents",
+      "normalBadge": "Normal",
+      "hiddenBadge": "Caché",
+      "tapHint": "Touchez pour voir les détails du talent",
+      "debutGeneration": "Apparition",
+      "effectTitle": "Effet",
+      "noDescription": "Aucune description disponible pour ce talent.",
+      "loadError": "Impossible de charger les détails du talent."
     }
   },
   "favorites": {

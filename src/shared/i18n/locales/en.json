@@ -310,6 +310,16 @@
         "ingrain": "Ingrain",
         "tar-shot": "Tar Shot"
       }
+    },
+    "abilities": {
+      "title": "Abilities",
+      "normalBadge": "Normal",
+      "hiddenBadge": "Hidden",
+      "tapHint": "Tap to view ability details",
+      "debutGeneration": "Debut",
+      "effectTitle": "Effect",
+      "noDescription": "No description available for this ability.",
+      "loadError": "Could not load ability details."
     }
   },
   "favorites": {
