@@ -1,6 +1,6 @@
 # 10 — Blueprint del Ciclo 10: Galería de Sprites con Swipe Circular Infinito en el Hero de Detalle (`B10-`)
 
-- **Estado:** EN PLANIFICACIÓN / LISTO PARA EJECUCIÓN — 2026-12-18 (Track 1)
+- **Estado:** COMPLETADO Y ARCHIVADO — 2026-12-18 (Track 1 completado y validado en emulador Android)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) · [03_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/03_BLUEPRINT.md) · [04_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/04_BLUEPRINT.md) · [05_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/05_BLUEPRINT.md) · [06_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/06_BLUEPRINT.md) · [07_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/07_BLUEPRINT.md) · [08_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/08_BLUEPRINT.md) · [09_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/09_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -24,11 +24,13 @@ Transformar el hero visual de la **pantalla de Detalle del Pokémon** (`pokemon-
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Galería de sprites en hero de Detalle (inicio animado, partición Normal/Shiny, swipe circular sin flechas, contador discreto 10 idiomas, convivencia parallax y pausa automática de GIFs) | **P0** | `B10-DATA-01`, `B10-PLAT-01`, `B10-UI-01`, `B10-QA-01` | ⏳ **PENDIENTE** |
+| **Track 1** | Galería de sprites en hero de Detalle (inicio animado, partición Normal/Shiny, swipe circular sin flechas, contador discreto 10 idiomas, convivencia parallax y pausa automática de GIFs) | **P0** | `B10-DATA-01`, `B10-PLAT-01`, `B10-UI-01`, `B10-QA-01` | ✅ **COMPLETADO** (`2026-12-18` · [14_CYCLE10_DETAIL_SPRITE_GALLERY_QA.md](../audit/14_CYCLE10_DETAIL_SPRITE_GALLERY_QA.md)) |
 
 ---
 
-## 2. Auditoría Previa en Solo Lectura (Diagnóstico Exacto)
+## 2. Auditoría Previa en Solo Lectura (Diagnóstico Exacto) — ✅ TRACK 1 COMPLETADO
+
+> **Cierre de Track 1 y Ciclo 10 (2026-12-18):** ✅ **COMPLETADO Y ARCHIVADO.** Los tickets `B10-DATA-01` (`140e87b`), `B10-PLAT-01` (`f8eb32e`) y `B10-UI-01` (`fae2e8f` + fix Android `1ea1dfa` manteniendo `ghostHeader` en `opacity: 1` para RNGH Android con `opacity: 0` aislado en `ghostHeaderControls`, `collapsable={false}` y umbrales `activeOffsetX = 8` / `failOffsetY = 14`) fueron integrados, aprobados por el Gate QA `B10-QA-01` en [14_CYCLE10_DETAIL_SPRITE_GALLERY_QA.md](../audit/14_CYCLE10_DETAIL_SPRITE_GALLERY_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks con 0 dependencias npm nuevas desde `blueprint-09-complete`, paridad estricta **221/221 llaves en los 10 idiomas** con 2/2 llaves nuevas consumidas, 0 textos JSX hardcodeados vía AST en 55 `.tsx`, `0` `<Image>` duplicadas en `ghostHeader`, máx. 3 `<Image>`, pausa automática de GIFs, suite Node + smoke test real PokéAPI `#25`/`#906`/`#10034` PASS, 36/36 barrels `.ts` puros, todos los UI ≤ 159 LOC y 100% comentarios EN/ES) y **validados manualmente en emulador Android** (4/4 casos confirmados: hero animado con swipe circular infinito sin flechas ni nombres, botón Shiny sincronizado, convivencia fluida con los 3 estados parallax/zoom `1.5x` y cero regresiones en Quick Preview).
 
 Se auditaron `PokemonDetailContainer.tsx`, `PokemonDetailView.tsx`, `PokemonDetailView.styles.ts`, `usePokemonDetailParallax.ts`, `PokemonHeader.tsx`, `PokemonHeader.styles.ts`, `PokemonSpriteCarousel.tsx`, `useSpriteCarouselMotion.ts`, `spriteCarouselMath.ts`, `pokemonDetail.adapter.ts`, `usePokemonDetail.ts` y `src/shared/i18n/locales/en.json`:
 
