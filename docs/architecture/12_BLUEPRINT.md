@@ -1,6 +1,6 @@
 # 12 — Blueprint del Ciclo 12: Detalle del Pokémon v2 — Defensas de Tipo, Habilidades Interactivas y Perfil de Entrenamiento y Crianza (`B12-`)
 
-- **Estado:** EN PLANIFICACIÓN / LISTO PARA EJECUCIÓN — 2026-12-19 (Track 1 y Track 2)
+- **Estado:** COMPLETADO Y ARCHIVADO — 2026-12-19 (Track 1 y Track 2 completados y validados manualmente)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) · [03_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/03_BLUEPRINT.md) · [04_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/04_BLUEPRINT.md) · [05_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/05_BLUEPRINT.md) · [06_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/06_BLUEPRINT.md) · [07_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/07_BLUEPRINT.md) · [08_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/08_BLUEPRINT.md) · [09_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/09_BLUEPRINT.md) · [10_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/10_BLUEPRINT.md) · [11_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/11_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -22,8 +22,8 @@ Se estructura el Ciclo 12 en **2 Tracks ordenados con Gates QA independientes**:
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Defensas de Tipo instantáneas (`0 ms` / matriz estática `18×18`, agrupadas sin `1×` ni grupos vacíos, contraste visual `4×`/`¼×`/`0×`) + Identidad de Especie (`genus` + distintivo Legendario/Singular/Bebé) + Perfil de Entrenamiento y Crianza + reequilibrio de pestañas *About* / *Stats* | **P0** | `B12-DATA-01`, `B12-PLAT-01`, `B12-UI-01`, `B12-QA-01` | ⏳ **PENDIENTE** |
-| **Track 2** | Habilidades Interactivas localizadas en los 10 idiomas (diferenciando Normal vs Oculta) + Tarjeta Detallada de Habilidad (*Ability Detail Card*) con carga diferida bajo demanda (`GET /ability/{slug}`) y Quick Preview intacto sin GraphQL | **P0** | `B12-DATA-02`, `B12-PLAT-02`, `B12-UI-02`, `B12-QA-02` | ⏳ **PENDIENTE** |
+| **Track 1** | Defensas de Tipo instantáneas (`0 ms` / matriz estática `18×18`, agrupadas sin `1×` ni grupos vacíos, contraste visual `4×`/`¼×`/`0×`) + Identidad de Especie (`genus` + distintivo Legendario/Singular/Bebé) + Perfil de Entrenamiento y Crianza + reequilibrio de pestañas *About* / *Stats* | **P0** | `B12-DATA-01`, `B12-PLAT-01`, `B12-UI-01`, `B12-QA-01` | ✅ **COMPLETADO** (`2026-12-19` · [17_CYCLE12_DEFENSES_BREEDING_QA.md](../audit/17_CYCLE12_DEFENSES_BREEDING_QA.md)) |
+| **Track 2** | Habilidades Interactivas localizadas en los 10 idiomas (diferenciando Normal vs Oculta) + Tarjeta Detallada de Habilidad (*Ability Detail Card*) con carga diferida bajo demanda (`GET /ability/{slug}`) y Quick Preview intacto sin GraphQL | **P0** | `B12-DATA-02`, `B12-PLAT-02`, `B12-UI-02`, `B12-QA-02` | ✅ **COMPLETADO** (`2026-12-19` · [18_CYCLE12_ABILITIES_QA.md](../audit/18_CYCLE12_ABILITIES_QA.md)) |
 
 ---
 
@@ -134,7 +134,9 @@ flowchart LR
 
 ---
 
-## Track 1 — Defensas de Tipo Instantáneas + Perfil de Entrenamiento, Crianza e Identidad de Especie
+## Track 1 — Defensas de Tipo Instantáneas + Perfil de Entrenamiento, Crianza e Identidad de Especie — ✅ COMPLETADO
+
+> **Cierre de Track 1 (2026-12-19):** ✅ **COMPLETADO.** Los tickets `B12-PLAT-01` (`aed43ed`), `B12-DATA-01` (`d7184c9`) y `B12-UI-01` (`6eeb788`) fueron integrados, aprobados por el Gate QA `B12-QA-01` en [17_CYCLE12_DEFENSES_BREEDING_QA.md](../audit/17_CYCLE12_DEFENSES_BREEDING_QA.md) (`716bdae`: `npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **0 dependencias npm nuevas** desde `blueprint-11-complete`, **matriz defensiva `18×18` validada en vivo `324/324` celdas** + 5 duales contra los 18 endpoints `/api/v2/type/{name}` con **`0` llamadas HTTP a `/type/`** en runtime, 10 Pokémon de borde verificados en vivo en `detail-v7`, paridad **340/340 × 10 idiomas** con 6/6 llaves legacy eliminadas y `51/51` llaves nuevas consumidas, AST `61/61` `.tsx` en `178` archivos con `0` textos hardcodeados, reequilibrio *About*/*Stats*, todos los UI ≤ `156` LOC, **36/36 barrels `.ts` puros** y 100% comentarios EN/ES) y **validados manualmente por el usuario**.
 
 ### `B12-DATA-01` — [P0] Motor estático de defensas `18×18` (`0 ms`), perfil de Entrenamiento/Crianza/Especie y caché `detail-v7`
 - **Departamento dueño:** `02-data`
@@ -223,7 +225,9 @@ flowchart LR
 
 ---
 
-## Track 2 — Habilidades Interactivas y Tarjeta Detallada de Habilidad (*Ability Detail Card*)
+## Track 2 — Habilidades Interactivas y Tarjeta Detallada de Habilidad (*Ability Detail Card*) — ✅ COMPLETADO
+
+> **Cierre de Track 2 y Ciclo 12 (2026-12-19):** ✅ **COMPLETADO Y ARCHIVADO.** Los tickets `B12-PLAT-02` (`bdd0746`), `B12-DATA-02` (`5bf4940`) y `B12-UI-02` (`b7834e6`) fueron integrados, aprobados por el Gate QA final `B12-QA-02` en [18_CYCLE12_ABILITIES_QA.md](../audit/18_CYCLE12_ABILITIES_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **0 dependencias npm nuevas** en todo el Ciclo 12, **catálogo GraphQL `ability-names-v1` de `375/375` habilidades** verificado en 5 idiomas, carga 100% diferida de `useAbilityDetail` + Quick Preview con **0 consultas GraphQL**, **45/45 combinaciones REST PASS** sobre 9 habilidades × 5 idiomas con **0 filtraciones** de `effectText` en inglés, **paridad estricta 348/348 en los 10 idiomas** con `8/8` llaves nuevas consumidas y `0` duplicación de generaciones/comunes, AST `64/64` `.tsx` en `184` archivos con `0` textos hardcodeados, scrim `<Pressable>` hermano externo Android-safe, todos los UI ≤ `167` LOC, **36/36 barrels `.ts` puros** y 100% comentarios EN/ES) y **validados manualmente por el usuario** sin regresiones en Track 1 ni en los Ciclos 9–11.
 
 ### `B12-DATA-02` — [P0] Catálogo GraphQL `ability-names-v1`, Adaptador y Hook Diferido `useAbilityDetail`
 - **Departamento dueño:** `02-data`
