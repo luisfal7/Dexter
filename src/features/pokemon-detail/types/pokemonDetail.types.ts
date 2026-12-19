@@ -144,18 +144,94 @@ export interface PokemonMoveDetail {
     readonly mechanics: MoveMechanicsDetail;
 }
 
+// English: Flat camelCase domain item representing a single EV yield granted upon defeating a Pokémon
+// Español: Elemento de dominio plano en camelCase que representa los EVs otorgados al derrotar a un Pokémon
+export interface PokemonEvYieldItem {
+    readonly statKey: PokemonStatKey;
+    readonly value: number;
+}
+
+// English: Normalized camelCase growth rate keys aligned with i18n keys under pokemonDetail.training.growthRates
+// Español: Claves normalizadas en camelCase para ritmos de crecimiento alineadas con pokemonDetail.training.growthRates
+export type PokemonGrowthRateKey =
+    | 'slow'
+    | 'medium'
+    | 'fast'
+    | 'mediumSlow'
+    | 'slowThenVeryFast'
+    | 'fastThenVerySlow';
+
+// English: Normalized camelCase egg group keys aligned with i18n keys under pokemonDetail.breeding.eggGroupNames
+// Español: Claves normalizadas en camelCase para grupos huevo alineadas con pokemonDetail.breeding.eggGroupNames
+export type PokemonEggGroupKey =
+    | 'monster'
+    | 'water1'
+    | 'bug'
+    | 'flying'
+    | 'ground'
+    | 'fairy'
+    | 'plant'
+    | 'humanshape'
+    | 'water3'
+    | 'mineral'
+    | 'indeterminate'
+    | 'water2'
+    | 'ditto'
+    | 'dragon'
+    | 'noEggs';
+
+// English: Special taxonomic classification badge for Mythical, Legendary, or Baby Pokémon species
+// Español: Clasificación taxonómica especial para especies Pokémon Singulares, Legendarias o Bebé
+export type PokemonSpeciesSpecialKind = 'legendary' | 'mythical' | 'baby';
+
+// English: Structured training metrics extracted from Pokémon detail and species payloads
+// Español: Métricas estructuradas de entrenamiento extraídas de las respuestas de detalle y especie Pokémon
+export interface PokemonTrainingProfile {
+    readonly evYields: readonly PokemonEvYieldItem[];
+    readonly captureRate: number | null;
+    readonly captureRatePercent: number | null;
+    readonly baseExperience: number | null;
+    readonly baseHappiness: number | null;
+    readonly growthRate: PokemonGrowthRateKey | null;
+}
+
+// English: Structured breeding and gender profile extracted from Pokémon species metadata
+// Español: Perfil estructurado de crianza y género extraído de los metadatos de especie Pokémon
+export interface PokemonBreedingProfile {
+    readonly isGenderless: boolean;
+    readonly malePercent: number | null;
+    readonly femalePercent: number | null;
+    readonly eggGroups: readonly PokemonEggGroupKey[];
+    readonly canBreed: boolean;
+    readonly hatchCycles: number | null;
+    readonly hatchSteps: number | null;
+}
+
+// English: Ordered ability slot reference extracted from GET /pokemon/{id} (normal slots before hidden)
+// Español: Referencia ordenada de slot de habilidad extraída de GET /pokemon/{id} (normales antes que oculta)
+export interface PokemonAbilitySlot {
+    readonly slug: string;
+    readonly isHidden: boolean;
+    readonly slot: number;
+}
+
 // English: Flat camelCase domain model representing full Pokémon detail information
 // Español: Modelo de dominio plano en camelCase que representa el detalle completo de un Pokémon
 export interface PokemonDetail {
     id: number;
     name: string;
     localizedName: string;
+    genus: string;
+    specialKind: PokemonSpeciesSpecialKind | null;
     heightInMeters: number;
     weightInKg: number;
     description: string;
     types: PokemonTypeName[];
     stats: PokemonStatItem[];
     totalStats: number;
+    training: PokemonTrainingProfile;
+    breeding: PokemonBreedingProfile;
+    abilities: readonly PokemonAbilitySlot[];
     moveSlugs: string[];
     moves: string[];
     moveEntries: PokemonMoveLearnEntry[];

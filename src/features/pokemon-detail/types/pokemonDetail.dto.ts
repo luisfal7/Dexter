@@ -131,6 +131,14 @@ export interface PokemonCriesDto {
     legacy: string | null;
 }
 
+// English: Raw PokeAPI ability slot entry on a Pokémon detail response
+// Español: Entrada cruda de slot de habilidad en la respuesta de detalle de Pokémon de PokéAPI
+export interface PokemonAbilitySlotDto {
+    is_hidden: boolean;
+    slot: number;
+    ability: NamedApiResource;
+}
+
 // English: Raw PokeAPI DTO returned by GET /pokemon/{idOrName}
 // Español: DTO crudo de PokéAPI devuelto por GET /pokemon/{idOrName}
 export interface PokemonDetailDto {
@@ -138,9 +146,11 @@ export interface PokemonDetailDto {
     name: string;
     height: number;
     weight: number;
+    base_experience?: number | null;
     species?: NamedApiResource | null;
     types: PokemonTypeSlotDto[];
     stats: PokemonStatDto[];
+    abilities?: PokemonAbilitySlotDto[];
     moves: PokemonMoveDto[];
     sprites: PokemonSpritesDto;
     cries?: PokemonCriesDto | null;
@@ -161,12 +171,29 @@ export interface PokemonSpeciesNameDto {
     language: NamedApiResource;
 }
 
+// English: Raw PokeAPI localized species genus/category entry returned inside /pokemon-species/{id}
+// Español: Entrada cruda de categoría/género localizado de especie devuelta en /pokemon-species/{id}
+export interface PokemonSpeciesGenusDto {
+    genus: string;
+    language: NamedApiResource;
+}
+
 // English: Raw PokeAPI DTO returned by GET /pokemon-species/{idOrName}
 // Español: DTO crudo de PokéAPI devuelto por GET /pokemon-species/{idOrName}
 export interface PokemonSpeciesDto {
     id: number;
     name: string;
     names?: PokemonSpeciesNameDto[];
+    genera?: PokemonSpeciesGenusDto[];
+    is_legendary?: boolean;
+    is_mythical?: boolean;
+    is_baby?: boolean;
+    capture_rate?: number | null;
+    base_happiness?: number | null;
+    growth_rate?: NamedApiResource | null;
+    gender_rate?: number | null;
+    egg_groups?: NamedApiResource[];
+    hatch_counter?: number | null;
     flavor_text_entries: FlavorTextEntryDto[];
     evolution_chain: {
         url: string;
