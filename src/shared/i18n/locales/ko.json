@@ -105,7 +105,12 @@
     "about": {
       "height": "키",
       "weight": "몸무게",
-      "noDescription": "설명 정보가 없습니다."
+      "noDescription": "설명 정보가 없습니다.",
+      "special": {
+        "legendary": "전설",
+        "mythical": "환상",
+        "baby": "베이비"
+      }
     },
     "stats": {
       "title": "기본 종족값",
@@ -183,12 +188,64 @@
     },
     "matchups": {
       "title": "타입 상성",
-      "superWeak": "4배 매우 약함",
-      "weak": "2배 약함",
-      "normal": "1배 보통",
-      "resistant": "1/2 저항",
-      "superResistant": "1/4 강한 저항",
-      "immune": "0 무효"
+      "weaknesses": "약점",
+      "resistances": "반감",
+      "immunities": "무효",
+      "multipliers": {
+        "x4": "4×",
+        "x2": "2×",
+        "xHalf": "½×",
+        "xQuarter": "¼×",
+        "x0": "0×"
+      }
+    },
+    "training": {
+      "title": "육성",
+      "evYield": "노력치",
+      "evItem": "+{{value}} {{stat}}",
+      "catchRate": "포획률",
+      "catchRateFormat": "{{rate}} / 255 ({{percent}}%)",
+      "baseExp": "기초 경험치",
+      "baseFriendship": "초기 친밀도",
+      "growthRate": "성장 속도",
+      "growthRates": {
+        "slow": "느림",
+        "medium": "보통",
+        "fast": "빠름",
+        "mediumSlow": "약간 느림",
+        "slowThenVeryFast": "불규칙",
+        "fastThenVerySlow": "대기만성"
+      }
+    },
+    "breeding": {
+      "title": "교배",
+      "gender": "성비",
+      "genderless": "무성",
+      "maleRatio": "♂ {{percent}}%",
+      "femaleRatio": "♀ {{percent}}%",
+      "maleLabel": "수컷",
+      "femaleLabel": "암컷",
+      "eggGroups": "알 그룹",
+      "cannotBreed": "교배 불가",
+      "hatchTime": "부화 걸음",
+      "hatchCyclesFormat": "{{cycles}}주기 (약 {{steps}}걸음)",
+      "eggGroupNames": {
+        "monster": "괴수",
+        "water1": "수중1",
+        "bug": "벌레",
+        "flying": "비행",
+        "ground": "육상",
+        "fairy": "요정",
+        "plant": "식물",
+        "humanshape": "인간형",
+        "water3": "수중3",
+        "mineral": "광물",
+        "indeterminate": "부정형",
+        "water2": "수중2",
+        "ditto": "메타몽",
+        "dragon": "드래곤",
+        "noEggs": "알미발견"
+      }
     },
     "hero": {
       "spriteCounter": "{{current}} / {{total}}",

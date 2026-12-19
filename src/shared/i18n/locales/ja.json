@@ -105,7 +105,12 @@
     "about": {
       "height": "高さ",
       "weight": "重さ",
-      "noDescription": "説明文がありません。"
+      "noDescription": "説明文がありません。",
+      "special": {
+        "legendary": "伝説",
+        "mythical": "幻",
+        "baby": "ベイビィ"
+      }
     },
     "stats": {
       "title": "種族値",
@@ -183,12 +188,64 @@
     },
     "matchups": {
       "title": "タイプ相性",
-      "superWeak": "4倍 とても弱い",
-      "weak": "2倍 弱い",
-      "normal": "1倍 等倍",
-      "resistant": "1/2 耐性",
-      "superResistant": "1/4 強い耐性",
-      "immune": "0 無効"
+      "weaknesses": "弱点",
+      "resistances": "耐性",
+      "immunities": "無効",
+      "multipliers": {
+        "x4": "4×",
+        "x2": "2×",
+        "xHalf": "½×",
+        "xQuarter": "¼×",
+        "x0": "0×"
+      }
+    },
+    "training": {
+      "title": "育成",
+      "evYield": "努力値",
+      "evItem": "+{{value}} {{stat}}",
+      "catchRate": "捕捉率",
+      "catchRateFormat": "{{rate}} / 255 ({{percent}}%)",
+      "baseExp": "基礎経験値",
+      "baseFriendship": "初期なつき",
+      "growthRate": "成長タイプ",
+      "growthRates": {
+        "slow": "遅い",
+        "medium": "普通",
+        "fast": "早い",
+        "mediumSlow": "やや遅い",
+        "slowThenVeryFast": "変則的",
+        "fastThenVerySlow": "大器晩成"
+      }
+    },
+    "breeding": {
+      "title": "タマゴ・性別",
+      "gender": "性別",
+      "genderless": "性別不明",
+      "maleRatio": "♂ {{percent}}%",
+      "femaleRatio": "♀ {{percent}}%",
+      "maleLabel": "オス",
+      "femaleLabel": "メス",
+      "eggGroups": "タマゴグループ",
+      "cannotBreed": "タマゴ不可",
+      "hatchTime": "孵化歩数",
+      "hatchCyclesFormat": "{{cycles}}周期 (約{{steps}}歩)",
+      "eggGroupNames": {
+        "monster": "かいじゅう",
+        "water1": "すいちゅう1",
+        "bug": "むし",
+        "flying": "ひこう",
+        "ground": "りくじょう",
+        "fairy": "ようせい",
+        "plant": "しょくぶつ",
+        "humanshape": "ひとがた",
+        "water3": "すいちゅう3",
+        "mineral": "こうぶつ",
+        "indeterminate": "ふていけい",
+        "water2": "すいちゅう2",
+        "ditto": "メタモン",
+        "dragon": "ドラゴン",
+        "noEggs": "タマゴ未発見"
+      }
     },
     "hero": {
       "spriteCounter": "{{current}} / {{total}}",

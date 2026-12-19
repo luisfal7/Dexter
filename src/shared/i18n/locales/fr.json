@@ -105,7 +105,12 @@
     "about": {
       "height": "Taille",
       "weight": "Poids",
-      "noDescription": "Aucune description disponible."
+      "noDescription": "Aucune description disponible.",
+      "special": {
+        "legendary": "Légendaire",
+        "mythical": "Fabuleux",
+        "baby": "Bébé"
+      }
     },
     "stats": {
       "title": "Stats de base",
@@ -182,13 +187,65 @@
       }
     },
     "matchups": {
-      "title": "Sensibilités de types",
-      "superWeak": "4x Super faible",
-      "weak": "2x Faible",
-      "normal": "1x Normal",
-      "resistant": "1/2 Résistant",
-      "superResistant": "1/4 Super résistant",
-      "immune": "0 Immunisé"
+      "title": "Défenses de type",
+      "weaknesses": "Faiblesses",
+      "resistances": "Résistances",
+      "immunities": "Immunités",
+      "multipliers": {
+        "x4": "4×",
+        "x2": "2×",
+        "xHalf": "½×",
+        "xQuarter": "¼×",
+        "x0": "0×"
+      }
+    },
+    "training": {
+      "title": "Entraînement",
+      "evYield": "EV donnés",
+      "evItem": "+{{value}} {{stat}}",
+      "catchRate": "Taux capture",
+      "catchRateFormat": "{{rate}} / 255 ({{percent}} %)",
+      "baseExp": "Exp. base",
+      "baseFriendship": "Bonheur",
+      "growthRate": "Croissance",
+      "growthRates": {
+        "slow": "Lente",
+        "medium": "Moyenne",
+        "fast": "Rapide",
+        "mediumSlow": "Parabolique",
+        "slowThenVeryFast": "Erratique",
+        "fastThenVerySlow": "Fluctuante"
+      }
+    },
+    "breeding": {
+      "title": "Reproduction",
+      "gender": "Sexe",
+      "genderless": "Asexué",
+      "maleRatio": "♂ {{percent}} %",
+      "femaleRatio": "♀ {{percent}} %",
+      "maleLabel": "Mâle",
+      "femaleLabel": "Femelle",
+      "eggGroups": "Groupes Œuf",
+      "cannotBreed": "Stérile",
+      "hatchTime": "Éclosion",
+      "hatchCyclesFormat": "{{cycles}} cycles (~{{steps}} pas)",
+      "eggGroupNames": {
+        "monster": "Monstre",
+        "water1": "Eau 1",
+        "bug": "Insecte",
+        "flying": "Aérien",
+        "ground": "Terrestre",
+        "fairy": "Féerique",
+        "plant": "Végétal",
+        "humanshape": "Humanoïde",
+        "water3": "Eau 3",
+        "mineral": "Minéral",
+        "indeterminate": "Amorphe",
+        "water2": "Eau 2",
+        "ditto": "Métamorph",
+        "dragon": "Draconique",
+        "noEggs": "Inconnu"
+      }
     },
     "hero": {
       "spriteCounter": "{{current}} sur {{total}}",

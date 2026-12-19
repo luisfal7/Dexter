@@ -105,7 +105,12 @@
     "about": {
       "height": "Altezza",
       "weight": "Peso",
-      "noDescription": "Nessuna descrizione disponibile."
+      "noDescription": "Nessuna descrizione disponibile.",
+      "special": {
+        "legendary": "Leggendario",
+        "mythical": "Misterioso",
+        "baby": "Baby"
+      }
     },
     "stats": {
       "title": "Statistiche base",
@@ -182,13 +187,65 @@
       }
     },
     "matchups": {
-      "title": "Efficacia dei tipi",
-      "superWeak": "4x Super debole",
-      "weak": "2x Debole",
-      "normal": "1x Normale",
-      "resistant": "1/2 Resistente",
-      "superResistant": "1/4 Super resistente",
-      "immune": "0 Immune"
+      "title": "Difese di Tipo",
+      "weaknesses": "Debolezze",
+      "resistances": "Resistenze",
+      "immunities": "Immunità",
+      "multipliers": {
+        "x4": "4×",
+        "x2": "2×",
+        "xHalf": "½×",
+        "xQuarter": "¼×",
+        "x0": "0×"
+      }
+    },
+    "training": {
+      "title": "Allenamento",
+      "evYield": "PA ottenuti",
+      "evItem": "+{{value}} {{stat}}",
+      "catchRate": "Tasso cattura",
+      "catchRateFormat": "{{rate}} / 255 ({{percent}}%)",
+      "baseExp": "ESP base",
+      "baseFriendship": "Amicizia",
+      "growthRate": "Crescita",
+      "growthRates": {
+        "slow": "Lenta",
+        "medium": "Media",
+        "fast": "Veloce",
+        "mediumSlow": "Medio-Lenta",
+        "slowThenVeryFast": "Irregolare",
+        "fastThenVerySlow": "Fluttuante"
+      }
+    },
+    "breeding": {
+      "title": "Allevamento",
+      "gender": "Sesso",
+      "genderless": "Asessuato",
+      "maleRatio": "♂ {{percent}}%",
+      "femaleRatio": "♀ {{percent}}%",
+      "maleLabel": "Maschio",
+      "femaleLabel": "Femmina",
+      "eggGroups": "Gruppi Uova",
+      "cannotBreed": "Non allevabile",
+      "hatchTime": "Schiudita",
+      "hatchCyclesFormat": "{{cycles}} cicli (~{{steps}} passi)",
+      "eggGroupNames": {
+        "monster": "Mostro",
+        "water1": "Acqua 1",
+        "bug": "Coleottero",
+        "flying": "Volante",
+        "ground": "Campo",
+        "fairy": "Magico",
+        "plant": "Erba",
+        "humanshape": "Umanoide",
+        "water3": "Acqua 3",
+        "mineral": "Minerale",
+        "indeterminate": "Amorfo",
+        "water2": "Acqua 2",
+        "ditto": "Ditto",
+        "dragon": "Drago",
+        "noEggs": "Sconosciuto"
+      }
     },
     "hero": {
       "spriteCounter": "{{current}} di {{total}}",

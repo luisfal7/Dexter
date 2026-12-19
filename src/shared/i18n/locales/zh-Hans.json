@@ -105,7 +105,12 @@
     "about": {
       "height": "身高",
       "weight": "体重",
-      "noDescription": "暂无简介。"
+      "noDescription": "暂无简介。",
+      "special": {
+        "legendary": "传说",
+        "mythical": "幻之",
+        "baby": "幼年"
+      }
     },
     "stats": {
       "title": "基础种族值",
@@ -182,13 +187,65 @@
       }
     },
     "matchups": {
-      "title": "属性相克",
-      "superWeak": "4倍 极弱",
-      "weak": "2倍 较弱",
-      "normal": "1倍 普通",
-      "resistant": "1/2 抵抗",
-      "superResistant": "1/4 极抗",
-      "immune": "0 免疫"
+      "title": "属性抗性",
+      "weaknesses": "弱点",
+      "resistances": "抗性",
+      "immunities": "免疫",
+      "multipliers": {
+        "x4": "4×",
+        "x2": "2×",
+        "xHalf": "½×",
+        "xQuarter": "¼×",
+        "x0": "0×"
+      }
+    },
+    "training": {
+      "title": "培育",
+      "evYield": "基础点数",
+      "evItem": "+{{value}} {{stat}}",
+      "catchRate": "捕获率",
+      "catchRateFormat": "{{rate}} / 255 ({{percent}}%)",
+      "baseExp": "基础经验",
+      "baseFriendship": "初始亲密",
+      "growthRate": "成长速度",
+      "growthRates": {
+        "slow": "慢",
+        "medium": "普通",
+        "fast": "快",
+        "mediumSlow": "较慢",
+        "slowThenVeryFast": "波动快",
+        "fastThenVerySlow": "波动慢"
+      }
+    },
+    "breeding": {
+      "title": "繁育",
+      "gender": "性别比例",
+      "genderless": "无性别",
+      "maleRatio": "♂ {{percent}}%",
+      "femaleRatio": "♀ {{percent}}%",
+      "maleLabel": "雄性",
+      "femaleLabel": "雌性",
+      "eggGroups": "蛋群",
+      "cannotBreed": "无法繁育",
+      "hatchTime": "孵化周期",
+      "hatchCyclesFormat": "{{cycles}}周期 (约{{steps}}步)",
+      "eggGroupNames": {
+        "monster": "怪兽",
+        "water1": "水中1",
+        "bug": "虫",
+        "flying": "飞行",
+        "ground": "陆上",
+        "fairy": "妖精",
+        "plant": "植物",
+        "humanshape": "人形",
+        "water3": "水中3",
+        "mineral": "矿物",
+        "indeterminate": "不定形",
+        "water2": "水中2",
+        "ditto": "百变怪",
+        "dragon": "龙",
+        "noEggs": "未发现"
+      }
     },
     "hero": {
       "spriteCounter": "{{current}} / {{total}}",
