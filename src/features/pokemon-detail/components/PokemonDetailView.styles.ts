@@ -31,9 +31,15 @@ export const styles = StyleSheet.create({
   scrollContentContainer: {
     flexGrow: 1,
   },
+  // English: Kept at full alpha (opacity 1) so Android GestureHandlerOrchestrator traverses heroGestureZone
+  // Español: Mantenido con opacidad 1 para que GestureHandlerOrchestrator en Android recorra heroGestureZone
   ghostHeader: {
     width: '100%',
+    backgroundColor: colors.transparent,
+  },
+  ghostHeaderControls: {
     opacity: 0,
+    flexShrink: 0,
   },
   heroGestureZone: {
     flex: 1,

@@ -35,7 +35,6 @@ export interface PokemonHeaderProps {
   imageStyle?: StyleProp<AnimatedStyle<ImageStyle>>;
   showHeroMedia?: boolean;
   heroContent?: React.ReactNode;
-  heroGestureOverlay?: React.ReactNode;
 }
 
 // English: Matches a leading lowercase ASCII letter used by raw fallback slugs
@@ -56,7 +55,7 @@ const formatDisplayName = (name: string): string => {
 const PokemonHeaderComponent: React.FC<PokemonHeaderProps> = ({
   id, name, artworkUrl, shinyArtworkUrl, types, isShiny, onToggleShiny,
   onBackPressed, isFavorite, onToggleFavorite, imageStyle,
-  showHeroMedia = true, heroContent, heroGestureOverlay,
+  showHeroMedia = true, heroContent,
 }) => {
   const { t } = useTranslation();
   const formattedId = `#${String(id).padStart(POKEDEX_ID_PAD_LENGTH, '0')}`;
@@ -130,12 +129,6 @@ const PokemonHeaderComponent: React.FC<PokemonHeaderProps> = ({
             />
           </View>
         ) : null
-      ) : null}
-
-      {/* English: Transparent swipe touch zone mounted strictly below topNav and headerContent in ghostHeader */}
-      {/* Español: Zona táctil transparente de swipe montada estrictamente debajo de topNav y headerContent en ghostHeader */}
-      {heroGestureOverlay ? (
-        <View style={styles.heroGestureContainer}>{heroGestureOverlay}</View>
       ) : null}
     </View>
   );

@@ -9,10 +9,10 @@ import {
   useSpriteCarouselMotion,
 } from './useSpriteCarouselMotion';
 
-// English: Horizontal and tight vertical pan thresholds ensuring smooth coexistence with vertical sheet scrolling
-// Español: Umbrales horizontales y vertical estricto que garantizan convivencia fluida con el scroll vertical de la hoja
-const HERO_PAN_ACTIVE_OFFSET_X = 14;
-const HERO_PAN_FAIL_OFFSET_Y = 12;
+// English: Horizontal threshold matching Android touch slop (< failOffsetY) so natural diagonal swipes win without blocking vertical scroll
+// Español: Umbral horizontal alineado al touch slop de Android (< failOffsetY) para que swipes diagonales activen sin bloquear el scroll vertical
+const HERO_PAN_ACTIVE_OFFSET_X = 8;
+const HERO_PAN_FAIL_OFFSET_Y = 14;
 
 // English: Stable empty array fallback when neither sprites nor artwork URL are available yet
 // Español: Arreglo vacío estable de respaldo cuando aún no hay sprites ni URL de ilustración disponibles
