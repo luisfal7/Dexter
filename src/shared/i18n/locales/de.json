@@ -119,7 +119,35 @@
     },
     "moves": {
       "title": "Attacken",
-      "empty": "Keine Attacken verfügbar."
+      "empty": "Keine Attacken verfügbar.",
+      "categories": {
+        "physical": "Physisch",
+        "special": "Spezial",
+        "status": "Status"
+      },
+      "methods": {
+        "all": "Alle",
+        "levelUp": "Level",
+        "machine": "TM/VM",
+        "egg": "Ei",
+        "tutor": "Lehrer",
+        "other": "Andere"
+      },
+      "levelBadge": "Lv. {{level}}",
+      "initialLevel": "Lv. 1",
+      "filters": {
+        "allCategories": "Alle",
+        "count": "{{count}} Attacken",
+        "emptyFiltered": "Keine Attacken für diese Filter.",
+        "reset": "Filter zurücksetzen",
+        "showMore": "Mehr anzeigen ({{remaining}})"
+      },
+      "metrics": {
+        "power": "STÄ",
+        "accuracy": "GEN",
+        "pp": "AP",
+        "notAvailable": "—"
+      }
     },
     "evolution": {
       "title": "Entwicklungsreihe",

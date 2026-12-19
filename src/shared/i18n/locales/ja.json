@@ -119,7 +119,35 @@
     },
     "moves": {
       "title": "わざ",
-      "empty": "表示できるわざがありません。"
+      "empty": "表示できるわざがありません。",
+      "categories": {
+        "physical": "物理",
+        "special": "特殊",
+        "status": "変化"
+      },
+      "methods": {
+        "all": "すべて",
+        "levelUp": "レベル",
+        "machine": "わざマシン",
+        "egg": "タマゴ",
+        "tutor": "教え",
+        "other": "その他"
+      },
+      "levelBadge": "Lv.{{level}}",
+      "initialLevel": "Lv.1",
+      "filters": {
+        "allCategories": "すべて",
+        "count": "{{count}}個のわざ",
+        "emptyFiltered": "条件に一致するわざがありません。",
+        "reset": "フィルターを解除",
+        "showMore": "もっと見る（残り{{remaining}}）"
+      },
+      "metrics": {
+        "power": "威力",
+        "accuracy": "命中",
+        "pp": "PP",
+        "notAvailable": "—"
+      }
     },
     "evolution": {
       "title": "進化チェーン",

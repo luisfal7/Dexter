@@ -119,7 +119,35 @@
     },
     "moves": {
       "title": "Movimientos",
-      "empty": "No hay movimientos disponibles."
+      "empty": "No hay movimientos disponibles.",
+      "categories": {
+        "physical": "Físico",
+        "special": "Especial",
+        "status": "Estado"
+      },
+      "methods": {
+        "all": "Todos",
+        "levelUp": "Nivel",
+        "machine": "MT/MO",
+        "egg": "Huevo",
+        "tutor": "Tutor",
+        "other": "Otros"
+      },
+      "levelBadge": "Nv. {{level}}",
+      "initialLevel": "Nv. 1",
+      "filters": {
+        "allCategories": "Todas",
+        "count": "{{count}} movimientos",
+        "emptyFiltered": "No hay movimientos con estos filtros.",
+        "reset": "Limpiar filtros",
+        "showMore": "Ver más ({{remaining}})"
+      },
+      "metrics": {
+        "power": "POT",
+        "accuracy": "PRE",
+        "pp": "PP",
+        "notAvailable": "—"
+      }
     },
     "evolution": {
       "title": "Cadena Evolutiva",

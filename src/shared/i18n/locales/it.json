@@ -119,7 +119,35 @@
     },
     "moves": {
       "title": "Mosse",
-      "empty": "Nessuna mossa disponibile."
+      "empty": "Nessuna mossa disponibile.",
+      "categories": {
+        "physical": "Fisico",
+        "special": "Speciale",
+        "status": "Stato"
+      },
+      "methods": {
+        "all": "Tutte",
+        "levelUp": "Livello",
+        "machine": "MT/MN",
+        "egg": "Uovo",
+        "tutor": "Tutor",
+        "other": "Altro"
+      },
+      "levelBadge": "Lv. {{level}}",
+      "initialLevel": "Lv. 1",
+      "filters": {
+        "allCategories": "Tutte",
+        "count": "{{count}} mosse",
+        "emptyFiltered": "Nessuna mossa corrisponde ai filtri.",
+        "reset": "Reimposta filtri",
+        "showMore": "Mostra altre ({{remaining}})"
+      },
+      "metrics": {
+        "power": "POT",
+        "accuracy": "PRE",
+        "pp": "PP",
+        "notAvailable": "—"
+      }
     },
     "evolution": {
       "title": "Catena evolutiva",

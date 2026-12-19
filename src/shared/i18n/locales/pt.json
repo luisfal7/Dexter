@@ -119,7 +119,35 @@
     },
     "moves": {
       "title": "Golpes",
-      "empty": "Nenhum golpe disponível."
+      "empty": "Nenhum golpe disponível.",
+      "categories": {
+        "physical": "Físico",
+        "special": "Especial",
+        "status": "Estado"
+      },
+      "methods": {
+        "all": "Todos",
+        "levelUp": "Nível",
+        "machine": "TM/HM",
+        "egg": "Ovo",
+        "tutor": "Tutor",
+        "other": "Outros"
+      },
+      "levelBadge": "Nv. {{level}}",
+      "initialLevel": "Nv. 1",
+      "filters": {
+        "allCategories": "Todas",
+        "count": "{{count}} golpes",
+        "emptyFiltered": "Nenhum golpe corresponde aos filtros.",
+        "reset": "Limpar filtros",
+        "showMore": "Ver mais ({{remaining}})"
+      },
+      "metrics": {
+        "power": "POD",
+        "accuracy": "PRE",
+        "pp": "PP",
+        "notAvailable": "—"
+      }
     },
     "evolution": {
       "title": "Cadeia Evolutiva",

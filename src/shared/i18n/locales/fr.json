@@ -119,7 +119,35 @@
     },
     "moves": {
       "title": "Capacités",
-      "empty": "Aucune capacité disponible."
+      "empty": "Aucune capacité disponible.",
+      "categories": {
+        "physical": "Physique",
+        "special": "Spécial",
+        "status": "Statut"
+      },
+      "methods": {
+        "all": "Tous",
+        "levelUp": "Niveau",
+        "machine": "CT/CS",
+        "egg": "Œuf",
+        "tutor": "Maître",
+        "other": "Autres"
+      },
+      "levelBadge": "Niv. {{level}}",
+      "initialLevel": "Niv. 1",
+      "filters": {
+        "allCategories": "Toutes",
+        "count": "{{count}} capacités",
+        "emptyFiltered": "Aucune capacité ne correspond aux filtres.",
+        "reset": "Réinitialiser",
+        "showMore": "Voir plus ({{remaining}})"
+      },
+      "metrics": {
+        "power": "PUI",
+        "accuracy": "PRÉ",
+        "pp": "PP",
+        "notAvailable": "—"
+      }
     },
     "evolution": {
       "title": "Chaîne d'évolution",

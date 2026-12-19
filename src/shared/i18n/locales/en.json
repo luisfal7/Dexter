@@ -119,7 +119,35 @@
     },
     "moves": {
       "title": "Moves",
-      "empty": "No moves available."
+      "empty": "No moves available.",
+      "categories": {
+        "physical": "Physical",
+        "special": "Special",
+        "status": "Status"
+      },
+      "methods": {
+        "all": "All",
+        "levelUp": "Level",
+        "machine": "TM/HM",
+        "egg": "Egg",
+        "tutor": "Tutor",
+        "other": "Other"
+      },
+      "levelBadge": "Lv. {{level}}",
+      "initialLevel": "Lv. 1",
+      "filters": {
+        "allCategories": "All",
+        "count": "{{count}} moves",
+        "emptyFiltered": "No moves match these filters.",
+        "reset": "Reset filters",
+        "showMore": "Show more ({{remaining}})"
+      },
+      "metrics": {
+        "power": "PWR",
+        "accuracy": "ACC",
+        "pp": "PP",
+        "notAvailable": "—"
+      }
     },
     "evolution": {
       "title": "Evolution Chain",

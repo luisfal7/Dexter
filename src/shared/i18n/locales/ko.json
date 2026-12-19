@@ -119,7 +119,35 @@
     },
     "moves": {
       "title": "기술",
-      "empty": "표시할 기술이 없습니다."
+      "empty": "표시할 기술이 없습니다.",
+      "categories": {
+        "physical": "물리",
+        "special": "특수",
+        "status": "변화"
+      },
+      "methods": {
+        "all": "전체",
+        "levelUp": "레벨",
+        "machine": "기술머신",
+        "egg": "교배",
+        "tutor": "가르침",
+        "other": "기타"
+      },
+      "levelBadge": "Lv.{{level}}",
+      "initialLevel": "Lv.1",
+      "filters": {
+        "allCategories": "전체",
+        "count": "기술 {{count}}개",
+        "emptyFiltered": "필터와 일치하는 기술이 없습니다.",
+        "reset": "필터 초기화",
+        "showMore": "더 보기 ({{remaining}})"
+      },
+      "metrics": {
+        "power": "위력",
+        "accuracy": "명중",
+        "pp": "PP",
+        "notAvailable": "—"
+      }
     },
     "evolution": {
       "title": "진화 단계",
