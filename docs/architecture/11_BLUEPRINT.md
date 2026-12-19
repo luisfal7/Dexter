@@ -1,6 +1,6 @@
 # 11 — Blueprint del Ciclo 11: Pestaña de Movimientos Enriquecida, Filtros y Card Detallada por Ataque (`B11-`)
 
-- **Estado:** EN PLANIFICACIÓN / LISTO PARA EJECUCIÓN — 2026-12-18 (Track 1 y Track 2)
+- **Estado:** COMPLETADO Y ARCHIVADO — 2026-12-18 (Track 1 y Track 2 completados y validados manualmente)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) · [03_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/03_BLUEPRINT.md) · [04_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/04_BLUEPRINT.md) · [05_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/05_BLUEPRINT.md) · [06_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/06_BLUEPRINT.md) · [07_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/07_BLUEPRINT.md) · [08_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/08_BLUEPRINT.md) · [09_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/09_BLUEPRINT.md) · [10_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/10_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -22,8 +22,8 @@ Se divide el Ciclo 11 en **2 Tracks ordenados con Gates QA independientes** por 
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Filas enriquecidas (nombre 10 idiomas, tipo, categoría Físico/Especial/Estado, Poder/Precisión/PP, contexto de aprendizaje) + filtros rápidos + revelación progresiva sin truncamiento a 10 | **P0** | `B11-DATA-01`, `B11-PLAT-01`, `B11-UI-01`, `B11-QA-01` | ⏳ **PENDIENTE** |
-| **Track 2** | Tarjeta detallada al tocar cualquier ataque (*Move Detail Card*) con carga diferida bajo demanda, estadísticas de combate, descripción localizada y mecánicas aplicables sin ruido visual | **P0** | `B11-DATA-02`, `B11-PLAT-02`, `B11-UI-02`, `B11-QA-02` | ⏳ **PENDIENTE** |
+| **Track 1** | Filas enriquecidas (nombre 10 idiomas, tipo, categoría Físico/Especial/Estado, Poder/Precisión/PP, contexto de aprendizaje) + filtros rápidos + revelación progresiva sin truncamiento a 10 | **P0** | `B11-DATA-01`, `B11-PLAT-01`, `B11-UI-01`, `B11-QA-01` | ✅ **COMPLETADO** (`2026-12-18` · [15_CYCLE11_MOVES_LIST_QA.md](../audit/15_CYCLE11_MOVES_LIST_QA.md)) |
+| **Track 2** | Tarjeta detallada al tocar cualquier ataque (*Move Detail Card*) con carga diferida bajo demanda, estadísticas de combate, descripción localizada y mecánicas aplicables sin ruido visual | **P0** | `B11-DATA-02`, `B11-PLAT-02`, `B11-UI-02`, `B11-QA-02` | ✅ **COMPLETADO** (`2026-12-18` · [16_CYCLE11_MOVE_DETAIL_CARD_QA.md](../audit/16_CYCLE11_MOVE_DETAIL_CARD_QA.md)) |
 
 ---
 
@@ -129,7 +129,9 @@ flowchart LR
 
 ---
 
-## Track 1 — Filas Enriquecidas de Movimientos y Filtros Rápidos
+## Track 1 — Filas Enriquecidas de Movimientos y Filtros Rápidos — ✅ COMPLETADO
+
+> **Cierre de Track 1 (2026-12-18):** ✅ **COMPLETADO.** Los tickets `B11-PLAT-01` (`3fb2f2b`), `B11-DATA-01` (`289f8c4`) y `B11-UI-01` (`0abc6c3` + rediseño UX de filtros `2f48b6c` con único botón visible `All` en métodos + bandeja segmentada de 3 interruptores de categoría usando `colors.moveCategories.*` y `0` `<ScrollView horizontal>`) fueron integrados, aprobados por el Gate QA `B11-QA-01` en [15_CYCLE11_MOVES_LIST_QA.md](../audit/15_CYCLE11_MOVES_LIST_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **0 dependencias npm nuevas** desde `blueprint-10-complete`, paridad **241/241 × 10 idiomas** con `20/20` llaves nuevas consumidas, AST `57/57` `.tsx` con `0` textos hardcodeados, consulta única GraphQL `v1beta2` `movedamageclass` verificada en vivo sobre **938 movimientos × 5 idiomas** + REST Pikachu `110` / Mew `375`, paginación progresiva `25` en `25`, `includeMoveCatalog: false` en Quick Preview, todos los UI ≤ `164` LOC, **36/36 barrels `.ts` puros** y 100% comentarios EN/ES) y **validados manualmente por el usuario**.
 
 ### `B11-DATA-01` — [P0] Contexto de aprendizaje (`version_group_details`), catálogo GraphQL enriquecido (`move-catalog-v2`) y `enrichedMoves`
 - **Departamento dueño:** `02-data`
@@ -220,7 +222,9 @@ flowchart LR
 
 ---
 
-## Track 2 — Tarjeta Detallada por Ataque (*Move Detail Card*)
+## Track 2 — Tarjeta Detallada por Ataque (*Move Detail Card*) — ✅ COMPLETADO
+
+> **Cierre de Track 2 y Ciclo 11 (2026-12-18):** ✅ **COMPLETADO Y ARCHIVADO.** Los tickets `B11-PLAT-02` (`7b6b5d7`), `B11-DATA-02` (`b16bd29`) y `B11-UI-02` (`9420526`) fueron integrados, aprobados por el Gate QA final `B11-QA-02` en [16_CYCLE11_MOVE_DETAIL_CARD_QA.md](../audit/16_CYCLE11_MOVE_DETAIL_CARD_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **0 dependencias npm nuevas** en ambos Tracks, **paridad estricta 295/295 en los 10 idiomas** con `54/54` llaves nuevas consumidas y `0` duplicación de generaciones/estadísticas, AST `59/59` `.tsx` en `173` archivos con `0` textos hardcodeados, carga 100% diferida de `useMoveDetail` + cabecera y 4 stats a 0 ms, scrim `<Pressable>` hermano externo para scroll en Android, **45/45 combinaciones reales PASS** en 9 smoke tests de PokéAPI × 5 idiomas sin filtración de inglés, todos los UI ≤ `173` LOC, **36/36 barrels `.ts` puros** y 100% comentarios EN/ES) y **validados manualmente por el usuario** sin regresiones en Track 1 (`2f48b6c`), Hero del Ciclo 10 (`1ea1dfa`) ni Quick Preview del Ciclo 9.
 
 ### `B11-DATA-02` — [P0] DTO/Modelo de Detalle de Movimiento, Adaptador y Hook Diferido `useMoveDetail`
 - **Departamento dueño:** `02-data`
