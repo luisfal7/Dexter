@@ -268,3 +268,71 @@ export interface MoveNamesGraphQlResponseDto {
     } | null;
     errors?: MoveNamesGraphQlErrorDto[];
 }
+
+// English: Raw PokeAPI move metadata block detailing ailments, hits, turns, drain, healing, and chances
+// Español: Bloque crudo de metadatos de movimiento en PokéAPI detallando estados, golpes, turnos, drenaje, curación y probabilidades
+export interface MoveMetaDto {
+    ailment: NamedApiResource | null;
+    category?: NamedApiResource | null;
+    min_hits: number | null;
+    max_hits: number | null;
+    min_turns: number | null;
+    max_turns: number | null;
+    drain: number;
+    healing: number;
+    crit_rate: number;
+    ailment_chance: number;
+    flinch_chance: number;
+    stat_chance: number;
+}
+
+// English: Raw PokeAPI stat stage modification entry returned inside GET /move/{slug}
+// Español: Entrada cruda de modificación de etapa de estadística devuelta dentro de GET /move/{slug}
+export interface MoveStatChangeDto {
+    change: number;
+    stat: NamedApiResource;
+}
+
+// English: Raw PokeAPI localized flavor description entry tied to a version_group on GET /move/{slug}
+// Español: Entrada cruda de descripción localizada vinculada a un version_group en GET /move/{slug}
+export interface MoveFlavorTextEntryDto {
+    flavor_text: string;
+    language: NamedApiResource;
+    version_group: NamedApiResource;
+}
+
+// English: Raw PokeAPI localized effect description entry supporting $effect_chance placeholders
+// Español: Entrada cruda de descripción de efecto localizada que soporta marcadores $effect_chance
+export interface MoveEffectEntryDto {
+    effect: string;
+    short_effect: string;
+    language: NamedApiResource;
+}
+
+// English: Raw PokeAPI localized move display name entry returned inside GET /move/{slug}
+// Español: Entrada cruda de nombre localizado de movimiento devuelta dentro de GET /move/{slug}
+export interface MoveDetailNameDto {
+    name: string;
+    language: NamedApiResource;
+}
+
+// English: Raw PokeAPI DTO returned by GET /move/{slug} for on-demand Move Detail Card loading
+// Español: DTO crudo de PokéAPI devuelto por GET /move/{slug} para la carga bajo demanda de Move Detail Card
+export interface MoveDetailDto {
+    id: number;
+    name: string;
+    power: number | null;
+    accuracy: number | null;
+    pp: number | null;
+    priority: number;
+    effect_chance: number | null;
+    type: NamedApiResource | null;
+    damage_class: NamedApiResource | null;
+    target: NamedApiResource | null;
+    generation: NamedApiResource | null;
+    meta: MoveMetaDto | null;
+    stat_changes: MoveStatChangeDto[];
+    names: MoveDetailNameDto[];
+    flavor_text_entries: MoveFlavorTextEntryDto[];
+    effect_entries: MoveEffectEntryDto[];
+}

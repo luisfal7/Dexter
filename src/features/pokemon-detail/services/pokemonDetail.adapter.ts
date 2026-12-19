@@ -9,6 +9,9 @@ import type {
     EvolutionChainResponseDto,
     EvolutionDetailDto,
     FlavorTextEntryDto,
+    MoveDetailDto,
+    MoveEffectEntryDto,
+    MoveFlavorTextEntryDto,
     MoveGraphQlRowDto,
     PokemonCriesDto,
     PokemonDetailDto,
@@ -19,9 +22,13 @@ import type {
     EvolutionStage,
     EvolutionTimeOfDay,
     EvolutionTriggerCondition,
+    MoveMechanicsDetail,
+    MoveStatChangeItem,
+    MoveStatKey,
     PokemonDetail,
     PokemonMoveCatalogEntry,
     PokemonMoveDamageClass,
+    PokemonMoveDetail,
     PokemonMoveLearnEntry,
     PokemonMoveLearnMethod,
     PokemonMoveSummary,
@@ -125,6 +132,27 @@ const STAT_KEY_MAP: Readonly<Record<string, PokemonStatKey>> = {
     'special-defense': 'specialDefense',
     speed: 'speed',
 };
+
+// English: Extended stat key mapping including accuracy and evasion for move stat stage changes
+// Español: Mapeo extendido de claves de estadísticas incluyendo precisión y evasión para cambios de etapa en movimientos
+const MOVE_STAT_KEY_MAP: Readonly<Record<string, MoveStatKey>> = {
+    ...STAT_KEY_MAP,
+    accuracy: 'accuracy',
+    evasion: 'evasion',
+};
+
+// English: Sentinel PokeAPI ailment slugs representing the absence of a status condition
+// Español: Slugs centinela de estado alterado en PokéAPI que representan ausencia de condición de estado
+const NO_AILMENT_SLUG = 'none';
+const UNKNOWN_AILMENT_SLUG = 'unknown';
+
+// English: Global regex matching the PokeAPI effect chance placeholder token inside effect_entries
+// Español: Expresión regular global que detecta el marcador de probabilidad de efecto dentro de effect_entries
+const EFFECT_CHANCE_PLACEHOLDER_REGEX = /\$effect_chance/g;
+
+// English: Default fallback numeric value for absent or non-finite move mechanic counters
+// Español: Valor numérico predeterminado de respaldo para contadores de mecánicas ausentes o no finitos
+const DEFAULT_NUMERIC_MECHANIC = 0;
 
 // English: Mapping from PokeAPI time_of_day strings to normalized i18n-aligned EvolutionTimeOfDay values
 // Español: Mapeo desde cadenas time_of_day de PokéAPI a valores normalizados de EvolutionTimeOfDay alineados con i18n
@@ -1418,4 +1446,287 @@ export const calculateTypeMatchups = (
     }
 
     return groups;
+};
+
+// English: Returns a finite number as-is or null when absent or non-finite
+// Español: Devuelve un número finito tal cual o null cuando está ausente o no es finito
+const toFiniteNumberOrNull = (value: number | null | undefined): number | null => {
+    return typeof value === 'number' && Number.isFinite(value) ? value : null;
+};
+
+// English: Returns a finite number as-is or 0 when absent or non-finite
+// Español: Devuelve un número finito tal cual o 0 cuando está ausente o no es finito
+const toFiniteNumberOrZero = (value: number | null | undefined): number => {
+    return typeof value === 'number' && Number.isFinite(value)
+        ? value
+        : DEFAULT_NUMERIC_MECHANIC;
+};
+
+// English: Resolves the localized move display name from dto.names with Title Case fallback
+// Español: Resuelve el nombre localizado del movimiento desde dto.names con respaldo en Title Case
+const resolveLocalizedMoveDetailName = (
+    dto: MoveDetailDto,
+    languageChain: readonly string[]
+): string => {
+    const names = dto.names ?? [];
+    for (const candidateLang of languageChain) {
+        const normalizedCandidate = candidateLang.trim().toLowerCase();
+        const matched = names.find((entry) => {
+            const entryLang = entry.language?.name?.trim().toLowerCase();
+            return entryLang === normalizedCandidate && entry.name.trim().length > 0;
+        });
+
+        if (matched) {
+            return matched.name.trim();
+        }
+    }
+
+    return formatMoveFallbackLabel(dto.name);
+};
+
+// English: Selects the most recent cleaned flavor text entry by highest version_group numeric ID
+// Español: Selecciona la descripción limpia más reciente según el mayor ID numérico de version_group
+const pickLatestMoveFlavorFromCandidates = (
+    entries: readonly MoveFlavorTextEntryDto[]
+): string => {
+    let bestText = '';
+    let bestVersionGroupId = -1;
+
+    for (const entry of entries) {
+        const cleaned = sanitizeFlavorText(entry.flavor_text);
+        if (cleaned.length === 0) {
+            continue;
+        }
+
+        const versionGroupUrl = entry.version_group?.url ?? '';
+        const groupId = extractResourceIdFromUrl(versionGroupUrl) ?? -1;
+
+        if (bestText.length === 0 || groupId >= bestVersionGroupId) {
+            bestVersionGroupId = groupId;
+            bestText = cleaned;
+        }
+    }
+
+    return bestText;
+};
+
+// English: Resolves the latest official move flavor text following the PokeAPI language fallback chain
+// Español: Resuelve la descripción oficial más reciente del movimiento siguiendo la cadena de idiomas de PokéAPI
+const resolveLatestMoveFlavorText = (
+    entries: readonly MoveFlavorTextEntryDto[],
+    languageChain: readonly string[]
+): string => {
+    if (entries.length === 0) {
+        return '';
+    }
+
+    for (const candidateLang of languageChain) {
+        const normalizedCandidate = candidateLang.trim().toLowerCase();
+        const matchingEntries = entries.filter((entry) => {
+            const entryLang = entry.language?.name?.trim().toLowerCase();
+            return entryLang === normalizedCandidate;
+        });
+
+        const selected = pickLatestMoveFlavorFromCandidates(matchingEntries);
+        if (selected.length > 0) {
+            return selected;
+        }
+    }
+
+    return pickLatestMoveFlavorFromCandidates(entries);
+};
+
+// English: Formats a raw PokeAPI effect entry by preferring short_effect, substituting $effect_chance, and cleaning whitespace
+// Español: Formatea una entrada cruda de efecto priorizando short_effect, sustituyendo $effect_chance y limpiando espacios
+const formatMoveEffectEntry = (
+    entry: MoveEffectEntryDto,
+    effectChance: number | null | undefined
+): string => {
+    const rawText =
+        entry.short_effect.trim().length > 0 ? entry.short_effect : entry.effect;
+    const substituted =
+        typeof effectChance === 'number' && Number.isFinite(effectChance)
+            ? rawText.replace(EFFECT_CHANCE_PLACEHOLDER_REGEX, String(effectChance))
+            : rawText;
+
+    return sanitizeFlavorText(substituted);
+};
+
+// English: Finds the first non-empty formatted effect description matching an ordered list of language codes
+// Español: Encuentra la primera descripción de efecto formateada no vacía que coincida con una lista ordenada de idiomas
+const findFirstMoveEffectForLanguages = (
+    entries: readonly MoveEffectEntryDto[],
+    languages: readonly string[],
+    effectChance: number | null | undefined
+): string | null => {
+    for (const candidateLang of languages) {
+        const normalizedCandidate = candidateLang.trim().toLowerCase();
+        for (const entry of entries) {
+            const entryLang = entry.language?.name?.trim().toLowerCase();
+            if (entryLang !== normalizedCandidate) {
+                continue;
+            }
+
+            const formatted = formatMoveEffectEntry(entry, effectChance);
+            if (formatted.length > 0) {
+                return formatted;
+            }
+        }
+    }
+
+    return null;
+};
+
+// English: Resolves effectText strictly in the active language (or falls back only when no official description exists)
+// Español: Resuelve effectText estrictamente en el idioma activo (o usa respaldo solo si no existe descripción oficial)
+const resolveMoveEffectText = (
+    entries: readonly MoveEffectEntryDto[],
+    effectChance: number | null | undefined,
+    preferredLanguage: string,
+    hasDescription: boolean
+): string | null => {
+    if (entries.length === 0) {
+        return null;
+    }
+
+    const normalizedLanguage = normalizeDetailLanguage(preferredLanguage);
+    const languageChain = getPokeApiLanguageChain(normalizedLanguage);
+    const activeLanguageCodes =
+        normalizedLanguage === FALLBACK_LANGUAGE_CODE
+            ? [FALLBACK_LANGUAGE_CODE]
+            : languageChain.filter(
+                  (code) => code.trim().toLowerCase() !== FALLBACK_LANGUAGE_CODE
+              );
+
+    const activeMatch = findFirstMoveEffectForLanguages(
+        entries,
+        activeLanguageCodes,
+        effectChance
+    );
+    if (activeMatch !== null) {
+        return activeMatch;
+    }
+
+    // English: Prevent mixing English effect text into non-English languages when an official flavor description exists
+    // Español: Evita mezclar texto de efecto en inglés dentro de otros idiomas cuando ya existe descripción oficial
+    if (hasDescription) {
+        return null;
+    }
+
+    const chainFallback = findFirstMoveEffectForLanguages(
+        entries,
+        languageChain,
+        effectChance
+    );
+    if (chainFallback !== null) {
+        return chainFallback;
+    }
+
+    for (const entry of entries) {
+        const formatted = formatMoveEffectEntry(entry, effectChance);
+        if (formatted.length > 0) {
+            return formatted;
+        }
+    }
+
+    return null;
+};
+
+// English: Extracts structured combat mechanics from a raw MoveDetailDto normalizing sentinel values
+// Español: Extrae las mecánicas de combate estructuradas desde un MoveDetailDto crudo normalizando valores centinela
+const extractMoveMechanics = (dto: MoveDetailDto): MoveMechanicsDetail => {
+    const normalizedTarget = dto.target?.name?.trim().toLowerCase() ?? '';
+    const target = normalizedTarget.length > 0 ? normalizedTarget : null;
+
+    const generationUrl = dto.generation?.url?.trim() ?? '';
+    const generationNumber =
+        generationUrl.length > 0 ? extractResourceIdFromUrl(generationUrl) : null;
+
+    const meta = dto.meta ?? null;
+    const rawAilment = meta?.ailment?.name?.trim().toLowerCase() ?? '';
+    const ailment =
+        rawAilment.length > 0 &&
+        rawAilment !== NO_AILMENT_SLUG &&
+        rawAilment !== UNKNOWN_AILMENT_SLUG
+            ? rawAilment
+            : null;
+
+    const statChanges: MoveStatChangeItem[] = [];
+    for (const item of dto.stat_changes ?? []) {
+        const rawStatName = item.stat?.name?.trim().toLowerCase() ?? '';
+        const statKey = MOVE_STAT_KEY_MAP[rawStatName];
+        if (
+            statKey &&
+            typeof item.change === 'number' &&
+            Number.isFinite(item.change) &&
+            item.change !== DEFAULT_NUMERIC_MECHANIC
+        ) {
+            statChanges.push({
+                statKey,
+                change: item.change,
+            });
+        }
+    }
+
+    return {
+        target,
+        generationNumber,
+        ailment,
+        ailmentChance:
+            ailment !== null
+                ? toFiniteNumberOrZero(meta?.ailment_chance)
+                : DEFAULT_NUMERIC_MECHANIC,
+        flinchChance: toFiniteNumberOrZero(meta?.flinch_chance),
+        critRate: toFiniteNumberOrZero(meta?.crit_rate),
+        drain: toFiniteNumberOrZero(meta?.drain),
+        healing: toFiniteNumberOrZero(meta?.healing),
+        minHits: toFiniteNumberOrNull(meta?.min_hits),
+        maxHits: toFiniteNumberOrNull(meta?.max_hits),
+        minTurns: toFiniteNumberOrNull(meta?.min_turns),
+        maxTurns: toFiniteNumberOrNull(meta?.max_turns),
+        statChanges,
+        statChance: toFiniteNumberOrZero(meta?.stat_chance),
+    };
+};
+
+// English: Maps a raw PokeAPI GET /move/{slug} DTO into a localized flat camelCase PokemonMoveDetail model
+// Español: Mapea un DTO crudo de GET /move/{slug} de PokéAPI a un modelo plano localizado PokemonMoveDetail en camelCase
+export const apiToPokemonMoveDetail = (
+    dto: MoveDetailDto,
+    preferredLanguage: string = FALLBACK_LANGUAGE_CODE
+): PokemonMoveDetail => {
+    const slug = dto.name.trim().toLowerCase();
+    const languageChain = getPokeApiLanguageChain(preferredLanguage);
+
+    const rawType = dto.type?.name?.trim().toLowerCase() ?? '';
+    const type = isCanonicalPokemonType(rawType) ? rawType : null;
+
+    const rawDamageClass = dto.damage_class?.name?.trim().toLowerCase() ?? '';
+    const damageClass = isPokemonMoveDamageClass(rawDamageClass) ? rawDamageClass : null;
+
+    const description = resolveLatestMoveFlavorText(
+        dto.flavor_text_entries ?? [],
+        languageChain
+    );
+    const effectText = resolveMoveEffectText(
+        dto.effect_entries ?? [],
+        dto.effect_chance,
+        preferredLanguage,
+        description.length > 0
+    );
+
+    return {
+        id: dto.id,
+        slug,
+        name: resolveLocalizedMoveDetailName(dto, languageChain),
+        type,
+        damageClass,
+        power: toFiniteNumberOrNull(dto.power),
+        accuracy: toFiniteNumberOrNull(dto.accuracy),
+        pp: toFiniteNumberOrNull(dto.pp),
+        priority: toFiniteNumberOrZero(dto.priority),
+        description,
+        effectText,
+        mechanics: extractMoveMechanics(dto),
+    };
 };
