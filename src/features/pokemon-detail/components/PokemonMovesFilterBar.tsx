@@ -11,15 +11,15 @@ import {
 } from './moveFilters';
 import { styles } from './PokemonMovesFilterBar.styles';
 
-// English: Active opacity and icon size constants for flat filter chips
-// Español: Constantes de opacidad activa y tamaño de ícono para los chips planos de filtro
+// English: Active opacity and icon size constants for flat filter controls
+// Español: Constantes de opacidad activa y tamaño de ícono para los controles planos de filtro
 const CHIP_ACTIVE_OPACITY = 0.75;
-const CATEGORY_ICON_SIZE = 12;
+const CATEGORY_ICON_SIZE = 13;
 
 type MaterialIconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 
-// English: Strictly typed literal i18n key map for learn method filter chips
-// Español: Mapa literal estrictamente tipado de llaves i18n para chips de método de aprendizaje
+// English: Strictly typed literal i18n key map for learn method filter pills
+// Español: Mapa literal estrictamente tipado de llaves i18n para píldoras de método de aprendizaje
 const METHOD_LABEL_KEYS = {
   all: 'pokemonDetail.moves.methods.all',
   'level-up': 'pokemonDetail.moves.methods.levelUp',
@@ -52,19 +52,23 @@ export interface PokemonMovesFilterBarProps {
   onResetFilters: () => void;
 }
 
-// English: Wrapping 2-row filter bar keeping horizontal tab swipe gestures completely free of conflicts
-// Español: Barra envolvente de filtros en 2 filas que mantiene el swipe horizontal de pestañas libre de conflictos
+// English: Two-tier filter bar combining method pills (single All) with a 3-category color-coded toggle tray
+// Español: Barra de filtros en dos niveles que combina píldoras de método (un solo All) con 3 interruptores de categoría
 const PokemonMovesFilterBarComponent: React.FC<PokemonMovesFilterBarProps> = ({
   availableMethods, selectedMethod, selectedCategory, filteredCount, hasActiveFilters,
   isCatalogLoading, accentColor, onSelectMethod, onSelectCategory, onResetFilters,
 }) => {
   const { t } = useTranslation();
   const methodOptions: readonly MoveMethodFilter[] = ['all', ...availableMethods];
-  const categoryOptions: readonly MoveCategoryFilter[] = ['all', ...ORDERED_DAMAGE_CATEGORIES];
+  const allCategoriesLabel = t('pokemonDetail.moves.filters.allCategories');
+  const activeCategoryAccessibilityLabel =
+    selectedCategory === 'all'
+      ? allCategoriesLabel
+      : t(`pokemonDetail.moves.categories.${selectedCategory}`);
 
   return (
     <View style={styles.container}>
-      <View style={styles.chipGroup}>
+      <View style={styles.methodGroup}>
         {methodOptions.map((method) => {
           const isSelected = selectedMethod === method;
           const label = t(METHOD_LABEL_KEYS[method]);
@@ -76,9 +80,9 @@ const PokemonMovesFilterBarComponent: React.FC<PokemonMovesFilterBarProps> = ({
               accessibilityRole="button"
               accessibilityState={{ selected: isSelected }}
               accessibilityLabel={label}
-              style={[styles.chip, isSelected && { backgroundColor: accentColor, borderColor: accentColor }]}
+              style={[styles.methodChip, isSelected && { backgroundColor: accentColor, borderColor: accentColor }]}
             >
-              <Text style={[styles.chipText, isSelected && styles.chipTextActive]} numberOfLines={1}>
+              <Text style={[styles.methodChipText, isSelected && styles.activeLabelText]} numberOfLines={1}>
                 {label}
               </Text>
             </TouchableOpacity>
@@ -86,32 +90,31 @@ const PokemonMovesFilterBarComponent: React.FC<PokemonMovesFilterBarProps> = ({
         })}
       </View>
 
-      <View style={styles.chipGroup}>
-        {categoryOptions.map((category) => {
+      <View
+        style={styles.categoryTray}
+        accessibilityLabel={activeCategoryAccessibilityLabel}
+      >
+        {ORDERED_DAMAGE_CATEGORIES.map((category) => {
           const isSelected = selectedCategory === category;
-          const label =
-            category === 'all'
-              ? t('pokemonDetail.moves.filters.allCategories')
-              : t(`pokemonDetail.moves.categories.${category}`);
-          const activeColor = category === 'all' ? accentColor : colors.moveCategories[category];
+          const label = t(`pokemonDetail.moves.categories.${category}`);
+          const categoryColor = colors.moveCategories[category];
           return (
             <TouchableOpacity
               key={category}
               activeOpacity={CHIP_ACTIVE_OPACITY}
-              onPress={() => onSelectCategory(category)}
+              onPress={() => onSelectCategory(isSelected ? 'all' : category)}
               accessibilityRole="button"
               accessibilityState={{ selected: isSelected }}
               accessibilityLabel={label}
-              style={[styles.chip, isSelected && { backgroundColor: activeColor, borderColor: activeColor }]}
+              accessibilityHint={isSelected ? allCategoriesLabel : undefined}
+              style={[styles.categoryToggle, isSelected && { backgroundColor: categoryColor, borderColor: categoryColor }]}
             >
-              {category !== 'all' ? (
-                <MaterialCommunityIcons
-                  name={CATEGORY_ICONS[category]}
-                  size={CATEGORY_ICON_SIZE}
-                  color={isSelected ? colors.textInverse : colors.moveCategories[category]}
-                />
-              ) : null}
-              <Text style={[styles.chipText, isSelected && styles.chipTextActive]} numberOfLines={1}>
+              <MaterialCommunityIcons
+                name={CATEGORY_ICONS[category]}
+                size={CATEGORY_ICON_SIZE}
+                color={isSelected ? colors.textInverse : categoryColor}
+              />
+              <Text style={[styles.categoryToggleText, isSelected && styles.activeLabelText]} numberOfLines={1}>
                 {label}
               </Text>
             </TouchableOpacity>
