@@ -1,26 +1,24 @@
 import { StyleSheet } from 'react-native';
 import { colors, radii, spacing, typography } from '@/shared/theme';
 
-// English: Named border width constant for flat move filter chips
-// Español: Constante nombrada de ancho de borde para los chips planos de filtro de movimientos
+// English: Named geometry constants distinguishing method pills from category toggle controls
+// Español: Constantes nombradas de geometría que distinguen píldoras de método de interruptores de categoría
 const CHIP_BORDER_WIDTH = 1;
+const CATEGORY_TOGGLE_MIN_WIDTH = 84;
 
-// English: Extracted styles for the private PokemonMovesFilterBar using wrapping rows without horizontal ScrollView
-// Español: Estilos extraídos para el componente privado PokemonMovesFilterBar con filas envolventes sin ScrollView horizontal
+// English: Extracted styles for PokemonMovesFilterBar with distinct visual hierarchy and zero horizontal scroll
+// Español: Estilos extraídos para PokemonMovesFilterBar con jerarquía visual clara y sin scroll horizontal
 export const styles = StyleSheet.create({
   container: {
     gap: spacing.sm,
     marginBottom: spacing.md,
   },
-  chipGroup: {
+  methodGroup: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: spacing.xs,
   },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
+  methodChip: {
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
     borderRadius: radii.pill,
@@ -28,11 +26,39 @@ export const styles = StyleSheet.create({
     borderWidth: CHIP_BORDER_WIDTH,
     borderColor: colors.border,
   },
-  chipText: {
+  methodChipText: {
     ...typography.caption,
     color: colors.textSecondary,
   },
-  chipTextActive: {
+  categoryTray: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.xs,
+    padding: spacing.xs,
+    borderRadius: radii.md,
+    backgroundColor: colors.surfaceSubtle,
+    borderWidth: CHIP_BORDER_WIDTH,
+    borderColor: colors.border,
+  },
+  categoryToggle: {
+    flexGrow: 1,
+    minWidth: CATEGORY_TOGGLE_MIN_WIDTH,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.xs,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
+    borderRadius: radii.sm,
+    backgroundColor: colors.surface,
+    borderWidth: CHIP_BORDER_WIDTH,
+    borderColor: colors.border,
+  },
+  categoryToggleText: {
+    ...typography.caption,
+    color: colors.textSecondary,
+  },
+  activeLabelText: {
     color: colors.textInverse,
   },
   summaryRow: {
