@@ -51,6 +51,52 @@ export interface PokemonSpriteItem {
     readonly isAnimated: boolean;
 }
 
+// English: Canonical Pokémon move damage category
+// Español: Categoría canónica de daño de un movimiento Pokémon
+export type PokemonMoveDamageClass = 'physical' | 'special' | 'status';
+
+// English: Normalized learn method bucket used for grouping and filtering Pokémon moves
+// Español: Método normalizado de aprendizaje usado para agrupar y filtrar movimientos Pokémon
+export type PokemonMoveLearnMethod = 'level-up' | 'machine' | 'egg' | 'tutor' | 'other';
+
+// English: Extracted learn context for a move on a specific Pokémon (latest version_group)
+// Español: Contexto de aprendizaje extraído para un movimiento en un Pokémon específico (último version_group)
+export interface PokemonMoveLearnEntry {
+    readonly slug: string;
+    readonly learnMethod: PokemonMoveLearnMethod;
+    readonly learnMethods: readonly PokemonMoveLearnMethod[];
+    readonly levelLearnedAt: number | null;
+}
+
+// English: Cached global move metadata entry resolved from the single GraphQL v1beta2 catalog query
+// Español: Entrada global cacheada de metadatos de movimiento resuelta desde la consulta única GraphQL v1beta2
+export interface PokemonMoveCatalogEntry {
+    readonly slug: string;
+    readonly name: string;
+    readonly type: PokemonTypeName | null;
+    readonly damageClass: PokemonMoveDamageClass | null;
+    readonly power: number | null;
+    readonly accuracy: number | null;
+    readonly pp: number | null;
+    readonly priority: number;
+}
+
+// English: Enriched flat camelCase move summary displayed in the Moves tab rows and filters
+// Español: Resumen enriquecido plano en camelCase de un movimiento mostrado en las filas y filtros de Moves
+export interface PokemonMoveSummary {
+    readonly slug: string;
+    readonly name: string;
+    readonly type: PokemonTypeName | null;
+    readonly damageClass: PokemonMoveDamageClass | null;
+    readonly power: number | null;
+    readonly accuracy: number | null;
+    readonly pp: number | null;
+    readonly priority: number;
+    readonly learnMethod: PokemonMoveLearnMethod;
+    readonly learnMethods: readonly PokemonMoveLearnMethod[];
+    readonly levelLearnedAt: number | null;
+}
+
 // English: Flat camelCase domain model representing full Pokémon detail information
 // Español: Modelo de dominio plano en camelCase que representa el detalle completo de un Pokémon
 export interface PokemonDetail {
@@ -65,6 +111,7 @@ export interface PokemonDetail {
     totalStats: number;
     moveSlugs: string[];
     moves: string[];
+    moveEntries: PokemonMoveLearnEntry[];
     artworkUrl: string;
     shinyArtworkUrl: string;
     classicSpriteUrl: string;

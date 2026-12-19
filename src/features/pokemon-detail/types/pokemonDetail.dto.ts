@@ -15,10 +15,19 @@ export interface PokemonStatDto {
     stat: NamedApiResource;
 }
 
-// English: Raw PokeAPI move entry on a Pokémon detail response
-// Español: Entrada cruda de movimiento en la respuesta de detalle de Pokémon de PokéAPI
+// English: Raw PokeAPI version-group learn detail for a Pokémon move
+// Español: Detalle crudo de aprendizaje por version_group para un movimiento Pokémon en PokéAPI
+export interface PokemonMoveVersionGroupDetailDto {
+    level_learned_at: number;
+    move_learn_method: NamedApiResource;
+    version_group: NamedApiResource;
+}
+
+// English: Raw PokeAPI move entry on a Pokémon detail response including learn context
+// Español: Entrada cruda de movimiento en la respuesta de detalle de Pokémon incluyendo contexto de aprendizaje
 export interface PokemonMoveDto {
     move: NamedApiResource;
+    version_group_details?: PokemonMoveVersionGroupDetailDto[];
 }
 
 // English: Raw PokeAPI game-version sprite entry supporting front_default and optional front_transparent
@@ -228,10 +237,20 @@ export interface MoveLocalizedNameDto {
     } | null;
 }
 
-// English: Raw PokeAPI GraphQL v1beta2 move row mapping a canonical slug to localized names
-// Español: Fila cruda de movimiento en PokéAPI GraphQL v1beta2 que mapea un slug canónico a nombres localizados
+// English: Raw PokeAPI GraphQL v1beta2 move row mapping a canonical slug to stats, type, damage class, and localized names
+// Español: Fila cruda de movimiento en PokéAPI GraphQL v1beta2 con estadísticas, tipo, clase de daño y nombres localizados
 export interface MoveGraphQlRowDto {
     name: string;
+    power?: number | null;
+    accuracy?: number | null;
+    pp?: number | null;
+    priority?: number | null;
+    type?: {
+        name: string;
+    } | null;
+    movedamageclass?: {
+        name: string;
+    } | null;
     movenames: MoveLocalizedNameDto[];
 }
 

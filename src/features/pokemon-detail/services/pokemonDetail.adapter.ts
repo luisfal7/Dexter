@@ -20,6 +20,11 @@ import type {
     EvolutionTimeOfDay,
     EvolutionTriggerCondition,
     PokemonDetail,
+    PokemonMoveCatalogEntry,
+    PokemonMoveDamageClass,
+    PokemonMoveLearnEntry,
+    PokemonMoveLearnMethod,
+    PokemonMoveSummary,
     PokemonSpriteCategory,
     PokemonSpriteItem,
     PokemonSpriteVariant,
@@ -327,6 +332,247 @@ export const adaptGraphQlMoveNamesToMap = (
     }
 
     return moveNamesMap;
+};
+
+// English: Lookup set for O(1) validation of canonical move damage classes
+// Español: Conjunto de búsqueda para validación O(1) de clases de daño canónicas de movimientos
+const MOVE_DAMAGE_CLASS_SET: ReadonlySet<string> = new Set<string>([
+    'physical',
+    'special',
+    'status',
+]);
+
+// English: Priority order for sorting move learn methods deterministically in the Moves tab
+// Español: Orden de prioridad para ordenar métodos de aprendizaje de forma determinista en la pestaña Moves
+const LEARN_METHOD_PRIORITY: Readonly<Record<PokemonMoveLearnMethod, number>> = {
+    'level-up': 0,
+    machine: 1,
+    egg: 2,
+    tutor: 3,
+    other: 4,
+};
+
+// English: Default combat priority value when PokeAPI omits or returns null priority
+// Español: Valor predeterminado de prioridad de combate cuando PokéAPI omite o devuelve prioridad nula
+const DEFAULT_MOVE_PRIORITY = 0;
+
+// English: Type guard verifying whether a raw string is one of the 3 canonical move damage classes
+// Español: Type guard que verifica si una cadena cruda es una de las 3 clases de daño canónicas
+const isPokemonMoveDamageClass = (value: string): value is PokemonMoveDamageClass => {
+    return MOVE_DAMAGE_CLASS_SET.has(value);
+};
+
+// English: Maps raw PokeAPI move_learn_method slugs into normalized PokemonMoveLearnMethod buckets
+// Español: Mapea slugs crudos de move_learn_method de PokéAPI a categorías normalizadas PokemonMoveLearnMethod
+const normalizeMoveLearnMethod = (
+    rawMethod: string | null | undefined
+): PokemonMoveLearnMethod => {
+    const normalized = rawMethod?.trim().toLowerCase() ?? '';
+    if (
+        normalized === 'level-up' ||
+        normalized === 'machine' ||
+        normalized === 'egg' ||
+        normalized === 'tutor'
+    ) {
+        return normalized;
+    }
+    return 'other';
+};
+
+// English: Extracts deduplicated move learn entries using the latest version_group per move while preserving level 0
+// Español: Extrae entradas deduplicadas de aprendizaje usando el último version_group por movimiento y conservando nivel 0
+export const extractPokemonMoveEntries = (
+    detailDto: PokemonDetailDto
+): PokemonMoveLearnEntry[] => {
+    const entries: PokemonMoveLearnEntry[] = [];
+    const seenSlugs = new Set<string>();
+
+    for (const moveItem of detailDto.moves) {
+        const slug = moveItem.move.name.trim().toLowerCase();
+        if (slug.length === 0 || seenSlugs.has(slug)) {
+            continue;
+        }
+        seenSlugs.add(slug);
+
+        const versionDetails = moveItem.version_group_details ?? [];
+        if (versionDetails.length === 0) {
+            entries.push({
+                slug,
+                learnMethod: 'other',
+                learnMethods: ['other'],
+                levelLearnedAt: null,
+            });
+            continue;
+        }
+
+        let maxVersionGroupId = -1;
+        for (const detail of versionDetails) {
+            const groupId = extractResourceIdFromUrl(detail.version_group.url);
+            if (groupId !== null && groupId > maxVersionGroupId) {
+                maxVersionGroupId = groupId;
+            }
+        }
+
+        const latestDetails =
+            maxVersionGroupId >= 0
+                ? versionDetails.filter(
+                      (detail) =>
+                          extractResourceIdFromUrl(detail.version_group.url) ===
+                          maxVersionGroupId
+                  )
+                : versionDetails;
+
+        const methodSet = new Set<PokemonMoveLearnMethod>();
+        let minLevelUp: number | null = null;
+
+        for (const detail of latestDetails) {
+            const method = normalizeMoveLearnMethod(detail.move_learn_method.name);
+            methodSet.add(method);
+
+            if (
+                method === 'level-up' &&
+                typeof detail.level_learned_at === 'number' &&
+                Number.isFinite(detail.level_learned_at) &&
+                detail.level_learned_at >= 0
+            ) {
+                if (minLevelUp === null || detail.level_learned_at < minLevelUp) {
+                    minLevelUp = detail.level_learned_at;
+                }
+            }
+        }
+
+        const learnMethods = Array.from(methodSet).sort(
+            (first, second) => LEARN_METHOD_PRIORITY[first] - LEARN_METHOD_PRIORITY[second]
+        );
+        const primaryMethod: PokemonMoveLearnMethod = learnMethods[0] ?? 'other';
+
+        entries.push({
+            slug,
+            learnMethod: primaryMethod,
+            learnMethods: learnMethods.length > 0 ? learnMethods : ['other'],
+            levelLearnedAt: primaryMethod === 'level-up' || methodSet.has('level-up') ? minLevelUp : null,
+        });
+    }
+
+    return entries;
+};
+
+// English: Adapts GraphQL v1beta2 move catalog rows into a slug-keyed metadata map with localized names
+// Español: Adapta filas GraphQL v1beta2 del catálogo de movimientos en un mapa indexado por slug con nombres localizados
+export const adaptGraphQlMoveCatalogToMap = (
+    rows: readonly MoveGraphQlRowDto[],
+    languageChain: readonly string[]
+): Record<string, PokemonMoveCatalogEntry> => {
+    const catalogMap: Record<string, PokemonMoveCatalogEntry> = {};
+
+    for (const row of rows) {
+        const slug = row.name?.trim().toLowerCase();
+        if (!slug) {
+            continue;
+        }
+
+        let localizedName: string | null = null;
+        if (Array.isArray(row.movenames) && row.movenames.length > 0) {
+            for (const candidateLang of languageChain) {
+                const normalizedCandidate = candidateLang.trim().toLowerCase();
+                const matched = row.movenames.find((entry) => {
+                    const entryLang = entry.language?.name?.trim().toLowerCase();
+                    return entryLang === normalizedCandidate && entry.name.trim().length > 0;
+                });
+
+                if (matched) {
+                    localizedName = matched.name.trim();
+                    break;
+                }
+            }
+        }
+
+        const rawType = row.type?.name?.trim().toLowerCase() ?? '';
+        const resolvedType = isCanonicalPokemonType(rawType) ? rawType : null;
+
+        const rawDamageClass = row.movedamageclass?.name?.trim().toLowerCase() ?? '';
+        const resolvedDamageClass = isPokemonMoveDamageClass(rawDamageClass)
+            ? rawDamageClass
+            : null;
+
+        const power =
+            typeof row.power === 'number' && Number.isFinite(row.power) ? row.power : null;
+        const accuracy =
+            typeof row.accuracy === 'number' && Number.isFinite(row.accuracy)
+                ? row.accuracy
+                : null;
+        const pp = typeof row.pp === 'number' && Number.isFinite(row.pp) ? row.pp : null;
+        const priority =
+            typeof row.priority === 'number' && Number.isFinite(row.priority)
+                ? row.priority
+                : DEFAULT_MOVE_PRIORITY;
+
+        catalogMap[slug] = {
+            slug,
+            name: localizedName ?? formatMoveFallbackLabel(slug),
+            type: resolvedType,
+            damageClass: resolvedDamageClass,
+            power,
+            accuracy,
+            pp,
+            priority,
+        };
+    }
+
+    return catalogMap;
+};
+
+// English: Merges Pokémon move learn entries with the cached move catalog and sorts deterministically by method and level
+// Español: Combina las entradas de aprendizaje con el catálogo cacheado y ordena de forma determinista por método y nivel
+export const resolveEnrichedPokemonMoves = (
+    moveEntries: readonly PokemonMoveLearnEntry[],
+    catalogMap?: Readonly<Record<string, PokemonMoveCatalogEntry>>
+): PokemonMoveSummary[] => {
+    const resolved: PokemonMoveSummary[] = moveEntries.map((entry) => {
+        const catalogItem = catalogMap?.[entry.slug];
+        return {
+            slug: entry.slug,
+            name: catalogItem?.name ?? formatMoveFallbackLabel(entry.slug),
+            type: catalogItem?.type ?? null,
+            damageClass: catalogItem?.damageClass ?? null,
+            power: catalogItem?.power ?? null,
+            accuracy: catalogItem?.accuracy ?? null,
+            pp: catalogItem?.pp ?? null,
+            priority: catalogItem?.priority ?? DEFAULT_MOVE_PRIORITY,
+            learnMethod: entry.learnMethod,
+            learnMethods: entry.learnMethods,
+            levelLearnedAt: entry.levelLearnedAt,
+        };
+    });
+
+    return resolved.sort((first, second) => {
+        const methodDelta =
+            LEARN_METHOD_PRIORITY[first.learnMethod] -
+            LEARN_METHOD_PRIORITY[second.learnMethod];
+        if (methodDelta !== 0) {
+            return methodDelta;
+        }
+
+        if (first.learnMethod === 'level-up' && second.learnMethod === 'level-up') {
+            if (first.levelLearnedAt !== null && second.levelLearnedAt !== null) {
+                const levelDelta = first.levelLearnedAt - second.levelLearnedAt;
+                if (levelDelta !== 0) {
+                    return levelDelta;
+                }
+            } else if (first.levelLearnedAt !== null) {
+                return -1;
+            } else if (second.levelLearnedAt !== null) {
+                return 1;
+            }
+        }
+
+        const nameDelta = first.name.localeCompare(second.name);
+        if (nameDelta !== 0) {
+            return nameDelta;
+        }
+
+        return first.slug.localeCompare(second.slug);
+    });
 };
 
 // English: Resolves canonical move slugs into localized display names with clean Title Case fallback
@@ -911,9 +1157,8 @@ export const apiToPokemonDetail = (
         }
     }
 
-    const moveSlugs = detailDto.moves
-        .map((moveItem) => moveItem.move.name.trim().toLowerCase())
-        .filter((slug) => slug.length > 0);
+    const moveEntries = extractPokemonMoveEntries(detailDto);
+    const moveSlugs = moveEntries.map((entry) => entry.slug);
     const moves = resolveLocalizedMoveNames(moveSlugs);
     const sprites = extractPokemonSprites(detailDto);
 
@@ -932,6 +1177,7 @@ export const apiToPokemonDetail = (
         totalStats,
         moveSlugs,
         moves,
+        moveEntries,
         artworkUrl: getOfficialArtworkUrl(detailDto.id, false),
         shinyArtworkUrl: getOfficialArtworkUrl(detailDto.id, true),
         classicSpriteUrl: sprites[0].url,
