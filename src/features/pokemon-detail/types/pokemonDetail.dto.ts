@@ -363,3 +363,62 @@ export interface MoveDetailDto {
     flavor_text_entries: MoveFlavorTextEntryDto[];
     effect_entries: MoveEffectEntryDto[];
 }
+
+// English: Raw PokeAPI GraphQL v1beta2 localized ability name entry
+// Español: Entrada cruda de nombre localizado de habilidad en PokéAPI GraphQL v1beta2
+export interface AbilityLocalizedNameDto {
+    name: string;
+    language: {
+        name: string;
+    } | null;
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 ability row mapping a canonical slug to localized abilitynames
+// Español: Fila cruda de habilidad en PokéAPI GraphQL v1beta2 mapeando un slug canónico a abilitynames localizados
+export interface AbilityGraphQlRowDto {
+    name: string;
+    abilitynames: AbilityLocalizedNameDto[];
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 response envelope for localized ability names
+// Español: Envoltorio crudo de respuesta de PokéAPI GraphQL v1beta2 para nombres localizados de habilidades
+export interface AbilityNamesGraphQlResponseDto {
+    data?: {
+        ability?: AbilityGraphQlRowDto[];
+    } | null;
+    errors?: MoveNamesGraphQlErrorDto[];
+}
+
+// English: Raw PokeAPI localized ability effect entry returned inside GET /ability/{slug}
+// Español: Entrada cruda de efecto localizado de habilidad devuelta dentro de GET /ability/{slug}
+export interface AbilityEffectEntryDto {
+    effect: string;
+    short_effect: string;
+    language: NamedApiResource;
+}
+
+// English: Raw PokeAPI localized ability flavor text entry tied to a version_group on GET /ability/{slug}
+// Español: Entrada cruda de descripción localizada de habilidad vinculada a un version_group en GET /ability/{slug}
+export interface AbilityFlavorTextEntryDto {
+    flavor_text: string;
+    language: NamedApiResource;
+    version_group: NamedApiResource;
+}
+
+// English: Raw PokeAPI localized ability display name entry returned inside GET /ability/{slug}
+// Español: Entrada cruda de nombre localizado de habilidad devuelta dentro de GET /ability/{slug}
+export interface AbilityDetailNameDto {
+    name: string;
+    language: NamedApiResource;
+}
+
+// English: Raw PokeAPI DTO returned by GET /ability/{slug} for on-demand Ability Detail Card loading
+// Español: DTO crudo de PokéAPI devuelto por GET /ability/{slug} para la carga bajo demanda de Ability Detail Card
+export interface AbilityDetailDto {
+    id: number;
+    name: string;
+    generation: NamedApiResource | null;
+    names: AbilityDetailNameDto[];
+    flavor_text_entries: AbilityFlavorTextEntryDto[];
+    effect_entries: AbilityEffectEntryDto[];
+}

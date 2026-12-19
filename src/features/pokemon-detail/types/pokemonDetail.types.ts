@@ -215,6 +215,26 @@ export interface PokemonAbilitySlot {
     readonly slot: number;
 }
 
+// English: Enriched flat camelCase ability summary displayed in interactive ability chips on the About tab
+// Español: Resumen enriquecido plano en camelCase de una habilidad mostrado en los chips interactivos de About
+export interface PokemonAbilitySummary {
+    readonly slug: string;
+    readonly name: string;
+    readonly isHidden: boolean;
+    readonly slot: number;
+}
+
+// English: Flat camelCase domain model representing the full on-demand detail of a single Pokémon ability
+// Español: Modelo de dominio plano en camelCase que representa el detalle completo bajo demanda de una habilidad Pokémon
+export interface PokemonAbilityDetail {
+    readonly id: number;
+    readonly slug: string;
+    readonly name: string;
+    readonly generationNumber: number | null;
+    readonly description: string;
+    readonly effectText: string | null;
+}
+
 // English: Flat camelCase domain model representing full Pokémon detail information
 // Español: Modelo de dominio plano en camelCase que representa el detalle completo de un Pokémon
 export interface PokemonDetail {

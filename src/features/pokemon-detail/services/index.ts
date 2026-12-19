@@ -2,9 +2,11 @@
 // Español: Barrel interno de exportación para los servicios y adaptadores de pokemon-detail
 export {
     STATIC_TYPE_DEFENSE_CHART,
+    adaptGraphQlAbilityNamesToMap,
     adaptGraphQlMoveCatalogToMap,
     adaptGraphQlMoveNamesToMap,
     apiToEvolutionPaths,
+    apiToPokemonAbilityDetail,
     apiToPokemonDetail,
     apiToPokemonMoveDetail,
     buildCaseTolerantGraphQlLanguages,
@@ -24,6 +26,7 @@ export {
     isShinySpriteVariant,
     normalizeDetailLanguage,
     resolveClassicSpriteUrl,
+    resolveEnrichedPokemonAbilities,
     resolveEnrichedPokemonMoves,
     resolveLocalizedMoveNames,
     resolveLocalizedPokemonName,
@@ -34,6 +37,9 @@ export {
 } from './pokemonDetail.adapter';
 export {
     MOVE_NAMES_STALE_TIME_MS,
+    fetchAbilityDetail,
+    fetchAbilityDetailDto,
+    fetchLocalizedAbilityNamesMap,
     fetchLocalizedMoveCatalogMap,
     fetchLocalizedMoveNamesMap,
     fetchMoveDetail,
