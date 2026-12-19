@@ -97,6 +97,53 @@ export interface PokemonMoveSummary {
     readonly levelLearnedAt: number | null;
 }
 
+// English: Normalized camelCase stat keys applicable to move stat stage modifications (base stats plus accuracy and evasion)
+// Español: Claves normalizadas en camelCase para cambios de estadísticas en movimientos (stats base más precisión y evasión)
+export type MoveStatKey = PokemonStatKey | 'accuracy' | 'evasion';
+
+// English: Flat camelCase domain item representing a single stat stage modification triggered by a move
+// Español: Elemento de dominio plano en camelCase que representa una modificación de etapa de estadística de un movimiento
+export interface MoveStatChangeItem {
+    readonly statKey: MoveStatKey;
+    readonly change: number;
+}
+
+// English: Structured combat mechanics extracted from GET /move/{slug} for conditional rendering without visual noise
+// Español: Mecánicas de combate estructuradas extraídas de GET /move/{slug} para renderizado condicional sin ruido visual
+export interface MoveMechanicsDetail {
+    readonly target: string | null;
+    readonly generationNumber: number | null;
+    readonly ailment: string | null;
+    readonly ailmentChance: number;
+    readonly flinchChance: number;
+    readonly critRate: number;
+    readonly drain: number;
+    readonly healing: number;
+    readonly minHits: number | null;
+    readonly maxHits: number | null;
+    readonly minTurns: number | null;
+    readonly maxTurns: number | null;
+    readonly statChanges: readonly MoveStatChangeItem[];
+    readonly statChance: number;
+}
+
+// English: Flat camelCase domain model representing the full on-demand detail of a single Pokémon move
+// Español: Modelo de dominio plano en camelCase que representa el detalle completo bajo demanda de un movimiento Pokémon
+export interface PokemonMoveDetail {
+    readonly id: number;
+    readonly slug: string;
+    readonly name: string;
+    readonly type: PokemonTypeName | null;
+    readonly damageClass: PokemonMoveDamageClass | null;
+    readonly power: number | null;
+    readonly accuracy: number | null;
+    readonly pp: number | null;
+    readonly priority: number;
+    readonly description: string;
+    readonly effectText: string | null;
+    readonly mechanics: MoveMechanicsDetail;
+}
+
 // English: Flat camelCase domain model representing full Pokémon detail information
 // Español: Modelo de dominio plano en camelCase que representa el detalle completo de un Pokémon
 export interface PokemonDetail {

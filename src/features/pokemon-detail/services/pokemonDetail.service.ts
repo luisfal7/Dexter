@@ -2,6 +2,7 @@ import { pokeApiClient, pokeApiGraphQlClient } from '@/shared/api';
 import type { PokemonTypeName } from '@/shared/types';
 import type {
     EvolutionChainResponseDto,
+    MoveDetailDto,
     MoveNamesGraphQlResponseDto,
     PokemonDetailDto,
     PokemonSpeciesDto,
@@ -11,12 +12,14 @@ import type {
     EvolutionStage,
     PokemonDetail,
     PokemonMoveCatalogEntry,
+    PokemonMoveDetail,
     TypeMatchupGroups,
 } from '../types/pokemonDetail.types';
 import {
     adaptGraphQlMoveCatalogToMap,
     apiToEvolutionPaths,
     apiToPokemonDetail,
+    apiToPokemonMoveDetail,
     buildCaseTolerantGraphQlLanguages,
     calculateTypeMatchups,
     createEmptyTypeMatchups,
@@ -213,4 +216,24 @@ export const fetchPokemonTypeMatchups = async (
 
     const typeRelationsList = responses.map((response) => response.data);
     return calculateTypeMatchups(typeRelationsList);
+};
+
+// English: Fetches raw move detail payload from PokeAPI by canonical move slug
+// Español: Obtiene la respuesta cruda de detalle de movimiento desde PokéAPI por slug canónico
+export const fetchMoveDetailDto = async (slug: string): Promise<MoveDetailDto> => {
+    const normalizedSlug = slug.trim().toLowerCase();
+    const response = await pokeApiClient.get<MoveDetailDto>(
+        `/move/${encodeURIComponent(normalizedSlug)}`
+    );
+    return response.data;
+};
+
+// English: Fetches and adapts a single Pokémon move detail on demand into a localized flat domain model
+// Español: Obtiene y adapta bajo demanda el detalle de un movimiento Pokémon en un modelo de dominio plano localizado
+export const fetchMoveDetail = async (
+    slug: string,
+    language: string = 'en'
+): Promise<PokemonMoveDetail> => {
+    const moveDto = await fetchMoveDetailDto(slug);
+    return apiToPokemonMoveDetail(moveDto, language);
 };

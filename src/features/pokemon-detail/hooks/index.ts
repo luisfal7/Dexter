@@ -1,5 +1,7 @@
 // English: Public barrel export for pokemon-detail feature facade hooks
 // Español: Barrel público de exportación para los hooks fachada del feature pokemon-detail
+export { useMoveDetail } from './useMoveDetail';
+export type { UseMoveDetailReturn } from './useMoveDetail';
 export { usePokemonDetail } from './usePokemonDetail';
 export type {
     UsePokemonDetailOptions,
