@@ -1,6 +1,8 @@
 import { pokeApiClient, pokeApiGraphQlClient } from '@/shared/api';
 import type { PokemonTypeName } from '@/shared/types';
 import type {
+    AbilityDetailDto,
+    AbilityNamesGraphQlResponseDto,
     EvolutionChainResponseDto,
     MoveDetailDto,
     MoveNamesGraphQlResponseDto,
@@ -10,14 +12,17 @@ import type {
 } from '../types/pokemonDetail.dto';
 import type {
     EvolutionStage,
+    PokemonAbilityDetail,
     PokemonDetail,
     PokemonMoveCatalogEntry,
     PokemonMoveDetail,
     TypeMatchupGroups,
 } from '../types/pokemonDetail.types';
 import {
+    adaptGraphQlAbilityNamesToMap,
     adaptGraphQlMoveCatalogToMap,
     apiToEvolutionPaths,
+    apiToPokemonAbilityDetail,
     apiToPokemonDetail,
     apiToPokemonMoveDetail,
     buildCaseTolerantGraphQlLanguages,
@@ -60,6 +65,22 @@ query LocalizedMoveCatalog($languages: [String!]!) {
       name
     }
     movenames(where: { language: { name: { _in: $languages } } }) {
+      name
+      language {
+        name
+      }
+    }
+  }
+}
+`.trim();
+
+// English: Single-request PokeAPI GraphQL v1beta2 query loading localized names for all ~367 abilities via abilitynames
+// Español: Consulta única de PokéAPI GraphQL v1beta2 que carga nombres localizados de las ~367 habilidades vía abilitynames
+const LOCALIZED_ABILITY_NAMES_GRAPHQL_QUERY = `
+query LocalizedAbilityNames($languages: [String!]!) {
+  ability(order_by: { id: asc }) {
+    name
+    abilitynames(where: { language: { name: { _in: $languages } } }) {
       name
       language {
         name
@@ -236,4 +257,62 @@ export const fetchMoveDetail = async (
 ): Promise<PokemonMoveDetail> => {
     const moveDto = await fetchMoveDetailDto(slug);
     return apiToPokemonMoveDetail(moveDto, language);
+};
+
+// English: Fetches localized ability names in 1 GraphQL POST per language with silent empty fallback on error
+// Español: Obtiene los nombres localizados de habilidades en 1 POST GraphQL por idioma con respaldo silencioso vacío
+export const fetchLocalizedAbilityNamesMap = async (
+    language: string
+): Promise<Readonly<Record<string, string>>> => {
+    const languageChain = getPokeApiLanguageChain(language);
+    const graphQlLanguages = buildCaseTolerantGraphQlLanguages(languageChain);
+
+    try {
+        const response = await pokeApiGraphQlClient.post<AbilityNamesGraphQlResponseDto>('', {
+            query: LOCALIZED_ABILITY_NAMES_GRAPHQL_QUERY,
+            variables: { languages: graphQlLanguages },
+        });
+
+        const payload = response.data;
+        if (payload?.errors && payload.errors.length > 0) {
+            if (typeof __DEV__ !== 'undefined' && __DEV__) {
+                const firstMessage = payload.errors[0]?.message ?? 'Unknown GraphQL error';
+                console.warn(
+                    `[PokemonDetailService] Ability names GraphQL error: ${firstMessage}`
+                );
+            }
+            return {};
+        }
+
+        const rows = payload?.data?.ability ?? [];
+        return adaptGraphQlAbilityNamesToMap(rows, languageChain);
+    } catch (error) {
+        if (typeof __DEV__ !== 'undefined' && __DEV__) {
+            const reason = error instanceof Error ? error.message : String(error);
+            console.warn(
+                `[PokemonDetailService] Ability names fetch failed, using fallback labels: ${reason}`
+            );
+        }
+        return {};
+    }
+};
+
+// English: Fetches raw ability detail payload from PokeAPI by canonical ability slug
+// Español: Obtiene la respuesta cruda de detalle de habilidad desde PokéAPI por slug canónico
+export const fetchAbilityDetailDto = async (slug: string): Promise<AbilityDetailDto> => {
+    const normalizedSlug = slug.trim().toLowerCase();
+    const response = await pokeApiClient.get<AbilityDetailDto>(
+        `/ability/${encodeURIComponent(normalizedSlug)}`
+    );
+    return response.data;
+};
+
+// English: Fetches and adapts a single Pokémon ability detail on demand into a localized flat domain model
+// Español: Obtiene y adapta bajo demanda el detalle de una habilidad Pokémon en un modelo de dominio plano localizado
+export const fetchAbilityDetail = async (
+    slug: string,
+    language: string = 'en'
+): Promise<PokemonAbilityDetail> => {
+    const abilityDto = await fetchAbilityDetailDto(slug);
+    return apiToPokemonAbilityDetail(abilityDto, language);
 };

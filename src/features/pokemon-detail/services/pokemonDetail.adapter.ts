@@ -5,6 +5,8 @@ import {
     type SupportedAppLanguage,
 } from '@/shared/types';
 import type {
+    AbilityDetailDto,
+    AbilityGraphQlRowDto,
     EvolutionChainNodeDto,
     EvolutionChainResponseDto,
     EvolutionDetailDto,
@@ -25,7 +27,9 @@ import type {
     MoveMechanicsDetail,
     MoveStatChangeItem,
     MoveStatKey,
+    PokemonAbilityDetail,
     PokemonAbilitySlot,
+    PokemonAbilitySummary,
     PokemonBreedingProfile,
     PokemonDetail,
     PokemonEggGroupKey,
@@ -2172,5 +2176,112 @@ export const apiToPokemonMoveDetail = (
         description,
         effectText,
         mechanics: extractMoveMechanics(dto),
+    };
+};
+
+// English: Adapts GraphQL v1beta2 ability rows into a slug-to-localized-name dictionary using case-insensitive priority
+// Español: Adapta filas GraphQL v1beta2 de habilidades en un diccionario slug-a-nombre localizado con prioridad case-insensitive
+export const adaptGraphQlAbilityNamesToMap = (
+    rows: readonly AbilityGraphQlRowDto[],
+    languageChain: readonly string[]
+): Record<string, string> => {
+    const abilityNamesMap: Record<string, string> = {};
+
+    for (const row of rows) {
+        const slug = row.name?.trim().toLowerCase();
+        if (!slug || !Array.isArray(row.abilitynames) || row.abilitynames.length === 0) {
+            continue;
+        }
+
+        for (const candidateLang of languageChain) {
+            const normalizedCandidate = candidateLang.trim().toLowerCase();
+            const matched = row.abilitynames.find((entry) => {
+                const entryLang = entry.language?.name?.trim().toLowerCase();
+                return entryLang === normalizedCandidate && entry.name.trim().length > 0;
+            });
+
+            if (matched) {
+                abilityNamesMap[slug] = matched.name.trim();
+                break;
+            }
+        }
+    }
+
+    return abilityNamesMap;
+};
+
+// English: Combines extracted ability slots with localized GraphQL names falling back to Title Case labels
+// Español: Combina slots de habilidades extraídos con nombres localizados de GraphQL usando respaldo Title Case
+export const resolveEnrichedPokemonAbilities = (
+    slots: readonly PokemonAbilitySlot[],
+    abilityNamesMap?: Readonly<Record<string, string>>
+): PokemonAbilitySummary[] => {
+    return slots.map((slot) => {
+        const localized = abilityNamesMap?.[slot.slug]?.trim();
+        return {
+            slug: slot.slug,
+            name:
+                localized && localized.length > 0
+                    ? localized
+                    : formatMoveFallbackLabel(slot.slug),
+            isHidden: slot.isHidden,
+            slot: slot.slot,
+        };
+    });
+};
+
+// English: Resolves the localized ability display name from dto.names with Title Case fallback
+// Español: Resuelve el nombre localizado de la habilidad desde dto.names con respaldo en Title Case
+const resolveLocalizedAbilityDetailName = (
+    dto: AbilityDetailDto,
+    languageChain: readonly string[]
+): string => {
+    const names = dto.names ?? [];
+    for (const candidateLang of languageChain) {
+        const normalizedCandidate = candidateLang.trim().toLowerCase();
+        const matched = names.find((entry) => {
+            const entryLang = entry.language?.name?.trim().toLowerCase();
+            return entryLang === normalizedCandidate && entry.name.trim().length > 0;
+        });
+
+        if (matched) {
+            return matched.name.trim();
+        }
+    }
+
+    return formatMoveFallbackLabel(dto.name);
+};
+
+// English: Maps a raw PokeAPI GET /ability/{slug} DTO into a localized flat camelCase PokemonAbilityDetail model
+// Español: Mapea un DTO crudo de GET /ability/{slug} de PokéAPI a un modelo plano localizado PokemonAbilityDetail
+export const apiToPokemonAbilityDetail = (
+    dto: AbilityDetailDto,
+    preferredLanguage: string = FALLBACK_LANGUAGE_CODE
+): PokemonAbilityDetail => {
+    const slug = dto.name.trim().toLowerCase();
+    const languageChain = getPokeApiLanguageChain(preferredLanguage);
+
+    const generationUrl = dto.generation?.url?.trim() ?? '';
+    const generationNumber =
+        generationUrl.length > 0 ? extractResourceIdFromUrl(generationUrl) : null;
+
+    const description = resolveLatestMoveFlavorText(
+        dto.flavor_text_entries ?? [],
+        languageChain
+    );
+    const effectText = resolveMoveEffectText(
+        dto.effect_entries ?? [],
+        null,
+        preferredLanguage,
+        description.length > 0
+    );
+
+    return {
+        id: dto.id,
+        slug,
+        name: resolveLocalizedAbilityDetailName(dto, languageChain),
+        generationNumber,
+        description,
+        effectText,
     };
 };

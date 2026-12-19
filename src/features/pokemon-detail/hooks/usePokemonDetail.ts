@@ -5,14 +5,17 @@ import { useFavoritesStore } from '@/shared/store';
 import type { FavoritePokemon } from '@/shared/types';
 import {
     MOVE_NAMES_STALE_TIME_MS,
+    fetchLocalizedAbilityNamesMap,
     fetchLocalizedMoveCatalogMap,
     fetchPokemonDetail,
     formatMoveFallbackLabel,
     normalizeDetailLanguage,
+    resolveEnrichedPokemonAbilities,
     resolveEnrichedPokemonMoves,
     selectDetailHeroSprites,
 } from '../services';
 import type {
+    PokemonAbilitySummary,
     PokemonDetail,
     PokemonMoveCatalogEntry,
     PokemonMoveSummary,
@@ -31,6 +34,10 @@ const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v7';
 // Español: Segmento de caché para el diccionario global enriquecido del catálogo de movimientos por idioma (24h)
 const MOVE_CATALOG_QUERY_CACHE_SEGMENT = 'move-catalog-v2';
 
+// English: Cache segment for the global 24-hour localized ability names dictionary per app language
+// Español: Segmento de caché para el diccionario global de nombres localizados de habilidades por idioma (24h)
+const ABILITY_NAMES_QUERY_CACHE_SEGMENT = 'ability-names-v1';
+
 // English: Stable empty hero sprites array preventing new allocations across renders while loading
 // Español: Arreglo vacío estable de sprites del hero que evita nuevas asignaciones entre renders durante la carga
 const EMPTY_HERO_SPRITES: readonly PokemonSpriteItem[] = [];
@@ -39,10 +46,15 @@ const EMPTY_HERO_SPRITES: readonly PokemonSpriteItem[] = [];
 // Español: Arreglo vacío estable de movimientos enriquecidos que evita nuevas asignaciones entre renders durante la carga
 const EMPTY_ENRICHED_MOVES: readonly PokemonMoveSummary[] = [];
 
-// English: Optional configuration allowing lightweight consumers like Quick Preview to skip the move catalog query
-// Español: Configuración opcional que permite a consumidores ligeros como Quick Preview omitir la consulta del catálogo de movimientos
+// English: Stable empty enriched abilities array preventing new allocations across renders while loading
+// Español: Arreglo vacío estable de habilidades enriquecidas que evita nuevas asignaciones entre renders durante la carga
+const EMPTY_ENRICHED_ABILITIES: readonly PokemonAbilitySummary[] = [];
+
+// English: Optional configuration allowing lightweight consumers like Quick Preview to skip GraphQL catalog queries
+// Español: Configuración opcional que permite a consumidores ligeros como Quick Preview omitir consultas GraphQL
 export interface UsePokemonDetailOptions {
     readonly includeMoveCatalog?: boolean;
+    readonly includeAbilityNames?: boolean;
 }
 
 // English: Public return contract exposed by the Pokémon detail facade hook
@@ -52,6 +64,7 @@ export interface UsePokemonDetailReturn {
     normalHeroSprites: readonly PokemonSpriteItem[];
     shinyHeroSprites: readonly PokemonSpriteItem[];
     enrichedMoves: readonly PokemonMoveSummary[];
+    enrichedAbilities: readonly PokemonAbilitySummary[];
     isMovesCatalogLoading: boolean;
     isLoading: boolean;
     isError: boolean;
@@ -72,6 +85,7 @@ export const usePokemonDetail = (
         idOrName !== undefined ? String(idOrName).trim().toLowerCase() : '';
     const normalizedLanguage = normalizeDetailLanguage(language);
     const shouldIncludeMoveCatalog = options?.includeMoveCatalog ?? true;
+    const shouldIncludeAbilityNames = options?.includeAbilityNames ?? true;
 
     const favorites = useFavoritesStore((state) => state.favorites);
     const toggleStoreFavorite = useFavoritesStore((state) => state.toggleFavorite);
@@ -105,6 +119,23 @@ export const usePokemonDetail = (
         staleTime: MOVE_NAMES_STALE_TIME_MS,
     });
 
+    // English: Parallel non-blocking query loading the 24h cached localized ability names map (disabled when includeAbilityNames is false)
+    // Español: Consulta paralela no bloqueante del mapa de nombres de habilidades cacheado 24h (desactivada si includeAbilityNames es false)
+    const { data: abilityNamesMap } = useQuery<
+        Readonly<Record<string, string>>,
+        Error
+    >({
+        queryKey: [
+            ...queryKeys.pokemonDetail,
+            ABILITY_NAMES_QUERY_CACHE_SEGMENT,
+            normalizedLanguage,
+        ],
+        queryFn: (): Promise<Readonly<Record<string, string>>> =>
+            fetchLocalizedAbilityNamesMap(normalizedLanguage),
+        enabled: normalizedId.length > 0 && shouldIncludeAbilityNames,
+        staleTime: MOVE_NAMES_STALE_TIME_MS,
+    });
+
     // English: Merges localized move names into legacy pokemon.moves without blocking About, Stats, or Quick Preview
     // Español: Combina nombres localizados en pokemon.moves retrocompatible sin bloquear About, Stats ni Quick Preview
     const pokemon = useMemo<PokemonDetail | null>(() => {
@@ -132,6 +163,15 @@ export const usePokemonDetail = (
         }
         return resolveEnrichedPokemonMoves(data.moveEntries, moveCatalogMap);
     }, [data, moveCatalogMap]);
+
+    // English: Memoizes the localized ability chips list with stable empty fallback
+    // Español: Memoiza la lista de habilidades localizadas con respaldo vacío estable
+    const enrichedAbilities = useMemo<readonly PokemonAbilitySummary[]>(() => {
+        if (!data || data.abilities.length === 0) {
+            return EMPTY_ENRICHED_ABILITIES;
+        }
+        return resolveEnrichedPokemonAbilities(data.abilities, abilityNamesMap);
+    }, [data, abilityNamesMap]);
 
     // English: Memoizes the Normal-mode detail hero sprite gallery (animated first) with stable empty fallback
     // Español: Memoiza la galería del hero en modo Normal (animado primero) con respaldo vacío estable
@@ -198,6 +238,7 @@ export const usePokemonDetail = (
         normalHeroSprites,
         shinyHeroSprites,
         enrichedMoves,
+        enrichedAbilities,
         isMovesCatalogLoading: shouldIncludeMoveCatalog && isMoveCatalogQueryLoading,
         isLoading,
         isError,
