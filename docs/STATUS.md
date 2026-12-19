@@ -1,14 +1,38 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-19
-- **Estado actual:** ✅ **Ciclo 12 COMPLETADO Y ARCHIVADO — Track 1 y Track 2 validados manualmente** (`docs/architecture/12_BLUEPRINT.md`) | Listo para planificar Ciclo 13
+- **Estado actual:** 🚀 **Ciclo 13 INICIADO — Tracks 1, 2 y 3 planificados** (`docs/architecture/13_BLUEPRINT.md`) | Enciclopedia de Objetos, MTs y Bayas (`src/features/items/`)
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 348/348 llaves × 10 idiomas | 36/36 barrels `.ts` puros
 
 ---
 
-## 1. Ciclo 12 — Detalle del Pokémon v2: Defensas de Tipo, Habilidades Interactivas y Entrenamiento/Crianza (COMPLETADO Y ARCHIVADO — 2026-12-19)
+## 1. Ciclo 13 — Enciclopedia de Objetos, MTs y Bayas (EN CURSO)
+
+### 🚀 Track 1 — Acceso desde Home, Ruta `/items` y Catálogo `60fps` (`docs/architecture/13_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de `HomeView`/`HomeContainer`, `CategoryCard`, `PokemonNewsSheet`, `app/`, `src/shared/{api,theme,i18n}` y esquemas PokéAPI GraphQL `v1beta2`/REST; diseño en 3 Tracks con nuevo feature `src/features/items/` (meta 41 barrels `.ts` puros), tarjeta destacada de ancho completo en Home, 8 categorías curadas sin ruido, búsqueda NFD sin acentos y creación de **`docs/architecture/13_BLUEPRINT.md`** con prefijos únicos `B13-`.
+- [ ] **`02-data` (`B13-DATA-01`):** Añadir `pokeApiHelpers.ts` y `queryKeys.items` en `src/shared/api/`; crear `src/features/items/{types,services,hooks}` con catálogo único GraphQL `items-catalog-v1` (24h, `0` llamadas desde Home) + respaldo REST acotado, 8 categorías curadas (con 64 bayas detectadas), búsqueda sin acentos `< 1 ms` y `useItemsCatalog`.
+- [ ] **`04-platform` (`B13-PLAT-01`):** Añadir llaves Track 1 (`screens.items`, `home.categories.items`, `items.*`, `items.categories.*`) con paridad estricta en los **10 diccionarios JSON** (`0` deps nuevas).
+- [ ] **`03-ui` (`B13-UI-01`):** Añadir tokens `categories.items`, `itemCategories` y `berryFlavors` en `src/shared/theme/colors.ts`; integrar tarjeta de ancho completo en Home; construir `ItemsCatalogContainer`, `ItemsCatalogView` (`FlatList` `O(1)`), `ItemsCategoryBar`, `ItemCatalogRow` (`React.memo` + `expo-image` con fallback vectorial) y ensamblar `src/features/items/index.ts` (todos ≤ 180 LOC).
+- [ ] **`04-platform` (`B13-PLAT-02`):** Crear ruta wrapper ligera `app/items/index.tsx` (≤ 20 LOC) conectada a `ItemsCatalogContainer` desde `@/features/items`.
+- [ ] **`05-qa` (`B13-QA-01`):** Gate QA Track 1 (`docs/audit/19_CYCLE13_ITEMS_CATALOG_QA.md`) verificando CLI, `0` deps nuevas, `41/41` barrels `.ts`, paridad 10 idiomas, smoke tests GraphQL `v1beta2` + búsqueda sin acentos + respaldo REST y matriz manual.
+
+### ⏳ Track 2 — Detalle Bajo Demanda de Objeto, MT/MO y Portadores (`docs/architecture/13_BLUEPRINT.md`)
+- [ ] **`02-data` (`B13-DATA-02`):** Implementar `apiToItemDetail` (`flavor_text_entries[].text` reciente, `effectText` estricto por idioma, 8 atributos, MTs/MOs con movimiento localizado, `held_by_pokemon` deduplicado) y hook diferido `useItemDetail` (`item-detail-v1`, 24h, `0` HTTP hasta tocar).
+- [ ] **`04-platform` (`B13-PLAT-03`):** Añadir `items.detail.*` y los 8 `items.attributes.*` en los **10 diccionarios JSON** sin duplicar tipos ni métricas comunes.
+- [ ] **`03-ui` (`B13-UI-02`):** Crear `ItemDetailModal` (scrim hermano Android-safe), `ItemDetailCard` (cabecera `0 ms` + `maxHeight: 84%`) y `ItemDetailExtras` (MT/MO + portadores navegables a `/pokemon/[id]`), preservando búsqueda, categoría y scroll al cerrar (todos ≤ 180 LOC).
+- [ ] **`05-qa` (`B13-QA-02`):** Gate QA Track 2 (`docs/audit/20_CYCLE13_ITEM_DETAIL_QA.md`) verificando smoke tests reales (`master-ball`, `potion`, `leftovers`, `light-ball`, `fire-stone`, `tm24`/`tm01`) × 5 idiomas y matriz manual.
+
+### ⏳ Track 3 — Perfil Enriquecido de Bayas y Cierre del Ciclo 13 (`docs/architecture/13_BLUEPRINT.md`)
+- [ ] **`02-data` (`B13-DATA-03`):** Añadir carga paralela `GET /berry/{berryId}` en `fetchItemDetail` / `useItemDetail` (`item-detail-v2`, `0` llamadas en no-bayas) y adaptador `apiToBerryProfile` (cultivo, firmeza, Don Natural y 5 sabores).
+- [ ] **`04-platform` (`B13-PLAT-04`):** Añadir `items.berry.*`, las 5 `firmnessLevels.*` y los 5 `flavors.*` en los **10 diccionarios JSON** reutilizando `pokedex.types.*`.
+- [ ] **`03-ui` (`B13-UI-03`):** Crear `BerryProfileSection` (≤ 165 LOC — grilla cultivo `2×2`, Don Natural con `TypeBadge` y visualización de 5 sabores destacando activos sin ruido en ceros) e integrar en `ItemDetailCard`.
+- [ ] **`05-qa` (`B13-QA-03`):** Gate QA Final (`docs/audit/21_CYCLE13_BERRIES_PROFILE_QA.md`) verificando smoke tests de bayas representativas, `41/41` barrels `.ts`, paridad 10 idiomas y validación manual integral sin regresiones.
+
+---
+
+## 2. Ciclo 12 — Detalle del Pokémon v2: Defensas de Tipo, Habilidades Interactivas y Entrenamiento/Crianza (COMPLETADO Y ARCHIVADO — 2026-12-19)
 
 ### ✅ Track 1 — Defensas de Tipo Instantáneas (`0 ms`), Identidad de Especie, Entrenamiento y Crianza (COMPLETADO)
 - [x] **`01-architect` (`9adac8b`):** Auditoría en solo lectura de `PokemonAbout`, `PokemonStats`, `PokemonTypeMatchups`, `PokemonDetailTabContent`, `usePokemonTypeMatchups`, `usePokemonDetail`, `pokemonDetail.{dto,types,adapter,service}` y `colors.ts`; diseño en 2 Tracks con matriz estática `18×18` (`0` llamadas HTTP a `/type/{name}`), reequilibrio de pestañas *About*/*Stats*, único bump `detail-v7` y creación de `docs/architecture/12_BLUEPRINT.md` (archivado el `2026-12-19`).
@@ -26,7 +50,7 @@
 
 ---
 
-## 2. Historial Consolidado de Gates QA Aprobados
+## 3. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -56,7 +80,7 @@
 
 ---
 
-## 3. Comandos rápidos para retomar
+## 4. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
