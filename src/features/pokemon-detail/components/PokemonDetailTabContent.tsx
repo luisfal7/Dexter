@@ -5,6 +5,7 @@ import { useTranslation } from '@/shared/i18n';
 import type {
   EvolutionStage,
   PokemonDetail,
+  PokemonMoveSummary,
   TypeMatchupGroups,
 } from '../types';
 import { PokemonAbout } from './PokemonAbout';
@@ -20,6 +21,8 @@ import { PokemonTypeMatchups } from './PokemonTypeMatchups';
 export interface PokemonDetailTabContentProps {
   activeTab: PokemonDetailTab;
   pokemon: PokemonDetail | null;
+  enrichedMoves: readonly PokemonMoveSummary[];
+  isMovesCatalogLoading: boolean;
   isLoading: boolean;
   isShiny: boolean;
   accentColor: string;
@@ -38,6 +41,8 @@ const PokemonDetailTabContentComponent: React.FC<
 > = ({
   activeTab,
   pokemon,
+  enrichedMoves,
+  isMovesCatalogLoading,
   isLoading,
   isShiny,
   accentColor,
@@ -75,7 +80,14 @@ const PokemonDetailTabContentComponent: React.FC<
   }
 
   if (activeTab === 'moves') {
-    return <PokemonMoves moves={pokemon.moves} />;
+    return (
+      <PokemonMoves
+        pokemonId={pokemon.id}
+        moves={enrichedMoves}
+        isCatalogLoading={isMovesCatalogLoading}
+        accentColor={accentColor}
+      />
+    );
   }
 
   return (

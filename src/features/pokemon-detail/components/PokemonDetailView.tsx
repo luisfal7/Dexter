@@ -8,6 +8,7 @@ import { useTranslation } from '@/shared/i18n';
 import type {
   EvolutionStage,
   PokemonDetail,
+  PokemonMoveSummary,
   PokemonSpriteItem,
   TypeMatchupGroups,
 } from '../types';
@@ -29,6 +30,8 @@ export interface PokemonDetailViewProps {
   pokemon: PokemonDetail | null;
   normalHeroSprites: readonly PokemonSpriteItem[];
   shinyHeroSprites: readonly PokemonSpriteItem[];
+  enrichedMoves: readonly PokemonMoveSummary[];
+  isMovesCatalogLoading: boolean;
   fallbackId: number;
   fallbackName: string;
   fallbackColor?: string;
@@ -47,7 +50,8 @@ export interface PokemonDetailViewProps {
 // English: Presentational Pokémon detail layout orchestrating parallax hero gallery, expandable sheet, and tabs
 // Español: Layout presentacional de detalle Pokémon que orquesta galería hero paralaje, hoja expandible y pestañas
 export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
-  pokemon, normalHeroSprites, shinyHeroSprites, fallbackId, fallbackName, fallbackColor,
+  pokemon, normalHeroSprites, shinyHeroSprites, enrichedMoves, isMovesCatalogLoading,
+  fallbackId, fallbackName, fallbackColor,
   isLoading, isFavorite, onToggleFavorite, onBackPressed, evolutionChains, hasEvolutions,
   isEvolutionLoading, onSelectEvolution, typeMatchups, isMatchupsLoading,
 }) => {
@@ -144,7 +148,8 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
           <View style={styles.handleIndicator} />
           <PokemonDetailTabs activeTab={activeTab} onChangeTab={setActiveTab} accentColor={accentColor}>
             <PokemonDetailTabContent
-              activeTab={activeTab} pokemon={pokemon} isLoading={isLoading} isShiny={isShiny}
+              activeTab={activeTab} pokemon={pokemon} enrichedMoves={enrichedMoves}
+              isMovesCatalogLoading={isMovesCatalogLoading} isLoading={isLoading} isShiny={isShiny}
               accentColor={accentColor} evolutionChains={evolutionChains} hasEvolutions={hasEvolutions}
               isEvolutionLoading={isEvolutionLoading} onSelectEvolution={onSelectEvolution}
               typeMatchups={typeMatchups} isMatchupsLoading={isMatchupsLoading}

@@ -33,6 +33,12 @@ const rawPalette = {
   royalPurple: '#7C538C',
   shinyGold: '#FFD700',
 
+  // English: Semantic damage category palette for Physical, Special, and Status move badges
+  // Español: Paleta semántica de categorías de daño para insignias de movimientos Físico, Especial y Estado
+  movePhysical: '#E55A3C',
+  moveSpecial: '#4F77D6',
+  moveStatus: '#7A869A',
+
   // English: Official pastel Pokémon type hex values
   // Español: Valores hexadecimales pastel oficiales de los tipos Pokémon
   typeGrass: '#48D0B0',
@@ -127,6 +133,11 @@ export interface ColorPalette {
   danger: string;
   info: string;
   types: Record<PokemonTypeKey, string>;
+  moveCategories: {
+    physical: string;
+    special: string;
+    status: string;
+  };
   categories: {
     types: string;
     generations: string;
@@ -170,6 +181,11 @@ export const lightColors: ColorPalette = {
   danger: rawPalette.typeFire,
   info: rawPalette.skyBlue,
   types: pokemonTypeColors,
+  moveCategories: {
+    physical: rawPalette.movePhysical,
+    special: rawPalette.moveSpecial,
+    status: rawPalette.moveStatus,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
@@ -213,6 +229,11 @@ export const darkColors: ColorPalette = {
   danger: rawPalette.typeFire,
   info: rawPalette.skyBlue,
   types: pokemonTypeColors,
+  moveCategories: {
+    physical: rawPalette.movePhysical,
+    special: rawPalette.moveSpecial,
+    status: rawPalette.moveStatus,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
