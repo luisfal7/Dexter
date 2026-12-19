@@ -121,26 +121,23 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
         onScroll={scrollHandler}
         onLayout={markReady}
       >
-        {/* English: Invisible parallaxed touch layer keeping top controls and horizontal hero swipe active with 0 duplicate images */}
-        {/* Español: Capa táctil paralaje invisible que mantiene activos los controles superiores y el swipe del hero con 0 imágenes duplicadas */}
+        {/* English: Transparent parallaxed touch layer keeping top controls (opacity 0) and Android-traversable hero swipe (opacity 1) separate with 0 duplicate images */}
+        {/* Español: Capa táctil paralaje transparente que separa controles superiores (opacidad 0) y swipe hero recorrible en Android (opacidad 1) con 0 imágenes duplicadas */}
         <Animated.View style={[styles.ghostHeader, { height: fullHeaderHeight }, ghostHeaderStyle]}>
-          <PokemonHeader
-            {...sharedHeaderProps}
-            showHeroMedia={false}
-            heroGestureOverlay={
-              heroGallery.hasMultipleSprites ? (
-                <GestureDetector gesture={heroGallery.panGesture}>
-                  <View
-                    style={styles.heroGestureZone}
-                    collapsable={false}
-                    accessible
-                    accessibilityRole="adjustable"
-                    accessibilityHint={t('pokemonDetail.hero.swipeHint')}
-                  />
-                </GestureDetector>
-              ) : undefined
-            }
-          />
+          <View style={styles.ghostHeaderControls}>
+            <PokemonHeader {...sharedHeaderProps} showHeroMedia={false} />
+          </View>
+          {heroGallery.hasMultipleSprites ? (
+            <GestureDetector gesture={heroGallery.panGesture}>
+              <View
+                style={styles.heroGestureZone}
+                collapsable={false}
+                accessible
+                accessibilityRole="adjustable"
+                accessibilityHint={t('pokemonDetail.hero.swipeHint')}
+              />
+            </GestureDetector>
+          ) : null}
         </Animated.View>
 
         <View style={styles.sheetSurface}>
