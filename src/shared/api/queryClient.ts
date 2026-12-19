@@ -51,4 +51,5 @@ export const queryKeys = {
     topTier: ['top-tier'] as const,
     news: ['news'] as const,
     favorites: ['favorites'] as const,
+    items: ['items'] as const,
 } as const;
