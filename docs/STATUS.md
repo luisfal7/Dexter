@@ -1,14 +1,31 @@
 # Dexter — Estado del Proyecto y Handoff
 
-- **Última actualización:** 2026-12-18
-- **Estado actual:** ✅ **Ciclo 11 COMPLETADO Y ARCHIVADO — Track 1 y Track 2 validados manualmente** (`docs/architecture/11_BLUEPRINT.md`) | Listo para planificar Ciclo 12
+- **Última actualización:** 2026-12-19
+- **Estado actual:** 🚀 **Ciclo 12 INICIADO — Track 1 y Track 2 planificados** (`docs/architecture/12_BLUEPRINT.md`) | Detalle del Pokémon v2: Defensas de Tipo, Habilidades Interactivas y Entrenamiento/Crianza
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 295/295 llaves × 10 idiomas | 36/36 barrels `.ts` puros
 
 ---
 
-## 1. Ciclo 11 — Pestaña de Movimientos Enriquecida, Filtros y Card Detallada por Ataque (COMPLETADO Y ARCHIVADO — 2026-12-18)
+## 1. Ciclo 12 — Detalle del Pokémon v2: Defensas de Tipo, Habilidades Interactivas y Entrenamiento/Crianza (EN CURSO)
+
+### 🚀 Track 1 — Defensas de Tipo Instantáneas (`0 ms`), Identidad de Especie, Entrenamiento y Crianza (`docs/architecture/12_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de `PokemonAbout`, `PokemonStats`, `PokemonTypeMatchups`, `PokemonDetailTabContent`, `usePokemonTypeMatchups`, `usePokemonDetail`, `pokemonDetail.{dto,types,adapter,service}` y `colors.ts`; diseño en 2 Tracks con matriz estática `18×18` (`0` llamadas HTTP a `/type/{name}`), reequilibrio de pestañas *About*/*Stats*, único bump `detail-v7` y creación de **`docs/architecture/12_BLUEPRINT.md`** con prefijos únicos `B12-`.
+- [ ] **`02-data` (`B12-DATA-01`):** Implementar `STATIC_TYPE_DEFENSE_CHART` + `calculateStaticTypeMatchups` (reemplazando red en `usePokemonTypeMatchups`), extraer `genus`, `specialKind`, `training`, `breeding` y `abilities[]` desde `/pokemon/{id}` y `/pokemon-species/{speciesId}` y elevar caché a `detail-v7` (`0` requests nuevos, `0` imports RN/Expo).
+- [ ] **`04-platform` (`B12-PLAT-01`):** Actualizar `pokemonDetail.matchups` (sin `1x Normal`) y añadir `pokemonDetail.about.special.*`, `pokemonDetail.training.*` (6 ritmos de crecimiento) y `pokemonDetail.breeding.*` (15 grupos huevo) con paridad estricta en los **10 diccionarios JSON** (`0` deps nuevas).
+- [ ] **`03-ui` (`B12-UI-01`):** Añadir tokens semánticos (`matchupBadges`, `gender`, `specialBadges`, `abilityHidden`) en `src/shared/theme/colors.ts`; rediseñar `PokemonTypeMatchups` (en *Stats*, sin `1×`, contraste extremo `4×`/`¼×`/`0×`), enriquecer `PokemonAbout` (`genus` + distintivo) y crear `PokemonBreeding` (en *About*) y `PokemonTraining` (en *Stats*), todos privados ≤ 180 LOC.
+- [ ] **`05-qa` (`B12-QA-01`):** Gate QA Track 1 (`docs/audit/17_CYCLE12_DEFENSES_BREEDING_QA.md`) verificando CLI, `0` deps nuevas, paridad 10 idiomas (`0` huérfanas), verificación en vivo de las `324/324` celdas defensivas contra `/api/v2/type/{name}`, casos de borde REST y matriz manual.
+
+### ⏳ Track 2 — Habilidades Interactivas y Tarjeta Detallada (*Ability Detail Card*) (`docs/architecture/12_BLUEPRINT.md`)
+- [ ] **`02-data` (`B12-DATA-02`):** Añadir catálogo GraphQL `ability-names-v1` (1 POST ~5 KB/24h, `includeAbilityNames?: boolean`), `apiToPokemonAbilityDetail` (descripción más reciente + `effectText` coherente por idioma + debut) y hook diferido `useAbilityDetail` (`GET /ability/{slug}`, 24h bajo demanda).
+- [ ] **`04-platform` (`B12-PLAT-02`):** Añadir `pokemonDetail.abilities.*` en los **10 diccionarios JSON** reutilizando generaciones y etiquetas comunes (`0` duplicación, `0` deps nuevas).
+- [ ] **`03-ui` (`B12-UI-02`):** Crear `PokemonAbilities` (en *About*, Normal vs Oculta + autocierre por `pokemonId`), `AbilityDetailCard` (cabecera 0 ms + carga/reintento + debut + efecto coherente) y `AbilityDetailModal` (scrim hermano Android), y pasar `includeAbilityNames: false` en `PokemonQuickPreviewModal` (todos ≤ 180 LOC).
+- [ ] **`05-qa` (`B12-QA-02`):** Gate QA Track 2 y Cierre (`docs/audit/18_CYCLE12_ABILITIES_QA.md`) verificando paridad 10 idiomas, smoke tests reales GraphQL + 9 habilidades REST × 5 idiomas y validación manual integral sin regresiones.
+
+---
+
+## 2. Ciclo 11 — Pestaña de Movimientos Enriquecida, Filtros y Card Detallada por Ataque (COMPLETADO Y ARCHIVADO — 2026-12-18)
 
 ### ✅ Track 1 — Filas Enriquecidas, Filtros Rápidos y Revelación Progresiva (COMPLETADO)
 - [x] **`01-architect` (`de9535b`):** Auditoría en solo lectura de `PokemonMoves`, `PokemonDetailTabs`, `PokemonDetailView`, `pokemonDetail.{dto,service}` y `usePokemonDetail`; diseño híbrido en 2 Tracks y creación de `docs/architecture/11_BLUEPRINT.md` (archivado el `2026-12-18`).
@@ -26,7 +43,7 @@
 
 ---
 
-## 2. Historial Consolidado de Gates QA Aprobados
+## 3. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -54,7 +71,7 @@
 
 ---
 
-## 3. Comandos rápidos para retomar
+## 4. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
