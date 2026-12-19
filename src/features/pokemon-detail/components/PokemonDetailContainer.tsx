@@ -65,6 +65,7 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
     normalHeroSprites,
     shinyHeroSprites,
     enrichedMoves,
+    enrichedAbilities,
     isMovesCatalogLoading,
     isLoading,
     isFavorite,
@@ -113,6 +114,7 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
       normalHeroSprites={normalHeroSprites}
       shinyHeroSprites={shinyHeroSprites}
       enrichedMoves={enrichedMoves}
+      enrichedAbilities={enrichedAbilities}
       isMovesCatalogLoading={isMovesCatalogLoading}
       fallbackId={numericFallbackId}
       fallbackName={resolvedName}

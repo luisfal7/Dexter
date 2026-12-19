@@ -8,9 +8,12 @@ import type { PokemonSummary } from '@/shared/types';
 import { usePokemonDetail } from '../hooks';
 import { PokemonQuickPreviewCard } from './PokemonQuickPreviewCard';
 
-// English: Stable query option disabling the move catalog inside Quick Preview to save network and RAM
-// Español: Opción de consulta estable que desactiva el catálogo de movimientos en Quick Preview para ahorrar red y RAM
-const QUICK_PREVIEW_DETAIL_OPTIONS = { includeMoveCatalog: false } as const;
+// English: Stable query options disabling GraphQL move/ability catalogs inside Quick Preview to save network and RAM
+// Español: Opciones de consulta estables que desactivan catálogos GraphQL de movimientos/habilidades en Quick Preview
+const QUICK_PREVIEW_DETAIL_OPTIONS = {
+  includeMoveCatalog: false,
+  includeAbilityNames: false,
+} as const;
 
 // English: Strictly typed public props for the shared PokemonQuickPreviewModal container
 // Español: Props públicas estrictamente tipadas para el contenedor compartido PokemonQuickPreviewModal

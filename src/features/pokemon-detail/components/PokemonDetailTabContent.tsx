@@ -4,10 +4,12 @@ import { LoadingState } from '@/shared/components';
 import { useTranslation } from '@/shared/i18n';
 import type {
   EvolutionStage,
+  PokemonAbilitySummary,
   PokemonDetail,
   PokemonMoveSummary,
   TypeMatchupGroups,
 } from '../types';
+import { PokemonAbilities } from './PokemonAbilities';
 import { PokemonAbout } from './PokemonAbout';
 import { PokemonBreeding } from './PokemonBreeding';
 import type { PokemonDetailTab } from './PokemonDetailTabs';
@@ -24,6 +26,7 @@ export interface PokemonDetailTabContentProps {
   activeTab: PokemonDetailTab;
   pokemon: PokemonDetail | null;
   enrichedMoves: readonly PokemonMoveSummary[];
+  enrichedAbilities: readonly PokemonAbilitySummary[];
   isMovesCatalogLoading: boolean;
   isLoading: boolean;
   isShiny: boolean;
@@ -44,6 +47,7 @@ const PokemonDetailTabContentComponent: React.FC<
   activeTab,
   pokemon,
   enrichedMoves,
+  enrichedAbilities,
   isMovesCatalogLoading,
   isLoading,
   isShiny,
@@ -110,6 +114,11 @@ const PokemonDetailTabContentComponent: React.FC<
         description={pokemon.description}
         heightInMeters={pokemon.heightInMeters}
         weightInKg={pokemon.weightInKg}
+      />
+      <PokemonAbilities
+        pokemonId={pokemon.id}
+        abilities={enrichedAbilities}
+        accentColor={accentColor}
       />
       <PokemonBreeding breeding={pokemon.breeding} />
       <PokemonEvolution

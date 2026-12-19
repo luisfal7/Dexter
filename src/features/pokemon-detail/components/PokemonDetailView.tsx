@@ -7,6 +7,7 @@ import { colors, getPokemonTypeColor } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
   EvolutionStage,
+  PokemonAbilitySummary,
   PokemonDetail,
   PokemonMoveSummary,
   PokemonSpriteItem,
@@ -31,6 +32,7 @@ export interface PokemonDetailViewProps {
   normalHeroSprites: readonly PokemonSpriteItem[];
   shinyHeroSprites: readonly PokemonSpriteItem[];
   enrichedMoves: readonly PokemonMoveSummary[];
+  enrichedAbilities: readonly PokemonAbilitySummary[];
   isMovesCatalogLoading: boolean;
   fallbackId: number;
   fallbackName: string;
@@ -50,7 +52,7 @@ export interface PokemonDetailViewProps {
 // English: Presentational Pokémon detail layout orchestrating parallax hero gallery, expandable sheet, and tabs
 // Español: Layout presentacional de detalle Pokémon que orquesta galería hero paralaje, hoja expandible y pestañas
 export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
-  pokemon, normalHeroSprites, shinyHeroSprites, enrichedMoves, isMovesCatalogLoading,
+  pokemon, normalHeroSprites, shinyHeroSprites, enrichedMoves, enrichedAbilities, isMovesCatalogLoading,
   fallbackId, fallbackName, fallbackColor,
   isLoading, isFavorite, onToggleFavorite, onBackPressed, evolutionChains, hasEvolutions,
   isEvolutionLoading, onSelectEvolution, typeMatchups, isMatchupsLoading,
@@ -149,6 +151,7 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
           <PokemonDetailTabs activeTab={activeTab} onChangeTab={setActiveTab} accentColor={accentColor}>
             <PokemonDetailTabContent
               activeTab={activeTab} pokemon={pokemon} enrichedMoves={enrichedMoves}
+              enrichedAbilities={enrichedAbilities}
               isMovesCatalogLoading={isMovesCatalogLoading} isLoading={isLoading} isShiny={isShiny}
               accentColor={accentColor} evolutionChains={evolutionChains} hasEvolutions={hasEvolutions}
               isEvolutionLoading={isEvolutionLoading} onSelectEvolution={onSelectEvolution}
