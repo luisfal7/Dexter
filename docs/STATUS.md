@@ -1,14 +1,31 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-18
-- **Estado actual:** ✅ **Ciclo 10 COMPLETADO Y ARCHIVADO** (`10_BLUEPRINT.md`) | ⏭️ Listo para iniciar **Ciclo 11 (`docs/architecture/11_BLUEPRINT.md`)**
+- **Estado actual:** 🚀 **Ciclo 11 INICIADO — Track 1 y Track 2 planificados** (`docs/architecture/11_BLUEPRINT.md`) | Pestaña *Moves* Enriquecida, Filtros y *Move Detail Card*
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 221/221 llaves × 10 idiomas | 36/36 barrels `.ts` puros
 
 ---
 
-## 1. Ciclo 10 — Galería de Sprites con Swipe Circular Infinito en el Hero de Detalle (COMPLETADO Y ARCHIVADO — 2026-12-18)
+## 1. Ciclo 11 — Pestaña de Movimientos Enriquecida, Filtros y Card Detallada por Ataque (EN CURSO)
+
+### 🚀 Track 1 — Filas Enriquecidas, Filtros Rápidos y Revelación Progresiva (`docs/architecture/11_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de `PokemonMoves`, `PokemonDetailTabs`, `PokemonDetailView`, `pokemonDetail.{dto,service}` y `usePokemonDetail`; diseño híbrido en 2 Tracks (1 POST GraphQL `move-catalog-v2` + `version_group_details`, filtros wrap sin conflicto con swipe de pestañas, revelación progresiva `25` en `25` y carga diferida de detalle) y creación de **`docs/architecture/11_BLUEPRINT.md`** con prefijos únicos `B11-`.
+- [ ] **`02-data` (`B11-DATA-01`):** Extraer `moveEntries` desde `version_group_details` (`detail-v6`), ampliar la query única GraphQL `v1beta2` a `move-catalog-v2` (nombre 10 langs, tipo, categoría, poder, precisión, PP, prioridad), añadir `includeMoveCatalog?: boolean` y exponer `enrichedMoves` / `isMovesCatalogLoading` en `usePokemonDetail` (`0` llamadas N+1, `0` imports RN/Expo).
+- [ ] **`04-platform` (`B11-PLAT-01`):** Añadir llaves `pokemonDetail.moves.*` (categorías, métodos de aprendizaje, filtros y métricas) con paridad estricta en los **10 diccionarios JSON** (`0` dependencias npm nuevas).
+- [ ] **`03-ui` (`B11-UI-01`):** Añadir tokens `moveCategories` en `src/shared/theme/colors.ts`; crear `moveFilters.ts`, `PokemonMovesFilterBar` (chips wrap sin conflicto de swipe) y `PokemonMoveRow` privados; eliminar el truncamiento fijo a 10 en `PokemonMoves` con revelación progresiva de `25` en `25` y conectar `includeMoveCatalog: false` en `PokemonQuickPreviewModal` (todos ≤ 180 LOC).
+- [ ] **`05-qa` (`B11-QA-01`):** Gate QA Track 1 (`docs/audit/15_CYCLE11_MOVES_LIST_QA.md`) verificando CLI, `0` deps nuevas, paridad 10 idiomas, suite Node + smoke tests reales GraphQL `v1beta2` + `/pokemon/25` y `/pokemon/151` (Mew) y matriz manual Android/iOS.
+
+### ⏳ Track 2 — Tarjeta Detallada por Ataque (*Move Detail Card*) (`docs/architecture/11_BLUEPRINT.md`)
+- [ ] **`02-data` (`B11-DATA-02`):** Tipar `MoveDetailDto` / `PokemonMoveDetail`, implementar `apiToPokemonMoveDetail` (descripción localizada más reciente + efecto condicional coherente + mecánicas) y hook diferido `useMoveDetail` (`GET /move/{slug}`, caché 24h bajo demanda).
+- [ ] **`04-platform` (`B11-PLAT-02`):** Añadir llaves `pokemonDetail.moveDetail.*` (etiquetas mecánicas, 14 `targets.*` y `ailments.*`) con paridad estricta en los **10 diccionarios JSON**.
+- [ ] **`03-ui` (`B11-UI-02`):** Crear `formatMoveMechanics.ts`, `MoveDetailCard` y `MoveDetailModal` privados (cabecera temática + 4 stats a 0ms + mecánicas aplicables sin ruido visual) y conectar apertura al tocar filas en `PokemonMoves` preservando scroll y filtros (todos ≤ 180 LOC).
+- [ ] **`05-qa` (`B11-QA-02`):** Gate QA Track 2 (`docs/audit/16_CYCLE11_MOVE_DETAIL_CARD_QA.md`) verificando paridad 10 idiomas, smoke tests reales sobre ataques representativos (`/move/{thunderbolt,swords-dance,giga-drain,flare-blitz,recover,fury-swipes,wrap}`) y validación manual completa.
+
+---
+
+## 2. Ciclo 10 — Galería de Sprites con Swipe Circular Infinito en el Hero de Detalle (COMPLETADO Y ARCHIVADO — 2026-12-18)
 
 ### ✅ Track 1 — Hero de Detalle Animado + Modo Normal/Shiny + Swipe Sin Flechas + Convivencia Parallax (COMPLETADO)
 - [x] **`01-architect` (`8246b1c`):** Auditoría en solo lectura de `PokemonDetailView`, `usePokemonDetailParallax`, `PokemonHeader`, `useSpriteCarouselMotion` y `pokemonDetail.adapter`; diseño sin duplicación de imágenes en `ghostHeader`, pausa automática de GIFs y creación de `docs/architecture/10_BLUEPRINT.md` (archivado el `2026-12-18`).
@@ -17,12 +34,6 @@
 - [x] **`03-ui` (`B10-UI-01` — `fae2e8f`, fix Android `1ea1dfa`):** Parametrizado `useSpriteCarouselMotion` (`158` LOC, 100% retrocompatible con Quick Preview), añadido `isHeroVisibleShared` (0 `runOnJS`/frame) + `animatedCounterStyle` en `usePokemonDetailParallax` (`110` LOC), creados `useDetailHeroGallery` (`95` LOC) y `PokemonDetailHeroGallery` (`111` LOC) privados (`O(1)` máx. 3 `<Image>`, 0 flechas, 0 nombres de sprite, contador discreto, `autoplay={isCenter && isHeroVisible && isScreenFocused}`), y aplicado fix Android `1ea1dfa` (`ghostHeader` en `opacity: 1` con `opacity: 0` aislado en `ghostHeaderControls`, `showHeroMedia={false}`, `0` `<Image>` duplicadas, `collapsable={false}` y umbrales `activeOffsetX = 8` / `failOffsetY = 14`; máximo UI **159 LOC**).
 - [x] **`05-qa` (`B10-QA-01` — `docs/audit/14_CYCLE10_DETAIL_SPRITE_GALLERY_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **0 dependencias npm nuevas**, **221/221 × 10 idiomas** con 2/2 llaves consumidas, 0 textos JSX hardcodeados vía AST en 55 `.tsx`, auditoría de rendimiento/Android `1ea1dfa` PASS, suite Node + smoke test real PokéAPI `#25` [24/10] / `#906` [8/7] / `#10034` [10/7], **36/36 barrels `.ts` puros**, 100% comentarios EN/ES).
 - [x] **Validación manual confirmada en emulador Android (2026-12-18):** Verificados los 4 casos tras `1ea1dfa`: hero animado con swipe circular infinito sin flechas ni nombres, botón Shiny sincronizado, convivencia fluida con los 3 estados parallax/zoom `1.5x` y cero regresiones en Quick Preview.
-
----
-
-## 2. Siguiente Etapa — Ciclo 11
-
-- [ ] Definir el siguiente requerimiento funcional o mejora prioritaria para redactar **`docs/architecture/11_BLUEPRINT.md`** con prefijos únicos `B11-`.
 
 ---
 
