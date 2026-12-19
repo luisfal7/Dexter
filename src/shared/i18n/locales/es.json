@@ -18,7 +18,8 @@
     "favorites": "Favoritos",
     "topTier": "Estadísticas Top Tier",
     "news": "Noticias Pokémon",
-    "privacy": "Política de Privacidad"
+    "privacy": "Política de Privacidad",
+    "items": "Objetos y Bayas"
   },
   "common": {
     "loading": "Cargando...",
@@ -44,7 +45,8 @@
       "types": "Tipos",
       "generations": "Generaciones",
       "favorites": "Favoritos",
-      "topTier": "TOP Tier"
+      "topTier": "TOP Tier",
+      "items": "Objetos y Bayas"
     },
     "privacyPolicy": "Política de Privacidad"
   },
@@ -436,6 +438,31 @@
       "ko": "한국어",
       "zh-Hans": "简体中文",
       "zh-Hant": "繁體中文"
+    }
+  },
+  "items": {
+    "title": "Objetos y Bayas",
+    "searchPlaceholder": "Buscar objetos, MTs o bayas",
+    "searchClear": "Limpiar búsqueda",
+    "resultsCount": "{{count}} objetos",
+    "emptyFiltered": "No hay objetos que coincidan con tu búsqueda o filtro.",
+    "emptyCatalog": "No hay objetos disponibles en este momento.",
+    "resetFilters": "Restablecer filtros",
+    "loadError": "No se pudo cargar el catálogo de objetos.",
+    "partialNotice": "Mostrando {{loaded}} de {{total}} objetos. Desliza para reintentar.",
+    "priceFormat": "₽ {{cost}}",
+    "notForSale": "No a la venta",
+    "berryTag": "Baya",
+    "machineTag": "MT/MO",
+    "categories": {
+      "all": "Todos",
+      "berries": "Bayas",
+      "pokeballs": "Poké Balls",
+      "heldBattle": "Combate",
+      "evolution": "Evolución",
+      "medicine": "Medicina",
+      "machines": "MT/MO",
+      "other": "Otros"
     }
   }
 }

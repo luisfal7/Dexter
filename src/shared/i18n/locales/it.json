@@ -18,7 +18,8 @@
     "favorites": "Preferiti",
     "topTier": "Statistiche Top Tier",
     "news": "Notizie Pokémon",
-    "privacy": "Informativa sulla privacy"
+    "privacy": "Informativa sulla privacy",
+    "items": "Strumenti e Bacche"
   },
   "common": {
     "loading": "Caricamento...",
@@ -44,7 +45,8 @@
       "types": "Tipi",
       "generations": "Generazioni",
       "favorites": "Preferiti",
-      "topTier": "TOP Tier"
+      "topTier": "TOP Tier",
+      "items": "Strumenti e Bacche"
     },
     "privacyPolicy": "Informativa sulla privacy"
   },
@@ -436,6 +438,31 @@
       "ko": "한국어",
       "zh-Hans": "简体中文",
       "zh-Hant": "繁體中文"
+    }
+  },
+  "items": {
+    "title": "Strumenti e Bacche",
+    "searchPlaceholder": "Cerca strumenti, MT o bacche",
+    "searchClear": "Cancella ricerca",
+    "resultsCount": "{{count}} strumenti",
+    "emptyFiltered": "Nessuno strumento corrisponde alla ricerca o al filtro.",
+    "emptyCatalog": "Nessuno strumento disponibile al momento.",
+    "resetFilters": "Ripristina filtri",
+    "loadError": "Impossibile caricare il catalogo strumenti.",
+    "partialNotice": "Visualizzati {{loaded}} di {{total}} strumenti. Trascina per riprovare.",
+    "priceFormat": "₽ {{cost}}",
+    "notForSale": "Non in vendita",
+    "berryTag": "Bacca",
+    "machineTag": "MT/MN",
+    "categories": {
+      "all": "Tutti",
+      "berries": "Bacche",
+      "pokeballs": "Poké Ball",
+      "heldBattle": "Lotta",
+      "evolution": "Evoluzione",
+      "medicine": "Rimedi",
+      "machines": "MT/MN",
+      "other": "Altro"
     }
   }
 }

@@ -18,7 +18,8 @@
     "favorites": "Favoriten",
     "topTier": "Top-Tier-Werte",
     "news": "Pokémon-Neuigkeiten",
-    "privacy": "Datenschutzerklärung"
+    "privacy": "Datenschutzerklärung",
+    "items": "Items & Beeren"
   },
   "common": {
     "loading": "Wird geladen...",
@@ -44,7 +45,8 @@
       "types": "Typen",
       "generations": "Generationen",
       "favorites": "Favoriten",
-      "topTier": "TOP Tier"
+      "topTier": "TOP Tier",
+      "items": "Items & Beeren"
     },
     "privacyPolicy": "Datenschutzerklärung"
   },
@@ -436,6 +438,31 @@
       "ko": "한국어",
       "zh-Hans": "简体中文",
       "zh-Hant": "繁體中文"
+    }
+  },
+  "items": {
+    "title": "Items & Beeren",
+    "searchPlaceholder": "Items, TMs oder Beeren suchen",
+    "searchClear": "Suche löschen",
+    "resultsCount": "{{count}} Items",
+    "emptyFiltered": "Keine Items entsprechen deiner Suche oder Auswahl.",
+    "emptyCatalog": "Derzeit sind keine Items verfügbar.",
+    "resetFilters": "Filter zurücksetzen",
+    "loadError": "Item-Katalog konnte nicht geladen werden.",
+    "partialNotice": "{{loaded}} von {{total}} Items angezeigt. Zum Wiederholen ziehen.",
+    "priceFormat": "₽ {{cost}}",
+    "notForSale": "Unverkäuflich",
+    "berryTag": "Beere",
+    "machineTag": "TM/VM",
+    "categories": {
+      "all": "Alle",
+      "berries": "Beeren",
+      "pokeballs": "Pokébälle",
+      "heldBattle": "Kampf",
+      "evolution": "Entwicklung",
+      "medicine": "Medizin",
+      "machines": "TM/VM",
+      "other": "Sonstige"
     }
   }
 }

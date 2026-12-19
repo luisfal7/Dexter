@@ -18,7 +18,8 @@
     "favorites": "收藏",
     "topTier": "种族值排行",
     "news": "宝可梦资讯",
-    "privacy": "隐私政策"
+    "privacy": "隐私政策",
+    "items": "道具与树果"
   },
   "common": {
     "loading": "加载中...",
@@ -44,7 +45,8 @@
       "types": "属性",
       "generations": "世代",
       "favorites": "收藏",
-      "topTier": "TOP Tier"
+      "topTier": "TOP Tier",
+      "items": "道具与树果"
     },
     "privacyPolicy": "隐私政策"
   },
@@ -436,6 +438,31 @@
       "ko": "한국어",
       "zh-Hans": "简体中文",
       "zh-Hant": "繁體中文"
+    }
+  },
+  "items": {
+    "title": "道具与树果",
+    "searchPlaceholder": "搜索道具、招式机或树果",
+    "searchClear": "清除搜索",
+    "resultsCount": "{{count}} 个道具",
+    "emptyFiltered": "没有符合搜索或筛选条件的道具。",
+    "emptyCatalog": "当前没有可用的道具。",
+    "resetFilters": "重置筛选",
+    "loadError": "无法加载道具目录。",
+    "partialNotice": "当前显示 {{loaded}} / {{total}} 个道具，下拉可重试。",
+    "priceFormat": "₽ {{cost}}",
+    "notForSale": "非卖品",
+    "berryTag": "树果",
+    "machineTag": "招式机",
+    "categories": {
+      "all": "全部",
+      "berries": "树果",
+      "pokeballs": "精灵球",
+      "heldBattle": "对战",
+      "evolution": "进化",
+      "medicine": "药品",
+      "machines": "招式机",
+      "other": "其他"
     }
   }
 }

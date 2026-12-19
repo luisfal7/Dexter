@@ -18,7 +18,8 @@
     "favorites": "즐겨찾기",
     "topTier": "종족값 순위",
     "news": "포켓몬 뉴스",
-    "privacy": "개인정보 처리방침"
+    "privacy": "개인정보 처리방침",
+    "items": "도구 및 나무열매"
   },
   "common": {
     "loading": "불러오는 중...",
@@ -44,7 +45,8 @@
       "types": "타입",
       "generations": "세대",
       "favorites": "즐겨찾기",
-      "topTier": "TOP Tier"
+      "topTier": "TOP Tier",
+      "items": "도구 및 나무열매"
     },
     "privacyPolicy": "개인정보 처리방침"
   },
@@ -436,6 +438,31 @@
       "ko": "한국어",
       "zh-Hans": "简体中文",
       "zh-Hant": "繁體中文"
+    }
+  },
+  "items": {
+    "title": "도구 및 나무열매",
+    "searchPlaceholder": "도구, 기술머신, 나무열매 검색",
+    "searchClear": "검색어 지우기",
+    "resultsCount": "{{count}}개",
+    "emptyFiltered": "검색어 또는 필터와 일치하는 도구가 없습니다.",
+    "emptyCatalog": "현재 표시할 도구가 없습니다.",
+    "resetFilters": "필터 초기화",
+    "loadError": "도구 목록을 불러오지 못했습니다.",
+    "partialNotice": "총 {{total}}개 중 {{loaded}}개 표시 중. 아래로 당겨 다시 시도하세요.",
+    "priceFormat": "₽ {{cost}}",
+    "notForSale": "비매품",
+    "berryTag": "나무열매",
+    "machineTag": "기술머신",
+    "categories": {
+      "all": "전체",
+      "berries": "나무열매",
+      "pokeballs": "몬스터볼",
+      "heldBattle": "배틀",
+      "evolution": "진화",
+      "medicine": "회복",
+      "machines": "기술머신",
+      "other": "기타"
     }
   }
 }

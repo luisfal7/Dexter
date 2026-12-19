@@ -18,7 +18,8 @@
     "favorites": "Favoritos",
     "topTier": "Estatísticas Top Tier",
     "news": "Notícias Pokémon",
-    "privacy": "Política de Privacidade"
+    "privacy": "Política de Privacidade",
+    "items": "Itens e Frutas"
   },
   "common": {
     "loading": "Carregando...",
@@ -44,7 +45,8 @@
       "types": "Tipos",
       "generations": "Gerações",
       "favorites": "Favoritos",
-      "topTier": "TOP Tier"
+      "topTier": "TOP Tier",
+      "items": "Itens e Frutas"
     },
     "privacyPolicy": "Política de Privacidade"
   },
@@ -436,6 +438,31 @@
       "ko": "한국어",
       "zh-Hans": "简体中文",
       "zh-Hant": "繁體中文"
+    }
+  },
+  "items": {
+    "title": "Itens e Frutas",
+    "searchPlaceholder": "Buscar itens, TMs ou frutas",
+    "searchClear": "Limpar busca",
+    "resultsCount": "{{count}} itens",
+    "emptyFiltered": "Nenhum item corresponde à sua busca ou filtro.",
+    "emptyCatalog": "Nenhum item disponível no momento.",
+    "resetFilters": "Limpar filtros",
+    "loadError": "Não foi possível carregar o catálogo de itens.",
+    "partialNotice": "Mostrando {{loaded}} de {{total}} itens. Puxe para tentar novamente.",
+    "priceFormat": "₽ {{cost}}",
+    "notForSale": "Não à venda",
+    "berryTag": "Fruta",
+    "machineTag": "TM/HM",
+    "categories": {
+      "all": "Todos",
+      "berries": "Frutas",
+      "pokeballs": "Poké Bolas",
+      "heldBattle": "Batalha",
+      "evolution": "Evolução",
+      "medicine": "Remédios",
+      "machines": "TM/HM",
+      "other": "Outros"
     }
   }
 }

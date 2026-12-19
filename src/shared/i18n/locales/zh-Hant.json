@@ -18,7 +18,8 @@
     "favorites": "收藏",
     "topTier": "種族值排行",
     "news": "寶可夢資訊",
-    "privacy": "隱私權政策"
+    "privacy": "隱私權政策",
+    "items": "道具與樹果"
   },
   "common": {
     "loading": "載入中...",
@@ -44,7 +45,8 @@
       "types": "屬性",
       "generations": "世代",
       "favorites": "收藏",
-      "topTier": "TOP Tier"
+      "topTier": "TOP Tier",
+      "items": "道具與樹果"
     },
     "privacyPolicy": "隱私權政策"
   },
@@ -436,6 +438,31 @@
       "ko": "한국어",
       "zh-Hans": "简体中文",
       "zh-Hant": "繁體中文"
+    }
+  },
+  "items": {
+    "title": "道具與樹果",
+    "searchPlaceholder": "搜尋道具、招式機或樹果",
+    "searchClear": "清除搜尋",
+    "resultsCount": "{{count}} 個道具",
+    "emptyFiltered": "沒有符合搜尋或篩選條件的道具。",
+    "emptyCatalog": "目前沒有可用的道具。",
+    "resetFilters": "重設篩選",
+    "loadError": "無法載入道具目錄。",
+    "partialNotice": "目前顯示 {{loaded}} / {{total}} 個道具，下拉可重試。",
+    "priceFormat": "₽ {{cost}}",
+    "notForSale": "非賣品",
+    "berryTag": "樹果",
+    "machineTag": "招式機",
+    "categories": {
+      "all": "全部",
+      "berries": "樹果",
+      "pokeballs": "精靈球",
+      "heldBattle": "對戰",
+      "evolution": "進化",
+      "medicine": "藥品",
+      "machines": "招式機",
+      "other": "其他"
     }
   }
 }

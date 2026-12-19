@@ -18,7 +18,8 @@
     "favorites": "Favoris",
     "topTier": "Stats Top Tier",
     "news": "Actualités Pokémon",
-    "privacy": "Politique de confidentialité"
+    "privacy": "Politique de confidentialité",
+    "items": "Objets et Baies"
   },
   "common": {
     "loading": "Chargement...",
@@ -44,7 +45,8 @@
       "types": "Types",
       "generations": "Générations",
       "favorites": "Favoris",
-      "topTier": "TOP Tier"
+      "topTier": "TOP Tier",
+      "items": "Objets et Baies"
     },
     "privacyPolicy": "Politique de confidentialité"
   },
@@ -436,6 +438,31 @@
       "ko": "한국어",
       "zh-Hans": "简体中文",
       "zh-Hant": "繁體中文"
+    }
+  },
+  "items": {
+    "title": "Objets et Baies",
+    "searchPlaceholder": "Rechercher objets, CT ou baies",
+    "searchClear": "Effacer la recherche",
+    "resultsCount": "{{count}} objets",
+    "emptyFiltered": "Aucun objet ne correspond à votre recherche ou filtre.",
+    "emptyCatalog": "Aucun objet disponible pour le moment.",
+    "resetFilters": "Réinitialiser les filtres",
+    "loadError": "Impossible de charger le catalogue d'objets.",
+    "partialNotice": "Affichage de {{loaded}} sur {{total}} objets. Tirez pour réessayer.",
+    "priceFormat": "₽ {{cost}}",
+    "notForSale": "Non vendu",
+    "berryTag": "Baie",
+    "machineTag": "CT/CS",
+    "categories": {
+      "all": "Tous",
+      "berries": "Baies",
+      "pokeballs": "Poké Balls",
+      "heldBattle": "Combat",
+      "evolution": "Évolution",
+      "medicine": "Soins",
+      "machines": "CT/CS",
+      "other": "Autres"
     }
   }
 }

@@ -18,7 +18,8 @@
     "favorites": "Favorites",
     "topTier": "Top Tier Stats",
     "news": "Pokémon News",
-    "privacy": "Privacy Policy"
+    "privacy": "Privacy Policy",
+    "items": "Items & Berries"
   },
   "common": {
     "loading": "Loading...",
@@ -44,7 +45,8 @@
       "types": "Types",
       "generations": "Generations",
       "favorites": "Favorites",
-      "topTier": "TOP Tier"
+      "topTier": "TOP Tier",
+      "items": "Items & Berries"
     },
     "privacyPolicy": "Privacy Policy"
   },
@@ -436,6 +438,31 @@
       "ko": "한국어",
       "zh-Hans": "简体中文",
       "zh-Hant": "繁體中文"
+    }
+  },
+  "items": {
+    "title": "Items & Berries",
+    "searchPlaceholder": "Search items, TMs, or berries",
+    "searchClear": "Clear search",
+    "resultsCount": "{{count}} items",
+    "emptyFiltered": "No items match your search or filter.",
+    "emptyCatalog": "No items available right now.",
+    "resetFilters": "Reset filters",
+    "loadError": "Could not load the items catalog.",
+    "partialNotice": "Showing {{loaded}} of {{total}} items. Pull down to retry.",
+    "priceFormat": "₽ {{cost}}",
+    "notForSale": "Not for sale",
+    "berryTag": "Berry",
+    "machineTag": "TM/HM",
+    "categories": {
+      "all": "All",
+      "berries": "Berries",
+      "pokeballs": "Poké Balls",
+      "heldBattle": "Battle",
+      "evolution": "Evolution",
+      "medicine": "Medicine",
+      "machines": "TM/HM",
+      "other": "Other"
     }
   }
 }
