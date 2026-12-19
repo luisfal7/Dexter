@@ -11,6 +11,7 @@ import {
   type MoveCategoryFilter,
   type MoveMethodFilter,
 } from './moveFilters';
+import { MoveDetailModal } from './MoveDetailModal';
 import { PokemonMoveRow } from './PokemonMoveRow';
 import { PokemonMovesFilterBar } from './PokemonMovesFilterBar';
 
@@ -39,13 +40,15 @@ const PokemonMovesComponent: React.FC<PokemonMovesProps> = ({
   const [selectedMethod, setSelectedMethod] = useState<MoveMethodFilter>('all');
   const [selectedCategory, setSelectedCategory] = useState<MoveCategoryFilter>('all');
   const [visibleCount, setVisibleCount] = useState(MOVES_PAGE_SIZE);
+  const [selectedMove, setSelectedMove] = useState<PokemonMoveSummary | null>(null);
 
-  // English: Resets active filters and pagination window whenever navigating to another Pokémon
-  // Español: Reinicia filtros activos y ventana de paginación al navegar hacia otro Pokémon
+  // English: Resets active filters, pagination window, and any open move modal when navigating to another Pokémon
+  // Español: Reinicia filtros activos, ventana de paginación y cualquier modal abierto al navegar hacia otro Pokémon
   useEffect(() => {
     setSelectedMethod('all');
     setSelectedCategory('all');
     setVisibleCount(MOVES_PAGE_SIZE);
+    setSelectedMove(null);
   }, [pokemonId]);
 
   const availableMethods = useMemo(() => getAvailableLearnMethods(moves), [moves]);
@@ -85,6 +88,19 @@ const PokemonMovesComponent: React.FC<PokemonMovesProps> = ({
     setVisibleCount((current) => current + MOVES_PAGE_SIZE);
   }, []);
 
+  // English: Opens the Move Detail Card modal for the tapped move while preserving list state
+  // Español: Abre el modal Move Detail Card para el movimiento pulsado preservando el estado de la lista
+  const handleSelectMove = useCallback((move: PokemonMoveSummary): void => {
+    setSelectedMove(move);
+    onSelectMove?.(move);
+  }, [onSelectMove]);
+
+  // English: Closes the Move Detail Card modal without altering filters or scroll position
+  // Español: Cierra el modal Move Detail Card sin alterar filtros ni posición de desplazamiento
+  const handleCloseMoveModal = useCallback((): void => {
+    setSelectedMove(null);
+  }, []);
+
   if (moves.length === 0) {
     return (
       <EmptyState fullScreen={false} iconName="flash-off-outline" iconSize={metrics.icons.xl} title={t('pokemonDetail.moves.empty')} />
@@ -121,25 +137,19 @@ const PokemonMovesComponent: React.FC<PokemonMovesProps> = ({
       ) : (
         <View>
           {visibleMoves.map((move) => (
-            <PokemonMoveRow key={move.slug} move={move} onPress={onSelectMove} />
+            <PokemonMoveRow key={move.slug} move={move} onPress={handleSelectMove} />
           ))}
 
           {remainingCount > 0 ? (
-            <TouchableOpacity
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
-              onPress={handleShowMore}
-              accessibilityRole="button"
-              accessibilityLabel={t('pokemonDetail.moves.filters.showMore', { remaining: remainingCount })}
-              style={styles.showMoreButton}
-            >
-              <Text style={styles.showMoreText}>
-                {t('pokemonDetail.moves.filters.showMore', { remaining: remainingCount })}
-              </Text>
+            <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} onPress={handleShowMore} accessibilityRole="button" accessibilityLabel={t('pokemonDetail.moves.filters.showMore', { remaining: remainingCount })} style={styles.showMoreButton}>
+              <Text style={styles.showMoreText}>{t('pokemonDetail.moves.filters.showMore', { remaining: remainingCount })}</Text>
               <Ionicons name="chevron-down" size={metrics.icons.sm} color={colors.textPrimary} />
             </TouchableOpacity>
           ) : null}
         </View>
       )}
+
+      <MoveDetailModal move={selectedMove} onClose={handleCloseMoveModal} />
     </View>
   );
 };
