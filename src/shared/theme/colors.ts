@@ -32,6 +32,22 @@ const rawPalette = {
   sunYellow: '#FFCE4B',
   royalPurple: '#7C538C',
   shinyGold: '#FFD700',
+  warmAmber: '#E89B3C',
+
+  // English: Semantic item encyclopedia bucket and berry flavor palette
+  // Español: Paleta semántica de categorías de objetos y sabores de bayas
+  itemBerries: '#34A853',
+  itemPokeballs: '#E54B4B',
+  itemHeldBattle: '#D97706',
+  itemEvolution: '#8B5CF6',
+  itemMedicine: '#0EA5A4',
+  itemMachines: '#3B82F6',
+  itemOther: '#6B7280',
+  flavorSpicy: '#EF4444',
+  flavorDry: '#3B82F6',
+  flavorSweet: '#EC4899',
+  flavorBitter: '#10B981',
+  flavorSour: '#EAB308',
 
   // English: Semantic damage category palette for Physical, Special, and Status move badges
   // Español: Paleta semántica de categorías de daño para insignias de movimientos Físico, Especial y Estado
@@ -169,11 +185,28 @@ export interface ColorPalette {
     baby: string;
   };
   abilityHidden: string;
+  itemCategories: {
+    berries: string;
+    pokeballs: string;
+    heldBattle: string;
+    evolution: string;
+    medicine: string;
+    machines: string;
+    other: string;
+  };
+  berryFlavors: {
+    spicy: string;
+    dry: string;
+    sweet: string;
+    bitter: string;
+    sour: string;
+  };
   categories: {
     types: string;
     generations: string;
     favorites: string;
     topTier: string;
+    items: string;
     locations: string;
   };
 }
@@ -235,11 +268,28 @@ export const lightColors: ColorPalette = {
     baby: rawPalette.specialBaby,
   },
   abilityHidden: rawPalette.royalPurple,
+  itemCategories: {
+    berries: rawPalette.itemBerries,
+    pokeballs: rawPalette.itemPokeballs,
+    heldBattle: rawPalette.itemHeldBattle,
+    evolution: rawPalette.itemEvolution,
+    medicine: rawPalette.itemMedicine,
+    machines: rawPalette.itemMachines,
+    other: rawPalette.itemOther,
+  },
+  berryFlavors: {
+    spicy: rawPalette.flavorSpicy,
+    dry: rawPalette.flavorDry,
+    sweet: rawPalette.flavorSweet,
+    bitter: rawPalette.flavorBitter,
+    sour: rawPalette.flavorSour,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
     favorites: rawPalette.coralRed,
     topTier: rawPalette.royalPurple,
+    items: rawPalette.warmAmber,
     locations: rawPalette.coralRed,
   },
 };
@@ -301,11 +351,28 @@ export const darkColors: ColorPalette = {
     baby: rawPalette.specialBaby,
   },
   abilityHidden: rawPalette.royalPurple,
+  itemCategories: {
+    berries: rawPalette.itemBerries,
+    pokeballs: rawPalette.itemPokeballs,
+    heldBattle: rawPalette.itemHeldBattle,
+    evolution: rawPalette.itemEvolution,
+    medicine: rawPalette.itemMedicine,
+    machines: rawPalette.itemMachines,
+    other: rawPalette.itemOther,
+  },
+  berryFlavors: {
+    spicy: rawPalette.flavorSpicy,
+    dry: rawPalette.flavorDry,
+    sweet: rawPalette.flavorSweet,
+    bitter: rawPalette.flavorBitter,
+    sour: rawPalette.flavorSour,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
     favorites: rawPalette.coralRed,
     topTier: rawPalette.royalPurple,
+    items: rawPalette.warmAmber,
     locations: rawPalette.coralRed,
   },
 };

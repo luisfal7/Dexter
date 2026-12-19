@@ -21,6 +21,7 @@ export interface HomeViewProps {
   onOpenGenerations: () => void;
   onOpenFavorites: () => void;
   onOpenTopTier: () => void;
+  onOpenItems: () => void;
   onOpenPrivacyPolicy: () => void;
   searchBar: React.ReactNode;
   newsSheet: React.ReactNode;
@@ -36,6 +37,7 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
   onOpenGenerations,
   onOpenFavorites,
   onOpenTopTier,
+  onOpenItems,
   onOpenPrivacyPolicy,
   searchBar,
   newsSheet,
@@ -124,6 +126,14 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
                 onPress={onOpenTopTier}
               />
             </View>
+
+            <CategoryCard
+              title={t('home.categories.items')}
+              color={colors.categories.items}
+              iconName="bag-handle"
+              style={styles.featuredCard}
+              onPress={onOpenItems}
+            />
           </View>
 
           <TouchableOpacity

@@ -91,6 +91,12 @@ export const HomeContainer: React.FC = () => {
     router.push('/top-tier');
   }, [router]);
 
+  // English: Navigates to the Items & Berries encyclopedia route
+  // Español: Navega a la ruta de la enciclopedia de Objetos y Bayas
+  const handleOpenItems = useCallback((): void => {
+    router.push('/items');
+  }, [router]);
+
   // English: Navigates to the privacy policy legal screen
   // Español: Navega a la pantalla legal de política de privacidad
   const handleOpenPrivacyPolicy = useCallback((): void => {
@@ -105,6 +111,7 @@ export const HomeContainer: React.FC = () => {
       onOpenGenerations={handleOpenGenerations}
       onOpenFavorites={handleOpenFavorites}
       onOpenTopTier={handleOpenTopTier}
+      onOpenItems={handleOpenItems}
       onOpenPrivacyPolicy={handleOpenPrivacyPolicy}
       searchBar={
         <PokemonSearchContainer placeholder={t('home.searchPlaceholder')} />

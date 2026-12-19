@@ -9,6 +9,7 @@ const HERO_CURVE_RADIUS = 30;
 const POKEBALL_DECORATION_SIZE = 250;
 const POKEBALL_DECORATION_OFFSET = -50;
 const SUBTITLE_OPACITY = 0.9;
+const NEWS_SHEET_CLEARANCE = 160;
 
 // English: Extracted styles for HomeView using shared design tokens
 // Español: Estilos extraídos para HomeView usando tokens compartidos del sistema de diseño
@@ -49,7 +50,7 @@ export const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: metrics.screenHorizontalPadding,
     paddingTop: spacing.xxxl,
-    paddingBottom: spacing.xxxl,
+    paddingBottom: NEWS_SHEET_CLEARANCE,
   },
   headerTopRow: {
     flexDirection: 'row',
@@ -88,7 +89,7 @@ export const styles = StyleSheet.create({
     marginBottom: spacing.xxl,
   },
   categoriesGrid: {
-    marginBottom: spacing.xxl,
+    marginBottom: spacing.base,
   },
   row: {
     flexDirection: 'row',
@@ -102,10 +103,14 @@ export const styles = StyleSheet.create({
   rightCard: {
     flex: 1,
   },
+  featuredCard: {
+    width: '100%',
+  },
   policyButton: {
     alignItems: 'center',
-    padding: spacing.lg,
-    marginBottom: spacing.lg,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+    marginBottom: spacing.base,
   },
   policyText: {
     ...typography.body,
