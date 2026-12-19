@@ -1,6 +1,7 @@
 // English: Internal barrel export for pokemon-detail services and adapters
 // Español: Barrel interno de exportación para los servicios y adaptadores de pokemon-detail
 export {
+    adaptGraphQlMoveCatalogToMap,
     adaptGraphQlMoveNamesToMap,
     apiToEvolutionPaths,
     apiToPokemonDetail,
@@ -8,6 +9,7 @@ export {
     calculateTypeMatchups,
     cleanFlavorText,
     createEmptyTypeMatchups,
+    extractPokemonMoveEntries,
     extractPokemonSprites,
     extractResourceIdFromUrl,
     formatMoveFallbackLabel,
@@ -16,6 +18,7 @@ export {
     isShinySpriteVariant,
     normalizeDetailLanguage,
     resolveClassicSpriteUrl,
+    resolveEnrichedPokemonMoves,
     resolveLocalizedMoveNames,
     resolveLocalizedPokemonName,
     resolvePokemonCryUrl,
@@ -23,6 +26,7 @@ export {
 } from './pokemonDetail.adapter';
 export {
     MOVE_NAMES_STALE_TIME_MS,
+    fetchLocalizedMoveCatalogMap,
     fetchLocalizedMoveNamesMap,
     fetchPokemonDetail,
     fetchPokemonDetailDto,
