@@ -1,106 +1,151 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React, { useMemo } from 'react';
+import { Text, View } from 'react-native';
 import { LoadingState, TypeBadge } from '@/shared/components';
-import { colors, spacing, typography } from '@/shared/theme';
+import { colors } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonTypeName } from '@/shared/types';
 import type { TypeMatchupGroups } from '../types';
+import { styles } from './PokemonTypeMatchups.styles';
 
-// English: Strictly typed props for the pure presentational PokemonTypeMatchups component
-// Español: Props estrictamente tipadas para el componente presentacional puro PokemonTypeMatchups
+// English: Strictly typed props for the redesigned 0ms PokemonTypeMatchups component
+// Español: Props estrictamente tipadas para el componente rediseñado PokemonTypeMatchups a 0ms
 export interface PokemonTypeMatchupsProps {
   matchups: TypeMatchupGroups;
-  isLoading: boolean;
+  isLoading?: boolean;
 }
 
-// English: Ordered configuration mapping each matchup group key to its i18n title key
-// Español: Configuración ordenada que mapea cada clave de grupo de enfrentamientos a su llave de título i18n
-interface MatchupSectionConfig {
-  key: keyof TypeMatchupGroups;
-  titleKey:
-    | 'pokemonDetail.matchups.superWeak'
-    | 'pokemonDetail.matchups.weak'
-    | 'pokemonDetail.matchups.normal'
-    | 'pokemonDetail.matchups.resistant'
-    | 'pokemonDetail.matchups.superResistant'
-    | 'pokemonDetail.matchups.immune';
+type MultiplierKey =
+  | 'pokemonDetail.matchups.multipliers.x4'
+  | 'pokemonDetail.matchups.multipliers.x2'
+  | 'pokemonDetail.matchups.multipliers.xHalf'
+  | 'pokemonDetail.matchups.multipliers.xQuarter'
+  | 'pokemonDetail.matchups.multipliers.x0';
+
+type MatchupGroupTitleKey =
+  | 'pokemonDetail.matchups.weaknesses'
+  | 'pokemonDetail.matchups.resistances'
+  | 'pokemonDetail.matchups.immunities';
+
+interface MatchupChipEntry {
+  readonly type: PokemonTypeName;
+  readonly multiplierKey: MultiplierKey;
+  readonly badgeColor: string;
+  readonly isExtreme: boolean;
 }
 
-const MATCHUP_SECTIONS: readonly MatchupSectionConfig[] = [
-  { key: 'superWeak', titleKey: 'pokemonDetail.matchups.superWeak' },
-  { key: 'weak', titleKey: 'pokemonDetail.matchups.weak' },
-  { key: 'normal', titleKey: 'pokemonDetail.matchups.normal' },
-  { key: 'resistant', titleKey: 'pokemonDetail.matchups.resistant' },
-  { key: 'superResistant', titleKey: 'pokemonDetail.matchups.superResistant' },
-  { key: 'immune', titleKey: 'pokemonDetail.matchups.immune' },
-] as const;
+interface MatchupGroupBlock {
+  readonly key: string;
+  readonly titleKey: MatchupGroupTitleKey;
+  readonly items: readonly MatchupChipEntry[];
+}
 
-// English: Pure presentational defensive type effectiveness grid using shared TypeBadge icons
-// Español: Cuadrícula presentacional pura de efectividad defensiva de tipos usando iconos TypeBadge compartidos
+// English: Maps a list of types to styled chip metadata for a given multiplier tier
+// Español: Mapea una lista de tipos a metadatos de ficha estilizada para un nivel de multiplicador
+const mapTierEntries = (
+  types: readonly PokemonTypeName[],
+  multiplierKey: MultiplierKey,
+  badgeColor: string,
+  isExtreme: boolean
+): MatchupChipEntry[] =>
+  types.map((type) => ({ type, multiplierKey, badgeColor, isExtreme }));
+
+// English: Pure presentational defensive matchup chart showing Weaknesses, Resistances, and Immunities without 1x noise
+// Español: Tabla defensiva presentacional pura que muestra Debilidades, Resistencias e Inmunidades sin ruido 1x
 const PokemonTypeMatchupsComponent: React.FC<PokemonTypeMatchupsProps> = ({
   matchups,
-  isLoading,
+  isLoading = false,
 }) => {
   const { t } = useTranslation();
+
+  const groups = useMemo<readonly MatchupGroupBlock[]>(() => {
+    const weaknesses: MatchupChipEntry[] = [
+      ...mapTierEntries(matchups.superWeak, 'pokemonDetail.matchups.multipliers.x4', colors.matchupBadges.superWeak, true),
+      ...mapTierEntries(matchups.weak, 'pokemonDetail.matchups.multipliers.x2', colors.matchupBadges.weak, false),
+    ];
+    const resistances: MatchupChipEntry[] = [
+      ...mapTierEntries(matchups.superResistant, 'pokemonDetail.matchups.multipliers.xQuarter', colors.matchupBadges.superResistant, true),
+      ...mapTierEntries(matchups.resistant, 'pokemonDetail.matchups.multipliers.xHalf', colors.matchupBadges.resistant, false),
+    ];
+    const immunities: MatchupChipEntry[] = mapTierEntries(
+      matchups.immune,
+      'pokemonDetail.matchups.multipliers.x0',
+      colors.matchupBadges.immune,
+      true
+    );
+
+    const candidates: readonly MatchupGroupBlock[] = [
+      { key: 'weaknesses', titleKey: 'pokemonDetail.matchups.weaknesses', items: weaknesses },
+      { key: 'resistances', titleKey: 'pokemonDetail.matchups.resistances', items: resistances },
+      { key: 'immunities', titleKey: 'pokemonDetail.matchups.immunities', items: immunities },
+    ];
+
+    return candidates.filter((group) => group.items.length > 0);
+  }, [matchups]);
 
   if (isLoading) {
     return <LoadingState fullScreen={false} size="small" />;
   }
 
-  return (
-    <View style={styles.container}>
-      {MATCHUP_SECTIONS.map(({ key, titleKey }) => {
-        const typeList: readonly PokemonTypeName[] = matchups[key];
-        if (typeList.length === 0) {
-          return null;
-        }
+  if (groups.length === 0) {
+    return null;
+  }
 
-        return (
-          <View key={key} style={styles.sectionContainer}>
-            <Text style={styles.sectionTitle}>{t(titleKey)}</Text>
-            <View style={styles.typeRow}>
-              {typeList.map((typeName) => (
-                <TypeBadge
-                  key={typeName}
-                  type={typeName}
-                  variant="icon"
-                  size="md"
-                  accessibilityLabel={t(`pokedex.types.${typeName}`, {
-                    defaultValue: typeName,
-                  })}
-                  style={styles.typeBadge}
-                />
-              ))}
+  return (
+    <View style={styles.section}>
+      <Text style={styles.sectionTitle}>{t('pokemonDetail.matchups.title')}</Text>
+
+      <View style={styles.groupCard}>
+        {groups.map((group) => (
+          <View key={group.key} style={styles.groupBlock}>
+            <Text style={styles.groupHeader}>{t(group.titleKey)}</Text>
+            <View style={styles.chipGrid}>
+              {group.items.map((item) => {
+                const typeLabel = t(`pokedex.types.${item.type}`, { defaultValue: item.type });
+                const multiplierLabel = t(item.multiplierKey);
+
+                return (
+                  <View
+                    key={item.type}
+                    accessible
+                    accessibilityLabel={`${typeLabel} ${multiplierLabel}`}
+                    style={[
+                      styles.typeChip,
+                      item.isExtreme && styles.typeChipExtreme,
+                      item.isExtreme && { borderColor: item.badgeColor },
+                    ]}
+                  >
+                    <TypeBadge type={item.type} variant="icon" size="sm" label={typeLabel} />
+                    <Text style={styles.typeLabel} numberOfLines={1}>
+                      {typeLabel}
+                    </Text>
+                    <View
+                      style={[
+                        styles.multiplierPill,
+                        item.isExtreme && { backgroundColor: item.badgeColor },
+                      ]}
+                    >
+                      <Text
+                        style={
+                          item.isExtreme
+                            ? styles.multiplierTextExtreme
+                            : [styles.multiplierTextStandard, { color: item.badgeColor }]
+                        }
+                        numberOfLines={1}
+                      >
+                        {multiplierLabel}
+                      </Text>
+                    </View>
+                  </View>
+                );
+              })}
             </View>
           </View>
-        );
-      })}
+        ))}
+      </View>
     </View>
   );
 };
 
-// English: Memoized export keeping matchup badge groups lightweight
-// Español: Exportación memoizada que mantiene ligeros los grupos de insignias de enfrentamientos
+// English: Memoized export keeping Stats tab defensive matchups instant and lightweight
+// Español: Exportación memoizada que mantiene instantáneas y ligeras las defensas de tipo en Stats
 export const PokemonTypeMatchups = React.memo(PokemonTypeMatchupsComponent);
-
-const styles = StyleSheet.create({
-  container: {
-    marginBottom: spacing.lg,
-  },
-  sectionContainer: {
-    marginBottom: spacing.base,
-  },
-  sectionTitle: {
-    ...typography.cardTitle,
-    color: colors.textPrimary,
-    marginBottom: spacing.sm,
-  },
-  typeRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-  },
-  typeBadge: {
-    marginRight: spacing.sm,
-    marginBottom: spacing.sm,
-  },
-});

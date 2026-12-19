@@ -9,11 +9,13 @@ import type {
   TypeMatchupGroups,
 } from '../types';
 import { PokemonAbout } from './PokemonAbout';
+import { PokemonBreeding } from './PokemonBreeding';
 import type { PokemonDetailTab } from './PokemonDetailTabs';
 import { styles } from './PokemonDetailView.styles';
 import { PokemonEvolution } from './PokemonEvolution';
 import { PokemonMoves } from './PokemonMoves';
 import { PokemonStats } from './PokemonStats';
+import { PokemonTraining } from './PokemonTraining';
 import { PokemonTypeMatchups } from './PokemonTypeMatchups';
 
 // English: Strictly typed props for rendering the active Pokémon detail tab body
@@ -34,8 +36,8 @@ export interface PokemonDetailTabContentProps {
   isMatchupsLoading: boolean;
 }
 
-// English: Pure presentational dispatcher rendering the active tab panel inside PokemonDetailView
-// Español: Despachador presentacional puro que renderiza el panel de la pestaña activa dentro de PokemonDetailView
+// English: Pure presentational dispatcher balancing biological info in About and combat/training info in Stats
+// Español: Despachador presentacional puro que equilibra datos biológicos en About y combate/entrenamiento en Stats
 const PokemonDetailTabContentComponent: React.FC<
   PokemonDetailTabContentProps
 > = ({
@@ -71,11 +73,21 @@ const PokemonDetailTabContentComponent: React.FC<
 
   if (activeTab === 'stats') {
     return (
-      <PokemonStats
-        stats={pokemon.stats}
-        totalStats={pokemon.totalStats}
-        accentColor={accentColor}
-      />
+      <View style={styles.aboutSection}>
+        <PokemonStats
+          stats={pokemon.stats}
+          totalStats={pokemon.totalStats}
+          accentColor={accentColor}
+        />
+        <PokemonTypeMatchups
+          matchups={typeMatchups}
+          isLoading={isMatchupsLoading}
+        />
+        <PokemonTraining
+          training={pokemon.training}
+          accentColor={accentColor}
+        />
+      </View>
     );
   }
 
@@ -93,10 +105,13 @@ const PokemonDetailTabContentComponent: React.FC<
   return (
     <View style={styles.aboutSection}>
       <PokemonAbout
+        genus={pokemon.genus}
+        specialKind={pokemon.specialKind}
         description={pokemon.description}
         heightInMeters={pokemon.heightInMeters}
         weightInKg={pokemon.weightInKg}
       />
+      <PokemonBreeding breeding={pokemon.breeding} />
       <PokemonEvolution
         chains={evolutionChains}
         hasEvolutions={hasEvolutions}
@@ -104,10 +119,6 @@ const PokemonDetailTabContentComponent: React.FC<
         isShiny={isShiny}
         currentPokemonId={pokemon.id}
         onSelectPokemon={onSelectEvolution}
-      />
-      <PokemonTypeMatchups
-        matchups={typeMatchups}
-        isLoading={isMatchupsLoading}
       />
     </View>
   );

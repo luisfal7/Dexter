@@ -39,6 +39,19 @@ const rawPalette = {
   moveSpecial: '#4F77D6',
   moveStatus: '#7A869A',
 
+  // English: Semantic defensive multiplier, gender bar, and taxonomic species badge hex values
+  // Español: Valores hexadecimales semánticos para multiplicadores defensivos, barra de género e insignias de especie
+  matchupSuperWeak: '#C62828',
+  matchupWeak: '#E55A3C',
+  matchupResistant: '#2E9E7B',
+  matchupSuperResistant: '#147A5E',
+  matchupImmune: '#3B4252',
+  genderMale: '#4A90E2',
+  genderFemale: '#EC6B99',
+  specialLegendary: '#D4941A',
+  specialMythical: '#8B5CF6',
+  specialBaby: '#EC7FA9',
+
   // English: Official pastel Pokémon type hex values
   // Español: Valores hexadecimales pastel oficiales de los tipos Pokémon
   typeGrass: '#48D0B0',
@@ -138,6 +151,24 @@ export interface ColorPalette {
     special: string;
     status: string;
   };
+  matchupBadges: {
+    superWeak: string;
+    weak: string;
+    resistant: string;
+    superResistant: string;
+    immune: string;
+  };
+  gender: {
+    male: string;
+    female: string;
+    neutral: string;
+  };
+  specialBadges: {
+    legendary: string;
+    mythical: string;
+    baby: string;
+  };
+  abilityHidden: string;
   categories: {
     types: string;
     generations: string;
@@ -186,6 +217,24 @@ export const lightColors: ColorPalette = {
     special: rawPalette.moveSpecial,
     status: rawPalette.moveStatus,
   },
+  matchupBadges: {
+    superWeak: rawPalette.matchupSuperWeak,
+    weak: rawPalette.matchupWeak,
+    resistant: rawPalette.matchupResistant,
+    superResistant: rawPalette.matchupSuperResistant,
+    immune: rawPalette.matchupImmune,
+  },
+  gender: {
+    male: rawPalette.genderMale,
+    female: rawPalette.genderFemale,
+    neutral: rawPalette.slate400,
+  },
+  specialBadges: {
+    legendary: rawPalette.specialLegendary,
+    mythical: rawPalette.specialMythical,
+    baby: rawPalette.specialBaby,
+  },
+  abilityHidden: rawPalette.royalPurple,
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
@@ -234,6 +283,24 @@ export const darkColors: ColorPalette = {
     special: rawPalette.moveSpecial,
     status: rawPalette.moveStatus,
   },
+  matchupBadges: {
+    superWeak: rawPalette.matchupSuperWeak,
+    weak: rawPalette.matchupWeak,
+    resistant: rawPalette.matchupResistant,
+    superResistant: rawPalette.matchupSuperResistant,
+    immune: rawPalette.matchupImmune,
+  },
+  gender: {
+    male: rawPalette.genderMale,
+    female: rawPalette.genderFemale,
+    neutral: rawPalette.slate400,
+  },
+  specialBadges: {
+    legendary: rawPalette.specialLegendary,
+    mythical: rawPalette.specialMythical,
+    baby: rawPalette.specialBaby,
+  },
+  abilityHidden: rawPalette.royalPurple,
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
