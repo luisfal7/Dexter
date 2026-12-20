@@ -2,6 +2,7 @@ import React, { useCallback, useState, type ComponentProps } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { TypeBadge } from '@/shared/components';
 import { colors, metrics } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { ItemCatalogEntry, ItemCategoryBucket } from '../types';
@@ -54,7 +55,18 @@ const ItemCatalogRowComponent: React.FC<ItemCatalogRowProps> = ({ item, onPress 
   const categoryLabel = t(CATEGORY_LABEL_KEYS[item.categoryBucket]);
   const priceLabel =
     item.cost > 0 ? t('items.priceFormat', { cost: item.cost.toLocaleString() }) : t('items.notForSale');
-  const kindTagLabel = item.isBerry ? t('items.berryTag') : item.isMachine ? t('items.machineTag') : null;
+  const machineTypeLabel =
+    item.isMachine && item.machineMoveType !== null
+      ? t(`pokedex.types.${item.machineMoveType}`, { defaultValue: item.machineMoveType })
+      : null;
+  const kindTagLabel = item.isBerry
+    ? t('items.berryTag')
+    : item.isMachine && item.machineMoveType === null
+      ? t('items.machineTag')
+      : null;
+  const rowAccessibilityLabel = machineTypeLabel
+    ? `${item.name}, ${categoryLabel}, ${machineTypeLabel}, ${priceLabel}`
+    : `${item.name}, ${categoryLabel}, ${priceLabel}`;
 
   // English: Emits the tapped item entry without inline closures in FlatList.renderItem
   // Español: Emite el objeto pulsado sin closures inline en FlatList.renderItem
@@ -75,14 +87,14 @@ const ItemCatalogRowComponent: React.FC<ItemCatalogRowProps> = ({ item, onPress 
       onPress={handlePress}
       disabled={!onPress}
       accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityLabel={`${item.name}, ${categoryLabel}, ${priceLabel}`}
+      accessibilityLabel={rowAccessibilityLabel}
     >
       <View style={styles.leftGroup}>
         <View style={styles.spriteBox}>
           {item.spriteUrl !== null && failedSpriteUrl !== item.spriteUrl ? (
             <Image
               source={{ uri: item.spriteUrl }}
-              recyclingKey={String(item.id)}
+              recyclingKey={`${item.id}-${item.spriteUrl}`}
               cachePolicy="memory-disk"
               contentFit="contain"
               style={styles.spriteImage}
@@ -94,7 +106,7 @@ const ItemCatalogRowComponent: React.FC<ItemCatalogRowProps> = ({ item, onPress 
         </View>
 
         <View style={styles.infoColumn}>
-          <Text style={styles.name} numberOfLines={1} ellipsizeMode="tail">{item.name}</Text>
+          <Text style={styles.name} numberOfLines={2} ellipsizeMode="tail">{item.name}</Text>
           <View style={[styles.categoryPill, { backgroundColor: categoryColor }]}>
             <Text style={styles.categoryPillText} numberOfLines={1}>{categoryLabel}</Text>
           </View>
@@ -102,7 +114,14 @@ const ItemCatalogRowComponent: React.FC<ItemCatalogRowProps> = ({ item, onPress 
       </View>
 
       <View style={styles.rightColumn}>
-        {kindTagLabel ? (
+        {item.isMachine && item.machineMoveType !== null && machineTypeLabel !== null ? (
+          <TypeBadge
+            type={item.machineMoveType}
+            label={machineTypeLabel}
+            variant="pill"
+            size="sm"
+          />
+        ) : kindTagLabel ? (
           <View style={[styles.kindTag, { borderColor: categoryColor }]}>
             <Text style={[styles.kindTagText, { color: categoryColor }]} numberOfLines={1}>{kindTagLabel}</Text>
           </View>

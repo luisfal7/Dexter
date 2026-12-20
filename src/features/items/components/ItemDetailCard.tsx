@@ -12,6 +12,7 @@ import type {
   ItemDetail,
   ItemHeldByPokemon,
 } from '../types';
+import { BerryProfileSection } from './BerryProfileSection';
 import { styles } from './ItemDetailCard.styles';
 import { ItemDetailExtras } from './ItemDetailExtras';
 
@@ -74,8 +75,10 @@ const ItemDetailCardComponent: React.FC<ItemDetailCardProps> = ({
 
   const maxCardHeight = Math.round(windowHeight * CARD_MAX_HEIGHT_RATIO);
   const categoryColor = colors.itemCategories[item.categoryBucket];
-  const displayName = detail?.name ?? item.name;
-  const activeSpriteUrl = detail?.spriteUrl ?? item.spriteUrl;
+  const preserveMachineHeader =
+    detail !== null && detail.machineInfo === null && item.isMachine && item.machineMoveType !== null;
+  const displayName = preserveMachineHeader ? item.name : (detail?.name ?? item.name);
+  const activeSpriteUrl = preserveMachineHeader ? item.spriteUrl : (detail?.spriteUrl ?? item.spriteUrl);
   const effectiveCost = detail && detail.cost > 0 ? detail.cost : item.cost;
   const priceLabel =
     effectiveCost > 0 ? t('items.priceFormat', { cost: effectiveCost.toLocaleString() }) : t('items.notForSale');
@@ -95,7 +98,7 @@ const ItemDetailCardComponent: React.FC<ItemDetailCardProps> = ({
         <View style={styles.headerRow}>
           <View style={styles.spriteMedallion}>
             {activeSpriteUrl !== null && failedSpriteUrl !== activeSpriteUrl ? (
-              <Image source={{ uri: activeSpriteUrl }} recyclingKey={String(item.id)} cachePolicy="memory-disk" contentFit="contain" style={styles.spriteImage} onError={handleSpriteError} />
+              <Image source={{ uri: activeSpriteUrl }} recyclingKey={`${item.id}-${activeSpriteUrl}`} cachePolicy="memory-disk" contentFit="contain" style={styles.spriteImage} onError={handleSpriteError} />
             ) : (
               <MaterialCommunityIcons name={CATEGORY_FALLBACK_ICONS[item.categoryBucket]} size={metrics.icons.xl} color={colors.textInverse} />
             )}
@@ -149,6 +152,7 @@ const ItemDetailCardComponent: React.FC<ItemDetailCardProps> = ({
                 </View>
               </View>
             ) : null}
+            {detail.berryProfile ? <BerryProfileSection profile={detail.berryProfile} /> : null}
             <ItemDetailExtras machineInfo={detail.machineInfo} heldByPokemon={detail.heldByPokemon} onSelectPokemon={onSelectPokemon} />
           </>
         ) : null}

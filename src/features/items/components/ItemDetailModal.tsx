@@ -15,8 +15,8 @@ export interface ItemDetailModalProps {
   testID?: string;
 }
 
-// English: Private modal container lazily loading item, TM/HM, and wild holder details via useItemDetail
-// Español: Contenedor modal privado que carga bajo demanda detalles de objeto, MT/MO y portadores vía useItemDetail
+// English: Private modal container lazily loading item, berry, TM/HM, and wild holder details via useItemDetail
+// Español: Contenedor modal privado que carga bajo demanda detalles de objeto, baya, MT/MO y portadores vía useItemDetail
 const ItemDetailModalComponent: React.FC<ItemDetailModalProps> = ({
   item,
   onClose,
@@ -28,7 +28,8 @@ const ItemDetailModalComponent: React.FC<ItemDetailModalProps> = ({
 
   const { itemDetail, isLoading, isError, refetch } = useItemDetail(
     item?.slug,
-    i18n.resolvedLanguage ?? i18n.language
+    i18n.resolvedLanguage ?? i18n.language,
+    item?.berryId
   );
 
   // English: Retries fetching on-demand item details after a transient network failure

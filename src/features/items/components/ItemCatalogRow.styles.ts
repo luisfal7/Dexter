@@ -3,7 +3,7 @@ import { colors, radii, spacing, typography } from '@/shared/theme';
 
 // English: Fixed deterministic row geometry powering O(1) FlatList getItemLayout at 60fps
 // Español: Geometría fija determinista de fila que habilita getItemLayout O(1) en FlatList a 60fps
-const ITEM_ROW_HEIGHT = 76;
+const ITEM_ROW_HEIGHT = 82;
 const ITEM_ROW_MARGIN_BOTTOM = spacing.sm;
 const ROW_BORDER_WIDTH = 1;
 const SPRITE_BOX_SIZE = 46;
