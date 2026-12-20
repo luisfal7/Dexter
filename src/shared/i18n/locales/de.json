@@ -463,6 +463,28 @@
       "medicine": "Medizin",
       "machines": "TM/VM",
       "other": "Sonstige"
+    },
+    "detail": {
+      "price": "Preis",
+      "attributesTitle": "Eigenschaften",
+      "effectTitle": "Wirkung",
+      "tmSectionTitle": "TM/VM-Attacke",
+      "teachesMove": "Lehrt Attacke",
+      "heldByTitle": "Von wilden Pokémon getragen",
+      "heldByRarity": "{{rarity}}%",
+      "heldByTapHint": "Tippe auf ein Pokémon für Details",
+      "noDescription": "Keine Beschreibung für dieses Item verfügbar.",
+      "loadError": "Item-Details konnten nicht geladen werden."
+    },
+    "attributes": {
+      "countable": "Zählbar",
+      "consumable": "Verbrauchbar",
+      "usableOverworld": "Oberwelt",
+      "usableInBattle": "Im Kampf",
+      "holdable": "Tragbar",
+      "holdablePassive": "Passiv getragen",
+      "holdableActive": "Aktiv getragen",
+      "underground": "Untergrund"
     }
   }
 }

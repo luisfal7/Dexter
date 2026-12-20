@@ -463,6 +463,28 @@
       "medicine": "Medicina",
       "machines": "MT/MO",
       "other": "Otros"
+    },
+    "detail": {
+      "price": "Precio",
+      "attributesTitle": "Atributos",
+      "effectTitle": "Efecto",
+      "tmSectionTitle": "Movimiento de MT/MO",
+      "teachesMove": "Enseña el movimiento",
+      "heldByTitle": "Equipado en Pokémon salvajes",
+      "heldByRarity": "{{rarity}}%",
+      "heldByTapHint": "Toca un Pokémon para ver sus detalles",
+      "noDescription": "No hay descripción disponible para este objeto.",
+      "loadError": "No se pudieron cargar los detalles del objeto."
+    },
+    "attributes": {
+      "countable": "Contable",
+      "consumable": "Consumible",
+      "usableOverworld": "Fuera de combate",
+      "usableInBattle": "En combate",
+      "holdable": "Equipable",
+      "holdablePassive": "Efecto pasivo",
+      "holdableActive": "Efecto activo",
+      "underground": "Subsuelo"
     }
   }
 }

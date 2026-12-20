@@ -463,6 +463,28 @@
       "medicine": "Medicine",
       "machines": "TM/HM",
       "other": "Other"
+    },
+    "detail": {
+      "price": "Price",
+      "attributesTitle": "Attributes",
+      "effectTitle": "Effect",
+      "tmSectionTitle": "Machine Move",
+      "teachesMove": "Teaches move",
+      "heldByTitle": "Held by Wild Pokémon",
+      "heldByRarity": "{{rarity}}%",
+      "heldByTapHint": "Tap a Pokémon to view its details",
+      "noDescription": "No description available for this item.",
+      "loadError": "Could not load item details."
+    },
+    "attributes": {
+      "countable": "Countable",
+      "consumable": "Consumable",
+      "usableOverworld": "Overworld",
+      "usableInBattle": "In Battle",
+      "holdable": "Holdable",
+      "holdablePassive": "Passive Hold",
+      "holdableActive": "Active Hold",
+      "underground": "Underground"
     }
   }
 }

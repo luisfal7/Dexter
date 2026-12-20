@@ -463,6 +463,28 @@
       "medicine": "藥品",
       "machines": "招式機",
       "other": "其他"
+    },
+    "detail": {
+      "price": "價格",
+      "attributesTitle": "道具屬性",
+      "effectTitle": "效果",
+      "tmSectionTitle": "招式機招式",
+      "teachesMove": "教授招式",
+      "heldByTitle": "野生寶可夢攜帶",
+      "heldByRarity": "{{rarity}}%",
+      "heldByTapHint": "點擊寶可夢查看詳情",
+      "noDescription": "尚無該道具的說明。",
+      "loadError": "無法載入道具詳情。"
+    },
+    "attributes": {
+      "countable": "可疊加",
+      "consumable": "消耗品",
+      "usableOverworld": "場外可用",
+      "usableInBattle": "對戰可用",
+      "holdable": "可攜帶",
+      "holdablePassive": "被動效果",
+      "holdableActive": "觸發效果",
+      "underground": "地下通道"
     }
   }
 }

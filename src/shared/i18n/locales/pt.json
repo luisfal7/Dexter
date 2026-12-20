@@ -463,6 +463,28 @@
       "medicine": "Remédios",
       "machines": "TM/HM",
       "other": "Outros"
+    },
+    "detail": {
+      "price": "Preço",
+      "attributesTitle": "Atributos",
+      "effectTitle": "Efeito",
+      "tmSectionTitle": "Golpe da TM/HM",
+      "teachesMove": "Ensina o golpe",
+      "heldByTitle": "Equipado por Pokémon selvagens",
+      "heldByRarity": "{{rarity}}%",
+      "heldByTapHint": "Toque em um Pokémon para ver detalhes",
+      "noDescription": "Nenhuma descrição disponível para este item.",
+      "loadError": "Não foi possível carregar os detalhes do item."
+    },
+    "attributes": {
+      "countable": "Contável",
+      "consumable": "Consumível",
+      "usableOverworld": "Fora de batalha",
+      "usableInBattle": "Em batalha",
+      "holdable": "Equipável",
+      "holdablePassive": "Efeito passivo",
+      "holdableActive": "Efeito ativo",
+      "underground": "Subterrâneo"
     }
   }
 }

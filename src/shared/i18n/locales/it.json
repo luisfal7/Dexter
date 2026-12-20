@@ -463,6 +463,28 @@
       "medicine": "Rimedi",
       "machines": "MT/MN",
       "other": "Altro"
+    },
+    "detail": {
+      "price": "Prezzo",
+      "attributesTitle": "Attributi",
+      "effectTitle": "Effetto",
+      "tmSectionTitle": "Mossa MT/MN",
+      "teachesMove": "Insegna la mossa",
+      "heldByTitle": "Tenuto da Pokémon selvatici",
+      "heldByRarity": "{{rarity}}%",
+      "heldByTapHint": "Tocca un Pokémon per i dettagli",
+      "noDescription": "Nessuna descrizione disponibile per questo strumento.",
+      "loadError": "Impossibile caricare i dettagli dello strumento."
+    },
+    "attributes": {
+      "countable": "Contabile",
+      "consumable": "Consumabile",
+      "usableOverworld": "Fuori lotta",
+      "usableInBattle": "In lotta",
+      "holdable": "Assegnabile",
+      "holdablePassive": "Effetto passivo",
+      "holdableActive": "Effetto attivo",
+      "underground": "Sotterranei"
     }
   }
 }

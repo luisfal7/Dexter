@@ -463,6 +463,28 @@
       "medicine": "药品",
       "machines": "招式机",
       "other": "其他"
+    },
+    "detail": {
+      "price": "价格",
+      "attributesTitle": "道具属性",
+      "effectTitle": "效果",
+      "tmSectionTitle": "招式机招式",
+      "teachesMove": "教授招式",
+      "heldByTitle": "野生宝可梦携带",
+      "heldByRarity": "{{rarity}}%",
+      "heldByTapHint": "点击宝可梦查看详情",
+      "noDescription": "暂无该道具的说明。",
+      "loadError": "无法加载道具详情。"
+    },
+    "attributes": {
+      "countable": "可叠加",
+      "consumable": "消耗品",
+      "usableOverworld": "场外可用",
+      "usableInBattle": "对战可用",
+      "holdable": "可携带",
+      "holdablePassive": "被动效果",
+      "holdableActive": "触发效果",
+      "underground": "地下通道"
     }
   }
 }

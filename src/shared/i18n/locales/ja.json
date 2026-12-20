@@ -463,6 +463,28 @@
       "medicine": "かいふく",
       "machines": "わざマシン",
       "other": "その他"
+    },
+    "detail": {
+      "price": "価格",
+      "attributesTitle": "属性・特徴",
+      "effectTitle": "効果",
+      "tmSectionTitle": "わざマシンの技",
+      "teachesMove": "覚える技",
+      "heldByTitle": "野生の所持ポケモン",
+      "heldByRarity": "{{rarity}}%",
+      "heldByTapHint": "ポケモンをタップして詳細を見る",
+      "noDescription": "このどうぐの説明はありません。",
+      "loadError": "どうぐの詳細を読み込めませんでした。"
+    },
+    "attributes": {
+      "countable": "複数所持可",
+      "consumable": "消費",
+      "usableOverworld": "フィールド",
+      "usableInBattle": "バトル中",
+      "holdable": "持たせられる",
+      "holdablePassive": "常時発動",
+      "holdableActive": "条件発動",
+      "underground": "ちかつうろ"
     }
   }
 }

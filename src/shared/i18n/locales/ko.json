@@ -463,6 +463,28 @@
       "medicine": "회복",
       "machines": "기술머신",
       "other": "기타"
+    },
+    "detail": {
+      "price": "가격",
+      "attributesTitle": "특성",
+      "effectTitle": "효과",
+      "tmSectionTitle": "기술머신 기술",
+      "teachesMove": "배우는 기술",
+      "heldByTitle": "야생 소지 포켓몬",
+      "heldByRarity": "{{rarity}}%",
+      "heldByTapHint": "포켓몬을 탭하여 상세 정보 보기",
+      "noDescription": "이 도구에 대한 설명이 없습니다.",
+      "loadError": "도구 상세 정보를 불러오지 못했습니다."
+    },
+    "attributes": {
+      "countable": "수량 보유",
+      "consumable": "소모품",
+      "usableOverworld": "필드 사용",
+      "usableInBattle": "배틀 사용",
+      "holdable": "지니기 가능",
+      "holdablePassive": "지속 효과",
+      "holdableActive": "발동 효과",
+      "underground": "지하통로"
     }
   }
 }

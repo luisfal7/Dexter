@@ -463,6 +463,28 @@
       "medicine": "Soins",
       "machines": "CT/CS",
       "other": "Autres"
+    },
+    "detail": {
+      "price": "Prix",
+      "attributesTitle": "Attributs",
+      "effectTitle": "Effet",
+      "tmSectionTitle": "Capacité CT/CS",
+      "teachesMove": "Enseigne la capacité",
+      "heldByTitle": "Tenu par Pokémon sauvages",
+      "heldByRarity": "{{rarity}}%",
+      "heldByTapHint": "Touchez un Pokémon pour voir sa fiche",
+      "noDescription": "Aucune description disponible pour cet objet.",
+      "loadError": "Impossible de charger les détails de l'objet."
+    },
+    "attributes": {
+      "countable": "Cumulable",
+      "consumable": "Consommable",
+      "usableOverworld": "Hors combat",
+      "usableInBattle": "En combat",
+      "holdable": "À tenir",
+      "holdablePassive": "Effet passif",
+      "holdableActive": "Effet actif",
+      "underground": "Souterrain"
     }
   }
 }
