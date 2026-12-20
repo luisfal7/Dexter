@@ -5,13 +5,24 @@ import {
     pokeApiGraphQlClient,
 } from '@/shared/api';
 import type {
+    ItemDetailDto,
+    ItemMachineRefDto,
     ItemsCatalogGraphQlResponseDto,
+    MachineDetailDto,
+    MoveDetailSummaryDto,
     RestNamedResourceListResponseDto,
 } from '../types/items.dto';
-import type { ItemsCatalogResult } from '../types/items.types';
+import type {
+    ItemDetail,
+    ItemMachineInfo,
+    ItemsCatalogResult,
+} from '../types/items.types';
 import {
     adaptGraphQlItemsCatalog,
+    adaptMoveSummaryToMachineInfo,
     adaptRestFallbackItemsCatalog,
+    apiToItemDetail,
+    selectLatestMachineUrl,
 } from './items.adapter';
 
 // English: Time unit constants composing the 24-hour stale window for the cached Items & Berries catalog
@@ -127,4 +138,65 @@ export const fetchItemsCatalog = async (
         }
         return fetchItemsCatalogFallbackViaRest();
     }
+};
+
+// English: Fetches raw item detail payload from PokeAPI by canonical item slug
+// Español: Obtiene la respuesta cruda de detalle de objeto desde PokéAPI por slug canónico
+export const fetchItemDetailDto = async (slug: string): Promise<ItemDetailDto> => {
+    const normalizedSlug = slug.trim().toLowerCase();
+    const response = await pokeApiClient.get<ItemDetailDto>(
+        `/item/${encodeURIComponent(normalizedSlug)}`
+    );
+    return response.data;
+};
+
+// English: Resolves the latest version-group TM/HM move metadata defensively (returns null on failure)
+// Español: Resuelve defensivamente los metadatos del movimiento de una MT/MO en su último version_group (devuelve null si falla)
+export const fetchLatestMachineMoveInfo = async (
+    machines: readonly ItemMachineRefDto[],
+    language: string = 'en'
+): Promise<ItemMachineInfo | null> => {
+    const latestMachineUrl = selectLatestMachineUrl(machines);
+    if (latestMachineUrl === null) {
+        return null;
+    }
+
+    try {
+        const machineResponse = await pokeApiClient.get<MachineDetailDto>(latestMachineUrl);
+        const moveSlug = machineResponse.data?.move?.name?.trim().toLowerCase() ?? '';
+        if (moveSlug.length === 0) {
+            return null;
+        }
+
+        const moveResponse = await pokeApiClient.get<MoveDetailSummaryDto>(
+            `/move/${encodeURIComponent(moveSlug)}`
+        );
+        const languageChain = getPokeApiLanguageChain(language);
+        return adaptMoveSummaryToMachineInfo(moveResponse.data, languageChain);
+    } catch (error) {
+        if (typeof __DEV__ !== 'undefined' && __DEV__) {
+            const reason = error instanceof Error ? error.message : String(error);
+            console.warn(
+                `[ItemsService] Machine move resolution failed, continuing without TM info: ${reason}`
+            );
+        }
+        return null;
+    }
+};
+
+// English: Fetches and adapts a single item detail on demand, defensively resolving TM/HM move metadata when present
+// Español: Obtiene y adapta bajo demanda el detalle de un objeto, resolviendo defensivamente la MT/MO cuando existe
+export const fetchItemDetail = async (
+    slug: string,
+    language: string = 'en'
+): Promise<ItemDetail> => {
+    const itemDto = await fetchItemDetailDto(slug);
+    const machineInfo =
+        itemDto.machines && itemDto.machines.length > 0
+            ? await fetchLatestMachineMoveInfo(itemDto.machines, language).catch(
+                  (): null => null
+              )
+            : null;
+
+    return apiToItemDetail(itemDto, language, machineInfo);
 };
