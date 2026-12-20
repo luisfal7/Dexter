@@ -485,6 +485,36 @@
       "holdablePassive": "Passive Hold",
       "holdableActive": "Active Hold",
       "underground": "Underground"
+    },
+    "berry": {
+      "sectionTitle": "Berry Profile",
+      "growthTime": "Growth Time",
+      "growthTimeValue": "{{hours}} h",
+      "maxHarvest": "Max Harvest",
+      "maxHarvestValue": "{{count}}",
+      "firmness": "Firmness",
+      "size": "Size",
+      "sizeValue": "{{value}} mm",
+      "smoothness": "Smoothness",
+      "naturalGift": "Natural Gift",
+      "naturalGiftPower": "PWR {{power}}",
+      "flavorsTitle": "Flavor Profile",
+      "noActiveFlavors": "No active flavors",
+      "inactiveFlavorsLabel": "None",
+      "firmnessLevels": {
+        "verySoft": "Very Soft",
+        "soft": "Soft",
+        "hard": "Hard",
+        "veryHard": "Very Hard",
+        "superHard": "Super Hard"
+      },
+      "flavors": {
+        "spicy": "Spicy",
+        "dry": "Dry",
+        "sweet": "Sweet",
+        "bitter": "Bitter",
+        "sour": "Sour"
+      }
     }
   }
 }

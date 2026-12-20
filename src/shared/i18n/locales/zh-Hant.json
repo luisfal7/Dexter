@@ -485,6 +485,36 @@
       "holdablePassive": "被動效果",
       "holdableActive": "觸發效果",
       "underground": "地下通道"
+    },
+    "berry": {
+      "sectionTitle": "樹果檔案",
+      "growthTime": "生長時間",
+      "growthTimeValue": "{{hours}} 小時",
+      "maxHarvest": "最大產量",
+      "maxHarvestValue": "{{count}}",
+      "firmness": "硬度",
+      "size": "大小",
+      "sizeValue": "{{value}} mm",
+      "smoothness": "光滑度",
+      "naturalGift": "自然之恩",
+      "naturalGiftPower": "威力 {{power}}",
+      "flavorsTitle": "口味分佈",
+      "noActiveFlavors": "無明顯口味",
+      "inactiveFlavorsLabel": "無",
+      "firmnessLevels": {
+        "verySoft": "非常柔軟",
+        "soft": "柔軟",
+        "hard": "較硬",
+        "veryHard": "很硬",
+        "superHard": "極硬"
+      },
+      "flavors": {
+        "spicy": "辣",
+        "dry": "澀",
+        "sweet": "甜",
+        "bitter": "苦",
+        "sour": "酸"
+      }
     }
   }
 }

@@ -485,6 +485,36 @@
       "holdablePassive": "Effet passif",
       "holdableActive": "Effet actif",
       "underground": "Souterrain"
+    },
+    "berry": {
+      "sectionTitle": "Profil de la Baie",
+      "growthTime": "Croissance",
+      "growthTimeValue": "{{hours}} h",
+      "maxHarvest": "Récolte max",
+      "maxHarvestValue": "{{count}}",
+      "firmness": "Fermeté",
+      "size": "Taille",
+      "sizeValue": "{{value}} mm",
+      "smoothness": "Onctuosité",
+      "naturalGift": "Don Naturel",
+      "naturalGiftPower": "PUI {{power}}",
+      "flavorsTitle": "Profil des saveurs",
+      "noActiveFlavors": "Aucune saveur active",
+      "inactiveFlavorsLabel": "Inactives",
+      "firmnessLevels": {
+        "verySoft": "Très tendre",
+        "soft": "Tendre",
+        "hard": "Dure",
+        "veryHard": "Très dure",
+        "superHard": "Super dure"
+      },
+      "flavors": {
+        "spicy": "Épicé",
+        "dry": "Sec",
+        "sweet": "Sucré",
+        "bitter": "Amer",
+        "sour": "Acide"
+      }
     }
   }
 }

@@ -485,6 +485,36 @@
       "holdablePassive": "지속 효과",
       "holdableActive": "발동 효과",
       "underground": "지하통로"
+    },
+    "berry": {
+      "sectionTitle": "나무열매 프로필",
+      "growthTime": "성장 시간",
+      "growthTimeValue": "{{hours}}시간",
+      "maxHarvest": "최대 수확",
+      "maxHarvestValue": "{{count}}개",
+      "firmness": "단단함",
+      "size": "크기",
+      "sizeValue": "{{value}} mm",
+      "smoothness": "부드러움",
+      "naturalGift": "자연의은혜",
+      "naturalGiftPower": "위력 {{power}}",
+      "flavorsTitle": "맛 프로필",
+      "noActiveFlavors": "활성화된 맛이 없습니다",
+      "inactiveFlavorsLabel": "없음",
+      "firmnessLevels": {
+        "verySoft": "매우 부드러움",
+        "soft": "부드러움",
+        "hard": "단단함",
+        "veryHard": "매우 단단함",
+        "superHard": "엄청나게 단단함"
+      },
+      "flavors": {
+        "spicy": "매운맛",
+        "dry": "떫은맛",
+        "sweet": "단맛",
+        "bitter": "쓴맛",
+        "sour": "신맛"
+      }
     }
   }
 }

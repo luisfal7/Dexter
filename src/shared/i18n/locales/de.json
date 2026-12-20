@@ -485,6 +485,36 @@
       "holdablePassive": "Passiv getragen",
       "holdableActive": "Aktiv getragen",
       "underground": "Untergrund"
+    },
+    "berry": {
+      "sectionTitle": "Beerenprofil",
+      "growthTime": "Wachstum",
+      "growthTimeValue": "{{hours}} h",
+      "maxHarvest": "Max. Ernte",
+      "maxHarvestValue": "{{count}}",
+      "firmness": "Härte",
+      "size": "Größe",
+      "sizeValue": "{{value}} mm",
+      "smoothness": "Würze",
+      "naturalGift": "Beerenkräfte",
+      "naturalGiftPower": "STÄ {{power}}",
+      "flavorsTitle": "Geschmacksprofil",
+      "noActiveFlavors": "Keine aktiven Geschmäcker",
+      "inactiveFlavorsLabel": "Inaktiv",
+      "firmnessLevels": {
+        "verySoft": "Sehr weich",
+        "soft": "Weich",
+        "hard": "Hart",
+        "veryHard": "Sehr hart",
+        "superHard": "Steinhart"
+      },
+      "flavors": {
+        "spicy": "Scharf",
+        "dry": "Trocken",
+        "sweet": "Süß",
+        "bitter": "Bitter",
+        "sour": "Sauer"
+      }
     }
   }
 }

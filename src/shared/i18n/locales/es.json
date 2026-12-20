@@ -485,6 +485,36 @@
       "holdablePassive": "Efecto pasivo",
       "holdableActive": "Efecto activo",
       "underground": "Subsuelo"
+    },
+    "berry": {
+      "sectionTitle": "Perfil de Baya",
+      "growthTime": "Crecimiento",
+      "growthTimeValue": "{{hours}} h",
+      "maxHarvest": "Cosecha máx.",
+      "maxHarvestValue": "{{count}}",
+      "firmness": "Firmeza",
+      "size": "Tamaño",
+      "sizeValue": "{{value}} mm",
+      "smoothness": "Suavidad",
+      "naturalGift": "Don Natural",
+      "naturalGiftPower": "POT {{power}}",
+      "flavorsTitle": "Perfil de sabores",
+      "noActiveFlavors": "Sin sabores activos",
+      "inactiveFlavorsLabel": "Sin intensidad",
+      "firmnessLevels": {
+        "verySoft": "Muy blanda",
+        "soft": "Blanda",
+        "hard": "Dura",
+        "veryHard": "Muy dura",
+        "superHard": "Superdura"
+      },
+      "flavors": {
+        "spicy": "Picante",
+        "dry": "Seco",
+        "sweet": "Dulce",
+        "bitter": "Amargo",
+        "sour": "Ácido"
+      }
     }
   }
 }

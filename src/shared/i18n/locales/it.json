@@ -485,6 +485,36 @@
       "holdablePassive": "Effetto passivo",
       "holdableActive": "Effetto attivo",
       "underground": "Sotterranei"
+    },
+    "berry": {
+      "sectionTitle": "Profilo Bacca",
+      "growthTime": "Crescita",
+      "growthTimeValue": "{{hours}} h",
+      "maxHarvest": "Raccolto max",
+      "maxHarvestValue": "{{count}}",
+      "firmness": "Consistenza",
+      "size": "Dimensione",
+      "sizeValue": "{{value}} mm",
+      "smoothness": "Morbidezza",
+      "naturalGift": "Dononaturale",
+      "naturalGiftPower": "POT {{power}}",
+      "flavorsTitle": "Profilo sapori",
+      "noActiveFlavors": "Nessun sapore attivo",
+      "inactiveFlavorsLabel": "Inattivi",
+      "firmnessLevels": {
+        "verySoft": "Morbidissima",
+        "soft": "Morbida",
+        "hard": "Dura",
+        "veryHard": "Durissima",
+        "superHard": "Superdura"
+      },
+      "flavors": {
+        "spicy": "Pepato",
+        "dry": "Secco",
+        "sweet": "Dolce",
+        "bitter": "Amaro",
+        "sour": "Aspro"
+      }
     }
   }
 }

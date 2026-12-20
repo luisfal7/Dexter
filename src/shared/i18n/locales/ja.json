@@ -485,6 +485,36 @@
       "holdablePassive": "常時発動",
       "holdableActive": "条件発動",
       "underground": "ちかつうろ"
+    },
+    "berry": {
+      "sectionTitle": "きのみプロフィール",
+      "growthTime": "育成時間",
+      "growthTimeValue": "{{hours}} 時間",
+      "maxHarvest": "最大収穫",
+      "maxHarvestValue": "{{count}}個",
+      "firmness": "かたさ",
+      "size": "大きさ",
+      "sizeValue": "{{value}} mm",
+      "smoothness": "なめらかさ",
+      "naturalGift": "しぜんのめぐみ",
+      "naturalGiftPower": "威力 {{power}}",
+      "flavorsTitle": "あじのバランス",
+      "noActiveFlavors": "特徴的なあじはありません",
+      "inactiveFlavorsLabel": "なし",
+      "firmnessLevels": {
+        "verySoft": "とてもやわらかい",
+        "soft": "やわらかい",
+        "hard": "かたい",
+        "veryHard": "とてもかたい",
+        "superHard": "ものすごくかたい"
+      },
+      "flavors": {
+        "spicy": "からい",
+        "dry": "しぶい",
+        "sweet": "あまい",
+        "bitter": "にがい",
+        "sour": "すっぱい"
+      }
     }
   }
 }

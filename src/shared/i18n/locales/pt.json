@@ -485,6 +485,36 @@
       "holdablePassive": "Efeito passivo",
       "holdableActive": "Efeito ativo",
       "underground": "Subterrâneo"
+    },
+    "berry": {
+      "sectionTitle": "Perfil da Fruta",
+      "growthTime": "Crescimento",
+      "growthTimeValue": "{{hours}} h",
+      "maxHarvest": "Colheita máx.",
+      "maxHarvestValue": "{{count}}",
+      "firmness": "Firmeza",
+      "size": "Tamanho",
+      "sizeValue": "{{value}} mm",
+      "smoothness": "Suavidade",
+      "naturalGift": "Dom Natural",
+      "naturalGiftPower": "POD {{power}}",
+      "flavorsTitle": "Perfil de sabores",
+      "noActiveFlavors": "Sem sabores ativos",
+      "inactiveFlavorsLabel": "Inativos",
+      "firmnessLevels": {
+        "verySoft": "Muito macia",
+        "soft": "Macia",
+        "hard": "Dura",
+        "veryHard": "Muito dura",
+        "superHard": "Superdura"
+      },
+      "flavors": {
+        "spicy": "Picante",
+        "dry": "Seco",
+        "sweet": "Doce",
+        "bitter": "Amargo",
+        "sour": "Azedo"
+      }
     }
   }
 }
