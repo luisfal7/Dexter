@@ -10,9 +10,11 @@ import {
 } from '@/shared/api';
 import type { PokemonTypeName } from '@/shared/types';
 import type {
+    BerryDetailDto,
     ItemDetailDto,
     ItemEffectEntryDto,
     ItemFlavorTextEntryDto,
+    ItemGraphQlLocalizedNameDto,
     ItemGraphQlRowDto,
     ItemGraphQlSpriteRowDto,
     ItemHeldByPokemonDto,
@@ -22,6 +24,10 @@ import type {
     RestNamedResourceListResponseDto,
 } from '../types/items.dto';
 import type {
+    BerryFirmnessKey,
+    BerryFlavorItem,
+    BerryFlavorKey,
+    BerryProfile,
     ItemAttributeKey,
     ItemCatalogEntry,
     ItemCategoryBucket,
@@ -164,6 +170,47 @@ const MOVE_DAMAGE_CLASS_SET: ReadonlySet<string> = new Set<string>([
     'status',
 ]);
 
+// English: Verified HM disk sprite types available (200 OK) on the official PokeAPI sprites CDN
+// Español: Tipos de disco HM verificados disponibles (200 OK) en el CDN oficial de sprites de PokéAPI
+const VERIFIED_HM_DISK_TYPES: ReadonlySet<PokemonTypeName> = new Set<PokemonTypeName>([
+    'normal',
+    'water',
+    'flying',
+    'fighting',
+]);
+
+// English: Middle-dot separator joining a machine code with its localized move name
+// Español: Separador de punto medio que une el código de una máquina con el nombre localizado del movimiento
+const MACHINE_DISPLAY_SEPARATOR = ' · ';
+
+// English: PokeAPI berries mature across 4 equal growth stages (totalHours = growth_time * 4)
+// Español: Las bayas de PokéAPI maduran en 4 etapas iguales (horasTotales = growth_time * 4)
+const BERRY_GROWTH_STAGE_COUNT = 4;
+
+// English: Mapping from the 5 canonical PokeAPI berry firmness slugs to camelCase BerryFirmnessKey values
+// Español: Mapeo desde los 5 slugs canónicos de firmeza de bayas en PokéAPI a claves BerryFirmnessKey en camelCase
+const BERRY_FIRMNESS_KEY_MAP: Readonly<Record<string, BerryFirmnessKey>> = {
+    'very-soft': 'verySoft',
+    soft: 'soft',
+    hard: 'hard',
+    'very-hard': 'veryHard',
+    'super-hard': 'superHard',
+};
+
+// English: Canonical display ordering for the 5 official berry flavor potencies
+// Español: Orden canónico de presentación para las 5 potencias oficiales de sabor de bayas
+const CANONICAL_BERRY_FLAVORS: readonly BerryFlavorKey[] = [
+    'spicy',
+    'dry',
+    'sweet',
+    'bitter',
+    'sour',
+];
+
+// English: Default zero value for sanitized non-negative berry metrics
+// Español: Valor cero predeterminado para métricas no negativas saneadas de bayas
+const DEFAULT_NON_NEGATIVE_METRIC = 0;
+
 // English: Parsed sort descriptor for natural TM/HM/TR ordering
 // Español: Descriptor de ordenamiento analizado para orden natural de TM/HM/TR
 interface MachineSortKey {
@@ -305,16 +352,59 @@ const formatItemFallbackName = (slug: string): string => {
     return formatPokeApiSlugToTitleCase(slug);
 };
 
-// English: Resolves the localized item display name from GraphQL itemnames following the language chain
-// Español: Resuelve el nombre localizado del objeto desde itemnames de GraphQL siguiendo la cadena de idiomas
-const resolveGraphQlItemName = (
-    row: ItemGraphQlRowDto,
-    languageChain: readonly string[]
+// English: Formats a TM/HM/TR display label combining code and move name without dangling separators
+// Español: Formatea la etiqueta de una MT/MO/DT combinando código y movimiento sin separadores huérfanos
+export const formatMachineDisplayName = (
+    baseName: string,
+    moveName: string | null | undefined
 ): string => {
-    const names = row.itemnames ?? [];
+    const trimmedBase = baseName.trim();
+    const trimmedMove = typeof moveName === 'string' ? moveName.trim() : '';
+
+    if (trimmedMove.length === 0) {
+        return trimmedBase;
+    }
+
+    if (trimmedBase.length === 0) {
+        return trimmedMove;
+    }
+
+    return `${trimmedBase}${MACHINE_DISPLAY_SEPARATOR}${trimmedMove}`;
+};
+
+// English: Resolves a verified colored disk sprite URL for a TM/HM/TR by elemental type without 404s
+// Español: Resuelve una URL verificada de disco coloreado para MT/MO/DT por tipo elemental sin errores 404
+export const resolveMachineDiskSpriteUrl = (
+    slug: string,
+    moveType: PokemonTypeName | null,
+    fallbackSpriteUrl: string | null = null
+): string | null => {
+    if (moveType === null || !isCanonicalPokemonType(moveType)) {
+        return normalizeItemSpriteUrl(fallbackSpriteUrl);
+    }
+
+    const match = MACHINE_SLUG_REGEX.exec(slug.trim());
+    const prefix = match?.[1]?.toLowerCase() ?? '';
+
+    if (prefix === 'hm' && VERIFIED_HM_DISK_TYPES.has(moveType)) {
+        return getItemSpriteUrl(`hm-${moveType}`);
+    }
+
+    // English: All 18 tm-{type}.png assets are verified 200 OK on CDN and serve as fallback for TRs and uncolored HMs
+    // Español: Los 18 recursos tm-{type}.png están verificados 200 OK en el CDN y respaldan TRs y HMs sin variante propia
+    return getItemSpriteUrl(`tm-${moveType}`);
+};
+
+// English: Resolves the first non-empty localized name from GraphQL localized name rows following language priority
+// Español: Resuelve el primer nombre localizado no vacío desde filas GraphQL siguiendo la prioridad de idiomas
+const resolveGraphQlLocalizedName = (
+    names: readonly ItemGraphQlLocalizedNameDto[] | null | undefined,
+    languageChain: readonly string[]
+): string | null => {
+    const safeNames = names ?? [];
     for (const candidateLang of languageChain) {
         const normalizedCandidate = candidateLang.trim().toLowerCase();
-        const matched = names.find((entry) => {
+        const matched = safeNames.find((entry) => {
             const entryLang = entry.language?.name?.trim().toLowerCase();
             return entryLang === normalizedCandidate && entry.name.trim().length > 0;
         });
@@ -324,7 +414,19 @@ const resolveGraphQlItemName = (
         }
     }
 
-    return formatItemFallbackName(row.name);
+    return null;
+};
+
+// English: Resolves the localized item display name from GraphQL itemnames following the language chain
+// Español: Resuelve el nombre localizado del objeto desde itemnames de GraphQL siguiendo la cadena de idiomas
+const resolveGraphQlItemName = (
+    row: ItemGraphQlRowDto,
+    languageChain: readonly string[]
+): string => {
+    return (
+        resolveGraphQlLocalizedName(row.itemnames, languageChain) ??
+        formatItemFallbackName(row.name)
+    );
 };
 
 // English: Resolves item purchase cost from GraphQL itemprices or legacy cost field, defaulting to 0
@@ -434,22 +536,53 @@ export const adaptGraphQlItemsCatalog = (
                 : null;
 
         const categoryBucket = classifyItemCategoryBucket(rawCategory, pocket, berryId);
-        const name = resolveGraphQlItemName(row, languageChain);
+        const isMachine = categoryBucket === 'machines';
+        const baseName = resolveGraphQlItemName(row, languageChain);
+        const rawSpriteUrl = extractGraphQlItemSpriteUrl(row.itemsprites);
+
+        const latestMachineMove = isMachine ? (row.machines?.[0]?.move ?? null) : null;
+        const rawMoveSlug = latestMachineMove?.name?.trim().toLowerCase() ?? '';
+        const machineMoveSlug = rawMoveSlug.length > 0 ? rawMoveSlug : null;
+
+        const rawMoveType = latestMachineMove?.type?.name?.trim().toLowerCase() ?? '';
+        const machineMoveType = isCanonicalPokemonType(rawMoveType) ? rawMoveType : null;
+
+        const machineMoveName =
+            machineMoveSlug !== null
+                ? (resolveGraphQlLocalizedName(
+                      latestMachineMove?.movenames,
+                      languageChain
+                  ) ?? formatPokeApiSlugToTitleCase(machineMoveSlug))
+                : null;
+
+        const displayName = isMachine
+            ? formatMachineDisplayName(baseName, machineMoveName)
+            : baseName;
+
+        const spriteUrl = isMachine
+            ? resolveMachineDiskSpriteUrl(slug, machineMoveType, rawSpriteUrl)
+            : rawSpriteUrl;
+
+        const searchableSlugSource =
+            machineMoveSlug !== null ? `${slug} ${machineMoveSlug}` : slug;
 
         items.push({
             id: row.id,
             slug,
-            name,
+            name: displayName,
             categoryBucket,
             rawCategory,
             cost: resolveGraphQlItemCost(row),
-            spriteUrl: extractGraphQlItemSpriteUrl(row.itemsprites),
+            spriteUrl,
             isBerry: berryId !== null,
             berryId,
             berrySlug,
-            isMachine: categoryBucket === 'machines',
-            searchNormalizedName: normalizeSearchText(name),
-            searchNormalizedSlug: buildNormalizedSearchSlug(slug),
+            isMachine,
+            machineMoveSlug,
+            machineMoveName,
+            machineMoveType,
+            searchNormalizedName: normalizeSearchText(displayName),
+            searchNormalizedSlug: buildNormalizedSearchSlug(searchableSlugSource),
         });
     }
 
@@ -539,6 +672,9 @@ export const adaptRestFallbackItemsCatalog = (
             berryId: berryMeta?.berryId ?? null,
             berrySlug: berryMeta?.berrySlug ?? null,
             isMachine: categoryBucket === 'machines',
+            machineMoveSlug: null,
+            machineMoveName: null,
+            machineMoveType: null,
             searchNormalizedName: normalizeSearchText(name),
             searchNormalizedSlug: buildNormalizedSearchSlug(slug),
         });
@@ -566,6 +702,9 @@ export const adaptRestFallbackItemsCatalog = (
             berryId: berryMeta.berryId,
             berrySlug: berryMeta.berrySlug,
             isMachine: false,
+            machineMoveSlug: null,
+            machineMoveName: null,
+            machineMoveType: null,
             searchNormalizedName: normalizeSearchText(name),
             searchNormalizedSlug: buildNormalizedSearchSlug(itemSlug),
         });
@@ -1009,12 +1148,63 @@ export const extractHeldByPokemon = (
     });
 };
 
-// English: Maps a raw PokeAPI GET /item/{slug} DTO and optional TM/HM move info into a flat localized ItemDetail model
-// Español: Mapea un DTO crudo GET /item/{slug} de PokéAPI y datos opcionales de MT/MO a un modelo plano ItemDetail
+// English: Sanitizes a numeric metric returning a non-negative finite number or 0
+// Español: Sanea una métrica numérica devolviendo un número finito no negativo o 0
+const toNonNegativeFiniteNumber = (value: number | null | undefined): number => {
+    return typeof value === 'number' && Number.isFinite(value) && value >= 0
+        ? value
+        : DEFAULT_NON_NEGATIVE_METRIC;
+};
+
+// English: Maps a raw PokeAPI GET /berry/{id} DTO into a structured BerryProfile with 4-stage growth and 5 canonical flavors
+// Español: Mapea un DTO crudo GET /berry/{id} de PokéAPI a un BerryProfile estructurado con 4 etapas y 5 sabores canónicos
+export const apiToBerryProfile = (dto: BerryDetailDto): BerryProfile => {
+    const growthTimeHoursPerStage = toNonNegativeFiniteNumber(dto.growth_time);
+    const totalGrowthHours = growthTimeHoursPerStage * BERRY_GROWTH_STAGE_COUNT;
+
+    const rawFirmness = dto.firmness?.name?.trim().toLowerCase() ?? '';
+    const firmness = BERRY_FIRMNESS_KEY_MAP[rawFirmness] ?? null;
+
+    const rawNaturalGiftType = dto.natural_gift_type?.name?.trim().toLowerCase() ?? '';
+    const naturalGiftType = isCanonicalPokemonType(rawNaturalGiftType)
+        ? rawNaturalGiftType
+        : null;
+
+    const potencyByFlavor = new Map<string, number>();
+    for (const entry of dto.flavors ?? []) {
+        const flavorSlug = entry.flavor?.name?.trim().toLowerCase() ?? '';
+        if (flavorSlug.length > 0) {
+            potencyByFlavor.set(flavorSlug, toNonNegativeFiniteNumber(entry.potency));
+        }
+    }
+
+    const flavors: BerryFlavorItem[] = CANONICAL_BERRY_FLAVORS.map((flavor) => ({
+        flavor,
+        potency: potencyByFlavor.get(flavor) ?? DEFAULT_NON_NEGATIVE_METRIC,
+    }));
+
+    return {
+        id: dto.id,
+        slug: dto.name.trim().toLowerCase(),
+        growthTimeHoursPerStage,
+        totalGrowthHours,
+        maxHarvest: toNonNegativeFiniteNumber(dto.max_harvest),
+        firmness,
+        sizeMm: toNonNegativeFiniteNumber(dto.size),
+        smoothness: toNonNegativeFiniteNumber(dto.smoothness),
+        naturalGiftType,
+        naturalGiftPower: toNonNegativeFiniteNumber(dto.natural_gift_power),
+        flavors,
+    };
+};
+
+// English: Maps a raw PokeAPI GET /item/{slug} DTO with optional TM/HM info and BerryProfile into a localized ItemDetail
+// Español: Mapea un DTO crudo GET /item/{slug} con datos opcionales de MT/MO y BerryProfile a un ItemDetail localizado
 export const apiToItemDetail = (
     dto: ItemDetailDto,
     preferredLanguage: string = FALLBACK_LANGUAGE_CODE,
-    machineInfo: ItemMachineInfo | null = null
+    machineInfo: ItemMachineInfo | null = null,
+    berryProfile: BerryProfile | null = null
 ): ItemDetail => {
     const slug = dto.name.trim().toLowerCase();
     const languageChain = getPokeApiLanguageChain(preferredLanguage);
@@ -1040,17 +1230,29 @@ export const apiToItemDetail = (
         }
     }
 
+    const baseName = resolveLocalizedRestName(dto.names, slug, languageChain);
+    const rawSpriteUrl = normalizeItemSpriteUrl(dto.sprites?.default);
+    const displayName =
+        machineInfo !== null
+            ? formatMachineDisplayName(baseName, machineInfo.moveName)
+            : baseName;
+    const spriteUrl =
+        machineInfo !== null
+            ? resolveMachineDiskSpriteUrl(slug, machineInfo.type, rawSpriteUrl)
+            : rawSpriteUrl;
+
     return {
         id: dto.id,
         slug,
-        name: resolveLocalizedRestName(dto.names, slug, languageChain),
+        name: displayName,
         rawCategory: dto.category?.name?.trim().toLowerCase() ?? 'other',
         cost: resolveItemDetailCost(dto),
-        spriteUrl: normalizeItemSpriteUrl(dto.sprites?.default),
+        spriteUrl,
         description,
         effectText,
         attributes,
         machineInfo,
         heldByPokemon: extractHeldByPokemon(dto.held_by_pokemon),
+        berryProfile,
     };
 };

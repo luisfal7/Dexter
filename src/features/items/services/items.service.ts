@@ -5,6 +5,7 @@ import {
     pokeApiGraphQlClient,
 } from '@/shared/api';
 import type {
+    BerryDetailDto,
     ItemDetailDto,
     ItemMachineRefDto,
     ItemsCatalogGraphQlResponseDto,
@@ -21,6 +22,7 @@ import {
     adaptGraphQlItemsCatalog,
     adaptMoveSummaryToMachineInfo,
     adaptRestFallbackItemsCatalog,
+    apiToBerryProfile,
     apiToItemDetail,
     selectLatestMachineUrl,
 } from './items.adapter';
@@ -43,8 +45,8 @@ const REST_FALLBACK_BERRIES_LIMIT = 100;
 const REST_FALLBACK_ITEMS_LIMIT = 200;
 const REST_FALLBACK_ITEMS_OFFSET = 0;
 
-// English: Single-request PokeAPI GraphQL v1beta2 query loading all items, localized names, prices, categories, sprites, and berry links
-// Español: Consulta única PokéAPI GraphQL v1beta2 cargando todos los objetos, nombres, precios, categorías, sprites y bayas
+// English: Single-request PokeAPI GraphQL v1beta2 query loading all items, names, prices, categories, sprites, berries, and latest TM/HM moves
+// Español: Consulta única PokéAPI GraphQL v1beta2 cargando objetos, nombres, precios, categorías, sprites, bayas y último movimiento de MTs/MOs
 const ITEMS_CATALOG_GRAPHQL_QUERY = `
 query ItemsCatalog($languages: [String!]!) {
   item(order_by: { id: asc }) {
@@ -75,6 +77,21 @@ query ItemsCatalog($languages: [String!]!) {
     berries {
       id
       name
+    }
+    machines(order_by: { version_group_id: desc }, limit: 1) {
+      version_group_id
+      move {
+        name
+        type {
+          name
+        }
+        movenames(where: { language: { name: { _in: $languages } } }) {
+          name
+          language {
+            name
+          }
+        }
+      }
     }
   }
 }
@@ -184,13 +201,32 @@ export const fetchLatestMachineMoveInfo = async (
     }
 };
 
-// English: Fetches and adapts a single item detail on demand, defensively resolving TM/HM move metadata when present
-// Español: Obtiene y adapta bajo demanda el detalle de un objeto, resolviendo defensivamente la MT/MO cuando existe
+// English: Fetches raw berry cultivation and flavor payload from PokeAPI by canonical berry ID
+// Español: Obtiene la respuesta cruda de cultivo y sabores de baya desde PokéAPI por ID canónico de baya
+export const fetchBerryDetailDto = async (berryId: number): Promise<BerryDetailDto> => {
+    const response = await pokeApiClient.get<BerryDetailDto>(`/berry/${berryId}`);
+    return response.data;
+};
+
+// English: Fetches and adapts an item detail on demand, resolving berry profile in parallel and TM/HM move defensively
+// Español: Obtiene y adapta bajo demanda el detalle de un objeto, resolviendo baya en paralelo y MT/MO defensivamente
 export const fetchItemDetail = async (
     slug: string,
-    language: string = 'en'
+    language: string = 'en',
+    berryId?: number | null
 ): Promise<ItemDetail> => {
-    const itemDto = await fetchItemDetailDto(slug);
+    const validBerryId =
+        typeof berryId === 'number' && Number.isFinite(berryId) && berryId > 0
+            ? berryId
+            : null;
+
+    const [itemDto, berryDto] = await Promise.all([
+        fetchItemDetailDto(slug),
+        validBerryId !== null
+            ? fetchBerryDetailDto(validBerryId).catch((): undefined => undefined)
+            : Promise.resolve(undefined),
+    ]);
+
     const machineInfo =
         itemDto.machines && itemDto.machines.length > 0
             ? await fetchLatestMachineMoveInfo(itemDto.machines, language).catch(
@@ -198,5 +234,7 @@ export const fetchItemDetail = async (
               )
             : null;
 
-    return apiToItemDetail(itemDto, language, machineInfo);
+    const berryProfile = berryDto ? apiToBerryProfile(berryDto) : null;
+
+    return apiToItemDetail(itemDto, language, machineInfo, berryProfile);
 };

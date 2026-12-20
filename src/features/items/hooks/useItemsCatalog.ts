@@ -22,9 +22,9 @@ const DEFAULT_ITEMS_LANGUAGE = 'en';
 // Español: Filtro de categoría predeterminado que selecciona todas las entradas curadas de la enciclopedia
 const DEFAULT_CATEGORY_FILTER: ItemCategoryFilter = 'all';
 
-// English: Versioned cache segment isolating items catalog entries per app language
-// Español: Segmento de caché versionado que aísla entradas del catálogo de objetos por idioma de la app
-const ITEMS_CATALOG_QUERY_CACHE_SEGMENT = 'items-catalog-v1';
+// English: Versioned cache segment isolating v2 items catalog entries (with TM/HM move name, type, and colored disk sprite)
+// Español: Segmento de caché versionado que aísla entradas v2 del catálogo de objetos (con movimiento, tipo y disco de MT/MO)
+const ITEMS_CATALOG_QUERY_CACHE_SEGMENT = 'items-catalog-v2';
 
 // English: Stable empty items array preventing unnecessary allocations while the catalog is loading
 // Español: Arreglo vacío estable de objetos que evita asignaciones innecesarias mientras carga el catálogo

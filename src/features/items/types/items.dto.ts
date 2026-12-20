@@ -43,6 +43,23 @@ export interface ItemGraphQlBerryRefDto {
     name: string;
 }
 
+// English: Raw PokeAPI GraphQL v1beta2 move summary attached to a machine row inside the items catalog query
+// Español: Resumen crudo de movimiento en PokéAPI GraphQL v1beta2 asociado a una máquina en el catálogo de objetos
+export interface ItemGraphQlMachineMoveDto {
+    name: string;
+    type: {
+        name: string;
+    } | null;
+    movenames: ItemGraphQlLocalizedNameDto[];
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 latest machine entry linking a TM/HM item to its taught move
+// Español: Entrada cruda de última máquina en PokéAPI GraphQL v1beta2 vinculando una MT/MO a su movimiento
+export interface ItemGraphQlMachineRefDto {
+    version_group_id: number;
+    move: ItemGraphQlMachineMoveDto | null;
+}
+
 // English: Raw PokeAPI GraphQL v1beta2 item catalog row covering all ~2,200 items in 1 POST
 // Español: Fila cruda de catálogo de objetos en PokéAPI GraphQL v1beta2 cubriendo ~2,200 objetos en 1 POST
 export interface ItemGraphQlRowDto {
@@ -54,6 +71,7 @@ export interface ItemGraphQlRowDto {
     itemnames: ItemGraphQlLocalizedNameDto[];
     itemsprites: ItemGraphQlSpriteRowDto[];
     berries: ItemGraphQlBerryRefDto[];
+    machines?: ItemGraphQlMachineRefDto[];
 }
 
 // English: Raw GraphQL error descriptor returned when the items catalog query fails
@@ -171,4 +189,27 @@ export interface MoveDetailSummaryDto {
     type: NamedApiResource | null;
     damage_class: NamedApiResource | null;
     names: ItemLocalizedNameEntryDto[];
+}
+
+// English: Raw PokeAPI flavor potency entry returned inside GET /berry/{id}
+// Español: Entrada cruda de potencia de sabor devuelta dentro de GET /berry/{id} en PokéAPI
+export interface BerryFlavorMapDto {
+    potency: number;
+    flavor: NamedApiResource;
+}
+
+// English: Raw PokeAPI DTO returned by GET /berry/{id} for parallel Berry Profile hydration
+// Español: DTO crudo de PokéAPI devuelto por GET /berry/{id} para hidratación paralela del Perfil de Baya
+export interface BerryDetailDto {
+    id: number;
+    name: string;
+    growth_time: number;
+    max_harvest: number;
+    natural_gift_power: number;
+    size: number;
+    smoothness: number;
+    soil_dryness?: number;
+    firmness: NamedApiResource | null;
+    flavors: BerryFlavorMapDto[];
+    natural_gift_type: NamedApiResource | null;
 }
