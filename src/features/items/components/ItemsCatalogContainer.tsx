@@ -2,7 +2,12 @@ import React, { useCallback, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { useTranslation } from '@/shared/i18n';
 import { useItemsCatalog } from '../hooks';
-import type { ItemCategoryFilter } from '../types';
+import type {
+  ItemCatalogEntry,
+  ItemCategoryFilter,
+  ItemHeldByPokemon,
+} from '../types';
+import { ItemDetailModal } from './ItemDetailModal';
 import { ItemsCatalogView } from './ItemsCatalogView';
 
 // English: Public props for the ItemsCatalogContainer screen component
@@ -11,8 +16,8 @@ export interface ItemsCatalogContainerProps {
   initialCategory?: ItemCategoryFilter;
 }
 
-// English: Public container connecting the cached useItemsCatalog hook with ItemsCatalogView
-// Español: Contenedor público que conecta el hook cacheado useItemsCatalog con ItemsCatalogView
+// English: Public container connecting useItemsCatalog, ItemsCatalogView, and on-demand ItemDetailModal
+// Español: Contenedor público que conecta useItemsCatalog, ItemsCatalogView y el modal bajo demanda ItemDetailModal
 export const ItemsCatalogContainer: React.FC<ItemsCatalogContainerProps> = ({
   initialCategory = 'all',
 }) => {
@@ -21,6 +26,7 @@ export const ItemsCatalogContainer: React.FC<ItemsCatalogContainerProps> = ({
   const [selectedCategory, setSelectedCategory] =
     useState<ItemCategoryFilter>(initialCategory);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedItem, setSelectedItem] = useState<ItemCatalogEntry | null>(null);
 
   const {
     items,
@@ -56,6 +62,34 @@ export const ItemsCatalogContainer: React.FC<ItemsCatalogContainerProps> = ({
     void refetch();
   }, [refetch]);
 
+  // English: Opens the on-demand ItemDetailModal preserving active search, category, and scroll position
+  // Español: Abre ItemDetailModal bajo demanda preservando búsqueda, categoría y posición de scroll
+  const handleSelectItem = useCallback((item: ItemCatalogEntry): void => {
+    setSelectedItem(item);
+  }, []);
+
+  // English: Closes ItemDetailModal without altering catalog list state
+  // Español: Cierra ItemDetailModal sin alterar el estado de la lista del catálogo
+  const handleCloseDetail = useCallback((): void => {
+    setSelectedItem(null);
+  }, []);
+
+  // English: Closes the modal and navigates directly to a wild held-by Pokémon detail screen
+  // Español: Cierra el modal y navega directamente a la pantalla de detalle de un Pokémon portador salvaje
+  const handleSelectHeldByPokemon = useCallback(
+    (pokemon: ItemHeldByPokemon): void => {
+      setSelectedItem(null);
+      router.push({
+        pathname: '/pokemon/[id]',
+        params: {
+          id: String(pokemon.pokemonId),
+          name: pokemon.name,
+        },
+      });
+    },
+    [router]
+  );
+
   // English: Navigates back to the previous screen in the navigation stack
   // Español: Regresa a la pantalla anterior en la pila de navegación
   const handleBack = useCallback((): void => {
@@ -63,22 +97,31 @@ export const ItemsCatalogContainer: React.FC<ItemsCatalogContainerProps> = ({
   }, [router]);
 
   return (
-    <ItemsCatalogView
-      items={items}
-      totalCatalogCount={totalCatalogCount}
-      categoryCounts={categoryCounts}
-      selectedCategory={selectedCategory}
-      searchQuery={searchQuery}
-      isPartial={isPartial}
-      isLoading={isLoading}
-      isRefetching={isRefetching}
-      isError={isError}
-      onChangeSearch={setSearchQuery}
-      onClearSearch={handleClearSearch}
-      onSelectCategory={setSelectedCategory}
-      onResetFilters={handleResetFilters}
-      onRefresh={handleRefresh}
-      onBack={handleBack}
-    />
+    <>
+      <ItemsCatalogView
+        items={items}
+        totalCatalogCount={totalCatalogCount}
+        categoryCounts={categoryCounts}
+        selectedCategory={selectedCategory}
+        searchQuery={searchQuery}
+        isPartial={isPartial}
+        isLoading={isLoading}
+        isRefetching={isRefetching}
+        isError={isError}
+        onChangeSearch={setSearchQuery}
+        onClearSearch={handleClearSearch}
+        onSelectCategory={setSelectedCategory}
+        onResetFilters={handleResetFilters}
+        onRefresh={handleRefresh}
+        onSelectItem={handleSelectItem}
+        onBack={handleBack}
+      />
+
+      <ItemDetailModal
+        item={selectedItem}
+        onClose={handleCloseDetail}
+        onSelectPokemon={handleSelectHeldByPokemon}
+      />
+    </>
   );
 };
