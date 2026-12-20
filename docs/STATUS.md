@@ -1,17 +1,17 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-19
-- **Estado actual:** 🚀 **Ciclo 13 EN CURSO — Tracks 1 y 2 COMPLETADOS · Track 3 listo para ejecución** (`docs/architecture/13_BLUEPRINT.md`) | Perfil Enriquecido de Bayas + Enriquecimiento de MTs/MOs
-- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) — *Todos ARCHIVADOS*
+- **Estado actual:** ✅ **Ciclo 13 COMPLETADO Y ARCHIVADO — Tracks 1, 2 y 3 validados manualmente** (`docs/architecture/13_BLUEPRINT.md`) | Listo para planificar Ciclo 14
+- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
-- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 389/389 llaves × 10 idiomas | 41/41 barrels `.ts` puros
+- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 413/413 llaves × 10 idiomas | 41/41 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 13 — Enciclopedia de Objetos, MTs y Bayas (EN CURSO)
+## 1. Ciclo 13 — Enciclopedia de Objetos, MTs y Bayas (COMPLETADO Y ARCHIVADO — 2026-12-19)
 
 ### ✅ Track 1 — Acceso desde Home, Ruta `/items` y Catálogo `60fps` (COMPLETADO)
-- [x] **`01-architect` (`5cd2edb`):** Auditoría en solo lectura de Home, rutas, `src/shared/{api,theme,i18n}` y esquemas PokéAPI; diseño Feature-First de `src/features/items/` en 3 Tracks y creación de `docs/architecture/13_BLUEPRINT.md`.
+- [x] **`01-architect` (`5cd2edb`):** Auditoría en solo lectura de Home, rutas, `src/shared/{api,theme,i18n}` y esquemas PokéAPI; diseño Feature-First de `src/features/items/` en 3 Tracks y creación de `docs/architecture/13_BLUEPRINT.md` (archivado el `2026-12-19`).
 - [x] **`04-platform` (`B13-PLAT-01` — `adc053c`):** Añadidas `23` llaves Track 1 (`screens.items`, `home.categories.items`, `items.*`, `items.categories.*`) en los **10 diccionarios JSON** hasta **paridad estricta 371/371** (`23/23` consumidas, `0` deps nuevas).
 - [x] **`02-data` (`B13-DATA-01` — `d2d4bde`):** Creados `pokeApiHelpers.ts`, `queryKeys.items` y `src/features/items/{types,services,hooks}` con catálogo único GraphQL `items-catalog-v1` (`2,050` objetos útiles, `68` bayas, `0` ruido, orden natural `TM`/`HM`, búsqueda NFD `0.09–0.26 ms`) + respaldo REST (`isPartial: true`, `68` bayas).
 - [x] **`03-ui` (`B13-UI-01` — `755080c`):** Añadidos tokens `categories.items`, `itemCategories` y `berryFlavors` en `colors.ts`; tarjeta ancha en Home; `ItemsCatalog{Container,View}` (`FlatList` `O(1)`), `ItemsCategoryBar`, `ItemCatalogRow` (`expo-image` + fallback vectorial) y barrel raíz `src/features/items/index.ts` (máximo UI `165` LOC).
@@ -24,33 +24,17 @@
 - [x] **`03-ui` (`B13-UI-02` — `1b8afb1`):** Creados `ItemDetailModal` (`90` LOC, scrim hermano Android-safe), `ItemDetailCard` (`162` LOC, cabecera `0 ms`, `maxHeight: 84%`) e `ItemDetailExtras` (`146` LOC, MT/MO + portadores navegables a `/pokemon/[id]`), preservando búsqueda, categoría y scroll al cerrar.
 - [x] **`05-qa` (`B13-QA-02` — `docs/audit/20_CYCLE13_ITEM_DETAIL_QA.md`):** Gate QA Track 2 **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas**, **389/389 × 10 idiomas**, **35/35** combinaciones REST PASS con `0` filtraciones EN y `0` `"N/A"`, **41/41 barrels `.ts` puros**, máximo UI `165` LOC, 100% EN/ES).
 
-### 🚀 Track 3 — Perfil Enriquecido de Bayas, Enriquecimiento de MTs/MOs y Cierre del Ciclo 13 (`docs/architecture/13_BLUEPRINT.md`)
-- [ ] **`02-data` (`B13-DATA-03`):** Añadir carga paralela `GET /berry/{berryId}` (`item-detail-v2`, `0` llamadas en no-bayas) + `apiToBerryProfile` **y** ampliar el único POST GraphQL del catálogo (`items-catalog-v2`) con `machines(version_group_id desc, limit 1) -> move(name, type, movenames)` para nombre completo localizado `código · movimiento`, búsqueda por ataque y disco coloreado por tipo (`18/18` verificados en vivo) coherente entre catálogo y `apiToItemDetail`.
-- [ ] **`04-platform` (`B13-PLAT-04`):** Añadir `items.berry.*`, las 5 `firmnessLevels.*` y los 5 `flavors.*` en los **10 diccionarios JSON** reutilizando `pokedex.types.*` (sin llaves extra para MTs/MOs, preservando `items.machineTag` activa).
-- [ ] **`03-ui` (`B13-UI-03`):** Crear `BerryProfileSection` (≤ 165 LOC — grilla cultivo `2×2`, Don Natural con `TypeBadge` y 5 sabores sin ruido en ceros), eliminar el badge `TM/HM` duplicado en `ItemCatalogRow` mostrando `TypeBadge` del movimiento (con `items.machineTag` como respaldo sin tipo), e integrar ambos en `ItemDetailCard` preservando disco coloreado y nombre completo a `0 ms` y post-carga (todos ≤ 180 LOC).
-- [ ] **`05-qa` (`B13-QA-03`):** Gate QA Final (`docs/audit/21_CYCLE13_BERRIES_PROFILE_QA.md`) verificando smoke tests de bayas representativas, GraphQL `items-catalog-v2` + coherencia lista ↔ detalle en MTs/MOs, búsqueda por movimiento, `18/18` URLs de discos por tipo en CDN (`0` 404s), `41/41` barrels `.ts`, paridad 10 idiomas (`0` huérfanas) y validación manual integral sin regresiones.
+### ✅ Track 3 — Perfil Enriquecido de Bayas, Enriquecimiento de MTs/MOs y Cierre del Ciclo 13 (COMPLETADO)
+- [x] **`01-architect` (`2712aaf`):** Integración del enriquecimiento de MTs/MOs dentro del Track 3 de `docs/architecture/13_BLUEPRINT.md` sin abrir un Track 4 adicional.
+- [x] **`04-platform` (`B13-PLAT-04` — `f202442`):** Añadidas las `24` llaves `items.berry.*` (cultivo, 5 `firmnessLevels.*`, 5 `flavors.*`) en los **10 diccionarios JSON** reutilizando `pokedex.types.*` y preservando `items.machineTag` activa hasta **paridad estricta 413/413** (`0` huérfanas, `0` deps nuevas).
+- [x] **`02-data` (`B13-DATA-03` — `cf498f5`):** Hidratación paralela `/berry/{id}` (`item-detail-v2`, `0` llamadas a `/berry/` en objetos normales, `6/6` bayas verificadas + caso `0` sabores) y enriquecimiento de las `338/338` MTs/MOs en un único POST GraphQL (`items-catalog-v2`, `código · movimiento`, coherencia `100%` lista ↔ detalle, búsqueda en `0.15–0.30 ms` y `22/22` discos coloreados CDN en `200 OK`).
+- [x] **`03-ui` (`B13-UI-03` — `2baf271`):** Creada `BerryProfileSection` (`152` LOC — grilla cultivo `2×2`, Don Natural con `TypeBadge` y 5 sabores sin ruido en ceros), eliminado el badge `TM/HM` duplicado en `ItemCatalogRow` (`141` LOC) mostrando `TypeBadge` (con `items.machineTag` como respaldo) e integrado en `ItemDetailCard` (`166` LOC) con `preserveMachineHeader`.
+- [x] **`05-qa` (`B13-QA-03` — `c2a433e`, `docs/audit/21_CYCLE13_BERRIES_PROFILE_QA.md`):** Gate QA Final **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas** en todo el Ciclo 13, **413/413 × 10 idiomas**, **41/41 barrels `.ts` puros**, AST `73/73` `.tsx` en `211` archivos, máximo UI `166` LOC, `6/6` bayas + `338/338` MTs + `22/22` discos CDN `200 OK`, 100% EN/ES).
+- [x] **Validación manual confirmada por el usuario (2026-12-19):** Confirmados los 3 Tracks del Ciclo 13 (Home equilibrado, `/items` a `60fps`, búsqueda instantánea por objeto y por movimiento, discos coloreados de MTs/MOs sin badge duplicado, *Item Detail Card* con portadores navegables, *Berry Profile* visual y cero regresiones en Ciclos 9–12).
 
 ---
 
-## 2. Ciclo 12 — Detalle del Pokémon v2: Defensas de Tipo, Habilidades Interactivas y Entrenamiento/Crianza (COMPLETADO Y ARCHIVADO — 2026-12-19)
-
-### ✅ Track 1 — Defensas de Tipo Instantáneas (`0 ms`), Identidad de Especie, Entrenamiento y Crianza (COMPLETADO)
-- [x] **`01-architect` (`9adac8b`):** Auditoría en solo lectura de `PokemonAbout`, `PokemonStats`, `PokemonTypeMatchups`, `PokemonDetailTabContent`, `usePokemonTypeMatchups`, `usePokemonDetail`, `pokemonDetail.{dto,types,adapter,service}` y `colors.ts`; diseño en 2 Tracks con matriz estática `18×18` (`0` llamadas HTTP a `/type/{name}`), reequilibrio de pestañas *About*/*Stats*, único bump `detail-v7` y creación de `docs/architecture/12_BLUEPRINT.md` (archivado el `2026-12-19`).
-- [x] **`04-platform` (`B12-PLAT-01` — `aed43ed`):** Actualizado `pokemonDetail.matchups` (eliminadas las 6 llaves legacy) y añadidas `51` llaves (`about.special.*`, `training.*` con 6 ritmos y `breeding.*` con 15 grupos huevo) en los **10 diccionarios JSON** hasta **paridad estricta 340/340** (`51/51` consumidas, `0` dependencias npm nuevas).
-- [x] **`02-data` (`B12-DATA-01` — `d7184c9`):** Implementada matriz defensiva estática `18×18` (`STATIC_TYPE_DEFENSE_CHART` + `calculateStaticTypeMatchups`), `usePokemonTypeMatchups` 100% síncrono (**`0` llamadas a `/type/`**), extracción de `genus`, `specialKind`, `training`, `breeding` y `abilities[]` desde `/pokemon/{id}` + `/pokemon-species/{speciesId}` y caché elevada a `detail-v7` (`0` requests nuevos, `0` imports RN/Expo).
-- [x] **`03-ui` (`B12-UI-01` — `6eeb788`):** Añadidos tokens semánticos (`matchupBadges`, `gender`, `specialBadges`, `abilityHidden`) en `src/shared/theme/colors.ts`; rediseñado `PokemonTypeMatchups` (en *Stats*, sin `1×` ni grupos vacíos, contraste `4×`/`¼×`/`0×`), enriquecido `PokemonAbout` (`genus` + distintivo) y creados `PokemonBreeding` (en *About*) y `PokemonTraining` (en *Stats*), todos privados ≤ **156 LOC**.
-- [x] **`05-qa` (`B12-QA-01` — `716bdae`, `docs/audit/17_CYCLE12_DEFENSES_BREEDING_QA.md`):** Gate QA Track 1 **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas**, **324/324 celdas `18×18` validadas en vivo** + 5 duales con `0` llamadas a `/type/`, 10 Pokémon de borde REST, **340/340 × 10 idiomas**, **36/36 barrels `.ts` puros**, 100% EN/ES).
-
-### ✅ Track 2 — Habilidades Interactivas y Tarjeta Detallada (*Ability Detail Card*) (COMPLETADO)
-- [x] **`04-platform` (`B12-PLAT-02` — `bdd0746`):** Añadidas las **8 llaves** `pokemonDetail.abilities.*` en los **10 diccionarios JSON** reutilizando generaciones y comunes (`0` duplicación) hasta **paridad estricta 348/348** (`8/8` consumidas, `0` dependencias npm nuevas).
-- [x] **`02-data` (`B12-DATA-02` — `5bf4940`):** Implementado catálogo GraphQL `v1beta2` `ability-names-v1` (`abilitynames`, **375 habilidades** por idioma, `includeAbilityNames?: boolean`), `apiToPokemonAbilityDetail` (descripción más reciente + `effectText` estricto sin filtración de inglés + debut) y hook diferido `useAbilityDetail` (`ability-detail-v1`, 24h, `0` HTTP previos).
-- [x] **`03-ui` (`B12-UI-02` — `b7834e6`):** Creados `PokemonAbilities` (`120` LOC, en *About*, Normal vs Oculta + autocierre por `pokemonId`), `AbilityDetailCard` (`150` LOC, cabecera `0 ms` + `maxHeight: 78%` + debut + efecto coherente) y `AbilityDetailModal` (`91` LOC, scrim `<Pressable>` hermano externo Android-safe), y conectado `includeAbilityNames: false` en `PokemonQuickPreviewModal` (`0` GraphQL en Quick Preview; máximo UI **167 LOC**).
-- [x] **`05-qa` (`B12-QA-02` — `docs/audit/18_CYCLE12_ABILITIES_QA.md`):** Gate QA Track 2 y Cierre **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas** en todo el Ciclo 12, **348/348 × 10 idiomas**, AST `64/64` `.tsx` en `184` archivos, **375/375** habilidades GraphQL × 5 idiomas + **45/45** combinaciones REST sin filtraciones de inglés, **36/36 barrels `.ts` puros**, 100% EN/ES).
-- [x] **Validación manual confirmada por el usuario (2026-12-19):** Confirmados Track 1 (Defensas `0 ms` sin `1×`, contraste `4×`/`¼×`/`0×`, Identidad, Crianza y Entrenamiento) y Track 2 (Habilidades Interactivas Normal vs Oculta, *Ability Detail Card* a `0 ms` con carga diferida, cierre limpio conservando scroll/pestaña, paridad 10 idiomas y cero regresiones Ciclos 9–11).
-
----
-
-## 3. Historial Consolidado de Gates QA Aprobados
+## 2. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -72,17 +56,18 @@
 | **Ciclo 11 — Track 2** | `B11-DATA-02` (`b16bd29`), `B11-PLAT-02` (`7b6b5d7`), `B11-UI-02` (`9420526`) (*Move Detail Card* diferida + cabecera/4 stats 0 ms + paridad 295/295 × 10 idiomas + validación manual) | `docs/audit/16_CYCLE11_MOVE_DETAIL_CARD_QA.md` | 🟢 **APROBADO Y VALIDADO** |
 | **Ciclo 12 — Track 1** | `B12-DATA-01` (`d7184c9`), `B12-PLAT-01` (`aed43ed`), `B12-UI-01` (`6eeb788`) (Matriz defensiva `18×18` validada `324/324` con `0` `/type/` + Identidad/Crianza/Entrenamiento + `detail-v7` + validación manual) | `docs/audit/17_CYCLE12_DEFENSES_BREEDING_QA.md` | 🟢 **APROBADO Y VALIDADO** |
 | **Ciclo 12 — Track 2** | `B12-DATA-02` (`5bf4940`), `B12-PLAT-02` (`bdd0746`), `B12-UI-02` (`b7834e6`) (GraphQL `ability-names-v1` `375` habilidades + *Ability Detail Card* diferida + paridad `348/348` × 10 idiomas + validación manual) | `docs/audit/18_CYCLE12_ABILITIES_QA.md` | 🟢 **APROBADO Y VALIDADO** |
-| **Ciclo 13 — Track 1** | `B13-DATA-01` (`d2d4bde`), `B13-PLAT-01/02` (`adc053c`, `8f57021`), `B13-UI-01` (`755080c`) (Home ancho completo + `/items` + catálogo GraphQL `2,050` ítems/`68` bayas + búsqueda `< 0.3 ms` + `FlatList` `O(1)`) | `docs/audit/19_CYCLE13_ITEMS_CATALOG_QA.md` | 🟢 **APROBADO** (`4d2d807`) |
-| **Ciclo 13 — Track 2** | `B13-DATA-02` (`fefcd9e`), `B13-PLAT-03` (`89aa88c`), `B13-UI-02` (`1b8afb1`) (*Item Detail Card* diferida + MT/MO + portadores navegables + paridad `389/389` × 10 idiomas) | `docs/audit/20_CYCLE13_ITEM_DETAIL_QA.md` | 🟢 **APROBADO** |
+| **Ciclo 13 — Track 1** | `B13-DATA-01` (`d2d4bde`), `B13-PLAT-01/02` (`adc053c`, `8f57021`), `B13-UI-01` (`755080c`) (Home ancho completo + `/items` + catálogo GraphQL `2,050` ítems/`68` bayas + búsqueda `< 0.3 ms` + `FlatList` `O(1)` + validación manual) | `docs/audit/19_CYCLE13_ITEMS_CATALOG_QA.md` | 🟢 **APROBADO Y VALIDADO** (`4d2d807`) |
+| **Ciclo 13 — Track 2** | `B13-DATA-02` (`fefcd9e`), `B13-PLAT-03` (`89aa88c`), `B13-UI-02` (`1b8afb1`) (*Item Detail Card* diferida + MT/MO + portadores navegables + paridad `389/389` × 10 idiomas + validación manual) | `docs/audit/20_CYCLE13_ITEM_DETAIL_QA.md` | 🟢 **APROBADO Y VALIDADO** |
+| **Ciclo 13 — Track 3** | `B13-DATA-03` (`cf498f5`), `B13-PLAT-04` (`f202442`), `B13-UI-03` (`2baf271`) (Perfil de Bayas `/berry/{id}` + `338/338` MTs/MOs `items-catalog-v2` + `22/22` discos CDN + paridad `413/413` × 10 idiomas + validación manual) | `docs/audit/21_CYCLE13_BERRIES_PROFILE_QA.md` | 🟢 **APROBADO Y VALIDADO** (`c2a433e`) |
 
 ### Estado Limpio de la Arquitectura Base
-- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `12_BLUEPRINT.md` (Ciclo 12) *(Ciclo 13 en Track 3)*.
+- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `13_BLUEPRINT.md` (Ciclo 13).
 - **Capas verificadas:** `src/shared/` (7 módulos: `api`, `components`, `i18n`, `platform`, `store`, `theme`, `types`), `src/features/` (8 features: `favorites`, `home`, `items`, `legal`, `news`, `pokedex`, `pokemon-detail`, `top-tier`) y `app/` (`_layout.tsx` + 10 rutas wrapper ligeras).
-- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **41/41 barrels `.ts` puros**, `expo-image` exclusivo, **389/389 llaves × 10 idiomas** y **100% comentarios EN/ES**.
+- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **41/41 barrels `.ts` puros**, `expo-image` exclusivo, **413/413 llaves × 10 idiomas** y **100% comentarios EN/ES**.
 
 ---
 
-## 4. Comandos rápidos para retomar
+## 3. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash

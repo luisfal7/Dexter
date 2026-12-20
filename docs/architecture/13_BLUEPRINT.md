@@ -1,6 +1,6 @@
 # 13 — Blueprint del Ciclo 13: Enciclopedia de Objetos, MTs y Bayas (`B13-`)
 
-- **Estado:** EN CURSO — 2026-12-19 (Tracks 1 y 2 COMPLETADOS · Track 3 listo para ejecución)
+- **Estado:** COMPLETADO Y ARCHIVADO — 2026-12-19 (Tracks 1, 2 y 3 completados y validados manualmente)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) · [03_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/03_BLUEPRINT.md) · [04_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/04_BLUEPRINT.md) · [05_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/05_BLUEPRINT.md) · [06_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/06_BLUEPRINT.md) · [07_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/07_BLUEPRINT.md) · [08_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/08_BLUEPRINT.md) · [09_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/09_BLUEPRINT.md) · [10_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/10_BLUEPRINT.md) · [11_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/11_BLUEPRINT.md) · [12_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/12_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -25,7 +25,7 @@ Se divide el Ciclo 13 en **3 Tracks ordenados con Gates QA independientes** por 
 |---|---|:---:|---|:---:|
 | **Track 1** | Botón de ancho completo en Home + ruta `/items` + catálogo GraphQL `v1beta2` (1 POST + respaldo REST) + higiene de ruido + 8 categorías curadas (con sección **Bayas**) + búsqueda sin acentos + `FlatList` `O(1)` a `60fps` | **P0** | `B13-DATA-01`, `B13-PLAT-01`, `B13-UI-01`, `B13-PLAT-02`, `B13-QA-01` | ✅ **COMPLETADO** (`2026-12-19` · [19_CYCLE13_ITEMS_CATALOG_QA.md](../audit/19_CYCLE13_ITEMS_CATALOG_QA.md)) |
 | **Track 2** | Detalle bajo demanda de Objeto y MT/MO (*Item Detail Card*): descripción localizada (`entry.text`), `effectText` estricto por idioma, 8 atributos, precio/*No a la venta*, movimiento enseñado en MTs/MOs, Pokémon portadores salvajes navegables y modal Android-safe conservando estado | **P0** | `B13-DATA-02`, `B13-PLAT-03`, `B13-UI-02`, `B13-QA-02` | ✅ **COMPLETADO** (`2026-12-19` · [20_CYCLE13_ITEM_DETAIL_QA.md](../audit/20_CYCLE13_ITEM_DETAIL_QA.md)) |
-| **Track 3** | Perfil Enriquecido de Bayas (*Berry Profile*: cultivo, Don Natural con `TypeBadge` y 5 sabores sin ruido en ceros) **+** Enriquecimiento de MTs/MOs en catálogo y cabecera (`items-catalog-v2`, nombre completo del movimiento en 10 idiomas, búsqueda por ataque, disco coloreado por tipo y eliminación de badge `TM/HM` duplicado) | **P0** | `B13-DATA-03`, `B13-PLAT-04`, `B13-UI-03`, `B13-QA-03` | ⏳ **PENDIENTE** |
+| **Track 3** | Perfil Enriquecido de Bayas (*Berry Profile*: cultivo, Don Natural con `TypeBadge` y 5 sabores sin ruido en ceros) **+** Enriquecimiento de MTs/MOs en catálogo y cabecera (`items-catalog-v2`, nombre completo del movimiento en 10 idiomas, búsqueda por ataque, disco coloreado por tipo y eliminación de badge `TM/HM` duplicado) | **P0** | `B13-DATA-03`, `B13-PLAT-04`, `B13-UI-03`, `B13-QA-03` | ✅ **COMPLETADO** (`2026-12-19` · [21_CYCLE13_BERRIES_PROFILE_QA.md](../audit/21_CYCLE13_BERRIES_PROFILE_QA.md)) |
 
 ---
 
@@ -338,7 +338,12 @@ flowchart LR
 
 ---
 
-## Track 3 — Perfil Enriquecido de Bayas (*Berry Profile*), Enriquecimiento de MTs/MOs y Cierre del Ciclo 13
+## Track 3 — Perfil Enriquecido de Bayas (*Berry Profile*), Enriquecimiento de MTs/MOs y Cierre del Ciclo 13 — ✅ COMPLETADO
+
+> **Cierre de Track 3 y Ciclo 13 (2026-12-19):** ✅ **COMPLETADO Y ARCHIVADO.** Los commits `2712aaf` (`01-architect`), `f202442` (`B13-PLAT-04`), `cf498f5` (`B13-DATA-03`) y `2baf271` (`B13-UI-03`) fueron integrados y aprobados por el Gate QA final `B13-QA-03` en [21_CYCLE13_BERRIES_PROFILE_QA.md](../audit/21_CYCLE13_BERRIES_PROFILE_QA.md) (`c2a433e`):
+> - **Perfil de Bayas (`item-detail-v2`):** Hidratación paralela `/berry/{id}` con **`0` llamadas a `/berry/` en objetos normales**, captura defensiva verificada, `6/6` bayas reales validadas en vivo (`cheri`, `oran`, `sitrus`, `lum`, `liechi`, `enigma`) más el caso borde de `0` sabores activos (`noActiveFlavors`) en `BerryProfileSection` (`152` LOC).
+> - **Enriquecimiento de MTs/MOs (`items-catalog-v2`):** `338/338` MTs/MOs enriquecidas en un único POST GraphQL con nombre localizado `código · movimiento` en 5 idiomas, **coherencia `100%` lista ↔ detalle** (`tm00`/`tm01`/`tm24`/`hm01`/`tr00`), búsqueda instantánea por movimiento en **`0.15–0.30 ms`**, **`22/22` discos coloreados CDN en HTTP `200 OK`** (`18` `tm-*` + `4` `hm-*`, `0` 404s) y eliminación del badge `TM/HM` duplicado en `ItemCatalogRow` (`141` LOC) mostrando `TypeBadge` mientras se mantiene activa `items.machineTag`.
+> - **Calidad integral certificada:** `npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **paridad estricta `413/413` en los 10 idiomas** (`24/24` llaves `items.berry.*` + `items.machineTag` consumidas, `0` huérfanas), **41/41 barrels `.ts` puros**, máximo UI `166` LOC ≤ 180 en `211` archivos (`73` `.tsx`), **0 dependencias npm nuevas** en todo el Ciclo 13, `100%` comentarios EN/ES y **validación manual confirmada por el usuario sin regresiones** en Home, Pokédex, Quick Preview (Ciclo 9) ni Detalle (Ciclos 10–12).
 
 ### `B13-DATA-03` — [P0] Carga paralela `/berry/{berryId}` (`item-detail-v2`) + Enriquecimiento de MTs/MOs en catálogo único (`items-catalog-v2`)
 - **Departamento dueño:** `02-data`
