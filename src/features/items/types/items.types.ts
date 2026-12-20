@@ -1,3 +1,5 @@
+import type { PokemonTypeName } from '@/shared/types';
+
 // English: Curated 7-bucket taxonomy classifying playable PokeAPI items, TMs/HMs, and berries
 // Español: Taxonomía curada de 7 categorías que clasifica objetos jugables, MTs/MOs y bayas de PokéAPI
 export type ItemCategoryBucket =
@@ -47,3 +49,57 @@ export interface ItemsCatalogResult {
 // English: Precomputed item counts keyed by every category filter tab
 // Español: Conteos precalculados de objetos indexados por cada pestaña de filtro de categoría
 export type ItemCategoryCounts = Readonly<Record<ItemCategoryFilter, number>>;
+
+// English: Canonical camelCase item attribute keys aligned with i18n keys under items.attributes
+// Español: Claves canónicas en camelCase de atributos de objeto alineadas con el diccionario items.attributes
+export type ItemAttributeKey =
+    | 'countable'
+    | 'consumable'
+    | 'usableOverworld'
+    | 'usableInBattle'
+    | 'holdable'
+    | 'holdablePassive'
+    | 'holdableActive'
+    | 'underground';
+
+// English: Canonical move damage category exposed for moves taught by TM/HM items
+// Español: Categoría canónica de daño expuesta para los movimientos enseñados por objetos MT/MO
+export type ItemMoveDamageClass = 'physical' | 'special' | 'status';
+
+// English: Localized move metadata resolved on demand for TM/HM/TR machine items
+// Español: Metadatos localizados del movimiento resueltos bajo demanda para objetos MT/MO/DT
+export interface ItemMachineInfo {
+    readonly moveSlug: string;
+    readonly moveName: string;
+    readonly type: PokemonTypeName | null;
+    readonly damageClass: ItemMoveDamageClass | null;
+    readonly power: number | null;
+    readonly accuracy: number | null;
+    readonly pp: number | null;
+}
+
+// English: Deduplicated wild Pokémon entry capable of holding a given item, ordered by highest rarity
+// Español: Entrada deduplicada de Pokémon salvaje capaz de portar un objeto, ordenada por mayor rareza
+export interface ItemHeldByPokemon {
+    readonly pokemonId: number;
+    readonly slug: string;
+    readonly name: string;
+    readonly maxRarity: number;
+    readonly spriteUrl: string;
+}
+
+// English: Flat camelCase domain model representing the on-demand detail of an item or TM/HM
+// Español: Modelo de dominio plano en camelCase que representa el detalle bajo demanda de un objeto o MT/MO
+export interface ItemDetail {
+    readonly id: number;
+    readonly slug: string;
+    readonly name: string;
+    readonly rawCategory: string;
+    readonly cost: number;
+    readonly spriteUrl: string | null;
+    readonly description: string;
+    readonly effectText: string | null;
+    readonly attributes: readonly ItemAttributeKey[];
+    readonly machineInfo: ItemMachineInfo | null;
+    readonly heldByPokemon: readonly ItemHeldByPokemon[];
+}

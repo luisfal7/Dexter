@@ -77,3 +77,98 @@ export interface RestNamedResourceListResponseDto {
     count: number;
     results: NamedApiResource[];
 }
+
+// English: Raw PokeAPI localized item flavor text entry (uses "text" instead of "flavor_text")
+// Español: Entrada cruda de descripción localizada de objeto en PokéAPI (usa "text" en lugar de "flavor_text")
+export interface ItemFlavorTextEntryDto {
+    text: string;
+    language: NamedApiResource;
+    version_group: NamedApiResource;
+}
+
+// English: Raw PokeAPI localized item effect entry returned inside GET /item/{slug}
+// Español: Entrada cruda de efecto localizado de objeto devuelta dentro de GET /item/{slug}
+export interface ItemEffectEntryDto {
+    effect: string;
+    short_effect: string;
+    language: NamedApiResource;
+}
+
+// English: Raw PokeAPI per-version rarity record inside held_by_pokemon
+// Español: Registro crudo de rareza por versión dentro de held_by_pokemon en PokéAPI
+export interface ItemHeldByVersionDetailDto {
+    rarity: number;
+    version: NamedApiResource;
+}
+
+// English: Raw PokeAPI wild Pokémon holder entry returned inside GET /item/{slug}
+// Español: Entrada cruda de Pokémon salvaje portador devuelta dentro de GET /item/{slug}
+export interface ItemHeldByPokemonDto {
+    pokemon: NamedApiResource;
+    version_details: ItemHeldByVersionDetailDto[];
+}
+
+// English: Raw PokeAPI machine reference linking a TM/HM item to a version-specific /machine/{id} endpoint
+// Español: Referencia cruda de máquina en PokéAPI vinculando una MT/MO al endpoint /machine/{id} por versión
+export interface ItemMachineRefDto {
+    machine: {
+        url: string;
+    };
+    version_group: NamedApiResource;
+}
+
+// English: Raw PokeAPI REST item price entry exposing purchase_price and version_group
+// Español: Entrada cruda de precio REST en PokéAPI con purchase_price y version_group
+export interface ItemRestPriceDto {
+    purchase_price: number | null;
+    sell_price?: number | null;
+    version_group?: NamedApiResource | null;
+}
+
+// English: Raw PokeAPI localized name entry returned inside REST /item/{slug} and /move/{slug}
+// Español: Entrada cruda de nombre localizado devuelta dentro de REST /item/{slug} y /move/{slug}
+export interface ItemLocalizedNameEntryDto {
+    name: string;
+    language: NamedApiResource;
+}
+
+// English: Raw PokeAPI DTO returned by GET /item/{slug} for on-demand Item Detail Card loading
+// Español: DTO crudo de PokéAPI devuelto por GET /item/{slug} para carga bajo demanda de Item Detail Card
+export interface ItemDetailDto {
+    id: number;
+    name: string;
+    cost?: number | null;
+    prices?: ItemRestPriceDto[];
+    category: NamedApiResource | null;
+    attributes: NamedApiResource[];
+    names: ItemLocalizedNameEntryDto[];
+    flavor_text_entries: ItemFlavorTextEntryDto[];
+    effect_entries: ItemEffectEntryDto[];
+    sprites: {
+        default?: string | null;
+    } | null;
+    held_by_pokemon: ItemHeldByPokemonDto[];
+    machines: ItemMachineRefDto[];
+}
+
+// English: Raw PokeAPI DTO returned by GET /machine/{id} linking a TM/HM to its taught move
+// Español: DTO crudo de PokéAPI devuelto por GET /machine/{id} vinculando una MT/MO con el movimiento enseñado
+export interface MachineDetailDto {
+    id: number;
+    item: NamedApiResource;
+    move: NamedApiResource;
+    version_group: NamedApiResource;
+}
+
+// English: Minimal raw PokeAPI DTO returned by GET /move/{slug} needed to enrich TM/HM items
+// Español: DTO crudo mínimo de PokéAPI devuelto por GET /move/{slug} para enriquecer objetos MT/MO
+export interface MoveDetailSummaryDto {
+    id: number;
+    name: string;
+    power: number | null;
+    accuracy: number | null;
+    pp: number | null;
+    type: NamedApiResource | null;
+    damage_class: NamedApiResource | null;
+    names: ItemLocalizedNameEntryDto[];
+}

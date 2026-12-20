@@ -2,18 +2,35 @@ import {
     extractPokeApiResourceId,
     formatPokeApiSlugToTitleCase,
     getItemSpriteUrl,
+    getPokeApiLanguageChain,
+    getSpriteUrl,
+    normalizePokeApiLanguage,
     normalizeSearchText,
+    sanitizePokeApiText,
 } from '@/shared/api';
+import type { PokemonTypeName } from '@/shared/types';
 import type {
+    ItemDetailDto,
+    ItemEffectEntryDto,
+    ItemFlavorTextEntryDto,
     ItemGraphQlRowDto,
     ItemGraphQlSpriteRowDto,
+    ItemHeldByPokemonDto,
+    ItemLocalizedNameEntryDto,
+    ItemMachineRefDto,
+    MoveDetailSummaryDto,
     RestNamedResourceListResponseDto,
 } from '../types/items.dto';
 import type {
+    ItemAttributeKey,
     ItemCatalogEntry,
     ItemCategoryBucket,
     ItemCategoryCounts,
     ItemCategoryFilter,
+    ItemDetail,
+    ItemHeldByPokemon,
+    ItemMachineInfo,
+    ItemMoveDamageClass,
     ItemsCatalogResult,
 } from '../types/items.types';
 
@@ -94,6 +111,58 @@ const REST_FALLBACK_BERRY_ID_OFFSET = 100_000;
 // English: Default zero cost for items without purchase price or not sold in shops
 // Español: Costo cero predeterminado para objetos sin precio de compra o no disponibles en tiendas
 const DEFAULT_ITEM_COST = 0;
+
+// English: Default fallback language code for item detail localization
+// Español: Código de idioma de respaldo predeterminado para localización del detalle de objetos
+const FALLBACK_LANGUAGE_CODE = 'en';
+
+// English: Placeholder flavor strings returned by PokéAPI on incomplete entries (e.g. Legends Z-A TMs)
+// Español: Cadenas placeholder devueltas por PokéAPI en entradas incompletas (ej. MTs en Legends Z-A)
+const PLACEHOLDER_FLAVOR_TEXTS: ReadonlySet<string> = new Set<string>(['n/a']);
+
+// English: Mapping from the 8 canonical PokeAPI item attribute slugs to camelCase ItemAttributeKey values
+// Español: Mapeo desde los 8 slugs canónicos de atributos de objeto en PokéAPI a claves ItemAttributeKey en camelCase
+const ITEM_ATTRIBUTE_KEY_MAP: Readonly<Record<string, ItemAttributeKey>> = {
+    countable: 'countable',
+    consumable: 'consumable',
+    'usable-overworld': 'usableOverworld',
+    'usable-in-battle': 'usableInBattle',
+    holdable: 'holdable',
+    'holdable-passive': 'holdablePassive',
+    'holdable-active': 'holdableActive',
+    underground: 'underground',
+};
+
+// English: Canonical set of the 18 elemental types used to validate TM/HM taught move types
+// Español: Conjunto canónico de los 18 tipos elementales usado para validar el tipo del movimiento de una MT/MO
+const CANONICAL_POKEMON_TYPE_SET: ReadonlySet<string> = new Set<string>([
+    'normal',
+    'fire',
+    'water',
+    'electric',
+    'grass',
+    'ice',
+    'fighting',
+    'poison',
+    'ground',
+    'flying',
+    'psychic',
+    'bug',
+    'rock',
+    'ghost',
+    'dragon',
+    'dark',
+    'steel',
+    'fairy',
+]);
+
+// English: Canonical set of move damage classes used to validate TM/HM move metadata
+// Español: Conjunto canónico de clases de daño de movimientos usado para validar metadatos de MT/MO
+const MOVE_DAMAGE_CLASS_SET: ReadonlySet<string> = new Set<string>([
+    'physical',
+    'special',
+    'status',
+]);
 
 // English: Parsed sort descriptor for natural TM/HM/TR ordering
 // Español: Descriptor de ordenamiento analizado para orden natural de TM/HM/TR
@@ -626,4 +695,362 @@ export const countItemsByCategory = (
     }
 
     return counts;
+};
+
+// English: Type guard verifying whether a raw string is one of the 18 canonical Pokémon elemental types
+// Español: Type guard que verifica si una cadena cruda pertenece a los 18 tipos elementales canónicos
+const isCanonicalPokemonType = (value: string): value is PokemonTypeName => {
+    return CANONICAL_POKEMON_TYPE_SET.has(value);
+};
+
+// English: Type guard verifying whether a raw string is one of the 3 canonical move damage classes
+// Español: Type guard que verifica si una cadena cruda es una de las 3 clases de daño canónicas
+const isItemMoveDamageClass = (value: string): value is ItemMoveDamageClass => {
+    return MOVE_DAMAGE_CLASS_SET.has(value);
+};
+
+// English: Returns a finite number as-is or null when absent or non-finite
+// Español: Devuelve un número finito tal cual o null cuando está ausente o no es finito
+const toFiniteNumberOrNull = (value: number | null | undefined): number | null => {
+    return typeof value === 'number' && Number.isFinite(value) ? value : null;
+};
+
+// English: Resolves a localized display name from REST names[] entries following the language chain
+// Español: Resuelve un nombre localizado desde entradas names[] de REST siguiendo la cadena de idiomas
+const resolveLocalizedRestName = (
+    names: readonly ItemLocalizedNameEntryDto[] | null | undefined,
+    fallbackSlug: string,
+    languageChain: readonly string[]
+): string => {
+    const safeNames = names ?? [];
+    for (const candidateLang of languageChain) {
+        const normalizedCandidate = candidateLang.trim().toLowerCase();
+        const matched = safeNames.find((entry) => {
+            const entryLang = entry.language?.name?.trim().toLowerCase();
+            return entryLang === normalizedCandidate && entry.name.trim().length > 0;
+        });
+
+        if (matched) {
+            return matched.name.trim();
+        }
+    }
+
+    return formatItemFallbackName(fallbackSlug);
+};
+
+// English: Selects the most recent meaningful item flavor description reading entry.text by highest version_group ID
+// Español: Selecciona la descripción más reciente del objeto leyendo entry.text por mayor ID de version_group
+const pickLatestItemFlavorFromCandidates = (
+    entries: readonly ItemFlavorTextEntryDto[]
+): string => {
+    let bestText = '';
+    let bestVersionGroupId = -1;
+
+    for (const entry of entries) {
+        const cleaned = sanitizePokeApiText(entry.text ?? '');
+        if (
+            cleaned.length === 0 ||
+            PLACEHOLDER_FLAVOR_TEXTS.has(cleaned.toLowerCase())
+        ) {
+            continue;
+        }
+
+        const versionGroupUrl = entry.version_group?.url ?? '';
+        const groupId = extractPokeApiResourceId(versionGroupUrl) ?? -1;
+
+        if (bestText.length === 0 || groupId >= bestVersionGroupId) {
+            bestVersionGroupId = groupId;
+            bestText = cleaned;
+        }
+    }
+
+    return bestText;
+};
+
+// English: Resolves the latest official item flavor description (entry.text) following the PokeAPI language chain
+// Español: Resuelve la descripción oficial más reciente del objeto (entry.text) siguiendo la cadena de idiomas
+const resolveLatestItemFlavorText = (
+    entries: readonly ItemFlavorTextEntryDto[],
+    languageChain: readonly string[]
+): string => {
+    if (entries.length === 0) {
+        return '';
+    }
+
+    for (const candidateLang of languageChain) {
+        const normalizedCandidate = candidateLang.trim().toLowerCase();
+        const matchingEntries = entries.filter((entry) => {
+            const entryLang = entry.language?.name?.trim().toLowerCase();
+            return entryLang === normalizedCandidate;
+        });
+
+        const selected = pickLatestItemFlavorFromCandidates(matchingEntries);
+        if (selected.length > 0) {
+            return selected;
+        }
+    }
+
+    return pickLatestItemFlavorFromCandidates(entries);
+};
+
+// English: Formats a single item effect entry preferring short_effect over effect and cleaning whitespace
+// Español: Formatea una entrada de efecto de objeto priorizando short_effect sobre effect y limpiando espacios
+const formatItemEffectEntry = (entry: ItemEffectEntryDto): string => {
+    const rawText =
+        entry.short_effect.trim().length > 0 ? entry.short_effect : entry.effect;
+    return sanitizePokeApiText(rawText);
+};
+
+// English: Finds the first non-empty formatted item effect text matching an ordered list of language codes
+// Español: Encuentra el primer texto de efecto formateado no vacío que coincida con una lista ordenada de idiomas
+const findFirstItemEffectForLanguages = (
+    entries: readonly ItemEffectEntryDto[],
+    languages: readonly string[]
+): string | null => {
+    for (const candidateLang of languages) {
+        const normalizedCandidate = candidateLang.trim().toLowerCase();
+        for (const entry of entries) {
+            const entryLang = entry.language?.name?.trim().toLowerCase();
+            if (entryLang !== normalizedCandidate) {
+                continue;
+            }
+
+            const formatted = formatItemEffectEntry(entry);
+            if (formatted.length > 0) {
+                return formatted;
+            }
+        }
+    }
+
+    return null;
+};
+
+// English: Resolves effectText strictly in the active language (falling back only when official description is empty)
+// Español: Resuelve effectText estrictamente en el idioma activo (usando respaldo solo si description está vacía)
+const resolveItemEffectText = (
+    entries: readonly ItemEffectEntryDto[],
+    preferredLanguage: string,
+    hasDescription: boolean
+): string | null => {
+    if (entries.length === 0) {
+        return null;
+    }
+
+    const normalizedLanguage = normalizePokeApiLanguage(preferredLanguage);
+    const languageChain = getPokeApiLanguageChain(normalizedLanguage);
+    const activeLanguageCodes =
+        normalizedLanguage === FALLBACK_LANGUAGE_CODE
+            ? [FALLBACK_LANGUAGE_CODE]
+            : languageChain.filter(
+                  (code) => code.trim().toLowerCase() !== FALLBACK_LANGUAGE_CODE
+              );
+
+    const activeMatch = findFirstItemEffectForLanguages(entries, activeLanguageCodes);
+    if (activeMatch !== null) {
+        return activeMatch;
+    }
+
+    // English: Prevent leaking English effect text into non-English languages when an official flavor description exists
+    // Español: Evita filtrar texto de efecto en inglés en otros idiomas cuando ya existe descripción oficial
+    if (hasDescription) {
+        return null;
+    }
+
+    const chainFallback = findFirstItemEffectForLanguages(entries, languageChain);
+    if (chainFallback !== null) {
+        return chainFallback;
+    }
+
+    for (const entry of entries) {
+        const formatted = formatItemEffectEntry(entry);
+        if (formatted.length > 0) {
+            return formatted;
+        }
+    }
+
+    return null;
+};
+
+// English: Resolves item cost supporting both legacy REST cost and modern REST prices[] by latest version_group
+// Español: Resuelve el precio del objeto soportando tanto cost legacy como prices[] moderno por último version_group
+const resolveItemDetailCost = (dto: ItemDetailDto): number => {
+    if (typeof dto.cost === 'number' && Number.isFinite(dto.cost) && dto.cost > 0) {
+        return dto.cost;
+    }
+
+    let bestPrice = DEFAULT_ITEM_COST;
+    let bestVersionGroupId = -1;
+
+    for (const priceEntry of dto.prices ?? []) {
+        const candidatePrice = priceEntry.purchase_price;
+        if (
+            typeof candidatePrice !== 'number' ||
+            !Number.isFinite(candidatePrice) ||
+            candidatePrice <= 0
+        ) {
+            continue;
+        }
+
+        const groupId = priceEntry.version_group?.url
+            ? (extractPokeApiResourceId(priceEntry.version_group.url) ?? -1)
+            : -1;
+
+        if (bestPrice === DEFAULT_ITEM_COST || groupId >= bestVersionGroupId) {
+            bestVersionGroupId = groupId;
+            bestPrice = candidatePrice;
+        }
+    }
+
+    return bestPrice;
+};
+
+// English: Selects the most recent /machine/{id} URL from dto.machines by highest numeric version_group ID
+// Español: Selecciona la URL /machine/{id} más reciente desde dto.machines según el mayor ID numérico de version_group
+export const selectLatestMachineUrl = (
+    machines: readonly ItemMachineRefDto[] | null | undefined
+): string | null => {
+    if (!Array.isArray(machines) || machines.length === 0) {
+        return null;
+    }
+
+    let bestUrl: string | null = null;
+    let bestVersionGroupId = -1;
+
+    for (const entry of machines) {
+        const machineUrl = entry.machine?.url?.trim() ?? '';
+        if (machineUrl.length === 0) {
+            continue;
+        }
+
+        const versionGroupUrl = entry.version_group?.url ?? '';
+        const groupId = extractPokeApiResourceId(versionGroupUrl) ?? -1;
+
+        if (bestUrl === null || groupId >= bestVersionGroupId) {
+            bestVersionGroupId = groupId;
+            bestUrl = machineUrl;
+        }
+    }
+
+    return bestUrl;
+};
+
+// English: Adapts a raw GET /move/{slug} summary into a localized ItemMachineInfo block for TM/HM cards
+// Español: Adapta un resumen crudo de GET /move/{slug} en un bloque ItemMachineInfo localizado para tarjetas MT/MO
+export const adaptMoveSummaryToMachineInfo = (
+    moveDto: MoveDetailSummaryDto,
+    languageChain: readonly string[]
+): ItemMachineInfo => {
+    const moveSlug = moveDto.name.trim().toLowerCase();
+    const rawType = moveDto.type?.name?.trim().toLowerCase() ?? '';
+    const type = isCanonicalPokemonType(rawType) ? rawType : null;
+
+    const rawDamageClass = moveDto.damage_class?.name?.trim().toLowerCase() ?? '';
+    const damageClass = isItemMoveDamageClass(rawDamageClass) ? rawDamageClass : null;
+
+    return {
+        moveSlug,
+        moveName: resolveLocalizedRestName(moveDto.names, moveSlug, languageChain),
+        type,
+        damageClass,
+        power: toFiniteNumberOrNull(moveDto.power),
+        accuracy: toFiniteNumberOrNull(moveDto.accuracy),
+        pp: toFiniteNumberOrNull(moveDto.pp),
+    };
+};
+
+// English: Deduplicates wild Pokémon holders by pokemonId keeping highest rarity and sorting by rarity desc then ID asc
+// Español: Deduplica Pokémon salvajes portadores por pokemonId conservando mayor rareza y ordenando por rareza desc e ID asc
+export const extractHeldByPokemon = (
+    entries: readonly ItemHeldByPokemonDto[] | null | undefined
+): ItemHeldByPokemon[] => {
+    if (!Array.isArray(entries) || entries.length === 0) {
+        return [];
+    }
+
+    const holderById = new Map<number, ItemHeldByPokemon>();
+
+    for (const entry of entries) {
+        const slug = entry.pokemon?.name?.trim().toLowerCase() ?? '';
+        const pokemonId = entry.pokemon?.url
+            ? extractPokeApiResourceId(entry.pokemon.url)
+            : null;
+        if (slug.length === 0 || pokemonId === null) {
+            continue;
+        }
+
+        let entryMaxRarity = 0;
+        for (const versionDetail of entry.version_details ?? []) {
+            if (
+                typeof versionDetail.rarity === 'number' &&
+                Number.isFinite(versionDetail.rarity) &&
+                versionDetail.rarity > entryMaxRarity
+            ) {
+                entryMaxRarity = versionDetail.rarity;
+            }
+        }
+
+        const existing = holderById.get(pokemonId);
+        if (!existing || entryMaxRarity > existing.maxRarity) {
+            holderById.set(pokemonId, {
+                pokemonId,
+                slug,
+                name: formatPokeApiSlugToTitleCase(slug),
+                maxRarity: entryMaxRarity,
+                spriteUrl: getSpriteUrl(pokemonId),
+            });
+        }
+    }
+
+    return Array.from(holderById.values()).sort((first, second) => {
+        if (first.maxRarity !== second.maxRarity) {
+            return second.maxRarity - first.maxRarity;
+        }
+        return first.pokemonId - second.pokemonId;
+    });
+};
+
+// English: Maps a raw PokeAPI GET /item/{slug} DTO and optional TM/HM move info into a flat localized ItemDetail model
+// Español: Mapea un DTO crudo GET /item/{slug} de PokéAPI y datos opcionales de MT/MO a un modelo plano ItemDetail
+export const apiToItemDetail = (
+    dto: ItemDetailDto,
+    preferredLanguage: string = FALLBACK_LANGUAGE_CODE,
+    machineInfo: ItemMachineInfo | null = null
+): ItemDetail => {
+    const slug = dto.name.trim().toLowerCase();
+    const languageChain = getPokeApiLanguageChain(preferredLanguage);
+
+    const description = resolveLatestItemFlavorText(
+        dto.flavor_text_entries ?? [],
+        languageChain
+    );
+    const effectText = resolveItemEffectText(
+        dto.effect_entries ?? [],
+        preferredLanguage,
+        description.length > 0
+    );
+
+    const attributes: ItemAttributeKey[] = [];
+    const seenAttributes = new Set<ItemAttributeKey>();
+    for (const rawAttribute of dto.attributes ?? []) {
+        const attrSlug = rawAttribute.name?.trim().toLowerCase() ?? '';
+        const mappedKey = ITEM_ATTRIBUTE_KEY_MAP[attrSlug];
+        if (mappedKey && !seenAttributes.has(mappedKey)) {
+            seenAttributes.add(mappedKey);
+            attributes.push(mappedKey);
+        }
+    }
+
+    return {
+        id: dto.id,
+        slug,
+        name: resolveLocalizedRestName(dto.names, slug, languageChain),
+        rawCategory: dto.category?.name?.trim().toLowerCase() ?? 'other',
+        cost: resolveItemDetailCost(dto),
+        spriteUrl: normalizeItemSpriteUrl(dto.sprites?.default),
+        description,
+        effectText,
+        attributes,
+        machineInfo,
+        heldByPokemon: extractHeldByPokemon(dto.held_by_pokemon),
+    };
 };
