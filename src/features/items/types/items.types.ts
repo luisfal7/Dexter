@@ -33,6 +33,9 @@ export interface ItemCatalogEntry {
     readonly berryId: number | null;
     readonly berrySlug: string | null;
     readonly isMachine: boolean;
+    readonly machineMoveSlug: string | null;
+    readonly machineMoveName: string | null;
+    readonly machineMoveType: PokemonTypeName | null;
     readonly searchNormalizedName: string;
     readonly searchNormalizedSlug: string;
 }
@@ -88,8 +91,44 @@ export interface ItemHeldByPokemon {
     readonly spriteUrl: string;
 }
 
-// English: Flat camelCase domain model representing the on-demand detail of an item or TM/HM
-// Español: Modelo de dominio plano en camelCase que representa el detalle bajo demanda de un objeto o MT/MO
+// English: Canonical camelCase berry firmness keys aligned with items.berry.firmnessLevels
+// Español: Claves canónicas en camelCase de firmeza de bayas alineadas con items.berry.firmnessLevels
+export type BerryFirmnessKey =
+    | 'verySoft'
+    | 'soft'
+    | 'hard'
+    | 'veryHard'
+    | 'superHard';
+
+// English: Canonical berry flavor keys aligned with items.berry.flavors and colors.berryFlavors
+// Español: Claves canónicas de sabores de bayas alineadas con items.berry.flavors y colors.berryFlavors
+export type BerryFlavorKey = 'spicy' | 'dry' | 'sweet' | 'bitter' | 'sour';
+
+// English: Flat camelCase domain item representing one of the 5 berry flavor potencies
+// Español: Elemento de dominio plano en camelCase que representa una de las 5 potencias de sabor de una baya
+export interface BerryFlavorItem {
+    readonly flavor: BerryFlavorKey;
+    readonly potency: number;
+}
+
+// English: Structured cultivation, Natural Gift, and 5-flavor profile resolved in parallel for berry items
+// Español: Perfil estructurado de cultivo, Don Natural y 5 sabores resuelto en paralelo para objetos baya
+export interface BerryProfile {
+    readonly id: number;
+    readonly slug: string;
+    readonly growthTimeHoursPerStage: number;
+    readonly totalGrowthHours: number;
+    readonly maxHarvest: number;
+    readonly firmness: BerryFirmnessKey | null;
+    readonly sizeMm: number;
+    readonly smoothness: number;
+    readonly naturalGiftType: PokemonTypeName | null;
+    readonly naturalGiftPower: number;
+    readonly flavors: readonly BerryFlavorItem[];
+}
+
+// English: Flat camelCase domain model representing the on-demand detail of an item, TM/HM, or berry
+// Español: Modelo de dominio plano en camelCase que representa el detalle bajo demanda de un objeto, MT/MO o baya
 export interface ItemDetail {
     readonly id: number;
     readonly slug: string;
@@ -102,4 +141,5 @@ export interface ItemDetail {
     readonly attributes: readonly ItemAttributeKey[];
     readonly machineInfo: ItemMachineInfo | null;
     readonly heldByPokemon: readonly ItemHeldByPokemon[];
+    readonly berryProfile: BerryProfile | null;
 }
