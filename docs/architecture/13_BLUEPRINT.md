@@ -1,6 +1,6 @@
 # 13 — Blueprint del Ciclo 13: Enciclopedia de Objetos, MTs y Bayas (`B13-`)
 
-- **Estado:** EN PLANIFICACIÓN / LISTO PARA EJECUCIÓN — 2026-12-19 (Track 1, Track 2 y Track 3)
+- **Estado:** EN CURSO — 2026-12-19 (Tracks 1 y 2 COMPLETADOS · Track 3 listo para ejecución)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) · [03_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/03_BLUEPRINT.md) · [04_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/04_BLUEPRINT.md) · [05_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/05_BLUEPRINT.md) · [06_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/06_BLUEPRINT.md) · [07_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/07_BLUEPRINT.md) · [08_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/08_BLUEPRINT.md) · [09_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/09_BLUEPRINT.md) · [10_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/10_BLUEPRINT.md) · [11_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/11_BLUEPRINT.md) · [12_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/12_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -14,7 +14,7 @@ Incorporar en Dexter un nuevo feature independiente bajo arquitectura Feature-Fi
 
 ### Justificación de Estructura en 3 Tracks
 Se divide el Ciclo 13 en **3 Tracks ordenados con Gates QA independientes** por cuatro razones de ingeniería:
-1. **Aislamiento de riesgo y compilación verde por rama:** El **Track 1** crea el nuevo feature `src/features/items/` (llevando Dexter de 7 a **8 features** y de 36 a **41 barrels `.ts` puros**), el acceso equilibrado en Home, la ruta `app/items/index.tsx` y el catálogo virtualizado a `60fps` con búsqueda y 8 categorías curadas. El **Track 2** incorpora el detalle bajo demanda de Objetos, MTs/MOs y Pokémon portadores salvajes. El **Track 3** enriquece las ~64 bayas con su perfil exclusivo de cultivo, Don Natural y 5 sabores sin inflar los diffs anteriores.
+1. **Aislamiento de riesgo y compilación verde por rama:** El **Track 1** crea el nuevo feature `src/features/items/` (llevando Dexter de 7 a **8 features** y de 36 a **41 barrels `.ts` puros**), el acceso equilibrado en Home, la ruta `app/items/index.tsx` y el catálogo virtualizado a `60fps` con búsqueda y 8 categorías curadas. El **Track 2** incorpora el detalle bajo demanda de Objetos, MTs/MOs y Pokémon portadores salvajes. El **Track 3** cierra el ciclo entregando el perfil exclusivo de las bayas (cultivo, Don Natural y 5 sabores) junto con el enriquecimiento visual y de datos de MTs/MOs en el catálogo y cabecera de detalle (`items-catalog-v2`, nombre completo localizado del movimiento, búsqueda por ataque, disco coloreado por tipo y eliminación de badges duplicados) sin abrir un Track 4 adicional.
 2. **Secuenciación libre de errores TS en `app/items/index.tsx`:** En Track 1, `B13-PLAT-01` (diccionarios) corre en paralelo con `B13-DATA-01`; luego `B13-UI-01` ensambla `src/features/items/index.ts`; y finalmente `B13-PLAT-02` (≤ 20 LOC) crea `app/items/index.tsx` importando el barrel ya existente, manteniendo `npx tsc --noEmit` con `0` errores en cada rama individual.
 3. **Presupuesto estricto de LOC y 10 idiomas manejables:** Cada Track acota sus llaves i18n (`0` huérfanas en cada Gate) y mantiene todos los componentes UI cómodamente **≤ 180 LOC** dividiendo `ItemDetailCard`, `ItemDetailExtras` y `BerryProfileSection` por responsabilidad única.
 4. **Validación incremental en emulador Android/iOS:** Permite verificar primero Home + fluidez de lista sobre ~2,000 objetos, después el modal de detalle de Objetos/MTs/portadores y por último el perfil visual de Bayas.
@@ -23,9 +23,9 @@ Se divide el Ciclo 13 en **3 Tracks ordenados con Gates QA independientes** por 
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Botón de ancho completo en Home + ruta `/items` + catálogo GraphQL `v1beta2` (1 POST + respaldo REST) + higiene de ruido + 8 categorías curadas (con sección **Bayas**) + búsqueda sin acentos + `FlatList` `O(1)` a `60fps` | **P0** | `B13-DATA-01`, `B13-PLAT-01`, `B13-UI-01`, `B13-PLAT-02`, `B13-QA-01` | ⏳ **PENDIENTE** |
-| **Track 2** | Detalle bajo demanda de Objeto y MT/MO (*Item Detail Card*): descripción localizada (`entry.text`), `effectText` estricto por idioma, 8 atributos, precio/*No a la venta*, movimiento enseñado en MTs/MOs, Pokémon portadores salvajes navegables y modal Android-safe conservando estado | **P0** | `B13-DATA-02`, `B13-PLAT-03`, `B13-UI-02`, `B13-QA-02` | ⏳ **PENDIENTE** |
-| **Track 3** | Perfil Enriquecido de Bayas (*Berry Profile*): carga paralela `/berry/{berryId}`, cultivo (tiempo, cosecha, 5 firmezas, tamaño mm, suavidad), Don Natural con `TypeBadge` reutilizado y visualización clara de los 5 sabores sin ruido en ceros | **P0** | `B13-DATA-03`, `B13-PLAT-04`, `B13-UI-03`, `B13-QA-03` | ⏳ **PENDIENTE** |
+| **Track 1** | Botón de ancho completo en Home + ruta `/items` + catálogo GraphQL `v1beta2` (1 POST + respaldo REST) + higiene de ruido + 8 categorías curadas (con sección **Bayas**) + búsqueda sin acentos + `FlatList` `O(1)` a `60fps` | **P0** | `B13-DATA-01`, `B13-PLAT-01`, `B13-UI-01`, `B13-PLAT-02`, `B13-QA-01` | ✅ **COMPLETADO** (`2026-12-19` · [19_CYCLE13_ITEMS_CATALOG_QA.md](../audit/19_CYCLE13_ITEMS_CATALOG_QA.md)) |
+| **Track 2** | Detalle bajo demanda de Objeto y MT/MO (*Item Detail Card*): descripción localizada (`entry.text`), `effectText` estricto por idioma, 8 atributos, precio/*No a la venta*, movimiento enseñado en MTs/MOs, Pokémon portadores salvajes navegables y modal Android-safe conservando estado | **P0** | `B13-DATA-02`, `B13-PLAT-03`, `B13-UI-02`, `B13-QA-02` | ✅ **COMPLETADO** (`2026-12-19` · [20_CYCLE13_ITEM_DETAIL_QA.md](../audit/20_CYCLE13_ITEM_DETAIL_QA.md)) |
+| **Track 3** | Perfil Enriquecido de Bayas (*Berry Profile*: cultivo, Don Natural con `TypeBadge` y 5 sabores sin ruido en ceros) **+** Enriquecimiento de MTs/MOs en catálogo y cabecera (`items-catalog-v2`, nombre completo del movimiento en 10 idiomas, búsqueda por ataque, disco coloreado por tipo y eliminación de badge `TM/HM` duplicado) | **P0** | `B13-DATA-03`, `B13-PLAT-04`, `B13-UI-03`, `B13-QA-03` | ⏳ **PENDIENTE** |
 
 ---
 
@@ -91,7 +91,7 @@ src/features/items/
 ```mermaid
 flowchart TD
     Home["HomeView (0 llamadas de Items al arrancar)<br/>Tarjeta destacada ancho completo -> router.push('/items')"]
-    GqlCat["1 POST GraphQL v1beta2 (items-catalog-v1 · 24h · persistido AsyncStorage)<br/>~2,000+ objetos: id, slug, cost, itemcategory/pocket, itemnames, itemsprites, berries"]
+    GqlCat["1 POST GraphQL v1beta2 (items-catalog-v2 · 24h · persistido AsyncStorage)<br/>~2,050 objetos: id, slug, prices, category/pocket, itemnames, itemsprites, berries<br/>+ machines(version_group_id desc, limit 1) -> move(name, type, movenames)"]
     RestFb["Respaldo REST acotado (solo si falla GraphQL)<br/>GET /berry?limit=100 + GET /item?limit=200 (isPartial: true)"]
     CatalogUI["ItemsCatalogView (FlatList O(1) getItemLayout a 60fps)<br/>8 categorías curadas + búsqueda NFD sin acentos < 1 ms"]
     TapItem["Toque en fila -> ItemDetailModal (Track 2 y 3)<br/>Cabecera 0ms: sprite, nombre localizado, categoría y botón cerrar"]
@@ -158,10 +158,10 @@ flowchart LR
         U2 --> Q2
     end
 
-    subgraph T3["Track 3 — Perfil Enriquecido de Bayas"]
-        D3["B13-DATA-03<br/>(02-data — paralelo /berry/{id} + item-detail-v2)"]
+    subgraph T3["Track 3 — Perfil de Bayas + Enriquecimiento MTs/MOs"]
+        D3["B13-DATA-03<br/>(02-data — paralelo /berry/{id} + item-detail-v2 + items-catalog-v2 MTs)"]
         P4["B13-PLAT-04<br/>(04-platform — llaves berry, 5 firmezas y 5 sabores en 10 idiomas)"]
-        U3["B13-UI-03<br/>(03-ui — BerryProfileSection con TypeBadge y 5 sabores)"]
+        U3["B13-UI-03<br/>(03-ui — BerryProfileSection + filas/cabecera MT coloreadas sin duplicado)"]
         Q3["B13-QA-03<br/>(05-qa — Gate Track 3 y Cierre Ciclo 13)"]
         D3 --> U3
         P4 --> U3
@@ -178,7 +178,9 @@ flowchart LR
 
 ---
 
-## Track 1 — Acceso desde Home, Ruta `/items` y Catálogo de Objetos, MTs y Bayas
+## Track 1 — Acceso desde Home, Ruta `/items` y Catálogo de Objetos, MTs y Bayas — ✅ COMPLETADO
+
+> **Cierre de Track 1 (2026-12-19):** ✅ **COMPLETADO.** Los tickets `B13-PLAT-01` (`adc053c`), `B13-DATA-01` (`d2d4bde`), `B13-UI-01` (`755080c`) y `B13-PLAT-02` (`8f57021`) fueron integrados y aprobados por el Gate QA `B13-QA-01` en [19_CYCLE13_ITEMS_CATALOG_QA.md](../audit/19_CYCLE13_ITEMS_CATALOG_QA.md) (`4d2d807`: `npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **0 dependencias npm nuevas** desde `blueprint-12-complete`, **41/41 barrels `.ts` puros**, `app/items/index.tsx` de `17` LOC, paridad **371/371 × 10 idiomas** con `23/23` llaves consumidas, **2,050** objetos útiles en 5 idiomas con **68** bayas y `0` ruido, búsqueda NFD en `0.09–0.26 ms`, respaldo REST verificado, máximo UI `165` LOC y 100% EN/ES).
 
 ### `B13-DATA-01` — [P0] Helpers compartidos de PokéAPI, catálogo único GraphQL (`items-catalog-v1`), respaldo REST y `useItemsCatalog`
 - **Departamento dueño:** `02-data`
@@ -263,7 +265,9 @@ flowchart LR
 
 ---
 
-## Track 2 — Detalle Bajo Demanda de Objeto, MT/MO y Pokémon Portadores Salvajes
+## Track 2 — Detalle Bajo Demanda de Objeto, MT/MO y Pokémon Portadores Salvajes — ✅ COMPLETADO
+
+> **Cierre de Track 2 (2026-12-19):** ✅ **COMPLETADO.** Los tickets `B13-PLAT-03` (`89aa88c`), `B13-DATA-02` (`fefcd9e`) y `B13-UI-02` (`1b8afb1`) fueron integrados y aprobados por el Gate QA `B13-QA-02` en [20_CYCLE13_ITEM_DETAIL_QA.md](../audit/20_CYCLE13_ITEM_DETAIL_QA.md) (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18 checks, **0 dependencias npm nuevas**, carga 100% diferida `item-detail-v1`, paridad **389/389 × 10 idiomas** con `18/18` llaves nuevas consumidas y `0` huérfanas, `35/35` combinaciones reales REST PASS con `0` filtraciones de `effectText` en inglés y `0` placeholders `"N/A"`, soporte dual `cost`/`prices[]`, modal Android-safe conservando estado de lista, **41/41 barrels `.ts` puros**, máximo UI `165` LOC y 100% EN/ES).
 
 ### `B13-DATA-02` — [P0] DTOs/Adaptador de detalle de Objeto/MT (`apiToItemDetail`) y hook diferido `useItemDetail`
 - **Departamento dueño:** `02-data`
@@ -334,19 +338,33 @@ flowchart LR
 
 ---
 
-## Track 3 — Perfil Enriquecido de Bayas (*Berry Profile*) y Cierre del Ciclo 13
+## Track 3 — Perfil Enriquecido de Bayas (*Berry Profile*), Enriquecimiento de MTs/MOs y Cierre del Ciclo 13
 
-### `B13-DATA-03` — [P0] Carga paralela `/berry/{berryId}`, adaptador `BerryProfile` y caché `item-detail-v2`
+### `B13-DATA-03` — [P0] Carga paralela `/berry/{berryId}` (`item-detail-v2`) + Enriquecimiento de MTs/MOs en catálogo único (`items-catalog-v2`)
 - **Departamento dueño:** `02-data`
 - **Dependencias:** `B13-DATA-02` (y cierre Track 2; paralelizable con `B13-PLAT-04`)
 - **Archivos a modificar:**
-  - `src/features/items/types/items.dto.ts` *(añadir `BerryFlavorMapDto`, `BerryDetailDto`)*
-  - `src/features/items/types/items.types.ts` y `types/index.ts` *(exportar `BerryFirmnessKey`, `BerryFlavorKey`, `BerryFlavorItem`, `BerryProfile`; añadir `berryProfile: BerryProfile | null` en `ItemDetail`)*
-  - `src/features/items/services/items.adapter.ts` y `services/index.ts` *(implementar `apiToBerryProfile(dto)` normalizando `growthTimeHoursPerStage`, `totalGrowthHours = growth_time * 4`, `maxHarvest`, `firmness` canónica, `sizeMm`, `smoothness`, `naturalGiftType: PokemonTypeName | null`, `naturalGiftPower` y los 5 `flavors` ordenados canónicamente `spicy`, `dry`, `sweet`, `bitter`, `sour`)*
-  - `src/features/items/services/items.service.ts` *(en `fetchItemDetail(slug, language, berryId?)`, disparar `GET /berry/${berryId}` en `Promise.all` paralelo cuando `berryId !== null`, con `.catch(() => undefined)` defensivo para nunca romper la card del objeto)*
-  - `src/features/items/hooks/useItemDetail.ts` *(aceptar `berryId?: number | null`, elevar caché a **`item-detail-v2`** — `0` llamadas a `/berry/` para objetos no-baya)*
+  - `src/features/items/types/items.dto.ts` *(añadir `BerryFlavorMapDto`, `BerryDetailDto`, y `ItemGraphQlMachineRefDto` en `ItemGraphQlRowDto`)*
+  - `src/features/items/types/items.types.ts` y `types/index.ts` *(exportar `BerryFirmnessKey`, `BerryFlavorKey`, `BerryFlavorItem`, `BerryProfile`; añadir `berryProfile: BerryProfile | null` en `ItemDetail`; añadir `machineMoveSlug: string | null`, `machineMoveName: string | null` y `machineMoveType: PokemonTypeName | null` en `ItemCatalogEntry`)*
+  - `src/features/items/services/items.adapter.ts` y `services/index.ts` *(implementar `apiToBerryProfile`, `formatMachineDisplayName` y `resolveMachineDiskSpriteUrl`; actualizar `adaptGraphQlItemsCatalog`, `adaptRestFallbackItemsCatalog` y `apiToItemDetail`)*
+  - `src/features/items/services/items.service.ts` *(ampliar `ITEMS_CATALOG_GRAPHQL_QUERY` en el mismo único POST y añadir carga paralela `GET /berry/${berryId}` en `fetchItemDetail`)*
+  - `src/features/items/hooks/useItemsCatalog.ts` *(elevar caché de catálogo de `items-catalog-v1` a **`items-catalog-v2`**)*
+  - `src/features/items/hooks/useItemDetail.ts` *(aceptar `berryId?: number | null`, elevar caché de `item-detail-v1` a **`item-detail-v2`** — `0` llamadas a `/berry/` en objetos no-baya)*
+- **Especificación técnica:**
+  1. **Perfil de Bayas (`BerryProfile`):**
+     - `apiToBerryProfile(dto)` normaliza `growthTimeHoursPerStage`, `totalGrowthHours = growth_time * 4`, `maxHarvest`, `firmness` canónica (`very-soft`, `soft`, `hard`, `very-hard`, `super-hard`), `sizeMm`, `smoothness`, `naturalGiftType: PokemonTypeName | null`, `naturalGiftPower` y los 5 `flavors` ordenados canónicamente (`spicy`, `dry`, `sweet`, `bitter`, `sour`).
+     - En `fetchItemDetail(slug, language, berryId?)`, disparar `GET /berry/${berryId}` en `Promise.all` paralelo cuando `berryId !== null`, con `.catch(() => undefined)` defensivo para nunca romper la card del objeto.
+  2. **Enriquecimiento de MTs/MOs en el mismo único POST GraphQL (`0` peticiones N+1):**
+     - Ampliar `ITEMS_CATALOG_GRAPHQL_QUERY` con `machines(order_by: { version_group_id: desc }, limit: 1)` trayendo `version_group_id` y `move { name type { name } movenames(where: { language: { name: { _in: $languages } } }) { name language { name } } }` *(verificar en vivo contra `https://graphql.pokeapi.co/v1beta2` antes de commitear que el campo de relación y orden coinciden exactamente con el criterio `version_group` más reciente de `selectLatestMachineUrl` en `B13-DATA-02`)*.
+     - **Nombre completo localizado y coherencia lista ↔ detalle:** Exportar `formatMachineDisplayName(baseName, moveName)` que produce `${baseName} · ${moveName}` (ej. `TM00 · Mega Punch` / `MT00 · Megapuño`, `TM24 · Ice Punch` / `MT24 · Puño Hielo`) cuando `moveName` está presente, y devuelve únicamente `${baseName}` sin separadores huérfanos (`·`) cuando falta (ej. respaldo REST). Aplicar este mismo formateador tanto en `adaptGraphQlItemsCatalog` como en `apiToItemDetail` (cuando `machineInfo !== null`) para evitar que `ItemDetailCard` degrade el título al resolverse el REST.
+     - **Búsqueda instantánea por movimiento:** Incluir el nombre localizado del movimiento y su `moveSlug` en `searchNormalizedName` y `searchNormalizedSlug` al adaptar el catálogo (ej. buscar `"puño hielo"`, `"mega punch"` o `"rayo"` encuentra la MT/MO en `< 1 ms`).
+     - **Sprite de disco coloreado por tipo (`resolveMachineDiskSpriteUrl`):**
+       - Verificar en vivo contra `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/` la disponibilidad real de `tm-{type}.png` (los `18/18` tipos canónicos) y de variantes `hm-{type}.png` / `tr-{type}.png`.
+       - Mapear el sprite de cada MT/MO al disco coloreado oficial de su `moveType` (`hm-{type}.png` / `tr-{type}.png` solo si existe verificado para ese tipo, cayendo primero a `tm-{type}.png` del mismo tipo elemental y, como último respaldo, al sprite original o `null` para ícono vectorial).
+       - Aplicar `resolveMachineDiskSpriteUrl` **tanto** en `adaptGraphQlItemsCatalog` **como** en `apiToItemDetail` (usando `machineInfo.type`) para garantizar que el disco coloreado coincida al 100% entre `ItemCatalogRow` y `ItemDetailCard` (antes y después de cargar el REST, sin parpadeo a `tm-normal.png`).
+  3. **Invalidación automática de cachés persistidas:** Elevar `ITEMS_CATALOG_QUERY_CACHE_SEGMENT` a **`'items-catalog-v2'`** en `useItemsCatalog.ts` e `ITEM_DETAIL_QUERY_CACHE_SEGMENT` a **`'item-detail-v2'`** en `useItemDetail.ts`.
 - **Criterios de aceptación:**
-  - Carga paralela en 1 solo *round-trip* para bayas (`0` llamadas a `/berry/` en objetos normales), manejo defensivo de nulos, `0` imports RN/Expo, `0` `any`, `npx tsc --noEmit` limpio y 100% comentarios EN/ES.
+  - **1 solo POST GraphQL** para todo el catálogo (incluyendo movimiento y tipo de las `338` MTs/MOs), carga paralela en 1 *round-trip* para bayas (`0` llamadas a `/berry/` en objetos normales), coherencia `100%` entre catálogo y detalle para MTs/MOs, `18/18` discos por tipo verificados en vivo, `0` imports RN/Expo, `0` `any`, `npx tsc --noEmit` limpio y 100% comentarios EN/ES.
 
 ---
 
@@ -356,43 +374,47 @@ flowchart LR
 - **Archivos a modificar:**
   - `src/shared/i18n/locales/{en,es,pt,fr,de,it,ja,ko,zh-Hans,zh-Hant}.json` *(10 archivos)*
 - **Especificación técnica:**
-  - Añadir `items.berry` en los **10 diccionarios JSON** (reutilizando `pokedex.types.*` para Don Natural sin duplicación):
+  - Añadir `items.berry` en los **10 diccionarios JSON** (reutilizando `pokedex.types.*` para Don Natural y para el tipo elemental en filas de MT/MO, y conservando `items.machineTag` como respaldo en filas de MT sin tipo — **0 llaves nuevas requeridas para el enriquecimiento de MTs/MOs**):
     - `sectionTitle`, `growthTime`, `growthTimeValue` (`"{{hours}} h"`), `maxHarvest`, `maxHarvestValue` (`"{{count}}"`), `firmness`, `size`, `sizeValue` (`"{{value}} mm"`), `smoothness`, `naturalGift`, `naturalGiftPower` (`"PWR {{power}}"` o equivalente limpio), `flavorsTitle`, `noActiveFlavors`, `inactiveFlavorsLabel`.
     - `firmnessLevels.{verySoft, soft, hard, veryHard, superHard}` (las 5 firmezas oficiales).
     - `flavors.{spicy, dry, sweet, bitter, sour}` (los 5 sabores oficiales: Picante, Seco, Dulce, Amargo, Ácido).
 - **Criterios de aceptación:**
-  - Paridad estricta 100% en los **10 diccionarios JSON**, `0` vacías, placeholders idénticos, `0` duplicación de tipos elementales, `npx tsc --noEmit` limpio y **0 dependencias npm nuevas**.
+  - Paridad estricta 100% en los **10 diccionarios JSON**, `0` vacías, placeholders idénticos, `0` duplicación de tipos elementales, `0` llaves huérfanas (verificando que `items.machineTag` permanece activa), `npx tsc --noEmit` limpio y **0 dependencias npm nuevas**.
 
 ---
 
-### `B13-UI-03` — [P0] Sección visual `BerryProfileSection` e integración en `ItemDetailCard`
+### `B13-UI-03` — [P0] Sección visual `BerryProfileSection` + Limpieza y enriquecimiento de MTs/MOs en fila y cabecera
 - **Departamento dueño:** `03-ui`
 - **Dependencias:** `B13-DATA-03`, `B13-PLAT-04`, `B13-UI-02`
 - **Archivos a crear/modificar:**
   - `src/features/items/components/BerryProfileSection.styles.ts` *(nuevo, privado, ≤ 125 LOC — 100% tokens `@/shared/theme` incluyendo `colors.berryFlavors.*`)*
   - `src/features/items/components/BerryProfileSection.tsx` *(nuevo, privado, ≤ 165 LOC)*
-  - `src/features/items/components/ItemDetailModal.tsx` *(pasar `item?.berryId` a `useItemDetail`)*
-  - `src/features/items/components/ItemDetailCard.tsx` *(renderizar `<BerryProfileSection profile={detail.berryProfile} />` cuando `detail.berryProfile !== null`, manteniéndose ≤ 175 LOC)*
+  - `src/features/items/components/ItemCatalogRow.tsx` y `ItemCatalogRow.styles.ts` *(actualizar, privados, ≤ 150 / ≤ 105 LOC)*
+  - `src/features/items/components/ItemDetailModal.tsx` *(pasar `item?.berryId` a `useItemDetail`, ≤ 105 LOC)*
+  - `src/features/items/components/ItemDetailCard.tsx` *(integrar `<BerryProfileSection profile={detail.berryProfile} />` y preservar disco coloreado y nombre completo de MT/MO a `0 ms` y tras cargar detalle, manteniéndose ≤ 175 LOC)*
 - **Especificación técnica:**
-  1. **Cultivo y características:** Grilla compacta `2×2` legible en pantallas estrechas (Tiempo de crecimiento, Cosecha máxima, Firmeza localizada y Tamaño/Suavidad).
-  2. **Don Natural (*Natural Gift*):** Bloque destacado con `TypeBadge` (`variant="pill"`, `size="sm"`, reutilizando `pokedex.types.*`) + potencia del ataque.
-  3. **Perfil de 5 Sabores sin ruido visual:**
-     - Renderiza barras horizontales proporcionales (escala `0..40`) en colores semánticos `colors.berryFlavors[flavor]` con nombre localizado y valor numérico **únicamente para los sabores activos (`potency > 0`)**.
-     - Los sabores en `0` se condensan en una única línea sutil y apagada de micro-etiquetas (o estado *Sin sabores activos* si todos son `0`), destacando de inmediato los sabores reales de la baya sin llenar la tarjeta de barras vacías.
+  1. **Perfil visual de Bayas (`BerryProfileSection`):**
+     - **Cultivo y características:** Grilla compacta `2×2` legible en pantallas estrechas (Tiempo de crecimiento, Cosecha máxima, Firmeza localizada y Tamaño/Suavidad).
+     - **Don Natural (*Natural Gift*):** Bloque destacado con `TypeBadge` (`variant="pill"`, `size="sm"`, reutilizando `pokedex.types.*`) + potencia del ataque.
+     - **Perfil de 5 Sabores sin ruido visual:** Barras horizontales proporcionales (escala `0..40`) en colores semánticos `colors.berryFlavors[flavor]` con nombre localizado y valor numérico **únicamente para sabores activos (`potency > 0`)**; sabores en `0` condensados en una única línea sutil y apagada de micro-etiquetas (o estado *Sin sabores activos* si los 5 están en `0`).
+  2. **Limpieza y enriquecimiento visual de MTs/MOs (`ItemCatalogRow` + `ItemDetailCard`):**
+     - **Eliminar badge `TM/HM` duplicado en `ItemCatalogRow`:** Cuando `item.isMachine && item.machineMoveType !== null`, la columna izquierda conserva el badge de categoría (`items.categories.machines`) y la columna derecha reemplaza la píldora duplicada por un **`TypeBadge`** compacto (`type={item.machineMoveType}`, `label={t('pokedex.types.' + item.machineMoveType)}`, `variant="pill"`, `size="sm"`) encima del precio.
+     - **Consumo real garantizado de `items.machineTag` (`0` huérfanas):** Cuando `item.isMachine && item.machineMoveType === null` (ej. respaldo REST o máquina sin tipo resuelto), la columna derecha mantiene la píldora `items.machineTag` como respaldo limpio.
+     - **Disco coloreado + nombre completo coherentes en fila y cabecera (`0 ms` y post-carga):** `ItemCatalogRow` y `ItemDetailCard` renderizan el disco coloreado (`item.spriteUrl` / `detail.spriteUrl`) y el nombre `código · movimiento` (`item.name` / `detail.name`). En `ItemDetailCard`, si `detail.machineInfo === null && item.isMachine && item.machineMoveType !== null`, conservar `item.spriteUrl` e `item.name` para no degradar la cabecera ante fallos transitorios de `/machine/`.
 - **Criterios de aceptación:**
-  - Todos los archivos nuevos/modificados ≤ **180 LOC**, `0` colores hardcodeados, `0` `any`, `0` textos JSX hardcodeados, `0` imports `../services` en `03-ui`, submódulos privados en barrels `.ts` puros, `npx tsc --noEmit` limpio y 100% comentarios EN/ES.
+  - Todos los archivos nuevos/modificados ≤ **180 LOC**, `0` colores hardcodeados, `0` `any`, `0` textos JSX hardcodeados, `0` imports `../services` en `03-ui`, submódulos privados en **41/41** barrels `.ts` puros, `npx tsc --noEmit` limpio y 100% comentarios EN/ES.
 
 ---
 
-### `B13-QA-03` — [P0] Gate QA Final del Track 3 y Cierre del Ciclo 13
+### `B13-QA-03` — [P0] Gate QA Final del Track 3 (Bayas + MTs/MOs) y Cierre del Ciclo 13
 - **Departamento dueño:** `05-qa`
 - **Dependencias:** `B13-UI-03`
 - **Entregable:** `docs/audit/21_CYCLE13_BERRIES_PROFILE_QA.md`
 - **Protocolo de verificación:**
-  1. `npx tsc --noEmit` (0 errores), `npx expo-doctor --verbose` (18/18), `git diff` contra el cierre del Ciclo 12 (**0 dependencias npm nuevas** en los 3 Tracks).
-  2. Auditoría AST/estática global (`0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` imports RN/Expo en `02-data`, `0` imports `../services` en `03-ui`, **41/41 barrels `.ts` puros**, todos los UI ≤ 180 LOC, `0` llamadas a `/berry/` en objetos normales, 100% EN/ES).
-  3. Paridad estricta de los **10 diccionarios JSON** y **100% llaves nuevas consumidas** (`0` huérfanas, `0` duplicación de tipos).
-  4. Suite Node + Smoke tests reales contra `GET /api/v2/berry/{id}` + `GET /api/v2/item/{slug}`:
+  1. `npx tsc --noEmit` (0 errores), `npx expo-doctor --verbose` (18/18), `git diff blueprint-12-complete..HEAD` (**0 dependencias npm nuevas** en los 3 Tracks).
+  2. Auditoría AST/estática global (`0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` imports RN/Expo en `02-data`, `0` imports `../services` en `03-ui`, **41/41 barrels `.ts` puros**, todos los UI ≤ 180 LOC, `items-catalog-v2` e `item-detail-v2` activos, `0` llamadas a `/berry/` en objetos normales, 100% EN/ES).
+  3. Paridad estricta de los **10 diccionarios JSON** y **100% llaves nuevas y heredadas consumidas** (`0` huérfanas — verificando explícitamente consumo activo de `items.machineTag` y `0` duplicación de tipos).
+  4. **Suite Node + Smoke tests reales de Bayas (`GET /berry/{id}` + `GET /item/{slug}`):**
      - `cheri-berry` (1 sabor activo: Spicy `10`, Natural Gift Fire `60`, `soft`, `3 h × 4 = 12 h`).
      - `oran-berry` (4 sabores activos: Spicy/Dry/Bitter/Sour `10`, Sweet `0`, `super-hard`).
      - `sitrus-berry` (`very-hard`, Natural Gift Psychic `80`).
@@ -400,7 +422,12 @@ flowchart LR
      - `liechi-berry` (alta potencia Spicy `30`, Sweet `10`, Natural Gift Grass `100`, `24 h × 4 = 96 h`).
      - `enigma-berry` (potencia máxima `40`, Natural Gift Bug `100`).
      - Caso borde offline en Node con los 5 sabores en `0` (`noActiveFlavors`).
-  5. Matriz manual integral en emulador Android/iOS: acceso desde Home, exploración de **Bayas**, apertura de bayas mono-sabor y multi-sabor, lectura en pantallas estrechas en varios idiomas (`es`, `en`, `de`, `ja`, `zh-Hans`) y verificación de **cero regresiones** en Home, Pokédex, Quick Preview (Ciclo 9) y Pantalla de Detalle (Ciclos 10–12).
+  5. **Smoke tests reales de Enriquecimiento de MTs/MOs (`items-catalog-v2` + CDN + coherencia REST):**
+     - Verificar en vivo la consulta GraphQL `v1beta2` ampliada (`item -> machines -> move -> movenames / type`) en `es`, `en`, `pt`, `ja`, `zh-Hans`: comprobar formato `código · movimiento` (`TM00 · Mega Punch` / `MT00 · Megapuño`, `TM01 · Headbutt` / `MT01 · Golpe Cabeza`, `TM24 · Ice Punch` / `MT24 · Puño Hielo`) y degradación limpia sin `·` en respaldo REST.
+     - Verificar **coherencia 100% lista ↔ detalle** comparando `machineMoveSlug` y `machineMoveType` del catálogo GraphQL contra `fetchItemDetail` REST sobre una muestra representativa (`tm00`, `tm01`, `tm24`, `hm01`, `tr00`).
+     - Verificar búsqueda instantánea (`< 5 ms`) por nombre de movimiento (`"puño hielo"`, `"mega punch"`, `"golpe cabeza"`, `"れいとうパンチ"`).
+     - Verificar vía HTTP `HEAD`/`GET` la disponibilidad real de los **`18/18` discos coloreados por tipo** (`tm-{type}.png` y variantes `hm-`/`tr-` mapeadas por `resolveMachineDiskSpriteUrl`) en `raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/` con `0` enlaces `404`.
+  6. Matriz manual integral en emulador Android/iOS: acceso desde Home, exploración de **Bayas** (mono-sabor y multi-sabor), pestaña **MT/MO** con discos coloreados, nombre `código · movimiento`, búsqueda por ataque, `TypeBadge` sin duplicación de `TM/HM` y coherencia visual al abrir `ItemDetailCard`, lectura en pantallas estrechas en varios idiomas (`es`, `en`, `de`, `ja`, `zh-Hans`) y **cero regresiones** en Home, Pokédex, Quick Preview (Ciclo 9) y Pantalla de Detalle (Ciclos 10–12).
 
 ---
 
@@ -409,4 +436,4 @@ flowchart LR
 El Ciclo 13 se considerará **COMPLETADO Y ARCHIVADO** cuando:
 1. Track 1 (`B13-DATA-01`, `B13-PLAT-01`, `B13-UI-01`, `B13-PLAT-02`) haya aprobado `B13-QA-01` (`docs/audit/19_CYCLE13_ITEMS_CATALOG_QA.md`).
 2. Track 2 (`B13-DATA-02`, `B13-PLAT-03`, `B13-UI-02`) haya aprobado `B13-QA-02` (`docs/audit/20_CYCLE13_ITEM_DETAIL_QA.md`).
-3. Track 3 (`B13-DATA-03`, `B13-PLAT-04`, `B13-UI-03`) haya aprobado `B13-QA-03` (`docs/audit/21_CYCLE13_BERRIES_PROFILE_QA.md`) con **41/41 barrels `.ts` puros**, paridad 100% en los **10 idiomas**, **0 dependencias npm nuevas** y validación manual confirmada en emulador Android/iOS.
+3. Track 3 (`B13-DATA-03`, `B13-PLAT-04`, `B13-UI-03`) haya aprobado `B13-QA-03` (`docs/audit/21_CYCLE13_BERRIES_PROFILE_QA.md`) verificando tanto el Perfil Enriquecido de Bayas como el Enriquecimiento de MTs/MOs (`items-catalog-v2`, `18/18` discos por tipo y coherencia lista ↔ detalle), con **41/41 barrels `.ts` puros**, paridad 100% en los **10 idiomas**, **0 dependencias npm nuevas** y validación manual confirmada en emulador Android/iOS.
