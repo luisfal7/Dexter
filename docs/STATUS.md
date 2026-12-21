@@ -1,14 +1,25 @@
 # Dexter — Estado del Proyecto y Handoff
 
-- **Última actualización:** 2026-12-19
-- **Estado actual:** ✅ **Ciclo 13 COMPLETADO Y ARCHIVADO — Tracks 1, 2 y 3 validados manualmente** (`docs/architecture/13_BLUEPRINT.md`) | Listo para planificar Ciclo 14
+- **Última actualización:** 2026-12-20
+- **Estado actual:** 🚀 **Ciclo 14 INICIADO — Track 1 planificado** (`docs/architecture/14_BLUEPRINT.md`) | "Dónde capturarlo" (4.ª pestaña de Encuentros por Edición en `/pokemon/[id]`)
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 413/413 llaves × 10 idiomas | 41/41 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 13 — Enciclopedia de Objetos, MTs y Bayas (COMPLETADO Y ARCHIVADO — 2026-12-19)
+## 1. Ciclo 14 — "Dónde capturarlo" (Encuentros por Edición en `/pokemon/[id]`) (EN CURSO)
+
+### 🚀 Track 1 — 4.ª Pestaña Diferida de Encuentros, Consolidación y Acordeones por Edición (`docs/architecture/14_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de `PokemonDetailTabs`, `PokemonDetailTabContent`, `PokemonDetailView`, `PokemonDetailContainer`, `PokemonMoves`, `pokeApiHelpers` y esquemas PokéAPI GraphQL `v1beta2`/REST; diseño de 4.ª pestaña diferida (`0` impacto en carga inicial), estrategia híbrida 1 POST GraphQL + respaldo REST, consolidación determinista de slots, filtrado de condiciones centinela y creación de **`docs/architecture/14_BLUEPRINT.md`** con prefijos únicos `B14-`.
+- [ ] **`02-data` (`B14-DATA-01`):** Crear `pokemonEncounters.adapter.ts`, `pokemonEncounters.service.ts` (1 POST GraphQL `v1beta2` + respaldo automático REST `/pokemon/{id}/encounters`) y hook diferido `usePokemonEncounters` (`encounters-v1`, 24h, `0` llamadas desde `usePokemonDetail`, `0` imports RN/Expo).
+- [ ] **`04-platform` (`B14-PLAT-01`):** Añadir `pokemonDetail.tabs.encounters` y `pokemonDetail.encounters.*` (UI, `16` métodos canónicos y `11` condiciones activas) con paridad estricta en los **10 diccionarios JSON** (`454/454`, `0` deps nuevas).
+- [ ] **`03-ui` (`B14-UI-01`):** Añadir `encounterChance` en `colors.ts`; habilitar 4.ª pestaña `'encounters'` en `PokemonDetailTabs`/`PokemonDetailTabContent` (`0` cambios en `PokemonDetailView`/`Container`); crear `PokemonEncounters`, `PokemonEncounterVersionGroup` (acordeón + revelación `10`/`8`) y `PokemonEncounterRow` privados (todos ≤ 180 LOC).
+- [ ] **`05-qa` (`B14-QA-01`):** Gate QA (`docs/audit/22_CYCLE14_ENCOUNTERS_QA.md`) verificando CLI, `0` deps nuevas, `41/41` barrels `.ts`, paridad `454/454` (`0` huérfanas), consolidación offline, smoke tests reales (`#25`, `#129` Magikarp, `#163` Hoothoot, `#6`, `#151`, `#906` + respaldo REST) y matriz manual.
+
+---
+
+## 2. Ciclo 13 — Enciclopedia de Objetos, MTs y Bayas (COMPLETADO Y ARCHIVADO — 2026-12-19)
 
 ### ✅ Track 1 — Acceso desde Home, Ruta `/items` y Catálogo `60fps` (COMPLETADO)
 - [x] **`01-architect` (`5cd2edb`):** Auditoría en solo lectura de Home, rutas, `src/shared/{api,theme,i18n}` y esquemas PokéAPI; diseño Feature-First de `src/features/items/` en 3 Tracks y creación de `docs/architecture/13_BLUEPRINT.md` (archivado el `2026-12-19`).
@@ -34,7 +45,7 @@
 
 ---
 
-## 2. Historial Consolidado de Gates QA Aprobados
+## 3. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -67,7 +78,7 @@
 
 ---
 
-## 3. Comandos rápidos para retomar
+## 4. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
