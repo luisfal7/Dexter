@@ -313,3 +313,84 @@ export interface TypeMatchupGroups {
     superResistant: PokemonTypeName[];
     immune: PokemonTypeName[];
 }
+
+// English: Canonical camelCase encounter method keys aligned with pokemonDetail.encounters.methods
+// Español: Claves canónicas en camelCase de métodos de captura alineadas con pokemonDetail.encounters.methods
+export type PokemonEncounterMethodKey =
+    | 'walk'
+    | 'oldRod'
+    | 'goodRod'
+    | 'superRod'
+    | 'surf'
+    | 'rockSmash'
+    | 'headbutt'
+    | 'darkGrass'
+    | 'grassSpots'
+    | 'caveSpots'
+    | 'bridgeSpots'
+    | 'surfSpots'
+    | 'superRodSpots'
+    | 'gift'
+    | 'giftEgg'
+    | 'onlyOne';
+
+// English: Canonical camelCase active encounter condition keys aligned with pokemonDetail.encounters.conditions
+// Español: Claves canónicas en camelCase de condiciones activas alineadas con pokemonDetail.encounters.conditions
+export type PokemonEncounterConditionKey =
+    | 'timeMorning'
+    | 'timeDay'
+    | 'timeNight'
+    | 'seasonSpring'
+    | 'seasonSummer'
+    | 'seasonAutumn'
+    | 'seasonWinter'
+    | 'swarmYes'
+    | 'radarOn'
+    | 'radioHoenn'
+    | 'radioSinnoh';
+
+// English: Active special condition affecting a wild encounter after filtering negative sentinel values
+// Español: Condición especial activa que afecta un encuentro salvaje tras filtrar valores centinela negativos
+export interface PokemonEncounterCondition {
+    readonly slug: string;
+    readonly conditionKey: PokemonEncounterConditionKey | null;
+    readonly fallbackLabel: string;
+}
+
+// English: Consolidated wild encounter entry merging fragmented slots for the same area, method, and conditions
+// Español: Entrada consolidada de encuentro salvaje que fusiona slots fragmentados de misma zona, método y condiciones
+export interface PokemonEncounterEntry {
+    readonly id: string;
+    readonly locationAreaSlug: string;
+    readonly locationName: string;
+    readonly methodSlug: string;
+    readonly methodKey: PokemonEncounterMethodKey | null;
+    readonly methodFallbackLabel: string;
+    readonly minLevel: number;
+    readonly maxLevel: number;
+    readonly chance: number | null;
+    readonly conditions: readonly PokemonEncounterCondition[];
+}
+
+// English: Game-edition encounter group containing consolidated locations sorted by highest capture chance first
+// Español: Grupo de encuentros por edición del juego con ubicaciones consolidadas ordenadas por mayor probabilidad
+export interface PokemonVersionEncounterGroup {
+    readonly versionId: number;
+    readonly versionSlug: string;
+    readonly versionName: string;
+    readonly generationNumber: number | null;
+    readonly entries: readonly PokemonEncounterEntry[];
+}
+
+// English: Origin indicator distinguishing primary localized GraphQL encounters from bounded REST fallback
+// Español: Indicador de origen que distingue los encuentros localizados de GraphQL del respaldo automático REST
+export type PokemonEncountersSource = 'graphql' | 'rest-fallback';
+
+// English: Complete consolidated encounters payload returned by encounter services and facade hook
+// Español: Carga completa consolidada de encuentros devuelta por los servicios y el hook fachada
+export interface PokemonEncountersResult {
+    readonly groups: readonly PokemonVersionEncounterGroup[];
+    readonly totalEditions: number;
+    readonly totalLocations: number;
+    readonly source: PokemonEncountersSource;
+}

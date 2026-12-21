@@ -422,3 +422,111 @@ export interface AbilityDetailDto {
     flavor_text_entries: AbilityFlavorTextEntryDto[];
     effect_entries: AbilityEffectEntryDto[];
 }
+
+// English: Raw PokeAPI GraphQL v1beta2 localized name entry shared by encounter versions, locations, methods, and conditions
+// Español: Entrada cruda de nombre localizado en PokéAPI GraphQL v1beta2 para ediciones, zonas, métodos y condiciones
+export interface EncounterLocalizedNameDto {
+    name: string;
+    language: {
+        name: string;
+    } | null;
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 game version metadata attached to an encounter row
+// Español: Metadatos crudos de edición del juego en PokéAPI GraphQL v1beta2 adjuntos a una fila de encuentro
+export interface EncounterGraphQlVersionDto {
+    id: number;
+    name: string;
+    versiongroup: {
+        generation_id: number | null;
+    } | null;
+    versionnames: EncounterLocalizedNameDto[];
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 parent location metadata with localized names
+// Español: Metadatos crudos de ubicación principal en PokéAPI GraphQL v1beta2 con nombres localizados
+export interface EncounterGraphQlLocationDto {
+    name: string;
+    locationnames: EncounterLocalizedNameDto[];
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 location area metadata linking to its parent location
+// Español: Metadatos crudos de sub-área de ubicación en PokéAPI GraphQL v1beta2 enlazada a su ubicación principal
+export interface EncounterGraphQlLocationAreaDto {
+    name: string;
+    locationareanames: EncounterLocalizedNameDto[];
+    location: EncounterGraphQlLocationDto | null;
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 encounter method metadata with optional localized names
+// Español: Metadatos crudos de método de encuentro en PokéAPI GraphQL v1beta2 con nombres localizados opcionales
+export interface EncounterGraphQlMethodDto {
+    name: string;
+    encountermethodnames: EncounterLocalizedNameDto[];
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 encounter slot carrying rarity weight and method reference
+// Español: Slot crudo de encuentro en PokéAPI GraphQL v1beta2 con probabilidad de aparición y referencia de método
+export interface EncounterGraphQlSlotDto {
+    rarity: number | null;
+    encountermethod: EncounterGraphQlMethodDto | null;
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 encounter condition value metadata
+// Español: Metadatos crudos de valor de condición de encuentro en PokéAPI GraphQL v1beta2
+export interface EncounterGraphQlConditionValueDto {
+    name: string;
+    is_default?: boolean;
+    encounterconditionvaluenames: EncounterLocalizedNameDto[];
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 mapping entry connecting an encounter to an active condition value
+// Español: Entrada cruda de mapeo en PokéAPI GraphQL v1beta2 conectando un encuentro con un valor de condición
+export interface EncounterGraphQlConditionMapDto {
+    encounterconditionvalue: EncounterGraphQlConditionValueDto | null;
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 encounter row returned by encounter(where: { pokemon_id: { _eq: $pokemonId } })
+// Español: Fila cruda de encuentro en PokéAPI GraphQL v1beta2 devuelta por encounter filtrado por pokemon_id
+export interface EncounterGraphQlRowDto {
+    min_level: number;
+    max_level: number;
+    version: EncounterGraphQlVersionDto | null;
+    locationarea: EncounterGraphQlLocationAreaDto | null;
+    encounterslot: EncounterGraphQlSlotDto | null;
+    encounterconditionvaluemaps: EncounterGraphQlConditionMapDto[];
+}
+
+// English: Raw PokeAPI GraphQL v1beta2 response envelope for localized Pokémon encounters
+// Español: Envoltorio crudo de respuesta de PokéAPI GraphQL v1beta2 para encuentros localizados de Pokémon
+export interface PokemonEncountersGraphQlResponseDto {
+    data?: {
+        encounter?: EncounterGraphQlRowDto[];
+    } | null;
+    errors?: MoveNamesGraphQlErrorDto[];
+}
+
+// English: Raw PokeAPI REST encounter slot detail returned inside GET /pokemon/{id}/encounters
+// Español: Detalle crudo de slot de encuentro REST devuelto dentro de GET /pokemon/{id}/encounters
+export interface PokemonRestEncounterDetailDto {
+    min_level: number;
+    max_level: number;
+    chance: number;
+    method: NamedApiResource;
+    condition_values: NamedApiResource[];
+}
+
+// English: Raw PokeAPI REST per-version encounter group returned inside GET /pokemon/{id}/encounters
+// Español: Grupo crudo de encuentros por edición REST devuelto dentro de GET /pokemon/{id}/encounters
+export interface PokemonRestEncounterVersionDetailDto {
+    version: NamedApiResource;
+    max_chance: number;
+    encounter_details: PokemonRestEncounterDetailDto[];
+}
+
+// English: Raw PokeAPI REST location-area encounter entry returned by GET /pokemon/{id}/encounters
+// Español: Entrada cruda de encuentro por área de ubicación REST devuelta por GET /pokemon/{id}/encounters
+export interface PokemonRestEncounterDto {
+    location_area: NamedApiResource;
+    version_details: PokemonRestEncounterVersionDetailDto[];
+}

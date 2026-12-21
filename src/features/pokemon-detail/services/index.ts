@@ -51,3 +51,18 @@ export {
     fetchPokemonTypeMatchups,
     resolveSpeciesIdentifier,
 } from './pokemonDetail.service';
+export {
+    adaptGraphQlEncounters,
+    adaptRestEncounters,
+    consolidatePokemonEncounters,
+    createEmptyEncountersResult,
+    formatEncounterLocationName,
+    isSentinelNegativeCondition,
+} from './pokemonEncounters.adapter';
+export type { RawEncounterRecord } from './pokemonEncounters.adapter';
+export {
+    ENCOUNTERS_STALE_TIME_MS,
+    fetchPokemonEncounters,
+    fetchPokemonEncountersFallbackViaRest,
+    fetchPokemonEncountersViaGraphQl,
+} from './pokemonEncounters.service';

@@ -9,6 +9,11 @@ export type {
     UsePokemonDetailOptions,
     UsePokemonDetailReturn,
 } from './usePokemonDetail';
+export {
+    EMPTY_ENCOUNTER_GROUPS,
+    usePokemonEncounters,
+} from './usePokemonEncounters';
+export type { UsePokemonEncountersReturn } from './usePokemonEncounters';
 export { usePokemonEvolution } from './usePokemonEvolution';
 export type { UsePokemonEvolutionReturn } from './usePokemonEvolution';
 export { usePokemonTypeMatchups } from './usePokemonTypeMatchups';
