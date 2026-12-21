@@ -97,7 +97,8 @@
     "tabs": {
       "about": "Sobre",
       "stats": "Estatísticas",
-      "moves": "Golpes"
+      "moves": "Golpes",
+      "encounters": "Captura"
     },
     "actions": {
       "toggleShiny": "Alternar forma brilhante",
@@ -322,6 +323,52 @@
       "effectTitle": "Efeito",
       "noDescription": "Nenhuma descrição disponível para esta habilidade.",
       "loadError": "Não foi possível carregar os detalhes da habilidade."
+    },
+    "encounters": {
+      "title": "Onde capturar",
+      "summaryCount": "{{editions}} jogos · {{locations}} locais",
+      "locationsCount": "{{count}} locais",
+      "levelSingle": "Nv. {{level}}",
+      "levelRange": "Nv. {{min}}–{{max}}",
+      "chanceValue": "{{chance}}%",
+      "showMoreLocations": "Ver mais ({{remaining}})",
+      "showMoreEditions": "Ver mais jogos ({{remaining}})",
+      "emptyTitle": "Não encontrado na natureza",
+      "emptySubtitle": "Este Pokémon só pode ser obtido por evolução, troca, criação ou eventos especiais.",
+      "loadError": "Não foi possível carregar os locais de captura.",
+      "expandHint": "Mostrar locais",
+      "collapseHint": "Ocultar locais",
+      "methods": {
+        "walk": "Grama Alta / Caverna",
+        "oldRod": "Vara Velha",
+        "goodRod": "Vara Boa",
+        "superRod": "Super Vara",
+        "surf": "Surfar",
+        "rockSmash": "Quebra-Rocha",
+        "headbutt": "Cabeçada",
+        "darkGrass": "Grama Escura",
+        "grassSpots": "Grama Agitada",
+        "caveSpots": "Nuvem de Poeira",
+        "bridgeSpots": "Sombra na Ponte",
+        "surfSpots": "Água Agitada",
+        "superRodSpots": "Ponto de Pesca",
+        "gift": "Presente",
+        "giftEgg": "Ovo de Presente",
+        "onlyOne": "Encontro Único"
+      },
+      "conditions": {
+        "timeMorning": "Manhã",
+        "timeDay": "Dia",
+        "timeNight": "Noite",
+        "seasonSpring": "Primavera",
+        "seasonSummer": "Verão",
+        "seasonAutumn": "Outono",
+        "seasonWinter": "Inverno",
+        "swarmYes": "Enxame",
+        "radarOn": "Poké Radar",
+        "radioHoenn": "Som de Hoenn",
+        "radioSinnoh": "Som de Sinnoh"
+      }
     }
   },
   "favorites": {

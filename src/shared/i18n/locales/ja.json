@@ -97,7 +97,8 @@
     "tabs": {
       "about": "概要",
       "stats": "種族値",
-      "moves": "わざ"
+      "moves": "わざ",
+      "encounters": "生息地"
     },
     "actions": {
       "toggleShiny": "色違いを切り替え",
@@ -322,6 +323,52 @@
       "effectTitle": "効果",
       "noDescription": "このとくせいの説明文がありません。",
       "loadError": "とくせいの詳細を読み込めませんでした。"
+    },
+    "encounters": {
+      "title": "入手・出現場所",
+      "summaryCount": "{{editions}}ソフト · {{locations}}か所",
+      "locationsCount": "{{count}}か所",
+      "levelSingle": "Lv.{{level}}",
+      "levelRange": "Lv.{{min}}–{{max}}",
+      "chanceValue": "{{chance}}%",
+      "showMoreLocations": "もっと見る（残り{{remaining}}）",
+      "showMoreEditions": "他のソフトを見る（残り{{remaining}}）",
+      "emptyTitle": "野生では出現しません",
+      "emptySubtitle": "このポケモンは進化・交換・タマゴ・特別なイベントでのみ入手できます。",
+      "loadError": "出現場所を読み込めませんでした。",
+      "expandHint": "出現場所を表示",
+      "collapseHint": "出現場所を非表示",
+      "methods": {
+        "walk": "草むら・洞窟",
+        "oldRod": "ボロのつりざお",
+        "goodRod": "いいつりざお",
+        "superRod": "すごいつりざお",
+        "surf": "なみのり",
+        "rockSmash": "いわくだき",
+        "headbutt": "ずつき",
+        "darkGrass": "濃い草むら",
+        "grassSpots": "揺れる草むら",
+        "caveSpots": "砂煙",
+        "bridgeSpots": "橋の影",
+        "surfSpots": "水泡",
+        "superRodSpots": "水泡で釣り",
+        "gift": "もらう",
+        "giftEgg": "タマゴをもらう",
+        "onlyOne": "シンボル出現"
+      },
+      "conditions": {
+        "timeMorning": "朝",
+        "timeDay": "昼",
+        "timeNight": "夜",
+        "seasonSpring": "春",
+        "seasonSummer": "夏",
+        "seasonAutumn": "秋",
+        "seasonWinter": "冬",
+        "swarmYes": "大量発生",
+        "radarOn": "ポケトレ",
+        "radioHoenn": "ホウエンサウンド",
+        "radioSinnoh": "シンオウサウンド"
+      }
     }
   },
   "favorites": {

@@ -97,7 +97,8 @@
     "tabs": {
       "about": "简介",
       "stats": "种族值",
-      "moves": "招式"
+      "moves": "招式",
+      "encounters": "捕获地"
     },
     "actions": {
       "toggleShiny": "切换异色形态",
@@ -322,6 +323,52 @@
       "effectTitle": "效果",
       "noDescription": "暂无此特性的描述。",
       "loadError": "无法加载特性详情。"
+    },
+    "encounters": {
+      "title": "捕获地点",
+      "summaryCount": "{{editions}} 个版本 · {{locations}} 处地点",
+      "locationsCount": "{{count}} 处地点",
+      "levelSingle": "Lv. {{level}}",
+      "levelRange": "Lv. {{min}}–{{max}}",
+      "chanceValue": "{{chance}}%",
+      "showMoreLocations": "展开更多（{{remaining}}）",
+      "showMoreEditions": "展开更多版本（{{remaining}}）",
+      "emptyTitle": "无法在野外捕获",
+      "emptySubtitle": "该宝可梦只能通过进化、连接交换、培育或特别活动获得。",
+      "loadError": "无法加载捕获地点。",
+      "expandHint": "展开地点",
+      "collapseHint": "收起地点",
+      "methods": {
+        "walk": "草丛 / 洞窟",
+        "oldRod": "破旧钓竿",
+        "goodRod": "好钓竿",
+        "superRod": "厉害钓竿",
+        "surf": "冲浪",
+        "rockSmash": "碎岩",
+        "headbutt": "头锤",
+        "darkGrass": "深色草丛",
+        "grassSpots": "晃动草丛",
+        "caveSpots": "尘土云",
+        "bridgeSpots": "桥上阴影",
+        "surfSpots": "涟漪水面",
+        "superRodSpots": "涟漪垂钓",
+        "gift": "赠送",
+        "giftEgg": "获赠宝可梦蛋",
+        "onlyOne": "定点遭遇"
+      },
+      "conditions": {
+        "timeMorning": "早晨",
+        "timeDay": "白天",
+        "timeNight": "夜晚",
+        "seasonSpring": "春季",
+        "seasonSummer": "夏季",
+        "seasonAutumn": "秋季",
+        "seasonWinter": "冬季",
+        "swarmYes": "大量出现",
+        "radarOn": "宝可追踪",
+        "radioHoenn": "丰缘之声",
+        "radioSinnoh": "神奥之声"
+      }
     }
   },
   "favorites": {

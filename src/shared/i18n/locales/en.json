@@ -97,7 +97,8 @@
     "tabs": {
       "about": "About",
       "stats": "Stats",
-      "moves": "Moves"
+      "moves": "Moves",
+      "encounters": "Catch"
     },
     "actions": {
       "toggleShiny": "Toggle shiny form",
@@ -322,6 +323,52 @@
       "effectTitle": "Effect",
       "noDescription": "No description available for this ability.",
       "loadError": "Could not load ability details."
+    },
+    "encounters": {
+      "title": "Where to Catch",
+      "summaryCount": "{{editions}} games · {{locations}} locations",
+      "locationsCount": "{{count}} locations",
+      "levelSingle": "Lv. {{level}}",
+      "levelRange": "Lv. {{min}}–{{max}}",
+      "chanceValue": "{{chance}}%",
+      "showMoreLocations": "Show more ({{remaining}})",
+      "showMoreEditions": "Show more games ({{remaining}})",
+      "emptyTitle": "Not found in the wild",
+      "emptySubtitle": "This Pokémon can only be obtained via evolution, trade, breeding, or special events.",
+      "loadError": "Could not load encounter locations.",
+      "expandHint": "Show locations",
+      "collapseHint": "Hide locations",
+      "methods": {
+        "walk": "Tall Grass / Cave",
+        "oldRod": "Old Rod",
+        "goodRod": "Good Rod",
+        "superRod": "Super Rod",
+        "surf": "Surf",
+        "rockSmash": "Rock Smash",
+        "headbutt": "Headbutt",
+        "darkGrass": "Dark Grass",
+        "grassSpots": "Rustling Grass",
+        "caveSpots": "Dust Cloud",
+        "bridgeSpots": "Bridge Shadow",
+        "surfSpots": "Rippling Water",
+        "superRodSpots": "Fishing Spot",
+        "gift": "Gift",
+        "giftEgg": "Gift Egg",
+        "onlyOne": "Static Encounter"
+      },
+      "conditions": {
+        "timeMorning": "Morning",
+        "timeDay": "Day",
+        "timeNight": "Night",
+        "seasonSpring": "Spring",
+        "seasonSummer": "Summer",
+        "seasonAutumn": "Autumn",
+        "seasonWinter": "Winter",
+        "swarmYes": "Swarm",
+        "radarOn": "Poké Radar",
+        "radioHoenn": "Hoenn Sound",
+        "radioSinnoh": "Sinnoh Sound"
+      }
     }
   },
   "favorites": {
