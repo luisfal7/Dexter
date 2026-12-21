@@ -97,7 +97,8 @@
     "tabs": {
       "about": "À propos",
       "stats": "Stats",
-      "moves": "Capacités"
+      "moves": "Capacités",
+      "encounters": "Capture"
     },
     "actions": {
       "toggleShiny": "Basculer en forme chromatique",
@@ -322,6 +323,52 @@
       "effectTitle": "Effet",
       "noDescription": "Aucune description disponible pour ce talent.",
       "loadError": "Impossible de charger les détails du talent."
+    },
+    "encounters": {
+      "title": "Où le capturer",
+      "summaryCount": "{{editions}} versions · {{locations}} lieux",
+      "locationsCount": "{{count}} lieux",
+      "levelSingle": "Niv. {{level}}",
+      "levelRange": "Niv. {{min}}–{{max}}",
+      "chanceValue": "{{chance}}%",
+      "showMoreLocations": "Voir plus ({{remaining}})",
+      "showMoreEditions": "Voir plus de versions ({{remaining}})",
+      "emptyTitle": "Introuvable à l'état sauvage",
+      "emptySubtitle": "Ce Pokémon s'obtient uniquement par évolution, échange, élevage ou événement spécial.",
+      "loadError": "Impossible de charger les lieux de capture.",
+      "expandHint": "Afficher les lieux",
+      "collapseHint": "Masquer les lieux",
+      "methods": {
+        "walk": "Hautes herbes / Grotte",
+        "oldRod": "Canne",
+        "goodRod": "Super Canne",
+        "superRod": "Méga Canne",
+        "surf": "Surf",
+        "rockSmash": "Éclate-Roc",
+        "headbutt": "Coup d'Boule",
+        "darkGrass": "Herbes sombres",
+        "grassSpots": "Herbes mouvantes",
+        "caveSpots": "Nuage de poussière",
+        "bridgeSpots": "Ombre sur le pont",
+        "surfSpots": "Remous",
+        "superRodSpots": "Pêche en remous",
+        "gift": "Cadeau",
+        "giftEgg": "Œuf offert",
+        "onlyOne": "Rencontre unique"
+      },
+      "conditions": {
+        "timeMorning": "Matin",
+        "timeDay": "Jour",
+        "timeNight": "Nuit",
+        "seasonSpring": "Printemps",
+        "seasonSummer": "Été",
+        "seasonAutumn": "Automne",
+        "seasonWinter": "Hiver",
+        "swarmYes": "Essaim",
+        "radarOn": "Poké Radar",
+        "radioHoenn": "Musique Hoenn",
+        "radioSinnoh": "Musique Sinnoh"
+      }
     }
   },
   "favorites": {

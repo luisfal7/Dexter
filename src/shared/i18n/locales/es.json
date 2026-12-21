@@ -97,7 +97,8 @@
     "tabs": {
       "about": "Acerca de",
       "stats": "Estadísticas",
-      "moves": "Movimientos"
+      "moves": "Movimientos",
+      "encounters": "Captura"
     },
     "actions": {
       "toggleShiny": "Alternar forma variocolor",
@@ -322,6 +323,52 @@
       "effectTitle": "Efecto",
       "noDescription": "No hay descripción disponible para esta habilidad.",
       "loadError": "No se pudieron cargar los detalles de la habilidad."
+    },
+    "encounters": {
+      "title": "Dónde capturarlo",
+      "summaryCount": "{{editions}} ediciones · {{locations}} zonas",
+      "locationsCount": "{{count}} zonas",
+      "levelSingle": "Nv. {{level}}",
+      "levelRange": "Nv. {{min}}–{{max}}",
+      "chanceValue": "{{chance}}%",
+      "showMoreLocations": "Ver más ({{remaining}})",
+      "showMoreEditions": "Ver más ediciones ({{remaining}})",
+      "emptyTitle": "Sin encuentros salvajes",
+      "emptySubtitle": "Este Pokémon solo se obtiene mediante evolución, intercambio, crianza o eventos especiales.",
+      "loadError": "No se pudieron cargar las ubicaciones.",
+      "expandHint": "Mostrar ubicaciones",
+      "collapseHint": "Ocultar ubicaciones",
+      "methods": {
+        "walk": "Hierba / Cueva",
+        "oldRod": "Caña Vieja",
+        "goodRod": "Caña Buena",
+        "superRod": "Supercaña",
+        "surf": "Surf",
+        "rockSmash": "Golpe Roca",
+        "headbutt": "Golpe Cabeza",
+        "darkGrass": "Hierba oscura",
+        "grassSpots": "Hierba agitada",
+        "caveSpots": "Nube de polvo",
+        "bridgeSpots": "Sombra en puente",
+        "surfSpots": "Remolino",
+        "superRodSpots": "Pesca en remolino",
+        "gift": "Regalo",
+        "giftEgg": "Huevo regalo",
+        "onlyOne": "Encuentro único"
+      },
+      "conditions": {
+        "timeMorning": "Mañana",
+        "timeDay": "Día",
+        "timeNight": "Noche",
+        "seasonSpring": "Primavera",
+        "seasonSummer": "Verano",
+        "seasonAutumn": "Otoño",
+        "seasonWinter": "Invierno",
+        "swarmYes": "Manada",
+        "radarOn": "Pokéradar",
+        "radioHoenn": "Música Hoenn",
+        "radioSinnoh": "Música Sinnoh"
+      }
     }
   },
   "favorites": {

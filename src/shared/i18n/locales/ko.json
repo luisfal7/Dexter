@@ -97,7 +97,8 @@
     "tabs": {
       "about": "정보",
       "stats": "종족값",
-      "moves": "기술"
+      "moves": "기술",
+      "encounters": "서식지"
     },
     "actions": {
       "toggleShiny": "색이 다른 모습 전환",
@@ -322,6 +323,52 @@
       "effectTitle": "효과",
       "noDescription": "이 특성에 대한 설명이 없습니다.",
       "loadError": "특성 상세 정보를 불러올 수 없습니다."
+    },
+    "encounters": {
+      "title": "출현 장소",
+      "summaryCount": "{{editions}}개 버전 · {{locations}}곳",
+      "locationsCount": "{{count}}곳",
+      "levelSingle": "Lv. {{level}}",
+      "levelRange": "Lv. {{min}}–{{max}}",
+      "chanceValue": "{{chance}}%",
+      "showMoreLocations": "더 보기 ({{remaining}})",
+      "showMoreEditions": "버전 더 보기 ({{remaining}})",
+      "emptyTitle": "야생에서 출현하지 않음",
+      "emptySubtitle": "이 포켓몬은 진화, 교환, 교배 또는 특별한 이벤트를 통해서만 얻을 수 있습니다.",
+      "loadError": "출현 장소를 불러오지 못했습니다.",
+      "expandHint": "출현 장소 펼치기",
+      "collapseHint": "출현 장소 접기",
+      "methods": {
+        "walk": "풀숲 / 동굴",
+        "oldRod": "낡은낚싯대",
+        "goodRod": "좋은낚싯대",
+        "superRod": "대단한낚싯대",
+        "surf": "파도타기",
+        "rockSmash": "바위깨기",
+        "headbutt": "박치기",
+        "darkGrass": "짙은 풀숲",
+        "grassSpots": "흔들리는 풀숲",
+        "caveSpots": "흙먼지",
+        "bridgeSpots": "다리 그림자",
+        "surfSpots": "물보라",
+        "superRodSpots": "물보라 낚시",
+        "gift": "선물",
+        "giftEgg": "선물 알",
+        "onlyOne": "고정 심볼"
+      },
+      "conditions": {
+        "timeMorning": "아침",
+        "timeDay": "낮",
+        "timeNight": "밤",
+        "seasonSpring": "봄",
+        "seasonSummer": "여름",
+        "seasonAutumn": "가을",
+        "seasonWinter": "겨울",
+        "swarmYes": "대량발생",
+        "radarOn": "포켓트레",
+        "radioHoenn": "호연사운드",
+        "radioSinnoh": "신오사운드"
+      }
     }
   },
   "favorites": {

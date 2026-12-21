@@ -97,7 +97,8 @@
     "tabs": {
       "about": "簡介",
       "stats": "種族值",
-      "moves": "招式"
+      "moves": "招式",
+      "encounters": "捕獲地"
     },
     "actions": {
       "toggleShiny": "切換異色形態",
@@ -322,6 +323,52 @@
       "effectTitle": "效果",
       "noDescription": "尚無此特性的描述。",
       "loadError": "無法載入特性詳情。"
+    },
+    "encounters": {
+      "title": "捕獲地點",
+      "summaryCount": "{{editions}} 個版本 · {{locations}} 處地點",
+      "locationsCount": "{{count}} 處地點",
+      "levelSingle": "Lv. {{level}}",
+      "levelRange": "Lv. {{min}}–{{max}}",
+      "chanceValue": "{{chance}}%",
+      "showMoreLocations": "顯示更多（{{remaining}}）",
+      "showMoreEditions": "顯示更多版本（{{remaining}}）",
+      "emptyTitle": "無法在野外捕獲",
+      "emptySubtitle": "該寶可夢只能透過進化、連線交換、培育或特別活動獲得。",
+      "loadError": "無法載入捕獲地點。",
+      "expandHint": "展開地點",
+      "collapseHint": "收起地點",
+      "methods": {
+        "walk": "草叢 / 洞窟",
+        "oldRod": "破舊釣竿",
+        "goodRod": "好釣竿",
+        "superRod": "厲害釣竿",
+        "surf": "衝浪",
+        "rockSmash": "碎岩",
+        "headbutt": "頭錘",
+        "darkGrass": "深色草叢",
+        "grassSpots": "晃動草叢",
+        "caveSpots": "塵土雲",
+        "bridgeSpots": "橋上陰影",
+        "surfSpots": "漣漪水面",
+        "superRodSpots": "漣漪垂釣",
+        "gift": "贈送",
+        "giftEgg": "獲贈寶可夢蛋",
+        "onlyOne": "定點遭遇"
+      },
+      "conditions": {
+        "timeMorning": "早晨",
+        "timeDay": "白天",
+        "timeNight": "夜晚",
+        "seasonSpring": "春季",
+        "seasonSummer": "夏季",
+        "seasonAutumn": "秋季",
+        "seasonWinter": "冬季",
+        "swarmYes": "大量出現",
+        "radarOn": "寶可追蹤",
+        "radioHoenn": "豐緣之聲",
+        "radioSinnoh": "神奧之聲"
+      }
     }
   },
   "favorites": {

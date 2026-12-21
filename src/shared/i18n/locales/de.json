@@ -97,7 +97,8 @@
     "tabs": {
       "about": "Info",
       "stats": "Werte",
-      "moves": "Attacken"
+      "moves": "Attacken",
+      "encounters": "Fundorte"
     },
     "actions": {
       "toggleShiny": "Schillernde Form umschalten",
@@ -322,6 +323,52 @@
       "effectTitle": "Effekt",
       "noDescription": "Keine Beschreibung für diese Fähigkeit verfügbar.",
       "loadError": "Fähigkeitsdetails konnten nicht geladen werden."
+    },
+    "encounters": {
+      "title": "Fundorte",
+      "summaryCount": "{{editions}} Spiele · {{locations}} Orte",
+      "locationsCount": "{{count}} Orte",
+      "levelSingle": "Lv. {{level}}",
+      "levelRange": "Lv. {{min}}–{{max}}",
+      "chanceValue": "{{chance}}%",
+      "showMoreLocations": "Mehr anzeigen ({{remaining}})",
+      "showMoreEditions": "Mehr Spiele anzeigen ({{remaining}})",
+      "emptyTitle": "Nicht wild fangbar",
+      "emptySubtitle": "Dieses Pokémon ist nur durch Entwicklung, Tausch, Zucht oder besondere Events erhältlich.",
+      "loadError": "Fundorte konnten nicht geladen werden.",
+      "expandHint": "Orte anzeigen",
+      "collapseHint": "Orte ausblenden",
+      "methods": {
+        "walk": "Hohes Gras / Höhle",
+        "oldRod": "Angel",
+        "goodRod": "Profiangel",
+        "superRod": "Superangel",
+        "surf": "Surfer",
+        "rockSmash": "Zertrümmerer",
+        "headbutt": "Kopfnuss",
+        "darkGrass": "Dunkles Gras",
+        "grassSpots": "Raschelndes Gras",
+        "caveSpots": "Staubwolke",
+        "bridgeSpots": "Brückenschatten",
+        "surfSpots": "Strudel",
+        "superRodSpots": "Angelstelle",
+        "gift": "Geschenk",
+        "giftEgg": "Geschenk-Ei",
+        "onlyOne": "Einmalig"
+      },
+      "conditions": {
+        "timeMorning": "Morgen",
+        "timeDay": "Tag",
+        "timeNight": "Nacht",
+        "seasonSpring": "Frühling",
+        "seasonSummer": "Sommer",
+        "seasonAutumn": "Herbst",
+        "seasonWinter": "Winter",
+        "swarmYes": "Schwarm",
+        "radarOn": "Pokéradar",
+        "radioHoenn": "Hoenn-Sound",
+        "radioSinnoh": "Sinnoh-Sound"
+      }
     }
   },
   "favorites": {

@@ -97,7 +97,8 @@
     "tabs": {
       "about": "Info",
       "stats": "Statistiche",
-      "moves": "Mosse"
+      "moves": "Mosse",
+      "encounters": "Cattura"
     },
     "actions": {
       "toggleShiny": "Attiva o disattiva forma cromatica",
@@ -322,6 +323,52 @@
       "effectTitle": "Effetto",
       "noDescription": "Nessuna descrizione disponibile per questa abilità.",
       "loadError": "Impossibile caricare i dettagli dell'abilità."
+    },
+    "encounters": {
+      "title": "Dove catturarlo",
+      "summaryCount": "{{editions}} giochi · {{locations}} zone",
+      "locationsCount": "{{count}} zone",
+      "levelSingle": "Lv. {{level}}",
+      "levelRange": "Lv. {{min}}–{{max}}",
+      "chanceValue": "{{chance}}%",
+      "showMoreLocations": "Mostra altre ({{remaining}})",
+      "showMoreEditions": "Mostra altri giochi ({{remaining}})",
+      "emptyTitle": "Non trovato allo stato selvatico",
+      "emptySubtitle": "Questo Pokémon si ottiene solo tramite evoluzione, scambio, allevamento o eventi speciali.",
+      "loadError": "Impossibile caricare le zone di cattura.",
+      "expandHint": "Mostra zone",
+      "collapseHint": "Nascondi zone",
+      "methods": {
+        "walk": "Erba alta / Grotta",
+        "oldRod": "Amo Vecchio",
+        "goodRod": "Amo Buono",
+        "superRod": "Super Amo",
+        "surf": "Surf",
+        "rockSmash": "Spaccaroccia",
+        "headbutt": "Bottintesta",
+        "darkGrass": "Erba scura",
+        "grassSpots": "Erba frusciante",
+        "caveSpots": "Nuvola di polvere",
+        "bridgeSpots": "Ombra sul ponte",
+        "surfSpots": "Acqua increspata",
+        "superRodSpots": "Punto di pesca",
+        "gift": "Dono",
+        "giftEgg": "Uovo in dono",
+        "onlyOne": "Incontro fisso"
+      },
+      "conditions": {
+        "timeMorning": "Mattina",
+        "timeDay": "Giorno",
+        "timeNight": "Notte",
+        "seasonSpring": "Primavera",
+        "seasonSummer": "Estate",
+        "seasonAutumn": "Autunno",
+        "seasonWinter": "Inverno",
+        "swarmYes": "Sciame",
+        "radarOn": "Poké Radar",
+        "radioHoenn": "Suono di Hoenn",
+        "radioSinnoh": "Suono di Sinnoh"
+      }
     }
   },
   "favorites": {
