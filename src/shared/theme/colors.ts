@@ -34,6 +34,12 @@ const rawPalette = {
   shinyGold: '#FFD700',
   warmAmber: '#E89B3C',
 
+  // English: Semantic encounter capture chance palette for high, medium, and low probability badges
+  // Español: Paleta semántica de probabilidad de encuentro para insignias alta, media y baja
+  encounterHigh: '#2E9E7B',
+  encounterMedium: '#D97706',
+  encounterLow: '#E55A3C',
+
   // English: Semantic item encyclopedia bucket and berry flavor palette
   // Español: Paleta semántica de categorías de objetos y sabores de bayas
   itemBerries: '#34A853',
@@ -201,6 +207,11 @@ export interface ColorPalette {
     bitter: string;
     sour: string;
   };
+  encounterChance: {
+    high: string;
+    medium: string;
+    low: string;
+  };
   categories: {
     types: string;
     generations: string;
@@ -284,6 +295,11 @@ export const lightColors: ColorPalette = {
     bitter: rawPalette.flavorBitter,
     sour: rawPalette.flavorSour,
   },
+  encounterChance: {
+    high: rawPalette.encounterHigh,
+    medium: rawPalette.encounterMedium,
+    low: rawPalette.encounterLow,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
@@ -366,6 +382,11 @@ export const darkColors: ColorPalette = {
     sweet: rawPalette.flavorSweet,
     bitter: rawPalette.flavorBitter,
     sour: rawPalette.flavorSour,
+  },
+  encounterChance: {
+    high: rawPalette.encounterHigh,
+    medium: rawPalette.encounterMedium,
+    low: rawPalette.encounterLow,
   },
   categories: {
     types: rawPalette.mintGreen,

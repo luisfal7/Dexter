@@ -14,6 +14,7 @@ import { PokemonAbout } from './PokemonAbout';
 import { PokemonBreeding } from './PokemonBreeding';
 import type { PokemonDetailTab } from './PokemonDetailTabs';
 import { styles } from './PokemonDetailView.styles';
+import { PokemonEncounters } from './PokemonEncounters';
 import { PokemonEvolution } from './PokemonEvolution';
 import { PokemonMoves } from './PokemonMoves';
 import { PokemonStats } from './PokemonStats';
@@ -101,6 +102,15 @@ const PokemonDetailTabContentComponent: React.FC<
         pokemonId={pokemon.id}
         moves={enrichedMoves}
         isCatalogLoading={isMovesCatalogLoading}
+        accentColor={accentColor}
+      />
+    );
+  }
+
+  if (activeTab === 'encounters') {
+    return (
+      <PokemonEncounters
+        pokemonId={pokemon.id}
         accentColor={accentColor}
       />
     );
