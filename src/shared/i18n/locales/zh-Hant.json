@@ -19,7 +19,8 @@
     "topTier": "種族值排行",
     "news": "寶可夢資訊",
     "privacy": "隱私權政策",
-    "items": "道具與樹果"
+    "items": "道具與樹果",
+    "compare": "對比"
   },
   "common": {
     "loading": "載入中...",
@@ -46,7 +47,8 @@
       "generations": "世代",
       "favorites": "收藏",
       "topTier": "TOP Tier",
-      "items": "道具與樹果"
+      "items": "道具與樹果",
+      "compare": "對比"
     },
     "privacyPolicy": "隱私權政策"
   },
@@ -562,6 +564,52 @@
         "bitter": "苦",
         "sour": "酸"
       }
+    }
+  },
+  "compare": {
+    "title": "寶可夢對比",
+    "clearAll": "清空",
+    "slotsCount": "{{count}} / {{max}}",
+    "addSlot": "加入",
+    "replaceSlotHint": "點擊替換該寶可夢",
+    "removeSlotHint": "移除寶可夢",
+    "limitReached": "已達 5 隻上限 — 點擊任意欄位即可替換",
+    "empty": {
+      "zeroTitle": "對比 2 至 5 隻寶可夢",
+      "zeroSubtitle": "至少選擇 2 隻寶可夢，即可對比種族值、優勢與各項領先者。",
+      "oneTitle": "再加入 1 隻寶可夢",
+      "oneSubtitle": "選擇第 2 隻寶可夢即可解鎖完整對比。",
+      "addCta": "加入寶可夢",
+      "addSecondCta": "加入第 2 隻寶可夢"
+    },
+    "picker": {
+      "titleAdd": "加入寶可夢",
+      "titleReplace": "替換寶可夢",
+      "alreadyAdded": "已加入",
+      "duplicateNotice": "該寶可夢已在對比列表中。",
+      "searchError": "無法載入寶可夢列表，請重試。"
+    },
+    "states": {
+      "slotLoadError": "無法載入該寶可夢。",
+      "partialErrorNotice": "部分寶可夢載入失敗，目前顯示可用資料，可隨時重試失敗欄位。"
+    },
+    "verdict": {
+      "title": "綜合結論",
+      "overallLeader": "綜合領先",
+      "overallTie": "綜合並列",
+      "tieLabel": "並列",
+      "bst": "種族值總和",
+      "physicalAttack": "物理攻擊",
+      "specialAttack": "特殊攻擊",
+      "bulk": "耐久",
+      "speed": "速度最快",
+      "typeDefense": "屬性抗性",
+      "solidityValue": "{{value}} 分"
+    },
+    "stats": {
+      "title": "種族值",
+      "winnerBadge": "最高",
+      "tieBadge": "並列"
     }
   }
 }

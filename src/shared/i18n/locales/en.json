@@ -19,7 +19,8 @@
     "topTier": "Top Tier Stats",
     "news": "Pokémon News",
     "privacy": "Privacy Policy",
-    "items": "Items & Berries"
+    "items": "Items & Berries",
+    "compare": "Compare"
   },
   "common": {
     "loading": "Loading...",
@@ -46,7 +47,8 @@
       "generations": "Generations",
       "favorites": "Favorites",
       "topTier": "TOP Tier",
-      "items": "Items & Berries"
+      "items": "Items & Berries",
+      "compare": "Compare"
     },
     "privacyPolicy": "Privacy Policy"
   },
@@ -562,6 +564,52 @@
         "bitter": "Bitter",
         "sour": "Sour"
       }
+    }
+  },
+  "compare": {
+    "title": "Compare Pokémon",
+    "clearAll": "Clear",
+    "slotsCount": "{{count}} / {{max}}",
+    "addSlot": "Add",
+    "replaceSlotHint": "Tap to replace Pokémon",
+    "removeSlotHint": "Remove Pokémon",
+    "limitReached": "Max 5 Pokémon reached — tap any slot to replace",
+    "empty": {
+      "zeroTitle": "Compare 2 to 5 Pokémon",
+      "zeroSubtitle": "Pick at least 2 Pokémon to compare base stats, strengths, and who leads each category.",
+      "oneTitle": "Add 1 more Pokémon",
+      "oneSubtitle": "Select a second Pokémon to unlock the full side-by-side comparison.",
+      "addCta": "Add Pokémon",
+      "addSecondCta": "Add 2nd Pokémon"
+    },
+    "picker": {
+      "titleAdd": "Add Pokémon",
+      "titleReplace": "Replace Pokémon",
+      "alreadyAdded": "Added",
+      "duplicateNotice": "This Pokémon is already in your comparison.",
+      "searchError": "Could not load Pokémon list. Try again."
+    },
+    "states": {
+      "slotLoadError": "Could not load this Pokémon.",
+      "partialErrorNotice": "Some Pokémon could not load. Showing available data—retry failed slots anytime."
+    },
+    "verdict": {
+      "title": "Verdict",
+      "overallLeader": "Overall Leader",
+      "overallTie": "Overall Tie",
+      "tieLabel": "Tie",
+      "bst": "Total (BST)",
+      "physicalAttack": "Physical Atk",
+      "specialAttack": "Special Atk",
+      "bulk": "Bulk",
+      "speed": "Fastest",
+      "typeDefense": "Type Defense",
+      "solidityValue": "{{value}} pts"
+    },
+    "stats": {
+      "title": "Base Stats",
+      "winnerBadge": "Best",
+      "tieBadge": "Tie"
     }
   }
 }

@@ -19,7 +19,8 @@
     "topTier": "Stats Top Tier",
     "news": "Actualités Pokémon",
     "privacy": "Politique de confidentialité",
-    "items": "Objets et Baies"
+    "items": "Objets et Baies",
+    "compare": "Comparer"
   },
   "common": {
     "loading": "Chargement...",
@@ -46,7 +47,8 @@
       "generations": "Générations",
       "favorites": "Favoris",
       "topTier": "TOP Tier",
-      "items": "Objets et Baies"
+      "items": "Objets et Baies",
+      "compare": "Comparer"
     },
     "privacyPolicy": "Politique de confidentialité"
   },
@@ -562,6 +564,52 @@
         "bitter": "Amer",
         "sour": "Acide"
       }
+    }
+  },
+  "compare": {
+    "title": "Comparer des Pokémon",
+    "clearAll": "Effacer",
+    "slotsCount": "{{count}} / {{max}}",
+    "addSlot": "Ajouter",
+    "replaceSlotHint": "Appuyez pour remplacer ce Pokémon",
+    "removeSlotHint": "Retirer ce Pokémon",
+    "limitReached": "Limite de 5 Pokémon atteinte — appuyez sur un emplacement pour le remplacer",
+    "empty": {
+      "zeroTitle": "Comparez 2 à 5 Pokémon",
+      "zeroSubtitle": "Choisissez au moins 2 Pokémon pour comparer leurs stats de base, leurs atouts et leurs leaders.",
+      "oneTitle": "Ajoutez encore 1 Pokémon",
+      "oneSubtitle": "Sélectionnez un second Pokémon pour afficher la comparaison complète.",
+      "addCta": "Ajouter un Pokémon",
+      "addSecondCta": "Ajouter le 2e Pokémon"
+    },
+    "picker": {
+      "titleAdd": "Ajouter un Pokémon",
+      "titleReplace": "Remplacer le Pokémon",
+      "alreadyAdded": "Inclus",
+      "duplicateNotice": "Ce Pokémon est déjà dans la comparaison.",
+      "searchError": "Impossible de charger la liste des Pokémon. Réessayez."
+    },
+    "states": {
+      "slotLoadError": "Impossible de charger ce Pokémon.",
+      "partialErrorNotice": "Certains Pokémon n'ont pas chargé. Affichage des données disponibles ; réessayez à tout moment."
+    },
+    "verdict": {
+      "title": "Verdict",
+      "overallLeader": "Leader général",
+      "overallTie": "Égalité générale",
+      "tieLabel": "Égalité",
+      "bst": "Total (BST)",
+      "physicalAttack": "Attaque phys.",
+      "specialAttack": "Attaque Spé.",
+      "bulk": "Résistance",
+      "speed": "Plus rapide",
+      "typeDefense": "Défense types",
+      "solidityValue": "{{value}} pts"
+    },
+    "stats": {
+      "title": "Stats de base",
+      "winnerBadge": "Top",
+      "tieBadge": "Égalité"
     }
   }
 }

@@ -19,7 +19,8 @@
     "topTier": "Top-Tier-Werte",
     "news": "Pokémon-Neuigkeiten",
     "privacy": "Datenschutzerklärung",
-    "items": "Items & Beeren"
+    "items": "Items & Beeren",
+    "compare": "Vergleich"
   },
   "common": {
     "loading": "Wird geladen...",
@@ -46,7 +47,8 @@
       "generations": "Generationen",
       "favorites": "Favoriten",
       "topTier": "TOP Tier",
-      "items": "Items & Beeren"
+      "items": "Items & Beeren",
+      "compare": "Vergleich"
     },
     "privacyPolicy": "Datenschutzerklärung"
   },
@@ -562,6 +564,52 @@
         "bitter": "Bitter",
         "sour": "Sauer"
       }
+    }
+  },
+  "compare": {
+    "title": "Pokémon vergleichen",
+    "clearAll": "Leeren",
+    "slotsCount": "{{count}} / {{max}}",
+    "addSlot": "Hinzu",
+    "replaceSlotHint": "Zum Ersetzen tippen",
+    "removeSlotHint": "Pokémon entfernen",
+    "limitReached": "Max. 5 Pokémon erreicht — zum Ersetzen auf einen Platz tippen",
+    "empty": {
+      "zeroTitle": "2 bis 5 Pokémon vergleichen",
+      "zeroSubtitle": "Wähle mindestens 2 Pokémon aus, um Basiswerte, Stärken und Spitzenreiter zu vergleichen.",
+      "oneTitle": "Noch 1 Pokémon hinzufügen",
+      "oneSubtitle": "Wähle ein zweites Pokémon, um den vollständigen Vergleich anzuzeigen.",
+      "addCta": "Pokémon hinzufügen",
+      "addSecondCta": "2. Pokémon wählen"
+    },
+    "picker": {
+      "titleAdd": "Pokémon hinzufügen",
+      "titleReplace": "Pokémon ersetzen",
+      "alreadyAdded": "Dabei",
+      "duplicateNotice": "Dieses Pokémon ist bereits im Vergleich.",
+      "searchError": "Pokémon-Liste konnte nicht geladen werden. Erneut versuchen."
+    },
+    "states": {
+      "slotLoadError": "Dieses Pokémon konnte nicht geladen werden.",
+      "partialErrorNotice": "Einige Pokémon konnten nicht geladen werden. Verfügbare Daten werden angezeigt."
+    },
+    "verdict": {
+      "title": "Fazit",
+      "overallLeader": "Gesamtsieger",
+      "overallTie": "Gleichstand",
+      "tieLabel": "Gleich",
+      "bst": "Gesamt (BST)",
+      "physicalAttack": "Phys. Angriff",
+      "specialAttack": "Spez.-Angriff",
+      "bulk": "Widerstand",
+      "speed": "Schnellstes",
+      "typeDefense": "Typ-Defensive",
+      "solidityValue": "{{value}} Pkt."
+    },
+    "stats": {
+      "title": "Basiswerte",
+      "winnerBadge": "Top",
+      "tieBadge": "Gleich"
     }
   }
 }
