@@ -19,7 +19,8 @@
     "topTier": "种族值排行",
     "news": "宝可梦资讯",
     "privacy": "隐私政策",
-    "items": "道具与树果"
+    "items": "道具与树果",
+    "compare": "对比"
   },
   "common": {
     "loading": "加载中...",
@@ -46,7 +47,8 @@
       "generations": "世代",
       "favorites": "收藏",
       "topTier": "TOP Tier",
-      "items": "道具与树果"
+      "items": "道具与树果",
+      "compare": "对比"
     },
     "privacyPolicy": "隐私政策"
   },
@@ -562,6 +564,52 @@
         "bitter": "苦",
         "sour": "酸"
       }
+    }
+  },
+  "compare": {
+    "title": "宝可梦对比",
+    "clearAll": "清空",
+    "slotsCount": "{{count}} / {{max}}",
+    "addSlot": "添加",
+    "replaceSlotHint": "点击替换该宝可梦",
+    "removeSlotHint": "移除宝可梦",
+    "limitReached": "已达 5 只上限 — 点击任意栏位即可替换",
+    "empty": {
+      "zeroTitle": "对比 2 至 5 只宝可梦",
+      "zeroSubtitle": "至少选择 2 只宝可梦，即可对比种族值、优势以及各项领先者。",
+      "oneTitle": "再添加 1 只宝可梦",
+      "oneSubtitle": "选择第 2 只宝可梦即可解锁完整对比。",
+      "addCta": "添加宝可梦",
+      "addSecondCta": "添加第 2 只宝可梦"
+    },
+    "picker": {
+      "titleAdd": "添加宝可梦",
+      "titleReplace": "替换宝可梦",
+      "alreadyAdded": "已加入",
+      "duplicateNotice": "该宝可梦已在对比列表中。",
+      "searchError": "无法加载宝可梦列表，请重试。"
+    },
+    "states": {
+      "slotLoadError": "无法加载该宝可梦。",
+      "partialErrorNotice": "部分宝可梦加载失败，当前显示可用数据，可随时重试失败栏位。"
+    },
+    "verdict": {
+      "title": "综合结论",
+      "overallLeader": "综合领先",
+      "overallTie": "综合并列",
+      "tieLabel": "并列",
+      "bst": "种族值总和",
+      "physicalAttack": "物理攻击",
+      "specialAttack": "特殊攻击",
+      "bulk": "耐久",
+      "speed": "速度最快",
+      "typeDefense": "属性抗性",
+      "solidityValue": "{{value}} 分"
+    },
+    "stats": {
+      "title": "种族值",
+      "winnerBadge": "最高",
+      "tieBadge": "并列"
     }
   }
 }

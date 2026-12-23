@@ -19,7 +19,8 @@
     "topTier": "Estadísticas Top Tier",
     "news": "Noticias Pokémon",
     "privacy": "Política de Privacidad",
-    "items": "Objetos y Bayas"
+    "items": "Objetos y Bayas",
+    "compare": "Comparar"
   },
   "common": {
     "loading": "Cargando...",
@@ -46,7 +47,8 @@
       "generations": "Generaciones",
       "favorites": "Favoritos",
       "topTier": "TOP Tier",
-      "items": "Objetos y Bayas"
+      "items": "Objetos y Bayas",
+      "compare": "Comparar"
     },
     "privacyPolicy": "Política de Privacidad"
   },
@@ -562,6 +564,52 @@
         "bitter": "Amargo",
         "sour": "Ácido"
       }
+    }
+  },
+  "compare": {
+    "title": "Comparar Pokémon",
+    "clearAll": "Limpiar",
+    "slotsCount": "{{count}} / {{max}}",
+    "addSlot": "Añadir",
+    "replaceSlotHint": "Toca para reemplazar este Pokémon",
+    "removeSlotHint": "Quitar Pokémon",
+    "limitReached": "Límite de 5 Pokémon — toca un espacio para reemplazarlo",
+    "empty": {
+      "zeroTitle": "Compara de 2 a 5 Pokémon",
+      "zeroSubtitle": "Elige al menos 2 Pokémon para comparar estadísticas base, fortalezas y quién lidera cada categoría.",
+      "oneTitle": "Añade 1 Pokémon más",
+      "oneSubtitle": "Selecciona un segundo Pokémon para activar la comparativa completa.",
+      "addCta": "Añadir Pokémon",
+      "addSecondCta": "Añadir 2.º Pokémon"
+    },
+    "picker": {
+      "titleAdd": "Añadir Pokémon",
+      "titleReplace": "Reemplazar Pokémon",
+      "alreadyAdded": "Incluido",
+      "duplicateNotice": "Este Pokémon ya forma parte de la comparativa.",
+      "searchError": "No se pudo cargar la lista de Pokémon. Intenta de nuevo."
+    },
+    "states": {
+      "slotLoadError": "No se pudo cargar este Pokémon.",
+      "partialErrorNotice": "Algunos Pokémon no se pudieron cargar. Mostrando los disponibles; puedes reintentar cada espacio."
+    },
+    "verdict": {
+      "title": "Veredicto",
+      "overallLeader": "Líder general",
+      "overallTie": "Empate general",
+      "tieLabel": "Empate",
+      "bst": "Total (BST)",
+      "physicalAttack": "Ataque físico",
+      "specialAttack": "At. Especial",
+      "bulk": "Resistencia",
+      "speed": "Más rápido",
+      "typeDefense": "Defensa de tipos",
+      "solidityValue": "{{value}} pts"
+    },
+    "stats": {
+      "title": "Estadísticas base",
+      "winnerBadge": "Mejor",
+      "tieBadge": "Empate"
     }
   }
 }

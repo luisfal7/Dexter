@@ -19,7 +19,8 @@
     "topTier": "種族値ランキング",
     "news": "ポケモンニュース",
     "privacy": "プライバシーポリシー",
-    "items": "どうぐ・きのみ"
+    "items": "どうぐ・きのみ",
+    "compare": "比較"
   },
   "common": {
     "loading": "読み込み中...",
@@ -46,7 +47,8 @@
       "generations": "世代",
       "favorites": "お気に入り",
       "topTier": "TOP Tier",
-      "items": "どうぐ・きのみ"
+      "items": "どうぐ・きのみ",
+      "compare": "比較"
     },
     "privacyPolicy": "プライバシーポリシー"
   },
@@ -562,6 +564,52 @@
         "bitter": "にがい",
         "sour": "すっぱい"
       }
+    }
+  },
+  "compare": {
+    "title": "ポケモン比較",
+    "clearAll": "クリア",
+    "slotsCount": "{{count}} / {{max}}",
+    "addSlot": "追加",
+    "replaceSlotHint": "タップしてポケモンを入れ替え",
+    "removeSlotHint": "ポケモンを外す",
+    "limitReached": "最大5匹までです。入れ替える枠をタップしてください",
+    "empty": {
+      "zeroTitle": "2〜5匹のポケモンを比較",
+      "zeroSubtitle": "2匹以上選ぶと、種族値や強み、各部門のトップをまとめて比較できます。",
+      "oneTitle": "あと1匹追加しよう",
+      "oneSubtitle": "もう1匹選ぶと、詳しい比較結果が表示されます。",
+      "addCta": "ポケモンを追加",
+      "addSecondCta": "2匹目を追加"
+    },
+    "picker": {
+      "titleAdd": "ポケモンを追加",
+      "titleReplace": "ポケモンを入れ替え",
+      "alreadyAdded": "選択済み",
+      "duplicateNotice": "このポケモンはすでに比較に含まれています。",
+      "searchError": "ポケモン一覧を読み込めませんでした。もう一度お試しください。"
+    },
+    "states": {
+      "slotLoadError": "このポケモンを読み込めませんでした。",
+      "partialErrorNotice": "一部のポケモンを読み込めませんでした。取得済みの結果を表示しています。"
+    },
+    "verdict": {
+      "title": "総合評価",
+      "overallLeader": "総合トップ",
+      "overallTie": "総合同率",
+      "tieLabel": "同率",
+      "bst": "合計種族値",
+      "physicalAttack": "物理攻撃",
+      "specialAttack": "特殊攻撃",
+      "bulk": "耐久力",
+      "speed": "最速",
+      "typeDefense": "タイプ耐性",
+      "solidityValue": "{{value}} pt"
+    },
+    "stats": {
+      "title": "種族値",
+      "winnerBadge": "最高",
+      "tieBadge": "同率"
     }
   }
 }

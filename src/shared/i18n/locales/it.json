@@ -19,7 +19,8 @@
     "topTier": "Statistiche Top Tier",
     "news": "Notizie Pokémon",
     "privacy": "Informativa sulla privacy",
-    "items": "Strumenti e Bacche"
+    "items": "Strumenti e Bacche",
+    "compare": "Confronta"
   },
   "common": {
     "loading": "Caricamento...",
@@ -46,7 +47,8 @@
       "generations": "Generazioni",
       "favorites": "Preferiti",
       "topTier": "TOP Tier",
-      "items": "Strumenti e Bacche"
+      "items": "Strumenti e Bacche",
+      "compare": "Confronta"
     },
     "privacyPolicy": "Informativa sulla privacy"
   },
@@ -562,6 +564,52 @@
         "bitter": "Amaro",
         "sour": "Aspro"
       }
+    }
+  },
+  "compare": {
+    "title": "Confronta Pokémon",
+    "clearAll": "Svuota",
+    "slotsCount": "{{count}} / {{max}}",
+    "addSlot": "Aggiungi",
+    "replaceSlotHint": "Tocca per sostituire questo Pokémon",
+    "removeSlotHint": "Rimuovi Pokémon",
+    "limitReached": "Limite di 5 Pokémon raggiunto — tocca uno spazio per sostituirlo",
+    "empty": {
+      "zeroTitle": "Confronta da 2 a 5 Pokémon",
+      "zeroSubtitle": "Scegli almeno 2 Pokémon per confrontare statistiche base, punti di forza e leader.",
+      "oneTitle": "Aggiungi ancora 1 Pokémon",
+      "oneSubtitle": "Seleziona un secondo Pokémon per sbloccare il confronto completo.",
+      "addCta": "Aggiungi Pokémon",
+      "addSecondCta": "Aggiungi 2° Pokémon"
+    },
+    "picker": {
+      "titleAdd": "Aggiungi Pokémon",
+      "titleReplace": "Sostituisci Pokémon",
+      "alreadyAdded": "Incluso",
+      "duplicateNotice": "Questo Pokémon è già nel confronto.",
+      "searchError": "Impossibile caricare la lista Pokémon. Riprova."
+    },
+    "states": {
+      "slotLoadError": "Impossibile caricare questo Pokémon.",
+      "partialErrorNotice": "Alcuni Pokémon non sono stati caricati. Mostriamo i dati disponibili; puoi riprovare."
+    },
+    "verdict": {
+      "title": "Verdetto",
+      "overallLeader": "Leader generale",
+      "overallTie": "Pareggio generale",
+      "tieLabel": "Pari",
+      "bst": "Totale (BST)",
+      "physicalAttack": "Att. Fisico",
+      "specialAttack": "Att. Speciale",
+      "bulk": "Resistenza",
+      "speed": "Più veloce",
+      "typeDefense": "Difesa tipi",
+      "solidityValue": "{{value}} pt"
+    },
+    "stats": {
+      "title": "Statistiche base",
+      "winnerBadge": "Top",
+      "tieBadge": "Pari"
     }
   }
 }
