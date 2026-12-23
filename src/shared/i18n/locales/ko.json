@@ -610,6 +610,30 @@
       "title": "종족값",
       "winnerBadge": "최고",
       "tieBadge": "동률"
+    },
+    "defenses": {
+      "title": "방어 상성",
+      "solidityLabel": "방어 지수",
+      "bestDefenseBadge": "최고 방어",
+      "showTypes": "타입 보기",
+      "hideTypes": "타입 숨기기",
+      "criticalCount": "4배 약점",
+      "weaknessesCount": "2배 약점",
+      "resistancesCount": "반감",
+      "immunitiesCount": "무효"
+    },
+    "matchups": {
+      "title": "직접 타입 상성",
+      "strongAgainst": "유리한 상대",
+      "noAdvantage": "직접적인 타입 유리 없음",
+      "pairAdvantage": "{{name}} 타입 유리",
+      "pairEven": "타입 상성 대등",
+      "hitsFor": "{{multiplier}}"
+    },
+    "identity": {
+      "title": "전투 정보 및 특성",
+      "viewDetail": "상세 보기",
+      "noAbilities": "특성 정보 없음"
     }
   }
 }

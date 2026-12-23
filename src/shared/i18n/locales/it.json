@@ -610,6 +610,30 @@
       "title": "Statistiche base",
       "winnerBadge": "Top",
       "tieBadge": "Pari"
+    },
+    "defenses": {
+      "title": "Profilo difensivo",
+      "solidityLabel": "Solidità",
+      "bestDefenseBadge": "Miglior difesa",
+      "showTypes": "Mostra tipi",
+      "hideTypes": "Nascondi tipi",
+      "criticalCount": "Deb. 4×",
+      "weaknessesCount": "Deb. 2×",
+      "resistancesCount": "Resiste",
+      "immunitiesCount": "Immune"
+    },
+    "matchups": {
+      "title": "Vantaggio diretto di tipi",
+      "strongAgainst": "Forte contro",
+      "noAdvantage": "Nessun vantaggio diretto di tipo",
+      "pairAdvantage": "{{name}} ha il vantaggio di tipo",
+      "pairEven": "Scontro di tipi alla pari",
+      "hitsFor": "{{multiplier}}"
+    },
+    "identity": {
+      "title": "Identità e abilità",
+      "viewDetail": "Vedi scheda",
+      "noAbilities": "Nessuna abilità disponibile"
     }
   }
 }

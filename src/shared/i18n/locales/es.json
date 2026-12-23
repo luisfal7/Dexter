@@ -610,6 +610,30 @@
       "title": "Estadísticas base",
       "winnerBadge": "Mejor",
       "tieBadge": "Empate"
+    },
+    "defenses": {
+      "title": "Perfil defensivo",
+      "solidityLabel": "Solidez",
+      "bestDefenseBadge": "Mejor defensa",
+      "showTypes": "Ver tipos",
+      "hideTypes": "Ocultar tipos",
+      "criticalCount": "Deb. 4×",
+      "weaknessesCount": "Deb. 2×",
+      "resistancesCount": "Resiste",
+      "immunitiesCount": "Inmune"
+    },
+    "matchups": {
+      "title": "Ventaja directa de tipos",
+      "strongAgainst": "Fuerte ante",
+      "noAdvantage": "Sin ventaja elemental directa",
+      "pairAdvantage": "{{name}} tiene ventaja de tipo",
+      "pairEven": "Cruce de tipos parejo",
+      "hitsFor": "{{multiplier}}"
+    },
+    "identity": {
+      "title": "Identidad y habilidades",
+      "viewDetail": "Ver ficha",
+      "noAbilities": "Sin habilidades disponibles"
     }
   }
 }

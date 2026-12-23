@@ -610,6 +610,30 @@
       "title": "Basiswerte",
       "winnerBadge": "Top",
       "tieBadge": "Gleich"
+    },
+    "defenses": {
+      "title": "Defensivprofil",
+      "solidityLabel": "Stabilität",
+      "bestDefenseBadge": "Beste Abwehr",
+      "showTypes": "Typen zeigen",
+      "hideTypes": "Typen ausbl.",
+      "criticalCount": "4× Schw.",
+      "weaknessesCount": "2× Schw.",
+      "resistancesCount": "Resist.",
+      "immunitiesCount": "Immun"
+    },
+    "matchups": {
+      "title": "Direkter Typ-Vorteil",
+      "strongAgainst": "Stark gegen",
+      "noAdvantage": "Kein direkter Typ-Vorteil",
+      "pairAdvantage": "{{name}} hat den Typ-Vorteil",
+      "pairEven": "Ausgeglichenes Matchup",
+      "hitsFor": "{{multiplier}}"
+    },
+    "identity": {
+      "title": "Kampfprofil & Fähigkeiten",
+      "viewDetail": "Details öffnen",
+      "noAbilities": "Keine Fähigkeiten verfügbar"
     }
   }
 }

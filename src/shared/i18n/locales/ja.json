@@ -610,6 +610,30 @@
       "title": "種族値",
       "winnerBadge": "最高",
       "tieBadge": "同率"
+    },
+    "defenses": {
+      "title": "防御タイプ相性",
+      "solidityLabel": "耐性スコア",
+      "bestDefenseBadge": "防御トップ",
+      "showTypes": "タイプを表示",
+      "hideTypes": "タイプを隠す",
+      "criticalCount": "4倍弱点",
+      "weaknessesCount": "2倍弱点",
+      "resistancesCount": "耐性",
+      "immunitiesCount": "無効"
+    },
+    "matchups": {
+      "title": "直接タイプ相性",
+      "strongAgainst": "有利な相手",
+      "noAdvantage": "直接のタイプ有利なし",
+      "pairAdvantage": "{{name}}がタイプ有利",
+      "pairEven": "タイプ相性は互角",
+      "hitsFor": "{{multiplier}}"
+    },
+    "identity": {
+      "title": "基本情報・とくせい",
+      "viewDetail": "詳細を見る",
+      "noAbilities": "とくせい情報なし"
     }
   }
 }

@@ -610,6 +610,30 @@
       "title": "種族值",
       "winnerBadge": "最高",
       "tieBadge": "並列"
+    },
+    "defenses": {
+      "title": "防守屬性抗性",
+      "solidityLabel": "防守評分",
+      "bestDefenseBadge": "最佳防守",
+      "showTypes": "查看屬性",
+      "hideTypes": "收起屬性",
+      "criticalCount": "4倍弱點",
+      "weaknessesCount": "2倍弱點",
+      "resistancesCount": "抗性",
+      "immunitiesCount": "免疫"
+    },
+    "matchups": {
+      "title": "直接屬性剋制",
+      "strongAgainst": "剋制對手",
+      "noAdvantage": "無直接屬性優勢",
+      "pairAdvantage": "{{name}} 屬性佔優",
+      "pairEven": "屬性剋制均勢",
+      "hitsFor": "{{multiplier}}"
+    },
+    "identity": {
+      "title": "戰鬥定位與特性",
+      "viewDetail": "查看詳情",
+      "noAbilities": "尚無特性資訊"
     }
   }
 }

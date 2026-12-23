@@ -610,6 +610,30 @@
       "title": "种族值",
       "winnerBadge": "最高",
       "tieBadge": "并列"
+    },
+    "defenses": {
+      "title": "防守属性抗性",
+      "solidityLabel": "防守评分",
+      "bestDefenseBadge": "最佳防守",
+      "showTypes": "查看属性",
+      "hideTypes": "收起属性",
+      "criticalCount": "4倍弱点",
+      "weaknessesCount": "2倍弱点",
+      "resistancesCount": "抗性",
+      "immunitiesCount": "免疫"
+    },
+    "matchups": {
+      "title": "直接属性克制",
+      "strongAgainst": "克制对手",
+      "noAdvantage": "无直接属性优势",
+      "pairAdvantage": "{{name}} 属性占优",
+      "pairEven": "属性克制均势",
+      "hitsFor": "{{multiplier}}"
+    },
+    "identity": {
+      "title": "战斗定位与特性",
+      "viewDetail": "查看详情",
+      "noAbilities": "暂无特性信息"
     }
   }
 }
