@@ -1,8 +1,9 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { useRouter } from 'expo-router';
+import { colors, getPokemonTypeColor } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { MAX_COMPARE_SLOTS, useComparePokemon, useCompareStore } from '../hooks';
-import type { CompareSelectionSummary } from '../types';
+import type { ComparePokemonEntry, CompareSelectionSummary } from '../types';
 import { ComparePickerModal } from './ComparePickerModal';
 import { CompareView } from './CompareView';
 
@@ -32,8 +33,10 @@ export const CompareContainer: React.FC<CompareContainerProps> = () => {
   const replacePokemon = useCompareStore((state) => state.replacePokemon);
   const clearAll = useCompareStore((state) => state.clearAll);
 
-  const { slots, readyEntries, canCompare, hasLoadingSlots, hasErrorSlots, verdict, statComparisons } =
-    useComparePokemon(activeLanguage);
+  const {
+    slots, readyEntries, canCompare, hasLoadingSlots, hasErrorSlots,
+    verdict, statComparisons, defensiveProfiles, headToHeadSummary,
+  } = useComparePokemon(activeLanguage);
 
   const [pickerState, setPickerState] = useState<PickerState>(null);
   const [showDuplicateNotice, setShowDuplicateNotice] = useState(false);
@@ -43,6 +46,19 @@ export const CompareContainer: React.FC<CompareContainerProps> = () => {
   // English: Navigates back to the previous screen preserving the in-memory compare selection
   // Español: Regresa a la pantalla anterior preservando la selección de comparativa en memoria
   const handleBack = useCallback((): void => { router.back(); }, [router]);
+
+  // English: Navigates to a compared Pokémon detail screen while keeping the session selection intact
+  // Español: Navega a la ficha de un Pokémon comparado conservando intacta la selección en sesión
+  const handleOpenPokemonDetail = useCallback(
+    (entry: ComparePokemonEntry): void => {
+      const accentColor = entry.types.length > 0 ? getPokemonTypeColor(entry.types[0]) : colors.primary;
+      router.push({
+        pathname: '/pokemon/[id]',
+        params: { id: String(entry.id), name: entry.localizedName, color: accentColor },
+      });
+    },
+    [router]
+  );
 
   // English: Opens the Pokémon picker modal in add mode for the next available slot
   // Español: Abre el selector modal de Pokémon en modo añadir para el siguiente espacio libre
@@ -100,11 +116,14 @@ export const CompareContainer: React.FC<CompareContainerProps> = () => {
         hasErrorSlots={hasErrorSlots}
         verdict={verdict}
         statComparisons={statComparisons}
+        defensiveProfiles={defensiveProfiles}
+        headToHeadSummary={headToHeadSummary}
         onBack={handleBack}
         onClearAll={clearAll}
         onAddPress={handleOpenAddPicker}
         onReplaceSlot={handleOpenReplacePicker}
         onRemoveSlot={removePokemon}
+        onOpenPokemonDetail={handleOpenPokemonDetail}
       />
 
       <ComparePickerModal

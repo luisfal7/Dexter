@@ -7,8 +7,12 @@ import { EmptyState, LoadingState, ScreenHeader, TypeBadge } from '@/shared/comp
 import { colors, metrics } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
-  ComparePokemonEntry, ComparePokemonSlotState, CompareStatRow, CompareVerdict,
+  CompareDefensiveProfile, CompareHeadToHeadSummary, ComparePokemonEntry,
+  ComparePokemonSlotState, CompareStatRow, CompareVerdict,
 } from '../types';
+import { CompareDefensesSection } from './CompareDefensesSection';
+import { CompareHeadToHeadSection } from './CompareHeadToHeadSection';
+import { CompareIdentitySection } from './CompareIdentitySection';
 import { CompareSlotBar } from './CompareSlotBar';
 import { CompareStatsSection } from './CompareStatsSection';
 import { CompareVerdictCard } from './CompareVerdictCard';
@@ -29,18 +33,22 @@ export interface CompareViewProps {
   hasErrorSlots: boolean;
   verdict: CompareVerdict | null;
   statComparisons: readonly CompareStatRow[];
+  defensiveProfiles: readonly CompareDefensiveProfile[];
+  headToHeadSummary: CompareHeadToHeadSummary | null;
   onBack: () => void;
   onClearAll: () => void;
   onAddPress: () => void;
   onReplaceSlot: (slotIndex: number) => void;
   onRemoveSlot: (pokemonId: number) => void;
+  onOpenPokemonDetail: (entry: ComparePokemonEntry) => void;
 }
 
-// English: Presentational multi-Pokémon comparison screen with persistent dock, guided states, Verdict, and Stats
-// Español: Pantalla presentacional de comparativa multi-Pokémon con dock fijo, estados guiados, Veredicto y Stats
+// English: Presentational multi-Pokémon comparison screen with dock, Verdict, Stats, Defenses, STAB, and Identity
+// Español: Pantalla presentacional de comparativa con dock, Veredicto, Stats, Defensas, STAB e Identidad
 const CompareViewComponent: React.FC<CompareViewProps> = ({
-  slots, maxSlots, readyEntries, canCompare, hasLoadingSlots, hasErrorSlots,
-  verdict, statComparisons, onBack, onClearAll, onAddPress, onReplaceSlot, onRemoveSlot,
+  slots, maxSlots, readyEntries, canCompare, hasLoadingSlots, hasErrorSlots, verdict,
+  statComparisons, defensiveProfiles, headToHeadSummary, onBack, onClearAll, onAddPress,
+  onReplaceSlot, onRemoveSlot, onOpenPokemonDetail,
 }) => {
   const { t } = useTranslation();
   const errorSlots = slots.filter((slot) => slot.isError);
@@ -127,6 +135,9 @@ const CompareViewComponent: React.FC<CompareViewProps> = ({
           <>
             <CompareVerdictCard verdict={verdict} entries={readyEntries} />
             <CompareStatsSection statRows={statComparisons} entries={readyEntries} />
+            <CompareDefensesSection profiles={defensiveProfiles} entries={readyEntries} />
+            {headToHeadSummary ? <CompareHeadToHeadSection summary={headToHeadSummary} entries={readyEntries} /> : null}
+            <CompareIdentitySection entries={readyEntries} onOpenPokemonDetail={onOpenPokemonDetail} />
           </>
         ) : null}
       </ScrollView>
