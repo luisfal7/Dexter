@@ -610,6 +610,30 @@
       "title": "Base Stats",
       "winnerBadge": "Best",
       "tieBadge": "Tie"
+    },
+    "defenses": {
+      "title": "Type Defenses",
+      "solidityLabel": "Solidity",
+      "bestDefenseBadge": "Best Defense",
+      "showTypes": "Show types",
+      "hideTypes": "Hide types",
+      "criticalCount": "4× Weak",
+      "weaknessesCount": "2× Weak",
+      "resistancesCount": "Resist",
+      "immunitiesCount": "Immune"
+    },
+    "matchups": {
+      "title": "Direct Type Matchups",
+      "strongAgainst": "Strong against",
+      "noAdvantage": "No direct type advantage",
+      "pairAdvantage": "{{name}} has the type edge",
+      "pairEven": "Even type matchup",
+      "hitsFor": "{{multiplier}}"
+    },
+    "identity": {
+      "title": "Combat Identity & Abilities",
+      "viewDetail": "View profile",
+      "noAbilities": "No abilities available"
     }
   }
 }

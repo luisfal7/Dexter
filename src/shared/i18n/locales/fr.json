@@ -610,6 +610,30 @@
       "title": "Stats de base",
       "winnerBadge": "Top",
       "tieBadge": "Égalité"
+    },
+    "defenses": {
+      "title": "Profil défensif",
+      "solidityLabel": "Solidité",
+      "bestDefenseBadge": "Meilleure déf.",
+      "showTypes": "Voir les types",
+      "hideTypes": "Masquer types",
+      "criticalCount": "Faibl. 4×",
+      "weaknessesCount": "Faibl. 2×",
+      "resistancesCount": "Résiste",
+      "immunitiesCount": "Immunisé"
+    },
+    "matchups": {
+      "title": "Avantage direct de types",
+      "strongAgainst": "Fort contre",
+      "noAdvantage": "Aucun avantage de type direct",
+      "pairAdvantage": "{{name}} a l'avantage de type",
+      "pairEven": "Matchup de types équilibré",
+      "hitsFor": "{{multiplier}}"
+    },
+    "identity": {
+      "title": "Identité et talents",
+      "viewDetail": "Voir la fiche",
+      "noAbilities": "Aucun talent disponible"
     }
   }
 }
