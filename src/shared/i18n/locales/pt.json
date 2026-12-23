@@ -50,7 +50,8 @@
       "items": "Itens e Frutas",
       "compare": "Comparar"
     },
-    "privacyPolicy": "Política de Privacidade"
+    "privacyPolicy": "Política de Privacidade",
+    "compareSelectedA11y": "Comparar, {{count}} de {{max}} selecionados"
   },
   "pokedex": {
     "title": "Pokémon",
@@ -63,6 +64,16 @@
     "searchError": "Não foi possível carregar o índice de busca Pokémon.",
     "typeHeaderTitle": "Tipo {{type}}",
     "emptyList": "Nenhum Pokémon encontrado.",
+    "searchQuickActions": {
+      "addFavorite": "Adicionar {{name}} aos favoritos",
+      "removeFavorite": "Remover {{name}} dos favoritos",
+      "addCompare": "Adicionar {{name}} à comparação",
+      "removeCompareAtPosition": "Remover {{name}} da comparação, posição {{position}}",
+      "compareLimitReached": "Limite de {{max}} Pokémon — toque em qualquer item numerado para remover",
+      "compareNeedOneMore": "Escolha mais 1 Pokémon para comparar",
+      "openCompareCta": "Comparar ({{count}})",
+      "openCompareA11y": "Abrir comparação com {{count}} Pokémon"
+    },
     "types": {
       "normal": "Normal",
       "fire": "Fogo",

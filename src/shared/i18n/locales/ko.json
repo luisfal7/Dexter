@@ -50,7 +50,8 @@
       "items": "도구 및 나무열매",
       "compare": "비교"
     },
-    "privacyPolicy": "개인정보 처리방침"
+    "privacyPolicy": "개인정보 처리방침",
+    "compareSelectedA11y": "비교, {{max}}마리 중 {{count}}마리 선택됨"
   },
   "pokedex": {
     "title": "포켓몬",
@@ -63,6 +64,16 @@
     "searchError": "포켓몬 검색 색인을 불러올 수 없습니다.",
     "typeHeaderTitle": "{{type}} 타입",
     "emptyList": "포켓몬을 찾을 수 없습니다.",
+    "searchQuickActions": {
+      "addFavorite": "{{name}} 즐겨찾기에 추가",
+      "removeFavorite": "{{name}} 즐겨찾기에서 제거",
+      "addCompare": "{{name}} 비교에 추가",
+      "removeCompareAtPosition": "{{name}} 비교에서 제거, {{position}}번 슬롯",
+      "compareLimitReached": "최대 {{max}}마리까지 선택 가능합니다. 번호가 붙은 항목을 탭해 제거하세요",
+      "compareNeedOneMore": "1마리 더 선택하면 비교할 수 있어요",
+      "openCompareCta": "비교 ({{count}})",
+      "openCompareA11y": "{{count}}마리 포켓몬 비교 열기"
+    },
     "types": {
       "normal": "노말",
       "fire": "불꽃",

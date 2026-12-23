@@ -50,7 +50,8 @@
       "items": "Objets et Baies",
       "compare": "Comparer"
     },
-    "privacyPolicy": "Politique de confidentialité"
+    "privacyPolicy": "Politique de confidentialité",
+    "compareSelectedA11y": "Comparer, {{count}} sur {{max}} sélectionnés"
   },
   "pokedex": {
     "title": "Pokémon",
@@ -63,6 +64,16 @@
     "searchError": "Impossible de charger l'index de recherche Pokémon.",
     "typeHeaderTitle": "Type {{type}}",
     "emptyList": "Aucun Pokémon trouvé.",
+    "searchQuickActions": {
+      "addFavorite": "Ajouter {{name}} aux favoris",
+      "removeFavorite": "Retirer {{name}} des favoris",
+      "addCompare": "Ajouter {{name}} à la comparaison",
+      "removeCompareAtPosition": "Retirer {{name}} de la comparaison, position {{position}}",
+      "compareLimitReached": "Limite de {{max}} Pokémon atteinte — touchez un élément numéroté pour le retirer",
+      "compareNeedOneMore": "Choisissez 1 Pokémon de plus pour comparer",
+      "openCompareCta": "Comparer ({{count}})",
+      "openCompareA11y": "Ouvrir la comparaison avec {{count}} Pokémon"
+    },
     "types": {
       "normal": "Normal",
       "fire": "Feu",

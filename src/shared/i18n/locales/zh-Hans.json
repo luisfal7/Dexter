@@ -50,7 +50,8 @@
       "items": "道具与树果",
       "compare": "对比"
     },
-    "privacyPolicy": "隐私政策"
+    "privacyPolicy": "隐私政策",
+    "compareSelectedA11y": "对比，已选 {{count}} / {{max}} 只"
   },
   "pokedex": {
     "title": "宝可梦",
@@ -63,6 +64,16 @@
     "searchError": "无法加载宝可梦搜索索引。",
     "typeHeaderTitle": "{{type}}属性",
     "emptyList": "未找到宝可梦。",
+    "searchQuickActions": {
+      "addFavorite": "将 {{name}} 添加到收藏",
+      "removeFavorite": "从收藏中移除 {{name}}",
+      "addCompare": "将 {{name}} 加入对比",
+      "removeCompareAtPosition": "将 {{name}} 移出对比，第 {{position}} 位",
+      "compareLimitReached": "已达 {{max}} 只上限 — 点击任意带编号的项目即可移除",
+      "compareNeedOneMore": "再选择 1 只宝可梦即可对比",
+      "openCompareCta": "对比 ({{count}})",
+      "openCompareA11y": "打开 {{count}} 只宝可梦的对比"
+    },
     "types": {
       "normal": "一般",
       "fire": "火",

@@ -50,7 +50,8 @@
       "items": "どうぐ・きのみ",
       "compare": "比較"
     },
-    "privacyPolicy": "プライバシーポリシー"
+    "privacyPolicy": "プライバシーポリシー",
+    "compareSelectedA11y": "比較、{{max}}匹中{{count}}匹選択中"
   },
   "pokedex": {
     "title": "ポケモン",
@@ -63,6 +64,16 @@
     "searchError": "ポケモン検索インデックスを読み込めませんでした。",
     "typeHeaderTitle": "{{type}}タイプ",
     "emptyList": "ポケモンが見つかりませんでした。",
+    "searchQuickActions": {
+      "addFavorite": "{{name}}をお気に入りに追加",
+      "removeFavorite": "{{name}}をお気に入りから削除",
+      "addCompare": "{{name}}を比較に追加",
+      "removeCompareAtPosition": "{{name}}を比較から外す（{{position}}番目）",
+      "compareLimitReached": "最大{{max}}匹までです。番号付きの項目をタップすると外せます",
+      "compareNeedOneMore": "あと1匹選ぶと比較できます",
+      "openCompareCta": "比較 ({{count}})",
+      "openCompareA11y": "{{count}}匹のポケモン比較を開く"
+    },
     "types": {
       "normal": "ノーマル",
       "fire": "ほのお",

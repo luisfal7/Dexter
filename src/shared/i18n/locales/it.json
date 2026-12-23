@@ -50,7 +50,8 @@
       "items": "Strumenti e Bacche",
       "compare": "Confronta"
     },
-    "privacyPolicy": "Informativa sulla privacy"
+    "privacyPolicy": "Informativa sulla privacy",
+    "compareSelectedA11y": "Confronta, {{count}} su {{max}} selezionati"
   },
   "pokedex": {
     "title": "Pokémon",
@@ -63,6 +64,16 @@
     "searchError": "Impossibile caricare l'indice di ricerca Pokémon.",
     "typeHeaderTitle": "Tipo {{type}}",
     "emptyList": "Nessun Pokémon trovato.",
+    "searchQuickActions": {
+      "addFavorite": "Aggiungi {{name}} ai preferiti",
+      "removeFavorite": "Rimuovi {{name}} dai preferiti",
+      "addCompare": "Aggiungi {{name}} al confronto",
+      "removeCompareAtPosition": "Rimuovi {{name}} dal confronto, posizione {{position}}",
+      "compareLimitReached": "Limite di {{max}} Pokémon raggiunto — tocca un elemento numerato per rimuoverlo",
+      "compareNeedOneMore": "Scegli ancora 1 Pokémon per confrontare",
+      "openCompareCta": "Confronta ({{count}})",
+      "openCompareA11y": "Apri confronto con {{count}} Pokémon"
+    },
     "types": {
       "normal": "Normale",
       "fire": "Fuoco",
