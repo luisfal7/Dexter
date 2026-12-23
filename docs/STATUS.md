@@ -1,14 +1,32 @@
 # Dexter — Estado del Proyecto y Handoff
 
-- **Última actualización:** 2026-12-20
-- **Estado actual:** ✅ **Ciclo 14 COMPLETADO Y ARCHIVADO — Track 1 validado manualmente en emulador** (`docs/architecture/14_BLUEPRINT.md`) | Listo para planificar Ciclo 15
+- **Última actualización:** 2026-12-22
+- **Estado actual:** 🚀 **Ciclo 15 INICIADO — Tracks 1 y 2 planificados** (`docs/architecture/15_BLUEPRINT.md`) | Comparativa de Pokémon (2 a 5 Pokémon · `src/features/compare/`)
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 454/454 llaves × 10 idiomas | 41/41 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 14 — "Dónde capturarlo" (Encuentros por Edición en `/pokemon/[id]`) (COMPLETADO Y ARCHIVADO — 2026-12-20)
+## 1. Ciclo 15 — Comparativa de Pokémon (2 a 5 Pokémon) (EN CURSO)
+
+### 🚀 Track 1 — Home `3×2`, Ruta `/compare`, Selección (2–5), Veredicto y Stats (`docs/architecture/15_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de Home (`3×2` simétrico sin altura extra), `usePokemonSearch`, `STATIC_TYPE_DEFENSE_CHART`, `detail-v7` y `colors.ts`; diseño Feature-First de `src/features/compare/` (meta 9 features y 46 barrels `.ts` puros) en 2 Tracks con `useQueries` aislado por slot y creación de **`docs/architecture/15_BLUEPRINT.md`** con prefijos únicos `B15-`.
+- [ ] **`02-data` (`B15-DATA-01`):** Promover la matriz `18×18` a `src/shared/api/pokemonTypeChart.ts`, añadir `queryKeys.compare`, crear `useCompareStore` (2–5 slots antiduplicados), `useComparePokemon` (`useQueries` aislado con 1 POST GraphQL mínimo + hidratación `detail-v7` + respaldo REST) y motor de Veredicto/Stats con empates (`0` imports RN/Expo).
+- [ ] **`04-platform` (`B15-PLAT-01`):** Añadir llaves Track 1 (`screens.compare`, `home.categories.compare`, `compare.{slots,empty,picker,states,verdict,stats}.*`) con paridad estricta en los **10 diccionarios JSON** (`0` deps nuevas).
+- [ ] **`03-ui` (`B15-UI-01`):** Añadir tokens `categories.compare` (`#5B6BE1`) y `compare.*` en `colors.ts`; reorganizar Home en `3×2`; construir `CompareContainer`, `CompareView`, `CompareSlotBar` fijo, `ComparePickerModal` (reutilizando `usePokemonSearch`), `CompareVerdictCard`, `CompareStatsSection` y ensamblar `src/features/compare/index.ts` (todos ≤ 180 LOC).
+- [ ] **`04-platform` (`B15-PLAT-02`):** Crear ruta wrapper ligera `app/compare/index.tsx` (≤ 20 LOC) conectada a `CompareContainer` desde `@/features/compare`.
+- [ ] **`05-qa` (`B15-QA-01`):** Gate QA Track 1 (`docs/audit/23_CYCLE15_COMPARE_CORE_QA.md`) verificando CLI, `0` deps nuevas, `46/46` barrels `.ts`, paridad 10 idiomas, no-regresión de `pokemonTypeChart`, smoke tests reales y matriz manual.
+
+### ⏳ Track 2 — Perfil Defensivo, Ventaja Directa STAB, Identidad/Habilidades y Ficha (`docs/architecture/15_BLUEPRINT.md`)
+- [ ] **`02-data` (`B15-DATA-02`):** Implementar `buildCompareDefensiveProfiles` y `buildCompareHeadToHeadSummary` (STAB directo 1v1 y 3–5 Pokémon a `0 ms`) en `compare.engine.ts` y exponerlos en `useComparePokemon`.
+- [ ] **`04-platform` (`B15-PLAT-03`):** Añadir `compare.{defenses,matchups,identity}.*` en los **10 diccionarios JSON** reutilizando tipos, multiplicadores y unidades sin duplicación.
+- [ ] **`03-ui` (`B15-UI-02`):** Crear `CompareDefensesSection` (contadores `4×`/`2×`/`½×·¼×`/`0×` + desplegable), `CompareHeadToHeadSection` (1v1 / resumen supereficaz) y `CompareIdentitySection` (tipos, habilidades normal vs oculta, `genus`, medidas y enlace a `/pokemon/[id]` conservando el store), todos ≤ 180 LOC.
+- [ ] **`05-qa` (`B15-QA-02`):** Gate QA Final (`docs/audit/24_CYCLE15_COMPARE_TACTICAL_QA.md`) verificando cálculos defensivos/STAB, paridad 10 idiomas, `46/46` barrels `.ts` y validación manual integral sin regresiones.
+
+---
+
+## 2. Ciclo 14 — "Dónde capturarlo" (Encuentros por Edición en `/pokemon/[id]`) (COMPLETADO Y ARCHIVADO — 2026-12-20)
 
 ### ✅ Track 1 — 4.ª Pestaña Diferida de Encuentros, Consolidación y Acordeones por Edición (COMPLETADO)
 - [x] **`01-architect` (`92996e1`):** Auditoría en solo lectura de `PokemonDetailTabs`, `PokemonDetailTabContent`, `PokemonDetailView`, `PokemonDetailContainer`, `PokemonMoves`, `pokeApiHelpers` y esquemas PokéAPI GraphQL `v1beta2`/REST; diseño de 4.ª pestaña diferida (`0` impacto en carga inicial), estrategia híbrida 1 POST GraphQL + respaldo REST, consolidación determinista de slots y creación de `docs/architecture/14_BLUEPRINT.md` (archivado el `2026-12-20`).
@@ -20,7 +38,7 @@
 
 ---
 
-## 2. Historial Consolidado de Gates QA Aprobados
+## 3. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -54,7 +72,7 @@
 
 ---
 
-## 3. Comandos rápidos para retomar
+## 4. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
