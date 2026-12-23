@@ -47,6 +47,26 @@ const CANONICAL_POKEMON_TYPES: readonly PokemonTypeName[] = [
 // Español: Conjunto de búsqueda para validación O(1) de tipos elementales canónicos de Pokémon
 const CANONICAL_TYPE_SET: ReadonlySet<string> = new Set<string>(CANONICAL_POKEMON_TYPES);
 
+// English: Stable empty ID lookup set returned when no favorite Pokémon are saved
+// Español: Conjunto de búsqueda de IDs vacío estable devuelto cuando no hay Pokémon favoritos guardados
+const EMPTY_FAVORITE_ID_SET: ReadonlySet<number> = new Set<number>();
+
+// English: Builds an O(1) lookup set of persisted favorite Pokémon IDs for search and list rows
+// Español: Construye un conjunto de búsqueda O(1) con los IDs de Pokémon favoritos para búsqueda y listas
+export const buildFavoriteIdSet = (
+    favorites: readonly Pick<FavoritePokemon, 'id'>[]
+): ReadonlySet<number> => {
+    if (favorites.length === 0) {
+        return EMPTY_FAVORITE_ID_SET;
+    }
+
+    const favoriteIds = new Set<number>();
+    for (const pokemon of favorites) {
+        favoriteIds.add(pokemon.id);
+    }
+    return favoriteIds;
+};
+
 // English: Persisted slice stored in AsyncStorage (excludes transient hydration flags and actions)
 // Español: Porción persistida guardada en AsyncStorage (excluye banderas transitorias de hidratación y acciones)
 export interface PersistedFavoritesState {

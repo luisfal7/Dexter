@@ -4,5 +4,7 @@ export { usePokemonList } from './usePokemonList';
 export type { UsePokemonListReturn } from './usePokemonList';
 export { usePokemonSearch } from './usePokemonSearch';
 export type { UsePokemonSearchReturn } from './usePokemonSearch';
+export { usePokemonSearchActions } from './usePokemonSearchActions';
+export type { UsePokemonSearchActionsReturn } from './usePokemonSearchActions';
 export { usePokemonTypes } from './usePokemonTypes';
 export type { UsePokemonTypesReturn } from './usePokemonTypes';

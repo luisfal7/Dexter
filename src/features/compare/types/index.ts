@@ -21,6 +21,7 @@ export type {
     CompareStatKey,
     CompareStatRow,
     CompareStatRowKey,
+    CompareToggleResult,
     CompareVerdict,
     CompareVerdictCategory,
 } from './compare.types';

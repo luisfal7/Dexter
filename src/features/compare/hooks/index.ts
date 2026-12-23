@@ -11,6 +11,10 @@ export type { UseComparePokemonReturn } from './useComparePokemon';
 export {
     MAX_COMPARE_SLOTS,
     MIN_COMPARE_SLOTS,
+    buildComparePositionMap,
     useCompareStore,
 } from './useCompareStore';
-export type { CompareStoreState } from './useCompareStore';
+export type {
+    CompareStoreState,
+    CompareToggleResult,
+} from './useCompareStore';

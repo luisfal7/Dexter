@@ -1,4 +1,19 @@
-import type { PokemonSummary, PokemonTypeName } from '@/shared/types';
+import type {
+    CompareAddResult,
+    CompareReplaceResult,
+    CompareSelectionSummary,
+    CompareToggleResult,
+} from '@/shared/store';
+import type { PokemonTypeName } from '@/shared/types';
+
+// English: Shared compare selection types re-exported from @/shared/store without duplicating declarations
+// Español: Tipos compartidos de selección de comparativa re-exportados desde @/shared/store sin duplicar declaraciones
+export type {
+    CompareAddResult,
+    CompareReplaceResult,
+    CompareSelectionSummary,
+    CompareToggleResult,
+};
 
 // English: Normalized camelCase base stat keys aligned with pokemonDetail.stats i18n keys
 // Español: Claves normalizadas en camelCase de estadísticas base alineadas con pokemonDetail.stats
@@ -28,21 +43,9 @@ export type CompareVerdictCategory =
     | 'speed'
     | 'typeDefense';
 
-// English: Explicit outcome code returned when adding a Pokémon to the compare selection
-// Español: Código de resultado explícito devuelto al añadir un Pokémon a la selección de comparativa
-export type CompareAddResult = 'added' | 'duplicate' | 'full';
-
-// English: Explicit outcome code returned when replacing a slot in the compare selection
-// Español: Código de resultado explícito devuelto al reemplazar un espacio en la selección de comparativa
-export type CompareReplaceResult = 'replaced' | 'duplicate' | 'invalid-index';
-
 // English: Data origin indicating whether a compare entry came from detail-v7 cache, GraphQL, or REST fallback
 // Español: Origen de datos indicando si la entrada provino de caché detail-v7, GraphQL o respaldo REST
 export type CompareEntrySource = 'detail-cache' | 'graphql' | 'rest-fallback';
-
-// English: Lightweight Pokémon summary stored in the in-memory compare selection dock
-// Español: Resumen ligero de Pokémon almacenado en el dock de selección de comparativa en memoria
-export type CompareSelectionSummary = PokemonSummary;
 
 // English: Localized ability entry preserved on each compared Pokémon for Track 2 identity cards
 // Español: Entrada localizada de habilidad conservada en cada Pokémon comparado para las tarjetas de Track 2

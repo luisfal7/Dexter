@@ -1,7 +1,21 @@
 // English: Public barrel export for shared global client-state stores and migration utilities
 // Español: Barrel público de exportación para los stores globales compartidos y utilidades de migración
 export {
+    MAX_COMPARE_SLOTS,
+    MIN_COMPARE_SLOTS,
+    buildComparePositionMap,
+    useCompareStore,
+} from './useCompareStore';
+export type {
+    CompareAddResult,
+    CompareReplaceResult,
+    CompareSelectionSummary,
+    CompareStoreState,
+    CompareToggleResult,
+} from './useCompareStore';
+export {
     FAVORITES_STORE_VERSION,
+    buildFavoriteIdSet,
     migratePersistedFavorites,
     useFavoritesStore,
 } from './useFavoritesStore';
