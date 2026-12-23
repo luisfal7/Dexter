@@ -5,7 +5,7 @@ import {
   useDeviceLocale,
   useTranslation,
 } from '@/shared/i18n';
-import { useLanguageStore } from '@/shared/store';
+import { MAX_COMPARE_SLOTS, useCompareStore, useLanguageStore } from '@/shared/store';
 import type { LanguagePreference, SupportedAppLanguage } from '@/shared/types';
 import { PokemonSearchContainer } from '@/features/pokedex';
 import { PokemonNewsSheet } from '@/features/news';
@@ -36,6 +36,7 @@ export const HomeContainer: React.FC = () => {
 
   const preference = useLanguageStore((state) => state.preference);
   const setPreference = useLanguageStore((state) => state.setPreference);
+  const compareCount = useCompareStore((state) => state.selectedPokemon.length);
   const deviceLocale = useDeviceLocale();
 
   const detectedAppLanguage = resolveActiveAppLanguage('system', deviceLocale);
@@ -112,6 +113,8 @@ export const HomeContainer: React.FC = () => {
   return (
     <HomeView
       activeLanguageBadge={activeLanguageBadge}
+      compareCount={compareCount}
+      maxCompareSlots={MAX_COMPARE_SLOTS}
       onOpenLanguageSelector={handleOpenLanguageSelector}
       onOpenTypes={handleOpenTypes}
       onOpenGenerations={handleOpenGenerations}

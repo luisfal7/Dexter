@@ -2,32 +2,17 @@ import React from 'react';
 import {
   TouchableOpacity,
   Text,
-  StyleSheet,
   View,
   type ViewStyle,
   type StyleProp,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import {
-  colors,
-  metrics,
-  radii,
-  shadows,
-  spacing,
-  typography,
-} from '@/shared/theme';
+import { colors, metrics } from '@/shared/theme';
+import { styles } from './CategoryCard.styles';
 
-// English: Named layout constants for decorative Pokéball overlay geometry
-// Español: Constantes nombradas de diseño para la geometría decorativa de Pokéball
+// English: Touch feedback opacity for interactive category navigation cards
+// Español: Opacidad de respuesta táctil para tarjetas interactivas de navegación por categoría
 const CARD_ACTIVE_OPACITY = 0.8;
-const DECORATIVE_CIRCLE_SIZE = 60;
-const DECORATIVE_CIRCLE_OFFSET = -15;
-const POKEBALL_CONTAINER_SIZE = 60;
-const POKEBALL_CONTAINER_OFFSET = -10;
-const POKEBALL_RING_SIZE = 50;
-const POKEBALL_CENTER_SIZE = 16;
-const POKEBALL_CENTER_OFFSET = 17;
-const POKEBALL_OVERLAY_OPACITY = 0.3;
 
 // English: Strictly typed Ionicons glyph name for default category icons
 // Español: Nombre de glifo de Ionicons estrictamente tipado para iconos de categoría por defecto
@@ -48,6 +33,7 @@ export interface CategoryCardProps {
   onPress: () => void;
   iconName?: CategoryCardIoniconsName;
   renderIcon?: (iconProps: CategoryCardIconProps) => React.ReactNode;
+  badgeText?: string;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   testID?: string;
@@ -70,6 +56,7 @@ const CategoryCardComponent: React.FC<CategoryCardProps> = ({
   onPress,
   iconName,
   renderIcon,
+  badgeText,
   style,
   accessibilityLabel,
   testID,
@@ -82,11 +69,7 @@ const CategoryCardComponent: React.FC<CategoryCardProps> = ({
   const renderedIcon = renderIcon ? (
     renderIcon(iconProps)
   ) : iconName ? (
-    <Ionicons
-      name={iconName}
-      size={iconProps.size}
-      color={iconProps.color}
-    />
+    <Ionicons name={iconName} size={iconProps.size} color={iconProps.color} />
   ) : null;
 
   return (
@@ -106,8 +89,20 @@ const CategoryCardComponent: React.FC<CategoryCardProps> = ({
         <Text style={styles.title} numberOfLines={1} ellipsizeMode="tail">
           {title}
         </Text>
-        {renderedIcon ? (
-          <View style={styles.iconContainer}>{renderedIcon}</View>
+
+        {badgeText || renderedIcon ? (
+          <View style={styles.trailingGroup}>
+            {badgeText ? (
+              <View style={styles.badge}>
+                <Text style={styles.badgeText} numberOfLines={1}>
+                  {badgeText}
+                </Text>
+              </View>
+            ) : null}
+            {renderedIcon ? (
+              <View style={styles.iconContainer}>{renderedIcon}</View>
+            ) : null}
+          </View>
         ) : null}
       </View>
 
@@ -119,71 +114,3 @@ const CategoryCardComponent: React.FC<CategoryCardProps> = ({
 // English: Memoized export for smooth scrolling in multi-column grids
 // Español: Exportación memoizada para un desplazamiento fluido en cuadrículas de varias columnas
 export const CategoryCard = React.memo(CategoryCardComponent);
-
-const styles = StyleSheet.create({
-  container: {
-    height: metrics.categoryCardHeight,
-    borderRadius: radii.lg,
-    paddingHorizontal: spacing.lg,
-    justifyContent: 'center',
-    marginBottom: spacing.base,
-    overflow: 'hidden',
-    position: 'relative',
-    ...shadows.lg,
-  },
-  content: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    zIndex: 2,
-  },
-  title: {
-    ...typography.cardTitle,
-    color: colors.textInverse,
-    flexShrink: 1,
-  },
-  decorativeCircle: {
-    position: 'absolute',
-    left: DECORATIVE_CIRCLE_OFFSET,
-    top: DECORATIVE_CIRCLE_OFFSET,
-    width: DECORATIVE_CIRCLE_SIZE,
-    height: DECORATIVE_CIRCLE_SIZE,
-    borderRadius: DECORATIVE_CIRCLE_SIZE / 2,
-    backgroundColor: colors.overlayLight,
-    zIndex: 1,
-  },
-  pokeballOverlay: {
-    position: 'absolute',
-    right: POKEBALL_CONTAINER_OFFSET,
-    top: POKEBALL_CONTAINER_OFFSET,
-    width: POKEBALL_CONTAINER_SIZE,
-    height: POKEBALL_CONTAINER_SIZE,
-    opacity: POKEBALL_OVERLAY_OPACITY,
-    zIndex: 1,
-  },
-  pokeballRing: {
-    position: 'absolute',
-    width: POKEBALL_RING_SIZE,
-    height: POKEBALL_RING_SIZE,
-    borderRadius: POKEBALL_RING_SIZE / 2,
-    backgroundColor: colors.overlayLight,
-    right: spacing.none,
-    top: spacing.none,
-  },
-  pokeballCenter: {
-    position: 'absolute',
-    width: POKEBALL_CENTER_SIZE,
-    height: POKEBALL_CENTER_SIZE,
-    borderRadius: POKEBALL_CENTER_SIZE / 2,
-    backgroundColor: colors.overlayLight,
-    right: POKEBALL_CENTER_OFFSET,
-    top: POKEBALL_CENTER_OFFSET,
-    zIndex: 2,
-  },
-  iconContainer: {
-    marginLeft: spacing.sm,
-    padding: spacing.xs,
-    borderRadius: radii.lg,
-    backgroundColor: colors.overlaySubtle,
-  },
-});

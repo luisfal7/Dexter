@@ -107,6 +107,10 @@ const rawPalette = {
   blackAlpha70: 'rgba(0, 0, 0, 0.7)',
   mintAlpha20: 'rgba(72, 208, 176, 0.2)',
   coralRedAlpha10: 'rgba(252, 108, 109, 0.1)',
+  coralRedAlpha20: 'rgba(252, 108, 109, 0.2)',
+  amberAlpha12: 'rgba(217, 119, 6, 0.12)',
+  amberAlpha22: 'rgba(217, 119, 6, 0.22)',
+  amberDark: '#92400E',
   transparent: 'transparent',
 } as const;
 
@@ -222,6 +226,15 @@ export interface ColorPalette {
     slotEmptyBg: string;
     slotBorder: string;
   };
+  searchActions: {
+    favoriteActiveBg: string;
+    compareActiveBg: string;
+    compareActiveText: string;
+    limitBannerBg: string;
+    limitBannerBorder: string;
+    limitBannerText: string;
+    footerBg: string;
+  };
   categories: {
     types: string;
     generations: string;
@@ -318,6 +331,15 @@ export const lightColors: ColorPalette = {
     slotEmptyBg: rawPalette.slate100,
     slotBorder: rawPalette.grey300,
   },
+  searchActions: {
+    favoriteActiveBg: rawPalette.coralRedAlpha10,
+    compareActiveBg: rawPalette.cobaltIndigo,
+    compareActiveText: rawPalette.white,
+    limitBannerBg: rawPalette.amberAlpha12,
+    limitBannerBorder: rawPalette.itemHeldBattle,
+    limitBannerText: rawPalette.amberDark,
+    footerBg: rawPalette.grey50,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
@@ -413,6 +435,15 @@ export const darkColors: ColorPalette = {
     tieAccent: rawPalette.itemHeldBattle,
     slotEmptyBg: rawPalette.slate750,
     slotBorder: rawPalette.slate600,
+  },
+  searchActions: {
+    favoriteActiveBg: rawPalette.coralRedAlpha20,
+    compareActiveBg: rawPalette.cobaltIndigo,
+    compareActiveText: rawPalette.white,
+    limitBannerBg: rawPalette.amberAlpha22,
+    limitBannerBorder: rawPalette.itemHeldBattle,
+    limitBannerText: rawPalette.sunYellow,
+    footerBg: rawPalette.slate850,
   },
   categories: {
     types: rawPalette.mintGreen,

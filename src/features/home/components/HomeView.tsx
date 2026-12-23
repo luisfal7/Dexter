@@ -16,6 +16,8 @@ const CONTROL_ACTIVE_OPACITY = 0.7;
 // Español: Props estrictamente tipadas para el dashboard presentacional puro HomeView
 export interface HomeViewProps {
   activeLanguageBadge: string;
+  compareCount: number;
+  maxCompareSlots: number;
   onOpenLanguageSelector: () => void;
   onOpenTypes: () => void;
   onOpenGenerations: () => void;
@@ -32,20 +34,15 @@ export interface HomeViewProps {
 // English: Pure presentational Home dashboard composing language selector, search, 3x2 grid, and news sheet
 // Español: Dashboard presentacional puro de inicio que compone selector de idioma, búsqueda, cuadrícula 3x2 y noticias
 const HomeViewComponent: React.FC<HomeViewProps> = ({
-  activeLanguageBadge,
-  onOpenLanguageSelector,
-  onOpenTypes,
-  onOpenGenerations,
-  onOpenFavorites,
-  onOpenTopTier,
-  onOpenItems,
-  onOpenCompare,
-  onOpenPrivacyPolicy,
-  searchBar,
-  newsSheet,
-  languageModal,
+  activeLanguageBadge, compareCount, maxCompareSlots, onOpenLanguageSelector, onOpenTypes,
+  onOpenGenerations, onOpenFavorites, onOpenTopTier, onOpenItems, onOpenCompare,
+  onOpenPrivacyPolicy, searchBar, newsSheet, languageModal,
 }) => {
   const { t } = useTranslation();
+  const compareBadgeText =
+    compareCount > 0 ? t('compare.slotsCount', { count: compareCount, max: maxCompareSlots }) : undefined;
+  const compareA11yLabel =
+    compareCount > 0 ? t('home.compareSelectedA11y', { count: compareCount, max: maxCompareSlots }) : undefined;
 
   return (
     <View style={styles.container}>
@@ -141,6 +138,8 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
                 title={t('home.categories.compare')}
                 color={colors.categories.compare}
                 iconName="git-compare"
+                badgeText={compareBadgeText}
+                accessibilityLabel={compareA11yLabel}
                 style={styles.rightCard}
                 onPress={onOpenCompare}
               />

@@ -9,9 +9,8 @@ import {
   typography,
 } from '@/shared/theme';
 
-// English: Named layout constants for the search overlay modal and virtualized result rows
-// Español: Constantes nombradas de diseño para el modal de búsqueda y las filas virtualizadas de resultados
-const RESULT_IMAGE_SIZE = 36;
+// English: Named hairline divider thickness for the search overlay panel header
+// Español: Grosor nombrado de divisor para la cabecera del panel superpuesto de búsqueda
 const DIVIDER_HEIGHT = 1;
 
 // English: Extracted styles for the private PokemonSearchOverlay component using shared design tokens
@@ -79,17 +78,6 @@ export const styles = StyleSheet.create({
     ...typography.bodyBold,
     color: colors.primary,
   },
-  metaBar: {
-    paddingHorizontal: spacing.base,
-    paddingVertical: spacing.sm,
-    backgroundColor: colors.surfaceSubtle,
-    borderBottomWidth: DIVIDER_HEIGHT,
-    borderBottomColor: colors.border,
-  },
-  metaText: {
-    ...typography.caption,
-    color: colors.textMuted,
-  },
   body: {
     flexShrink: 1,
   },
@@ -97,26 +85,7 @@ export const styles = StyleSheet.create({
     flexGrow: 0,
   },
   resultsContent: {
-    paddingBottom: spacing.base,
-  },
-  resultItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: spacing.base,
-    paddingVertical: spacing.md,
-    borderBottomWidth: DIVIDER_HEIGHT,
-    borderBottomColor: colors.border,
-  },
-  resultImage: {
-    width: RESULT_IMAGE_SIZE,
-    height: RESULT_IMAGE_SIZE,
-    marginRight: spacing.md,
-  },
-  resultLabel: {
-    ...typography.body,
-    color: colors.textPrimary,
-    textTransform: 'capitalize',
-    flex: 1,
+    paddingBottom: spacing.xs,
   },
   retryButton: {
     backgroundColor: colors.primary,
