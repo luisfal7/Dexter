@@ -33,6 +33,9 @@ const rawPalette = {
   royalPurple: '#7C538C',
   shinyGold: '#FFD700',
   warmAmber: '#E89B3C',
+  cobaltIndigo: '#5B6BE1',
+  compareWinnerLight: 'rgba(91, 107, 225, 0.12)',
+  compareWinnerDark: 'rgba(91, 107, 225, 0.22)',
 
   // English: Semantic encounter capture chance palette for high, medium, and low probability badges
   // Español: Paleta semántica de probabilidad de encuentro para insignias alta, media y baja
@@ -212,12 +215,20 @@ export interface ColorPalette {
     medium: string;
     low: string;
   };
+  compare: {
+    winnerSurface: string;
+    winnerAccent: string;
+    tieAccent: string;
+    slotEmptyBg: string;
+    slotBorder: string;
+  };
   categories: {
     types: string;
     generations: string;
     favorites: string;
     topTier: string;
     items: string;
+    compare: string;
     locations: string;
   };
 }
@@ -300,12 +311,20 @@ export const lightColors: ColorPalette = {
     medium: rawPalette.encounterMedium,
     low: rawPalette.encounterLow,
   },
+  compare: {
+    winnerSurface: rawPalette.compareWinnerLight,
+    winnerAccent: rawPalette.cobaltIndigo,
+    tieAccent: rawPalette.itemHeldBattle,
+    slotEmptyBg: rawPalette.slate100,
+    slotBorder: rawPalette.grey300,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
     favorites: rawPalette.coralRed,
     topTier: rawPalette.royalPurple,
     items: rawPalette.warmAmber,
+    compare: rawPalette.cobaltIndigo,
     locations: rawPalette.coralRed,
   },
 };
@@ -388,12 +407,20 @@ export const darkColors: ColorPalette = {
     medium: rawPalette.encounterMedium,
     low: rawPalette.encounterLow,
   },
+  compare: {
+    winnerSurface: rawPalette.compareWinnerDark,
+    winnerAccent: rawPalette.cobaltIndigo,
+    tieAccent: rawPalette.itemHeldBattle,
+    slotEmptyBg: rawPalette.slate750,
+    slotBorder: rawPalette.slate600,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
     favorites: rawPalette.coralRed,
     topTier: rawPalette.royalPurple,
     items: rawPalette.warmAmber,
+    compare: rawPalette.cobaltIndigo,
     locations: rawPalette.coralRed,
   },
 };

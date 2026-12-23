@@ -22,14 +22,15 @@ export interface HomeViewProps {
   onOpenFavorites: () => void;
   onOpenTopTier: () => void;
   onOpenItems: () => void;
+  onOpenCompare: () => void;
   onOpenPrivacyPolicy: () => void;
   searchBar: React.ReactNode;
   newsSheet: React.ReactNode;
   languageModal?: React.ReactNode;
 }
 
-// English: Pure presentational Home dashboard composing language selector, search, 2x2 grid, and news sheet
-// Español: Dashboard presentacional puro de inicio que compone selector de idioma, búsqueda, cuadrícula 2x2 y noticias
+// English: Pure presentational Home dashboard composing language selector, search, 3x2 grid, and news sheet
+// Español: Dashboard presentacional puro de inicio que compone selector de idioma, búsqueda, cuadrícula 3x2 y noticias
 const HomeViewComponent: React.FC<HomeViewProps> = ({
   activeLanguageBadge,
   onOpenLanguageSelector,
@@ -38,6 +39,7 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
   onOpenFavorites,
   onOpenTopTier,
   onOpenItems,
+  onOpenCompare,
   onOpenPrivacyPolicy,
   searchBar,
   newsSheet,
@@ -127,13 +129,22 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
               />
             </View>
 
-            <CategoryCard
-              title={t('home.categories.items')}
-              color={colors.categories.items}
-              iconName="bag-handle"
-              style={styles.featuredCard}
-              onPress={onOpenItems}
-            />
+            <View style={styles.row}>
+              <CategoryCard
+                title={t('home.categories.items')}
+                color={colors.categories.items}
+                iconName="bag-handle"
+                style={styles.leftCard}
+                onPress={onOpenItems}
+              />
+              <CategoryCard
+                title={t('home.categories.compare')}
+                color={colors.categories.compare}
+                iconName="git-compare"
+                style={styles.rightCard}
+                onPress={onOpenCompare}
+              />
+            </View>
           </View>
 
           <TouchableOpacity

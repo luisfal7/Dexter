@@ -103,9 +103,6 @@ export const styles = StyleSheet.create({
   rightCard: {
     flex: 1,
   },
-  featuredCard: {
-    width: '100%',
-  },
   policyButton: {
     alignItems: 'center',
     paddingVertical: spacing.md,

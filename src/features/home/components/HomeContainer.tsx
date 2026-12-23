@@ -97,6 +97,12 @@ export const HomeContainer: React.FC = () => {
     router.push('/items');
   }, [router]);
 
+  // English: Navigates to the multi-Pokémon comparison route
+  // Español: Navega a la ruta de comparativa multi-Pokémon
+  const handleOpenCompare = useCallback((): void => {
+    router.push('/compare');
+  }, [router]);
+
   // English: Navigates to the privacy policy legal screen
   // Español: Navega a la pantalla legal de política de privacidad
   const handleOpenPrivacyPolicy = useCallback((): void => {
@@ -112,6 +118,7 @@ export const HomeContainer: React.FC = () => {
       onOpenFavorites={handleOpenFavorites}
       onOpenTopTier={handleOpenTopTier}
       onOpenItems={handleOpenItems}
+      onOpenCompare={handleOpenCompare}
       onOpenPrivacyPolicy={handleOpenPrivacyPolicy}
       searchBar={
         <PokemonSearchContainer placeholder={t('home.searchPlaceholder')} />
