@@ -50,7 +50,8 @@
       "items": "Objetos y Bayas",
       "compare": "Comparar"
     },
-    "privacyPolicy": "Política de Privacidad"
+    "privacyPolicy": "Política de Privacidad",
+    "compareSelectedA11y": "Comparar, {{count}} de {{max}} seleccionados"
   },
   "pokedex": {
     "title": "Pokémon",
@@ -63,6 +64,16 @@
     "searchError": "No se pudo cargar el índice de búsqueda Pokémon.",
     "typeHeaderTitle": "Tipo {{type}}",
     "emptyList": "No se encontraron Pokémon.",
+    "searchQuickActions": {
+      "addFavorite": "Añadir a {{name}} a favoritos",
+      "removeFavorite": "Quitar a {{name}} de favoritos",
+      "addCompare": "Añadir a {{name}} a la comparativa",
+      "removeCompareAtPosition": "Quitar a {{name}} de la comparativa, posición {{position}}",
+      "compareLimitReached": "Límite de {{max}} Pokémon — toca cualquier elemento numerado para quitarlo",
+      "compareNeedOneMore": "Elige 1 Pokémon más para comparar",
+      "openCompareCta": "Comparar ({{count}})",
+      "openCompareA11y": "Abrir comparativa con {{count}} Pokémon"
+    },
     "types": {
       "normal": "Normal",
       "fire": "Fuego",

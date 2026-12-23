@@ -50,7 +50,8 @@
       "items": "Items & Beeren",
       "compare": "Vergleich"
     },
-    "privacyPolicy": "Datenschutzerklärung"
+    "privacyPolicy": "Datenschutzerklärung",
+    "compareSelectedA11y": "Vergleich, {{count}} von {{max}} ausgewählt"
   },
   "pokedex": {
     "title": "Pokémon",
@@ -63,6 +64,16 @@
     "searchError": "Pokémon-Suchindex konnte nicht geladen werden.",
     "typeHeaderTitle": "Typ {{type}}",
     "emptyList": "Keine Pokémon gefunden.",
+    "searchQuickActions": {
+      "addFavorite": "{{name}} zu Favoriten hinzufügen",
+      "removeFavorite": "{{name}} aus Favoriten entfernen",
+      "addCompare": "{{name}} zum Vergleich hinzufügen",
+      "removeCompareAtPosition": "{{name}} aus Vergleich entfernen, Platz {{position}}",
+      "compareLimitReached": "Max. {{max}} Pokémon erreicht — tippe auf ein nummeriertes Element zum Entfernen",
+      "compareNeedOneMore": "Wähle noch 1 Pokémon zum Vergleichen",
+      "openCompareCta": "Vergleich ({{count}})",
+      "openCompareA11y": "Vergleich mit {{count}} Pokémon öffnen"
+    },
     "types": {
       "normal": "Normal",
       "fire": "Feuer",

@@ -50,7 +50,8 @@
       "items": "道具與樹果",
       "compare": "對比"
     },
-    "privacyPolicy": "隱私權政策"
+    "privacyPolicy": "隱私權政策",
+    "compareSelectedA11y": "對比，已選 {{count}} / {{max}} 隻"
   },
   "pokedex": {
     "title": "寶可夢",
@@ -63,6 +64,16 @@
     "searchError": "無法載入寶可夢搜尋索引。",
     "typeHeaderTitle": "{{type}}屬性",
     "emptyList": "找不到寶可夢。",
+    "searchQuickActions": {
+      "addFavorite": "將 {{name}} 加入收藏",
+      "removeFavorite": "從收藏移除 {{name}}",
+      "addCompare": "將 {{name}} 加入對比",
+      "removeCompareAtPosition": "將 {{name}} 移出對比，第 {{position}} 位",
+      "compareLimitReached": "已達 {{max}} 隻上限 — 點擊任意帶編號的項目即可移除",
+      "compareNeedOneMore": "再選擇 1 隻寶可夢即可對比",
+      "openCompareCta": "對比 ({{count}})",
+      "openCompareA11y": "開啟 {{count}} 隻寶可夢的對比"
+    },
     "types": {
       "normal": "一般",
       "fire": "火",
