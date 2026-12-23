@@ -52,4 +52,5 @@ export const queryKeys = {
     news: ['news'] as const,
     favorites: ['favorites'] as const,
     items: ['items'] as const,
+    compare: ['compare'] as const,
 } as const;

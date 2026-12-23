@@ -1,4 +1,11 @@
-import { getOfficialArtworkUrl } from '@/shared/api';
+import {
+    ALL_POKEMON_TYPES,
+    STATIC_TYPE_DEFENSE_CHART,
+    calculateStaticTypeMatchups,
+    createEmptyTypeMatchups,
+    getOfficialArtworkUrl,
+    isCanonicalPokemonType,
+} from '@/shared/api';
 import {
     normalizeAppLanguage,
     type PokemonTypeName,
@@ -106,33 +113,6 @@ const DOUBLE_DAMAGE_FACTOR = 2;
 const HALF_DAMAGE_FACTOR = 0.5;
 const NO_DAMAGE_FACTOR = 0;
 
-// English: Complete canonical set of 18 elemental types used to initialize the defensive matchup matrix
-// Español: Conjunto canónico completo de los 18 tipos elementales usado para inicializar la matriz defensiva
-const ALL_POKEMON_TYPES: readonly PokemonTypeName[] = [
-    'normal',
-    'fire',
-    'water',
-    'electric',
-    'grass',
-    'ice',
-    'fighting',
-    'poison',
-    'ground',
-    'flying',
-    'psychic',
-    'bug',
-    'rock',
-    'ghost',
-    'dragon',
-    'steel',
-    'dark',
-    'fairy',
-] as const;
-
-// English: Lookup set for O(1) validation of canonical elemental type names
-// Español: Conjunto de búsqueda para validación O(1) de nombres canónicos de tipos elementales
-const CANONICAL_TYPE_SET: ReadonlySet<string> = new Set<string>(ALL_POKEMON_TYPES);
-
 // English: Mapping from PokeAPI kebab-case stat names to normalized camelCase stat keys
 // Español: Mapeo desde nombres de estadísticas en kebab-case de PokéAPI a claves normalizadas en camelCase
 const STAT_KEY_MAP: Readonly<Record<string, PokemonStatKey>> = {
@@ -210,120 +190,12 @@ const EGG_GROUP_KEY_MAP: Readonly<Record<string, PokemonEggGroupKey>> = {
     'no-eggs': 'noEggs',
 };
 
-// English: Defensive type relation lists for a single defending elemental type in the static Gen VI–IX matrix
-// Español: Listas de relaciones defensivas para un tipo elemental defensor en la matriz estática Gen VI–IX
-interface StaticTypeDefenseRelations {
-    readonly doubleDamageFrom: readonly PokemonTypeName[];
-    readonly halfDamageFrom: readonly PokemonTypeName[];
-    readonly noDamageFrom: readonly PokemonTypeName[];
-}
-
-// English: Immutable official Gen VI–IX defensive type effectiveness chart covering all 18 canonical Pokémon types
-// Español: Tabla oficial inmutable de efectividad defensiva Gen VI–IX cubriendo los 18 tipos canónicos de Pokémon
-export const STATIC_TYPE_DEFENSE_CHART: Readonly<
-    Record<PokemonTypeName, StaticTypeDefenseRelations>
-> = {
-    normal: {
-        doubleDamageFrom: ['fighting'],
-        halfDamageFrom: [],
-        noDamageFrom: ['ghost'],
-    },
-    fire: {
-        doubleDamageFrom: ['water', 'ground', 'rock'],
-        halfDamageFrom: ['fire', 'grass', 'ice', 'bug', 'steel', 'fairy'],
-        noDamageFrom: [],
-    },
-    water: {
-        doubleDamageFrom: ['electric', 'grass'],
-        halfDamageFrom: ['fire', 'water', 'ice', 'steel'],
-        noDamageFrom: [],
-    },
-    electric: {
-        doubleDamageFrom: ['ground'],
-        halfDamageFrom: ['electric', 'flying', 'steel'],
-        noDamageFrom: [],
-    },
-    grass: {
-        doubleDamageFrom: ['fire', 'ice', 'poison', 'flying', 'bug'],
-        halfDamageFrom: ['water', 'electric', 'grass', 'ground'],
-        noDamageFrom: [],
-    },
-    ice: {
-        doubleDamageFrom: ['fire', 'fighting', 'rock', 'steel'],
-        halfDamageFrom: ['ice'],
-        noDamageFrom: [],
-    },
-    fighting: {
-        doubleDamageFrom: ['flying', 'psychic', 'fairy'],
-        halfDamageFrom: ['bug', 'rock', 'dark'],
-        noDamageFrom: [],
-    },
-    poison: {
-        doubleDamageFrom: ['ground', 'psychic'],
-        halfDamageFrom: ['grass', 'fighting', 'poison', 'bug', 'fairy'],
-        noDamageFrom: [],
-    },
-    ground: {
-        doubleDamageFrom: ['water', 'grass', 'ice'],
-        halfDamageFrom: ['poison', 'rock'],
-        noDamageFrom: ['electric'],
-    },
-    flying: {
-        doubleDamageFrom: ['electric', 'ice', 'rock'],
-        halfDamageFrom: ['grass', 'fighting', 'bug'],
-        noDamageFrom: ['ground'],
-    },
-    psychic: {
-        doubleDamageFrom: ['bug', 'ghost', 'dark'],
-        halfDamageFrom: ['fighting', 'psychic'],
-        noDamageFrom: [],
-    },
-    bug: {
-        doubleDamageFrom: ['fire', 'flying', 'rock'],
-        halfDamageFrom: ['grass', 'fighting', 'ground'],
-        noDamageFrom: [],
-    },
-    rock: {
-        doubleDamageFrom: ['water', 'grass', 'fighting', 'ground', 'steel'],
-        halfDamageFrom: ['normal', 'fire', 'poison', 'flying'],
-        noDamageFrom: [],
-    },
-    ghost: {
-        doubleDamageFrom: ['ghost', 'dark'],
-        halfDamageFrom: ['poison', 'bug'],
-        noDamageFrom: ['normal', 'fighting'],
-    },
-    dragon: {
-        doubleDamageFrom: ['ice', 'dragon', 'fairy'],
-        halfDamageFrom: ['fire', 'water', 'electric', 'grass'],
-        noDamageFrom: [],
-    },
-    dark: {
-        doubleDamageFrom: ['fighting', 'bug', 'fairy'],
-        halfDamageFrom: ['ghost', 'dark'],
-        noDamageFrom: ['psychic'],
-    },
-    steel: {
-        doubleDamageFrom: ['fire', 'fighting', 'ground'],
-        halfDamageFrom: [
-            'normal',
-            'grass',
-            'ice',
-            'flying',
-            'psychic',
-            'bug',
-            'rock',
-            'dragon',
-            'steel',
-            'fairy',
-        ],
-        noDamageFrom: ['poison'],
-    },
-    fairy: {
-        doubleDamageFrom: ['poison', 'steel'],
-        halfDamageFrom: ['fighting', 'bug', 'dark'],
-        noDamageFrom: ['dragon'],
-    },
+// English: Re-export shared static 18x18 type defense chart and helpers preserving full backwards compatibility
+// Español: Re-exporta la matriz defensiva estática 18x18 compartida y sus helpers preservando retrocompatibilidad total
+export {
+    STATIC_TYPE_DEFENSE_CHART,
+    calculateStaticTypeMatchups,
+    createEmptyTypeMatchups,
 };
 
 // English: Mapping from PokeAPI time_of_day strings to normalized i18n-aligned EvolutionTimeOfDay values
@@ -333,12 +205,6 @@ const TIME_OF_DAY_MAP: Readonly<Record<string, EvolutionTimeOfDay>> = {
     night: 'night',
     dusk: 'dusk',
     'full-moon': 'fullMoon',
-};
-
-// English: Type guard verifying whether a raw string is one of the 18 canonical Pokémon types
-// Español: Type guard que verifica si una cadena cruda pertenece a los 18 tipos canónicos de Pokémon
-const isCanonicalPokemonType = (value: string): value is PokemonTypeName => {
-    return CANONICAL_TYPE_SET.has(value);
 };
 
 // English: Formats kebab-case PokeAPI slugs into space-separated labels (replaces all hyphens)
@@ -1768,17 +1634,6 @@ export const apiToEvolutionPaths = (
     return paths;
 };
 
-// English: Creates an empty TypeMatchupGroups container with initialized arrays
-// Español: Crea un contenedor TypeMatchupGroups vacío con arreglos inicializados
-export const createEmptyTypeMatchups = (): TypeMatchupGroups => ({
-    superWeak: [],
-    weak: [],
-    normal: [],
-    resistant: [],
-    superResistant: [],
-    immune: [],
-});
-
 // English: Initializes a neutral 1x damage multiplier map covering all 18 canonical attacking types
 // Español: Inicializa un mapa de multiplicadores neutrales 1x cubriendo los 18 tipos atacantes canónicos
 const createNeutralDamageMultipliers = (): Record<PokemonTypeName, number> => {
@@ -1817,46 +1672,6 @@ const bucketDamageMultipliers = (
     }
 
     return groups;
-};
-
-// English: Synchronously computes combined defensive type matchups from the static Gen VI–IX 18x18 chart (0 HTTP calls)
-// Español: Calcula síncronamente las defensas combinadas desde la matriz estática 18x18 Gen VI–IX (0 llamadas HTTP)
-export const calculateStaticTypeMatchups = (
-    types: readonly PokemonTypeName[]
-): TypeMatchupGroups => {
-    const uniqueTypes: PokemonTypeName[] = [];
-    const seenTypes = new Set<PokemonTypeName>();
-
-    for (const typeName of types) {
-        if (isCanonicalPokemonType(typeName) && !seenTypes.has(typeName)) {
-            seenTypes.add(typeName);
-            uniqueTypes.push(typeName);
-        }
-    }
-
-    if (uniqueTypes.length === 0) {
-        return createEmptyTypeMatchups();
-    }
-
-    const damageMultipliers = createNeutralDamageMultipliers();
-
-    for (const defendingType of uniqueTypes) {
-        const relations = STATIC_TYPE_DEFENSE_CHART[defendingType];
-
-        for (const sourceType of relations.doubleDamageFrom) {
-            damageMultipliers[sourceType] *= DOUBLE_DAMAGE_FACTOR;
-        }
-
-        for (const sourceType of relations.halfDamageFrom) {
-            damageMultipliers[sourceType] *= HALF_DAMAGE_FACTOR;
-        }
-
-        for (const sourceType of relations.noDamageFrom) {
-            damageMultipliers[sourceType] *= NO_DAMAGE_FACTOR;
-        }
-    }
-
-    return bucketDamageMultipliers(damageMultipliers);
 };
 
 // English: Calculates combined defensive damage multipliers across all types of a Pokémon from raw PokeAPI DTOs

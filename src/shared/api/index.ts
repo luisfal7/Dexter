@@ -11,6 +11,19 @@ export {
     normalizeSearchText,
     sanitizePokeApiText,
 } from './pokeApiHelpers';
+export {
+    ALL_POKEMON_TYPES,
+    STATIC_TYPE_DEFENSE_CHART,
+    calculateStaticTypeMatchups,
+    computeDefensiveSolidityScore,
+    createEmptyTypeMatchups,
+    getTypeEffectivenessMultiplier,
+    isCanonicalPokemonType,
+} from './pokemonTypeChart';
+export type {
+    StaticTypeDefenseRelations,
+    TypeMatchupBuckets,
+} from './pokemonTypeChart';
 export { asyncStoragePersister, queryClient, queryKeys } from './queryClient';
 export {
     getItemSpriteUrl,
