@@ -4,6 +4,7 @@ export {
     EMPTY_COMPARE_ENTRIES,
     EMPTY_COMPARE_SLOTS,
     EMPTY_COMPARE_STAT_ROWS,
+    EMPTY_DEFENSIVE_PROFILES,
     useComparePokemon,
 } from './useComparePokemon';
 export type { UseComparePokemonReturn } from './useComparePokemon';

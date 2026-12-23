@@ -2,9 +2,15 @@
 // Español: Barrel público de exportación para los tipos de dominio del feature compare (excluye DTOs internos)
 export type {
     CompareAddResult,
+    CompareDefensiveProfile,
+    CompareDirectMatchupEdge,
     CompareEntrySource,
+    CompareHeadToHeadSummary,
     CompareLeaderSummary,
+    ComparePairAdvantageSide,
+    ComparePairHeadToHead,
     ComparePokemonAbility,
+    ComparePokemonAdvantages,
     ComparePokemonEntry,
     ComparePokemonSlotState,
     ComparePokemonStats,

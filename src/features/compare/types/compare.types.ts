@@ -131,3 +131,64 @@ export interface ComparePokemonSlotState {
     readonly error: Error | null;
     readonly refetchSlot: () => Promise<void>;
 }
+
+// English: Complete defensive type profile for a compared Pokémon with fast counts, solidity score, and tie-aware leadership
+// Español: Perfil defensivo completo por tipos de un Pokémon comparado con conteos rápidos, solidez y liderazgo con empates
+export interface CompareDefensiveProfile {
+    readonly pokemonId: number;
+    readonly types: readonly PokemonTypeName[];
+    readonly superWeak: readonly PokemonTypeName[];
+    readonly weak: readonly PokemonTypeName[];
+    readonly resistant: readonly PokemonTypeName[];
+    readonly superResistant: readonly PokemonTypeName[];
+    readonly immune: readonly PokemonTypeName[];
+    readonly superWeakCount: number;
+    readonly weakCount: number;
+    readonly totalWeaknessesCount: number;
+    readonly resistantCount: number;
+    readonly superResistantCount: number;
+    readonly totalResistancesCount: number;
+    readonly immuneCount: number;
+    readonly solidityScore: number;
+    readonly isTopDefender: boolean;
+    readonly isTopDefenderTie: boolean;
+}
+
+// English: Directed best STAB attacking multiplier from one compared Pokémon against another
+// Español: Mejor multiplicador ofensivo STAB dirigido de un Pokémon comparado frente a otro rival
+export interface CompareDirectMatchupEdge {
+    readonly attackerId: number;
+    readonly defenderId: number;
+    readonly bestAttackingType: PokemonTypeName | null;
+    readonly bestMultiplier: number;
+}
+
+// English: Winner indicator for a direct 1v1 STAB elemental matchup comparison
+// Español: Indicador de ventaja para una comparación directa 1v1 de tipos STAB
+export type ComparePairAdvantageSide = 'first' | 'second' | 'even';
+
+// English: Bidirectional 1v1 elemental matchup summary computed when exactly 2 Pokémon are compared
+// Español: Resumen bidireccional 1v1 de ventaja elemental calculado cuando se comparan exactamente 2 Pokémon
+export interface ComparePairHeadToHead {
+    readonly firstId: number;
+    readonly secondId: number;
+    readonly firstToSecond: CompareDirectMatchupEdge;
+    readonly secondToFirst: CompareDirectMatchupEdge;
+    readonly advantageSide: ComparePairAdvantageSide;
+    readonly advantagedPokemonId: number | null;
+}
+
+// English: Per-Pokémon list of rivals hit for super-effective STAB damage (2x or 4x) sorted strongest first
+// Español: Lista por Pokémon de rivales golpeados con daño STAB supereficaz (2x o 4x) ordenada de mayor a menor
+export interface ComparePokemonAdvantages {
+    readonly attackerId: number;
+    readonly strongAgainst: readonly CompareDirectMatchupEdge[];
+}
+
+// English: Unified head-to-head STAB summary supporting both 1v1 direct mode and 3–5 super-effective overview
+// Español: Resumen unificado de ventaja directa STAB soportando modo 1v1 directo y resumen supereficaz de 3–5 Pokémon
+export interface CompareHeadToHeadSummary {
+    readonly pair: ComparePairHeadToHead | null;
+    readonly advantagesByPokemon: readonly ComparePokemonAdvantages[];
+    readonly hasAnySuperEffectiveAdvantage: boolean;
+}

@@ -9,7 +9,13 @@ export type {
     CachedDetailAdaptationResult,
     CachedPokemonDetailSnapshot,
 } from './compare.adapter';
-export { buildCompareStatRows, buildCompareVerdict } from './compare.engine';
+export {
+    buildCompareDefensiveProfiles,
+    buildCompareHeadToHeadSummary,
+    buildCompareStatRows,
+    buildCompareVerdict,
+    computeBestStabMatchup,
+} from './compare.engine';
 export {
     COMPARE_ENTRY_STALE_TIME_MS,
     fetchComparePokemonEntry,

@@ -4,12 +4,16 @@ import { normalizePokeApiLanguage, queryKeys } from '@/shared/api';
 import {
     COMPARE_ENTRY_STALE_TIME_MS,
     adaptCachedDetailToCompareEntry,
+    buildCompareDefensiveProfiles,
+    buildCompareHeadToHeadSummary,
     buildCompareStatRows,
     buildCompareVerdict,
     fetchComparePokemonEntry,
     type CachedPokemonDetailSnapshot,
 } from '../services';
 import type {
+    CompareDefensiveProfile,
+    CompareHeadToHeadSummary,
     ComparePokemonEntry,
     ComparePokemonSlotState,
     CompareStatRow,
@@ -35,6 +39,7 @@ const ABILITY_NAMES_CACHE_SEGMENT = 'ability-names-v1';
 export const EMPTY_COMPARE_SLOTS: readonly ComparePokemonSlotState[] = [];
 export const EMPTY_COMPARE_ENTRIES: readonly ComparePokemonEntry[] = [];
 export const EMPTY_COMPARE_STAT_ROWS: readonly CompareStatRow[] = [];
+export const EMPTY_DEFENSIVE_PROFILES: readonly CompareDefensiveProfile[] = [];
 
 // English: Public return contract exposed by the Compare Pokémon facade hook
 // Español: Contrato de retorno público expuesto por el hook fachada de Comparativa de Pokémon
@@ -46,6 +51,8 @@ export interface UseComparePokemonReturn {
     hasErrorSlots: boolean;
     verdict: CompareVerdict | null;
     statComparisons: readonly CompareStatRow[];
+    defensiveProfiles: readonly CompareDefensiveProfile[];
+    headToHeadSummary: CompareHeadToHeadSummary | null;
 }
 
 // English: Facade hook orchestrating independent per-slot TanStack Query useQueries with detail-v7 cache reuse
@@ -190,6 +197,24 @@ export const useComparePokemon = (
         return buildCompareStatRows(readyEntries);
     }, [canCompare, readyEntries]);
 
+    // English: Memoize synchronous defensive type profiles with solidity scores and tie-aware leadership (0 ms)
+    // Español: Memoiza perfiles defensivos síncronos por tipo con solidez y liderazgo consciente de empates (0 ms)
+    const defensiveProfiles = useMemo<readonly CompareDefensiveProfile[]>(() => {
+        if (!canCompare) {
+            return EMPTY_DEFENSIVE_PROFILES;
+        }
+        return buildCompareDefensiveProfiles(readyEntries);
+    }, [canCompare, readyEntries]);
+
+    // English: Memoize synchronous 1v1 and 3–5 STAB direct elemental advantage summary (0 ms)
+    // Español: Memoiza el resumen síncrono de ventaja elemental directa STAB 1v1 y 3–5 Pokémon (0 ms)
+    const headToHeadSummary = useMemo<CompareHeadToHeadSummary | null>(() => {
+        if (!canCompare) {
+            return null;
+        }
+        return buildCompareHeadToHeadSummary(readyEntries);
+    }, [canCompare, readyEntries]);
+
     return {
         slots,
         readyEntries,
@@ -198,5 +223,7 @@ export const useComparePokemon = (
         hasErrorSlots,
         verdict,
         statComparisons,
+        defensiveProfiles,
+        headToHeadSummary,
     };
 };
