@@ -1,21 +1,22 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-22
-- **Estado actual:** 🚀 **Ciclo 16 INICIADO — Track 1 planificado** (`docs/architecture/16_BLUEPRINT.md`) | Acciones Rápidas en el Buscador Desplegable (Favorito + Comparativa con Orden `1–5`)
-- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) — *Todos ARCHIVADOS*
+- **Estado actual:** ✅ **Ciclo 16 COMPLETADO Y ARCHIVADO** (`docs/architecture/16_BLUEPRINT.md`) | Listo para definir el Ciclo 17 (`17_BLUEPRINT.md`)
+- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
-- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 508/508 llaves × 10 idiomas | 46/46 barrels `.ts` puros | 0 dependencias npm nuevas
+- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 517/517 llaves × 10 idiomas | 46/46 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 16 — Acciones Rápidas en el Buscador Desplegable (EN CURSO)
+## 1. Ciclo 16 — Acciones Rápidas en el Buscador Desplegable (COMPLETADO Y ARCHIVADO — 2026-12-22)
 
-### 🚀 Track 1 — Favorito y Comparativa con Orden `1–5`, Puente Contextual y Cero Red (`docs/architecture/16_BLUEPRINT.md`)
-- [x] **`01-architect`:** Auditoría en solo lectura de los 3 puntos de uso de `PokemonSearchContainer` (Home, Tipos, Lista Pokémon), aislamiento frente a `ComparePickerModal`, DAG de `useCompareStore`/`useFavoritesStore`, `useSearchOverlayHeight` y `CategoryCard`; diseño en 1 Track cohesivo y creación de **`docs/architecture/16_BLUEPRINT.md`** con prefijos únicos `B16-`.
-- [ ] **`02-data` (`B16-DATA-01`):** Promover `useCompareStore` a `src/shared/store/useCompareStore.ts` (DAG acíclico, `togglePokemon` atómico `'added'|'removed'|'full'` + `buildComparePositionMap`), añadir `buildFavoriteIdSet` en `useFavoritesStore.ts`, mantener delegación retrocompatible en `compare` y crear fachada pura `usePokemonSearchActions` (`0` HTTP, `0` RN/Expo, `getOfficialArtworkUrl` en favoritos).
-- [ ] **`04-platform` (`B16-PLAT-01`):** Añadir `9` llaves (`home.compareSelectedA11y` y `pokedex.searchQuickActions.*`) con paridad estricta **517/517** en los **10 diccionarios JSON** (`0` deps nuevas).
-- [ ] **`03-ui` (`B16-UI-01`):** Añadir tokens `searchActions.*` claro/oscuro en `colors.ts`; extraer `CategoryCard.styles.ts` + prop opcional `badgeText` y conectar insignia discreta en Home cuando `compareCount > 0`; crear `PokemonSearchResultRow` (3 touchables hermanos, Favorito + píldora fija `1–5`), `PokemonSearchOverlayStatusBar` (límite 5 + conteo) y `PokemonSearchOverlayFooter` (*Comparar (N)*); actualizar `useSearchOverlayHeight` y `PokemonSearchContainer` (todos ≤ 180 LOC, `46/46` barrels `.ts` puros).
-- [ ] **`05-qa` (`B16-QA-01`):** Gate QA Track 1 (`docs/audit/25_CYCLE16_SEARCH_QUICK_ACTIONS_QA.md`) verificando CLI, `0` deps nuevas, DAG acíclico, `0` red desde búsqueda, `517/517 × 10`, suite de casos borde (renumeración `2` de `4`, límite 5, idempotencia) y matriz manual en emulador.
+### ✅ Track 1 — Favorito y Comparativa con Orden `1–5`, Puente Contextual y Cero Red (COMPLETADO)
+- [x] **`01-architect` (`4dd2abf`):** Auditoría en solo lectura de los 3 puntos de uso de `PokemonSearchContainer` (Home, Tipos, Lista Pokémon), aislamiento frente a `ComparePickerModal`, DAG de `useCompareStore`/`useFavoritesStore`, `useSearchOverlayHeight` y `CategoryCard`; diseño en 1 Track cohesivo y creación de **`docs/architecture/16_BLUEPRINT.md`** con prefijos únicos `B16-`.
+- [x] **`02-data` (`B16-DATA-01` — `252b9e8`):** Promovido `useCompareStore` a `src/shared/store/useCompareStore.ts` (DAG acíclico verificado, `0` ciclos entre los 9 features, `togglePokemon` atómico `'added'|'removed'|'full'` + `buildComparePositionMap`), `buildFavoriteIdSet` en `useFavoritesStore.ts`, delegación retrocompatible en `compare` (misma instancia singleton) y fachada pura `usePokemonSearchActions` (`0` HTTP, `0` RN/Expo, `getOfficialArtworkUrl` en favoritos, suscripciones inactivas con el buscador cerrado).
+- [x] **`04-platform` (`B16-PLAT-01` — `a45ed76`):** Añadidas `9` llaves (`home.compareSelectedA11y` y `pokedex.searchQuickActions.*`) en los **10 diccionarios JSON** hasta **paridad estricta 517/517** (`9/9` consumidas, `0` huérfanas, `0` deps nuevas).
+- [x] **`03-ui` (`B16-UI-01` — `eecb4e3`):** Añadidos tokens `searchActions.*` (`7/7`, paridad claro/oscuro) en `colors.ts`; extraído `CategoryCard.styles.ts` + prop opcional `badgeText` con insignia `N/5` en Home solo cuando `compareCount > 0`; creados `PokemonSearchResultRow` (3 touchables hermanos, Favorito `36×36` + píldora fija `46×36` con orden `1–5`), `PokemonSearchOverlayStatusBar` (aviso de límite 5 con auto-cierre `3.5 s`) y `PokemonSearchOverlayFooter` (*Comparar (N)*); actualizados `useSearchOverlayHeight` y `PokemonSearchContainer` (máximo `170` LOC ≤ 180, `ComparePickerModal` intacto).
+- [x] **`05-qa` (`B16-QA-01` — `docs/audit/25_CYCLE16_SEARCH_QUICK_ACTIONS_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas** desde `blueprint-15-complete`, **517/517 × 10 idiomas**, **46/46 barrels `.ts` puros**, AST `89` `.tsx` en `258` archivos, DAG acíclico, suite Node `7/7 PASS` con `0` llamadas HTTP, renumeración `2` de `4`, límite 5 con reingreso en posición `5` e idempotencia verificados).
+- [x] **Validación manual confirmada por el usuario en emulador (2026-12-22):** Funcionamiento fluido verificado (toques independientes sin falsos disparos, flujo continuo con teclado, orden `1–5` y renumeración, aviso de límite, puente *Comparar (N)*, insignia en Home, sincronización con Favoritos/Detalle y cero regresiones).
 
 ---
 
@@ -66,11 +67,12 @@
 | **Ciclo 14 — Track 1** | `B14-DATA-01` (`87ae5c5`), `B14-PLAT-01` (`2185ad3`), `B14-UI-01` (`fa15bf9`) (4.ª pestaña diferida de Encuentros por Edición + GraphQL/REST `100%` paridad + consolidación + paridad `454/454` × 10 idiomas + validación manual) | `docs/audit/22_CYCLE14_ENCOUNTERS_QA.md` | 🟢 **APROBADO Y VALIDADO** (`219d7f9`) |
 | **Ciclo 15 — Track 1** | `B15-DATA-01` (`344b97a`), `B15-PLAT-01/02` (`7a65dbb`, `b81dc93`), `B15-UI-01` (`07d2931`) (Home `3×2` + `/compare` + matriz `18×18` compartida + `useCompareStore` `2–5` + `useQueries` aislado + Veredicto/Stats con empates + `490/490` × 10 idiomas + validación manual) | `docs/audit/23_CYCLE15_COMPARE_CORE_QA.md` | 🟢 **APROBADO Y VALIDADO** (`434460f`) |
 | **Ciclo 15 — Track 2** | `B15-DATA-02` (`88dc134`), `B15-PLAT-03` (`8fc9791`), `B15-UI-02` (`db4bb17`) (Perfil Defensivo + Ventaja Directa STAB `0 ms` + Identidad/Habilidades localizadas + viaje `/compare ↔ /pokemon/[id]` + `508/508` × 10 idiomas + validación manual) | `docs/audit/24_CYCLE15_COMPARE_TACTICAL_QA.md` | 🟢 **APROBADO Y VALIDADO** (`5559331`) |
+| **Ciclo 16 — Track 1** | `B16-DATA-01` (`252b9e8`), `B16-PLAT-01` (`a45ed76`), `B16-UI-01` (`eecb4e3`) (Acciones rápidas Favorito + Comparativa `1–5` en el buscador desplegable + `useCompareStore` en `shared/store` + `0` red + pie *Comparar (N)* + insignia Home + `517/517` × 10 idiomas + validación manual) | `docs/audit/25_CYCLE16_SEARCH_QUICK_ACTIONS_QA.md` | 🟢 **APROBADO Y VALIDADO** |
 
 ### Estado Limpio de la Arquitectura Base
-- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `15_BLUEPRINT.md` (Ciclo 15).
+- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `16_BLUEPRINT.md` (Ciclo 16).
 - **Capas verificadas:** `src/shared/` (7 módulos: `api`, `components`, `i18n`, `platform`, `store`, `theme`, `types`), `src/features/` (**9 features**: `compare`, `favorites`, `home`, `items`, `legal`, `news`, `pokedex`, `pokemon-detail`, `top-tier`) y `app/` (`_layout.tsx` + **11 rutas wrapper ligeras**).
-- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **46/46 barrels `.ts` puros**, `expo-image` exclusivo, **508/508 llaves × 10 idiomas** y **100% comentarios EN/ES**.
+- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **46/46 barrels `.ts` puros**, DAG de features acíclico (`0` ciclos, `0` imports `pokedex`/`home` → `compare`), `expo-image` exclusivo, **517/517 llaves × 10 idiomas** y **100% comentarios EN/ES**.
 
 ---
 
