@@ -1,14 +1,25 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-22
-- **Estado actual:** ✅ **Ciclo 15 COMPLETADO Y ARCHIVADO** (`docs/architecture/15_BLUEPRINT.md`) | Listo para definir el Ciclo 16 (`16_BLUEPRINT.md`)
+- **Estado actual:** 🚀 **Ciclo 16 INICIADO — Track 1 planificado** (`docs/architecture/16_BLUEPRINT.md`) | Acciones Rápidas en el Buscador Desplegable (Favorito + Comparativa con Orden `1–5`)
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 508/508 llaves × 10 idiomas | 46/46 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 15 — Comparativa de Pokémon (2 a 5 Pokémon) (COMPLETADO Y ARCHIVADO — 2026-12-22)
+## 1. Ciclo 16 — Acciones Rápidas en el Buscador Desplegable (EN CURSO)
+
+### 🚀 Track 1 — Favorito y Comparativa con Orden `1–5`, Puente Contextual y Cero Red (`docs/architecture/16_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de los 3 puntos de uso de `PokemonSearchContainer` (Home, Tipos, Lista Pokémon), aislamiento frente a `ComparePickerModal`, DAG de `useCompareStore`/`useFavoritesStore`, `useSearchOverlayHeight` y `CategoryCard`; diseño en 1 Track cohesivo y creación de **`docs/architecture/16_BLUEPRINT.md`** con prefijos únicos `B16-`.
+- [ ] **`02-data` (`B16-DATA-01`):** Promover `useCompareStore` a `src/shared/store/useCompareStore.ts` (DAG acíclico, `togglePokemon` atómico `'added'|'removed'|'full'` + `buildComparePositionMap`), añadir `buildFavoriteIdSet` en `useFavoritesStore.ts`, mantener delegación retrocompatible en `compare` y crear fachada pura `usePokemonSearchActions` (`0` HTTP, `0` RN/Expo, `getOfficialArtworkUrl` en favoritos).
+- [ ] **`04-platform` (`B16-PLAT-01`):** Añadir `9` llaves (`home.compareSelectedA11y` y `pokedex.searchQuickActions.*`) con paridad estricta **517/517** en los **10 diccionarios JSON** (`0` deps nuevas).
+- [ ] **`03-ui` (`B16-UI-01`):** Añadir tokens `searchActions.*` claro/oscuro en `colors.ts`; extraer `CategoryCard.styles.ts` + prop opcional `badgeText` y conectar insignia discreta en Home cuando `compareCount > 0`; crear `PokemonSearchResultRow` (3 touchables hermanos, Favorito + píldora fija `1–5`), `PokemonSearchOverlayStatusBar` (límite 5 + conteo) y `PokemonSearchOverlayFooter` (*Comparar (N)*); actualizar `useSearchOverlayHeight` y `PokemonSearchContainer` (todos ≤ 180 LOC, `46/46` barrels `.ts` puros).
+- [ ] **`05-qa` (`B16-QA-01`):** Gate QA Track 1 (`docs/audit/25_CYCLE16_SEARCH_QUICK_ACTIONS_QA.md`) verificando CLI, `0` deps nuevas, DAG acíclico, `0` red desde búsqueda, `517/517 × 10`, suite de casos borde (renumeración `2` de `4`, límite 5, idempotencia) y matriz manual en emulador.
+
+---
+
+## 2. Ciclo 15 — Comparativa de Pokémon (2 a 5 Pokémon) (COMPLETADO Y ARCHIVADO — 2026-12-22)
 
 ### ✅ Track 1 — Home `3×2`, Ruta `/compare`, Selección (2–5), Veredicto y Stats (COMPLETADO)
 - [x] **`01-architect` (`5f1fe8a`):** Auditoría en solo lectura de Home (`3×2` simétrico sin altura extra), `usePokemonSearch`, `STATIC_TYPE_DEFENSE_CHART`, `detail-v7` y `colors.ts`; diseño Feature-First de `src/features/compare/` (**9 features**, **46 barrels `.ts` puros**, **11 rutas wrapper**) en 2 Tracks con `useQueries` aislado por slot y creación/archivo de `docs/architecture/15_BLUEPRINT.md` (`2026-12-22`).
@@ -27,7 +38,7 @@
 
 ---
 
-## 2. Historial Consolidado de Gates QA Aprobados
+## 3. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -63,7 +74,7 @@
 
 ---
 
-## 3. Comandos rápidos para retomar
+## 4. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
