@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useIvReverseCalculator, useStatsJudge } from '../hooks';
 import type { PokemonNatureId, SelectedJudgePokemon } from '../types';
@@ -16,11 +16,13 @@ type StatsJudgeRouteParams = {
   pokemonName?: string;
 };
 
-// English: Public props contract for the StatsJudgeContainer screen entry point
-// Español: Contrato público de props para el punto de entrada de pantalla StatsJudgeContainer
+// English: Public props contract supporting both standalone stack screens and the persistent root tab
+// Español: Contrato público de props soportando tanto pantallas del stack como la pestaña raíz persistente
 export interface StatsJudgeContainerProps {
   pokemonId?: number | string;
   pokemonName?: string;
+  showBackButton?: boolean;
+  bottomTabClearance?: boolean;
   testID?: string;
 }
 
@@ -38,11 +40,13 @@ const parseNumericId = (value: number | string | null | undefined): number | nul
   return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 };
 
-// English: Container orchestrating IV Check (From Stats default, Quick Judge secondary, and pickers)
-// Español: Contenedor que orquesta IV Check (Desde Stats por defecto, Juez Rápido secundario y selectores)
+// English: Container orchestrating IV Check while preserving active calculation across root tab switches
+// Español: Contenedor que orquesta IV Check preservando el cálculo activo al alternar pestañas raíz
 export const StatsJudgeContainer: React.FC<StatsJudgeContainerProps> = ({
   pokemonId: propPokemonId,
   pokemonName: propPokemonName,
+  showBackButton = true,
+  bottomTabClearance = false,
 }) => {
   const router = useRouter();
   const routeParams = useLocalSearchParams<StatsJudgeRouteParams>();
@@ -53,6 +57,7 @@ export const StatsJudgeContainer: React.FC<StatsJudgeContainerProps> = ({
 
   const resolvedPokemonId = parseNumericId(propPokemonId ?? resolveParamValue(routeParams.pokemonId));
   const resolvedPokemonName = resolveParamValue(propPokemonName) ?? resolveParamValue(routeParams.pokemonName);
+  const lastAppliedRouteParamIdRef = useRef<number | null>(resolvedPokemonId);
 
   const initialPokemon = useMemo<SelectedJudgePokemon | null>(() => {
     if (resolvedPokemonId === null) return null;
@@ -69,6 +74,20 @@ export const StatsJudgeContainer: React.FC<StatsJudgeContainerProps> = ({
     evs, observedStats, result, selectPokemon, setLevel, setNature, setStatEv,
     stepObservedStat, commitObservedStat, refetchBaseStats,
   } = useIvReverseCalculator(initialPokemon);
+
+  // English: Applies a new non-null pokemonId arriving from /pokemon/[id] without resetting manual tab switches
+  // Español: Aplica un pokemonId nuevo no nulo llegado desde /pokemon/[id] sin reiniciar cambios manuales de tab
+  useEffect(() => {
+    if (resolvedPokemonId === null || lastAppliedRouteParamIdRef.current === resolvedPokemonId) {
+      return;
+    }
+    lastAppliedRouteParamIdRef.current = resolvedPokemonId;
+    selectPokemon({
+      id: resolvedPokemonId,
+      name: resolvedPokemonName ?? `#${resolvedPokemonId}`,
+    });
+    setMode('fromStats');
+  }, [resolvedPokemonId, resolvedPokemonName, selectPokemon]);
 
   // English: Navigation and modal visibility callbacks keeping child components memoized
   // Español: Callbacks de navegación y visibilidad de modales que preservan la memoización hija
@@ -110,7 +129,8 @@ export const StatsJudgeContainer: React.FC<StatsJudgeContainerProps> = ({
         onChangeExactValue={setStatExactValue}
         onToggleExactMode={toggleStatExactMode}
         onOpenClassicGuide={handleOpenGuide}
-        onBack={handleBack}
+        onBack={showBackButton ? handleBack : undefined}
+        bottomTabClearance={bottomTabClearance}
         reverseCalculatorSection={
           <IvReverseCalculatorSection
             selectedPokemon={selectedPokemon}

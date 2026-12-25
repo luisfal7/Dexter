@@ -25,8 +25,8 @@ const ORDERED_LANGUAGE_OPTIONS: readonly LanguagePreference[] = [
 const CONTROL_ACTIVE_OPACITY = 0.75;
 const MODAL_MAX_HEIGHT_RATIO = 0.78;
 
-// English: Strictly typed props for the private LanguageSelectorModal component
-// Español: Props estrictamente tipadas para el componente privado LanguageSelectorModal
+// English: Strictly typed props for the shared LanguageSelectorModal component
+// Español: Props estrictamente tipadas para el componente compartido LanguageSelectorModal
 export interface LanguageSelectorModalProps {
   visible: boolean;
   selectedPreference: LanguagePreference;
@@ -36,8 +36,8 @@ export interface LanguageSelectorModalProps {
   testID?: string;
 }
 
-// English: Private modal allowing users to switch between system-detected language and all 10 official language overrides
-// Español: Modal privado que permite cambiar entre el idioma automático del sistema y los 10 idiomas oficiales
+// English: Shared modal allowing users to switch between system-detected language and all 10 official overrides
+// Español: Modal compartido que permite cambiar entre el idioma del sistema y los 10 idiomas oficiales
 const LanguageSelectorModalComponent: React.FC<LanguageSelectorModalProps> = ({
   visible,
   selectedPreference,

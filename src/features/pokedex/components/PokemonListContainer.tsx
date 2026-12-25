@@ -24,12 +24,15 @@ type PokemonListRouteParams = {
   title?: string;
 };
 
-// English: Strictly typed props allowing direct injection from lightweight Expo Router wrappers
-// Español: Props estrictamente tipadas que permiten inyección directa desde envoltorios ligeros de Expo Router
+// English: Strictly typed props supporting filtered routes and root National Pokédex tab
+// Español: Props estrictamente tipadas que soportan rutas filtradas y la pestaña raíz National Pokédex
 export interface PokemonListContainerProps {
+  mode?: 'filtered' | 'national';
   type?: string;
   generation?: number | string;
   title?: string;
+  showBackButton?: boolean;
+  bottomTabClearance?: boolean;
 }
 
 // English: Builds reactive search trigger override styles for PokemonListContainer
@@ -48,18 +51,19 @@ const createPokemonListContainerStyles = (
 
 // English: Normalizes a route parameter that may arrive as a string array
 // Español: Normaliza un parámetro de ruta que puede llegar como un arreglo de cadenas
-const resolveParamValue = (
-  value: string | string[] | undefined
-): string | undefined => {
+const resolveParamValue = (value: string | string[] | undefined): string | undefined => {
   return Array.isArray(value) ? value[0] : value;
 };
 
-// English: Container connecting usePokemonList, quick preview modal, and navigation with PokemonListView
-// Español: Contenedor que conecta usePokemonList, el modal de vista rápida y navegación con PokemonListView
+// English: Container connecting usePokemonList (filtered or National Dex), quick preview, and navigation
+// Español: Contenedor que conecta usePokemonList (filtrado o National Dex), vista rápida y navegación
 export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
+  mode = 'filtered',
   type: propType,
   generation: propGeneration,
   title: propTitle,
+  showBackButton = true,
+  bottomTabClearance = false,
 }) => {
   const router = useRouter();
   const { t } = useTranslation();
@@ -68,18 +72,21 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
   const routeParams = useLocalSearchParams<PokemonListRouteParams>();
   const [previewPokemon, setPreviewPokemon] = useState<PokemonSummary | null>(null);
 
+  const isNationalMode = mode === 'national';
   const resolvedType = propType ?? resolveParamValue(routeParams.type);
   const resolvedGeneration = propGeneration ?? resolveParamValue(routeParams.generation);
   const resolvedTitleParam = propTitle ?? resolveParamValue(routeParams.title);
 
   const { pokemons, isLoading } = usePokemonList({
+    mode,
     type: resolvedType,
     generation: resolvedGeneration,
   });
 
-  // English: Computes the localized screen header title reactively from generation, route title, or type
-  // Español: Calcula el título localizado de la cabecera reactivamente desde generación, título o tipo
+  // English: Computes localized header title reactively for National Dex, generation, route title, or type
+  // Español: Calcula el título localizado de la cabecera para National Dex, generación, título o tipo
   const screenTitle = useMemo<string>(() => {
+    if (isNationalMode) return t('screens.pokedex');
     if (resolvedGeneration !== undefined && String(resolvedGeneration).trim().length > 0) {
       const normalizedGeneration = String(resolvedGeneration).trim();
       const fallbackTitle =
@@ -97,13 +104,19 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
       return t('pokedex.typeHeaderTitle', { type: translatedType });
     }
     return t('pokedex.title');
-  }, [resolvedGeneration, resolvedTitleParam, resolvedType, t]);
+  }, [isNationalMode, resolvedGeneration, resolvedTitleParam, resolvedType, t]);
+
+  const nationalSubtitle = useMemo<string | undefined>(() => {
+    if (!isNationalMode || pokemons.length === 0) return undefined;
+    const maxSpeciesNumber = pokemons[pokemons.length - 1]?.id ?? pokemons.length;
+    return t('pokedex.nationalSubtitle', { count: maxSpeciesNumber });
+  }, [isNationalMode, pokemons, t]);
 
   // English: Navigates to the detail route passing the resolved type accent color
   // Español: Navega a la ruta de detalle pasando el color de acento resuelto del tipo
   const handleSelectPokemon = useCallback(
     (pokemon: PokemonSummary): void => {
-      const accentColor = resolvedType
+      const accentColor = !isNationalMode && resolvedType
         ? getPokemonTypeColor(resolvedType, colors)
         : colors.primary;
       router.push({
@@ -111,7 +124,7 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
         params: { id: String(pokemon.id), name: pokemon.name, color: accentColor },
       });
     },
-    [colors, resolvedType, router]
+    [colors, isNationalMode, resolvedType, router]
   );
 
   // English: Triggers haptic feedback and opens or closes the quick preview modal
@@ -136,9 +149,12 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
         pokemons={pokemons}
         isLoading={isLoading}
         title={screenTitle}
+        subtitle={nationalSubtitle}
+        enableProgressivePagination={isNationalMode}
+        bottomTabClearance={bottomTabClearance}
         onSelectPokemon={handleSelectPokemon}
         onLongPressPokemon={handleLongPressPokemon}
-        onBack={handleBack}
+        onBack={showBackButton ? handleBack : undefined}
         searchBar={
           <PokemonSearchContainer
             placeholder={t('common.search')}

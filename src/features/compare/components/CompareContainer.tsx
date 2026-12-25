@@ -14,15 +14,20 @@ type PickerState =
   | { readonly mode: 'replace'; readonly slotIndex: number; readonly replacingName: string }
   | null;
 
-// English: Public props contract for the CompareContainer screen entry point
-// Español: Contrato público de props para el punto de entrada de pantalla CompareContainer
+// English: Public props contract supporting both stack routes and the persistent root tab
+// Español: Contrato público de props soportando rutas del stack y la pestaña raíz persistente
 export interface CompareContainerProps {
+  showBackButton?: boolean;
+  bottomTabClearance?: boolean;
   testID?: string;
 }
 
 // English: Container connecting the compare session store, per-slot facade hook, picker modal, and CompareView
 // Español: Contenedor que conecta el store de sesión, el hook fachada por slot, el selector modal y CompareView
-export const CompareContainer: React.FC<CompareContainerProps> = () => {
+export const CompareContainer: React.FC<CompareContainerProps> = ({
+  showBackButton = true,
+  bottomTabClearance = false,
+}) => {
   const router = useRouter();
   const { i18n } = useTranslation();
   const { colors } = useTheme();
@@ -119,7 +124,8 @@ export const CompareContainer: React.FC<CompareContainerProps> = () => {
         statComparisons={statComparisons}
         defensiveProfiles={defensiveProfiles}
         headToHeadSummary={headToHeadSummary}
-        onBack={handleBack}
+        onBack={showBackButton ? handleBack : undefined}
+        bottomTabClearance={bottomTabClearance}
         onClearAll={clearAll}
         onAddPress={handleOpenAddPicker}
         onReplaceSlot={handleOpenReplacePicker}

@@ -7,17 +7,16 @@ import {
   type ShadowPalette,
 } from '@/shared/theme';
 
-// English: Named layout constants for the theme selector modal card and radio option rows
-// Español: Constantes nombradas de diseño para la tarjeta modal del selector de tema y filas de opción
+// English: Named layout constants for the shared language selector modal card and option rows
+// Español: Constantes nombradas de diseño para la tarjeta modal compartida del selector de idioma
 const MODAL_MAX_WIDTH = 360;
 const OPTION_BORDER_WIDTH = 1.5;
-const OPTION_ICON_BOX_SIZE = 36;
 const RADIO_INDICATOR_SIZE = 22;
 const RADIO_BORDER_WIDTH = 1.5;
 
-// English: Builds reactive styles for the private ThemeSelectorModal using theme colors and shadows
-// Español: Construye estilos reactivos para el modal privado ThemeSelectorModal con colores y sombras del tema
-export const createThemeSelectorModalStyles = (
+// English: Builds reactive styles for LanguageSelectorModal using active theme tokens
+// Español: Construye estilos reactivos para LanguageSelectorModal usando tokens activos del tema
+export const createLanguageSelectorModalStyles = (
   colors: ColorPalette,
   _isDark: boolean,
   shadows: ShadowPalette
@@ -46,6 +45,7 @@ export const createThemeSelectorModalStyles = (
       alignItems: 'flex-start',
       justifyContent: 'space-between',
       marginBottom: spacing.base,
+      flexShrink: 0,
     },
     headerTextGroup: { flex: 1, paddingRight: spacing.sm },
     title: { ...typography.sectionTitle, color: colors.textPrimary, marginBottom: spacing.xxs },
@@ -55,12 +55,12 @@ export const createThemeSelectorModalStyles = (
       borderRadius: radii.pill,
       backgroundColor: colors.surfaceMuted,
     },
-    optionsList: { gap: spacing.sm },
+    optionsScroll: { flexGrow: 0, flexShrink: 1 },
+    optionsList: { gap: spacing.sm, paddingBottom: spacing.xxs },
     optionRow: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: spacing.sm,
       paddingHorizontal: spacing.base,
       paddingVertical: spacing.md,
       borderRadius: radii.md,
@@ -72,17 +72,7 @@ export const createThemeSelectorModalStyles = (
       borderColor: colors.primary,
       backgroundColor: colors.primarySoft,
     },
-    optionIconBox: {
-      width: OPTION_ICON_BOX_SIZE,
-      height: OPTION_ICON_BOX_SIZE,
-      borderRadius: radii.md,
-      backgroundColor: colors.surfaceSubtle,
-      justifyContent: 'center',
-      alignItems: 'center',
-      flexShrink: 0,
-    },
-    optionIconBoxSelected: { backgroundColor: colors.primarySoft },
-    optionTextGroup: { flex: 1, minWidth: 0 },
+    optionTextGroup: { flex: 1, paddingRight: spacing.sm },
     optionLabel: { ...typography.cardTitle, color: colors.textPrimary },
     optionLabelSelected: { color: colors.primary },
     optionSubtitle: { ...typography.caption, color: colors.textMuted, marginTop: spacing.xxs },
@@ -92,6 +82,5 @@ export const createThemeSelectorModalStyles = (
       borderRadius: radii.pill,
       borderWidth: RADIO_BORDER_WIDTH,
       borderColor: colors.borderStrong,
-      flexShrink: 0,
     },
   });

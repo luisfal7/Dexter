@@ -65,6 +65,13 @@ export const metrics = {
     xxl: 32,
     hero: 64,
   },
+  floatingTabBar: {
+    height: 64,
+    horizontalMargin: 16,
+    bottomGap: 12,
+    borderRadius: 32,
+    clearance: 92,
+  },
 } as const;
 
 // English: Exported token key types for strict prop typing

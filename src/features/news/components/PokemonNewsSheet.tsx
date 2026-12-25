@@ -8,8 +8,9 @@ import {
   type ListRenderItemInfo,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet';
-import { EmptyState, LoadingState } from '@/shared/components';
+import { EmptyState, LoadingState, useOptionalTabBarVisibility } from '@/shared/components';
 import {
   metrics,
   spacing,
@@ -23,10 +24,10 @@ import { usePokemonNews } from '../hooks';
 import type { NewsArticle } from '../types';
 import { NewsCard } from './NewsCard';
 
-// English: Default article cap and sheet geometry constants for the home news bottom sheet
-// Español: Límite predeterminado de artículos y constantes de geometría para la hoja inferior de noticias
+// English: Default article cap and sheet geometry constants coordinated with the floating tab bar
+// Español: Límite predeterminado de artículos y constantes de geometría coordinadas con la barra flotante
 const DEFAULT_SHEET_NEWS_LIMIT = 10;
-const SHEET_SNAP_POINTS = ['25%', '90%'] as const;
+const SHEET_SNAP_POINTS = ['30%', '90%'] as const;
 const SHEET_BORDER_RADIUS = 30;
 const SHEET_HEADLINE_LINES = 2;
 const VIEW_ALL_ACTIVE_OPACITY = 0.7;
@@ -62,8 +63,8 @@ const createNewsSheetStyles = (colors: ColorPalette, _isDark: boolean, shadows: 
     listContent: { paddingBottom: spacing.lg },
   });
 
-// English: Expandable bottom sheet connected to the cached usePokemonNews facade hook
-// Español: Hoja inferior expandible conectada al hook fachada cacheado usePokemonNews
+// English: Expandable bottom sheet connected to cached news and UI-thread FloatingTabBar visibility
+// Español: Hoja inferior expandible conectada a noticias cacheadas y visibilidad hilo-UI de FloatingTabBar
 export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
   limit = DEFAULT_SHEET_NEWS_LIMIT,
   onViewAll,
@@ -71,11 +72,23 @@ export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
 }) => {
   const router = useRouter();
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const styles = useThemedStyles(createNewsSheetStyles);
+  const tabBarVisibility = useOptionalTabBarVisibility();
   const bottomSheetRef = useRef<BottomSheet>(null);
   const { articles, localeTag, isLoading } = usePokemonNews(limit);
 
   const snapPoints = useMemo<string[]>(() => [...SHEET_SNAP_POINTS], []);
+  const bottomClearance = metrics.floatingTabBar.clearance + Math.max(insets.bottom, spacing.xs);
+
+  // English: Reports discrete snap index transitions to toggle FloatingTabBar pointer events cleanly
+  // Español: Reporta transiciones discretas del índice de anclaje para alternar pointerEvents del Tab Bar
+  const handleSheetChange = useCallback(
+    (index: number): void => {
+      tabBarVisibility?.setSheetExpanded(index > 0);
+    },
+    [tabBarVisibility]
+  );
 
   // English: Opens the selected article URL safely or delegates to an external handler
   // Español: Abre de forma segura la URL del artículo seleccionado o delega en un manejador externo
@@ -126,6 +139,8 @@ export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
       ref={bottomSheetRef}
       index={0}
       snapPoints={snapPoints}
+      animatedIndex={tabBarVisibility?.sheetExpandProgress}
+      onChange={handleSheetChange}
       enablePanDownToClose={false}
       backgroundStyle={styles.sheetBackground}
       handleIndicatorStyle={styles.handleIndicator}
@@ -153,7 +168,7 @@ export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
             data={articles}
             keyExtractor={keyExtractor}
             renderItem={renderItem}
-            contentContainerStyle={styles.listContent}
+            contentContainerStyle={[styles.listContent, { paddingBottom: bottomClearance }]}
             showsVerticalScrollIndicator={false}
           />
         )}

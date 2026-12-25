@@ -25,8 +25,8 @@ export const THEME_OPTION_LABEL_KEYS: Readonly<Record<ThemePreference, `theme.op
   dark: 'theme.options.dark',
 };
 
-// English: Strictly typed props for the private ThemeSelectorModal component
-// Español: Props estrictamente tipadas para el componente privado ThemeSelectorModal
+// English: Strictly typed props for the shared ThemeSelectorModal component
+// Español: Props estrictamente tipadas para el componente compartido ThemeSelectorModal
 export interface ThemeSelectorModalProps {
   visible: boolean;
   selectedPreference: ThemePreference;
@@ -36,8 +36,8 @@ export interface ThemeSelectorModalProps {
   testID?: string;
 }
 
-// English: Private 3-option appearance modal allowing users to switch between System, Light, and Dark modes
-// Español: Modal privado de 3 opciones de apariencia para elegir entre Sistema, Claro y Oscuro
+// English: Shared 3-option appearance modal allowing users to switch between System, Light, and Dark modes
+// Español: Modal compartido de 3 opciones de apariencia para elegir entre Sistema, Claro y Oscuro
 const ThemeSelectorModalComponent: React.FC<ThemeSelectorModalProps> = ({
   visible,
   selectedPreference,

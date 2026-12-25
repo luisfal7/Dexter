@@ -1,10 +1,10 @@
 import React from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState, LoadingState, ScreenHeader, TypeBadge } from '@/shared/components';
-import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
+import { metrics, spacing, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
   CompareDefensiveProfile, CompareHeadToHeadSummary, ComparePokemonEntry,
@@ -18,9 +18,10 @@ import { CompareStatsSection } from './CompareStatsSection';
 import { CompareVerdictCard } from './CompareVerdictCard';
 import { createCompareViewStyles } from './CompareView.styles';
 
-// English: Touch feedback opacity for interactive controls inside CompareView
-// Español: Opacidad táctil para controles interactivos dentro de CompareView
+// English: Touch feedback opacity and safe-area edge configuration for root tab clearance
+// Español: Opacidad táctil y configuración de bordes de área segura para el margen de pestaña raíz
 const BUTTON_ACTIVE_OPACITY = 0.75;
+const TAB_SAFE_AREA_EDGES = ['top', 'left', 'right'] as const;
 
 // English: Strictly typed props for the pure presentational CompareView screen
 // Español: Props estrictamente tipadas para la pantalla presentacional pura CompareView
@@ -35,7 +36,8 @@ export interface CompareViewProps {
   statComparisons: readonly CompareStatRow[];
   defensiveProfiles: readonly CompareDefensiveProfile[];
   headToHeadSummary: CompareHeadToHeadSummary | null;
-  onBack: () => void;
+  onBack?: () => void;
+  bottomTabClearance?: boolean;
   onClearAll: () => void;
   onAddPress: () => void;
   onReplaceSlot: (slotIndex: number) => void;
@@ -47,14 +49,18 @@ export interface CompareViewProps {
 // Español: Pantalla presentacional de comparativa con dock, Veredicto, Stats, Defensas, STAB e Identidad
 const CompareViewComponent: React.FC<CompareViewProps> = ({
   slots, maxSlots, readyEntries, canCompare, hasLoadingSlots, hasErrorSlots, verdict,
-  statComparisons, defensiveProfiles, headToHeadSummary, onBack, onClearAll, onAddPress,
-  onReplaceSlot, onRemoveSlot, onOpenPokemonDetail,
+  statComparisons, defensiveProfiles, headToHeadSummary, onBack, bottomTabClearance = false,
+  onClearAll, onAddPress, onReplaceSlot, onRemoveSlot, onOpenPokemonDetail,
 }) => {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const styles = useThemedStyles(createCompareViewStyles);
   const errorSlots = slots.filter((slot) => slot.isError);
   const singleSlot = slots.length === 1 ? slots[0] : null;
+  const resolvedPaddingBottom = bottomTabClearance
+    ? metrics.floatingTabBar.clearance + Math.max(insets.bottom, spacing.xs)
+    : spacing.xxxl;
 
   const clearAction =
     slots.length > 0 ? (
@@ -64,11 +70,11 @@ const CompareViewComponent: React.FC<CompareViewProps> = ({
     ) : undefined;
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={bottomTabClearance ? TAB_SAFE_AREA_EDGES : undefined}>
       <ScreenHeader title={t('compare.title')} onBack={onBack} backAccessibilityLabel={t('common.back')} rightElement={clearAction} />
       <CompareSlotBar slots={slots} maxSlots={maxSlots} onAddPress={onAddPress} onReplaceSlot={onReplaceSlot} onRemoveSlot={onRemoveSlot} />
 
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={[styles.scrollContent, { paddingBottom: resolvedPaddingBottom }]} showsVerticalScrollIndicator={false}>
         {hasErrorSlots && canCompare ? (
           <View style={styles.partialBanner}>
             <Ionicons name="warning-outline" size={metrics.icons.sm} color={colors.compare.tieAccent} />

@@ -6,27 +6,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { CategoryCard } from '@/shared/components';
 import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
-import type { ThemePreference } from '@/shared/types';
 import { createHomeViewStyles } from './HomeView.styles';
 
-// English: Touch feedback opacity and dynamic header icon glyphs for theme preference states
-// Español: Opacidad de respuesta táctil y glifos dinámicos de cabecera para estados de tema
+// English: Touch feedback opacity for interactive Home utility and policy controls
+// Español: Opacidad de respuesta táctil para los controles interactivos de utilidad y política en Home
 const CONTROL_ACTIVE_OPACITY = 0.7;
-const THEME_HEADER_ICONS: Readonly<Record<ThemePreference, keyof typeof Ionicons.glyphMap>> = {
-  system: 'contrast-outline',
-  light: 'sunny-outline',
-  dark: 'moon',
-};
 
 // English: Strictly typed props for the pure presentational HomeView dashboard
 // Español: Props estrictamente tipadas para el dashboard presentacional puro HomeView
 export interface HomeViewProps {
-  activeLanguageBadge: string;
-  themePreference: ThemePreference;
   compareCount: number;
   maxCompareSlots: number;
-  onOpenThemeSelector: () => void;
-  onOpenLanguageSelector: () => void;
   onOpenTypes: () => void;
   onOpenGenerations: () => void;
   onOpenFavorites: () => void;
@@ -37,17 +27,14 @@ export interface HomeViewProps {
   onOpenPrivacyPolicy: () => void;
   searchBar: React.ReactNode;
   newsSheet: React.ReactNode;
-  themeModal?: React.ReactNode;
-  languageModal?: React.ReactNode;
 }
 
-// English: Pure presentational Home dashboard composing theme/language selectors, search, 3x2 grid, and news
-// Español: Dashboard presentacional puro de inicio con selectores de tema/idioma, búsqueda, cuadrícula 3x2 y noticias
+// English: Pure presentational Home dashboard composing hero title, search, 3x2 grid, IV Check, and news
+// Español: Dashboard presentacional puro de inicio con título hero, búsqueda, cuadrícula 3x2, IV Check y noticias
 const HomeViewComponent: React.FC<HomeViewProps> = ({
-  activeLanguageBadge, themePreference, compareCount, maxCompareSlots, onOpenThemeSelector,
-  onOpenLanguageSelector, onOpenTypes, onOpenGenerations, onOpenFavorites, onOpenTopTier,
-  onOpenItems, onOpenCompare, onOpenStatsJudge, onOpenPrivacyPolicy, searchBar, newsSheet,
-  themeModal, languageModal,
+  compareCount, maxCompareSlots, onOpenTypes, onOpenGenerations, onOpenFavorites,
+  onOpenTopTier, onOpenItems, onOpenCompare, onOpenStatsJudge, onOpenPrivacyPolicy,
+  searchBar, newsSheet,
 }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -72,31 +59,6 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           <View style={styles.headerTopRow}>
             <Text style={styles.headerTitle} numberOfLines={1}>{t('home.title')}</Text>
-
-            <View style={styles.headerActions}>
-              <TouchableOpacity
-                style={styles.themeButton}
-                activeOpacity={CONTROL_ACTIVE_OPACITY}
-                onPress={onOpenThemeSelector}
-                hitSlop={metrics.hitSlop}
-                accessibilityRole="button"
-                accessibilityLabel={t('theme.buttonLabel')}
-              >
-                <Ionicons name={THEME_HEADER_ICONS[themePreference]} size={metrics.icons.sm} color={colors.textInverse} />
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.languageButton}
-                activeOpacity={CONTROL_ACTIVE_OPACITY}
-                onPress={onOpenLanguageSelector}
-                hitSlop={metrics.hitSlop}
-                accessibilityRole="button"
-                accessibilityLabel={t('language.buttonLabel')}
-              >
-                <Ionicons name="globe-outline" size={metrics.icons.sm} color={colors.textInverse} />
-                <Text style={styles.languageButtonText}>{activeLanguageBadge}</Text>
-              </TouchableOpacity>
-            </View>
           </View>
 
           <Text style={styles.subtitle}>{t('home.subtitle')}</Text>
@@ -147,8 +109,6 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
       </SafeAreaView>
 
       {newsSheet}
-      {themeModal}
-      {languageModal}
     </View>
   );
 };

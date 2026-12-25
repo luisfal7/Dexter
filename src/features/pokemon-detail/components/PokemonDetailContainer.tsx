@@ -99,12 +99,12 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
     [colors, pokemon, resolvedColor, router]
   );
 
-  // English: Navigates to the IV Stats Judge passing the current Pokémon context via route params
-  // Español: Navega al Juez de IVs pasando el contexto del Pokémon actual mediante parámetros de ruta
+  // English: Navigates to the persistent IV Check root tab passing the current Pokémon via route params
+  // Español: Navega a la pestaña raíz persistente IV Check pasando el Pokémon actual por parámetros de ruta
   const handleOpenStatsJudge = useCallback((): void => {
     const targetId = pokemon?.id ?? numericFallbackId;
     const targetName = pokemon?.localizedName ?? resolvedName;
-    router.push({
+    router.navigate({
       pathname: '/stats-judge',
       params: { pokemonId: String(targetId), pokemonName: targetName },
     });

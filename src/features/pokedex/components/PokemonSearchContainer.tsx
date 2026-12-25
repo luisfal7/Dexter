@@ -113,11 +113,11 @@ export const PokemonSearchContainer: React.FC<PokemonSearchContainerProps> = ({
     [clearLimitBanner, toggleComparePokemon]
   );
 
-  // English: Closes search cleanly and navigates directly to /compare with the numbered selection ready
-  // Español: Cierra el buscador limpiamente y navega directo a /compare con la selección numerada lista
+  // English: Closes search cleanly and navigates directly to /compare tab with the numbered selection ready
+  // Español: Cierra el buscador limpiamente y navega directo a la pestaña /compare con la selección lista
   const handleOpenCompare = useCallback((): void => {
     closeAndReset();
-    router.push('/compare');
+    router.navigate('/compare');
   }, [closeAndReset, router]);
 
   return (

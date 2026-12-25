@@ -8,16 +8,15 @@ import {
   type ShadowPalette,
 } from '@/shared/theme';
 
-// English: Named geometry constants for the curved brand header, theme control, and IV Check utility strip
-// Español: Constantes nombradas de geometría para cabecera curva, control de tema y franja de IV Check
+// English: Named geometry constants for the curved brand header, news clearance, and IV Check utility strip
+// Español: Constantes nombradas de geometría para cabecera curva, margen de noticias y franja de IV Check
 const HERO_WRAPPER_HEIGHT = 420;
 const HERO_CURVE_HEIGHT = 380;
 const HERO_CURVE_RADIUS = 30;
 const POKEBALL_DECORATION_SIZE = 250;
 const POKEBALL_DECORATION_OFFSET = -50;
-const THEME_BUTTON_SIZE = 36;
 const SUBTITLE_OPACITY = 0.9;
-const NEWS_SHEET_CLEARANCE = 160;
+const NEWS_SHEET_CLEARANCE = 220;
 const UTILITY_CARD_HEIGHT = 56;
 const UTILITY_ICON_BOX_SIZE = 34;
 
@@ -70,32 +69,6 @@ export const createHomeViewStyles = (
       marginTop: spacing.lg,
     },
     headerTitle: { ...typography.hero, color: colors.textInverse, flexShrink: 1 },
-    headerActions: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.xs,
-      flexShrink: 0,
-    },
-    themeButton: {
-      width: THEME_BUTTON_SIZE,
-      height: THEME_BUTTON_SIZE,
-      borderRadius: radii.pill,
-      backgroundColor: colors.overlayLight,
-      justifyContent: 'center',
-      alignItems: 'center',
-      flexShrink: 0,
-    },
-    languageButton: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.xs,
-      backgroundColor: colors.overlayLight,
-      borderRadius: radii.pill,
-      paddingHorizontal: spacing.md,
-      paddingVertical: spacing.sm,
-      flexShrink: 0,
-    },
-    languageButtonText: { ...typography.badge, color: colors.textInverse },
     subtitle: {
       ...typography.subtitle,
       color: colors.textInverse,
