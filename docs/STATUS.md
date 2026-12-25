@@ -1,14 +1,25 @@
 # Dexter — Estado del Proyecto y Handoff
 
-- **Última actualización:** 2026-12-22
-- **Estado actual:** ✅ **Ciclo 16 COMPLETADO Y ARCHIVADO** (`docs/architecture/16_BLUEPRINT.md`) | Listo para definir el Ciclo 17 (`17_BLUEPRINT.md`)
+- **Última actualización:** 2026-12-24
+- **Estado actual:** 🚀 **Ciclo 17 INICIADO — Track 1 planificado** (`docs/architecture/17_BLUEPRINT.md`) | Filtrado por Temas (Tags/Chips) en Pokémon News (`/news`)
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 517/517 llaves × 10 idiomas | 46/46 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 16 — Acciones Rápidas en el Buscador Desplegable (COMPLETADO Y ARCHIVADO — 2026-12-22)
+## 1. Ciclo 17 — Filtrado por Temas (Tags/Chips) en Pokémon News (EN CURSO)
+
+### 🚀 Track 1 — Clasificador Determinista Multilingüe, Barra de Chips y Pull-to-Refresh (`docs/architecture/17_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de todo `src/features/news/`, `react-native-rss-parser.d.ts`, `queryClient.ts`, `pokeApiHelpers.ts`, `PokemonNewsSheet` en Home y `NewsListContainer`/`NewsFeedView` en `/news`; diseño de taxonomía (`Todos` + 8 temas), clasificador determinista precalculado anti-falsos-positivos (`newsClassifier.ts`), visibilidad dinámica de chips activos y creación de **`docs/architecture/17_BLUEPRINT.md`** con prefijos únicos `B17-`.
+- [ ] **`02-data` (`B17-DATA-01`):** Añadir `categories?` a los DTOs RSS; definir `NewsTopicId`/`NewsTopicFilter`/`NewsTopicCounts` y `primaryTopic`+`topics` en `NewsArticle`; crear `newsClassifier.ts` (HTML decode, separación de medio Google News, reglas precompiladas en 10 idiomas, multi-tema hasta 2 y catch-all `'other'`); elevar caché a `articles-v2` + `isRefetching` en `usePokemonNews` y crear hook fachada `useNewsTopicFilter` (`0` HTTP extra, `0` RN/Expo).
+- [ ] **`04-platform` (`B17-PLAT-01`):** Añadir `13` llaves (`news.topics.*` y `news.filters.*`) con paridad estricta **530/530** en los **10 diccionarios JSON** (`0` deps nuevas).
+- [ ] **`03-ui` (`B17-UI-01`):** Añadir tokens `newsTopics.*` claro/oscuro en `colors.ts`; crear `NewsTopicFilterBar` (auto-scroll, conteo y háptica ligera); añadir badge discreto del tema principal inline en `NewsCard` (`0 px` extra); actualizar `NewsFeedView` y `NewsListContainer` con scroll-to-top, *pull-to-refresh* conservando filtro, estado de error y estado vacío con retorno en 1 toque (`PokemonNewsSheet` y Home sin cambios, todos ≤ 180 LOC).
+- [ ] **`05-qa` (`B17-QA-01`):** Gate QA Track 1 (`docs/audit/26_CYCLE17_NEWS_TOPIC_FILTERS_QA.md`) verificando CLI, `0` deps nuevas, `46/46` barrels `.ts`, `530/530 × 10`, suite Node de precisión (`≥ 25` titulares multilingües, multi-tema y guardias anti-falsos-positivos), smoke test RSS vivo y matriz manual en emulador.
+
+---
+
+## 2. Ciclo 16 — Acciones Rápidas en el Buscador Desplegable (COMPLETADO Y ARCHIVADO — 2026-12-22)
 
 ### ✅ Track 1 — Favorito y Comparativa con Orden `1–5`, Puente Contextual y Cero Red (COMPLETADO)
 - [x] **`01-architect` (`4dd2abf`):** Auditoría en solo lectura de los 3 puntos de uso de `PokemonSearchContainer` (Home, Tipos, Lista Pokémon), aislamiento frente a `ComparePickerModal`, DAG de `useCompareStore`/`useFavoritesStore`, `useSearchOverlayHeight` y `CategoryCard`; diseño en 1 Track cohesivo y creación de **`docs/architecture/16_BLUEPRINT.md`** con prefijos únicos `B16-`.
@@ -17,25 +28,6 @@
 - [x] **`03-ui` (`B16-UI-01` — `eecb4e3`):** Añadidos tokens `searchActions.*` (`7/7`, paridad claro/oscuro) en `colors.ts`; extraído `CategoryCard.styles.ts` + prop opcional `badgeText` con insignia `N/5` en Home solo cuando `compareCount > 0`; creados `PokemonSearchResultRow` (3 touchables hermanos, Favorito `36×36` + píldora fija `46×36` con orden `1–5`), `PokemonSearchOverlayStatusBar` (aviso de límite 5 con auto-cierre `3.5 s`) y `PokemonSearchOverlayFooter` (*Comparar (N)*); actualizados `useSearchOverlayHeight` y `PokemonSearchContainer` (máximo `170` LOC ≤ 180, `ComparePickerModal` intacto).
 - [x] **`05-qa` (`B16-QA-01` — `docs/audit/25_CYCLE16_SEARCH_QUICK_ACTIONS_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas** desde `blueprint-15-complete`, **517/517 × 10 idiomas**, **46/46 barrels `.ts` puros**, AST `89` `.tsx` en `258` archivos, DAG acíclico, suite Node `7/7 PASS` con `0` llamadas HTTP, renumeración `2` de `4`, límite 5 con reingreso en posición `5` e idempotencia verificados).
 - [x] **Validación manual confirmada por el usuario en emulador (2026-12-22):** Funcionamiento fluido verificado (toques independientes sin falsos disparos, flujo continuo con teclado, orden `1–5` y renumeración, aviso de límite, puente *Comparar (N)*, insignia en Home, sincronización con Favoritos/Detalle y cero regresiones).
-
----
-
-## 2. Ciclo 15 — Comparativa de Pokémon (2 a 5 Pokémon) (COMPLETADO Y ARCHIVADO — 2026-12-22)
-
-### ✅ Track 1 — Home `3×2`, Ruta `/compare`, Selección (2–5), Veredicto y Stats (COMPLETADO)
-- [x] **`01-architect` (`5f1fe8a`):** Auditoría en solo lectura de Home (`3×2` simétrico sin altura extra), `usePokemonSearch`, `STATIC_TYPE_DEFENSE_CHART`, `detail-v7` y `colors.ts`; diseño Feature-First de `src/features/compare/` (**9 features**, **46 barrels `.ts` puros**, **11 rutas wrapper**) en 2 Tracks con `useQueries` aislado por slot y creación/archivo de `docs/architecture/15_BLUEPRINT.md` (`2026-12-22`).
-- [x] **`04-platform` (`B15-PLAT-01` — `7a65dbb`):** Añadidas `36` llaves (`screens.compare`, `home.categories.compare`, `compare.{slots,empty,picker,states,verdict,stats}.*`) en los **10 diccionarios JSON** hasta **paridad estricta 490/490** (`36/36` consumidas, `0` huérfanas, `0` deps nuevas).
-- [x] **`02-data` (`B15-DATA-01` — `344b97a`):** Promovida la matriz `18×18` a `src/shared/api/pokemonTypeChart.ts` (**324/324 celdas** verificadas en vivo, delegada sin regresiones por `pokemonDetail.adapter.ts`), `queryKeys.compare`, `useCompareStore` (`0..5` antiduplicados), `useComparePokemon` (`useQueries` aislado + hidratación `detail-v7` + 1 POST GraphQL mínimo + respaldo REST verificado incluso en `#10034`) y motor de Veredicto/Stats con empates estrictos (`0` imports RN/Expo).
-- [x] **`03-ui` (`B15-UI-01` — `07d2931`):** Añadidos tokens `categories.compare` (`#5B6BE1`) y `compare.*` con paridad claro/oscuro en `colors.ts`; Home reorganizado en `3×2` (`0 px` altura extra); creados `CompareContainer`, `CompareView`, `CompareSlotBar` fijo, `ComparePickerModal` (reutilizando `usePokemonSearch`), `CompareVerdictCard`, `CompareStatsSection` (máximo `170` LOC ≤ 180) y barrels `.ts` puros de `src/features/compare/`.
-- [x] **`04-platform` (`B15-PLAT-02` — `b81dc93`):** Creada ruta wrapper ligera `app/compare/index.tsx` (`17` LOC ≤ 20) conectada a `CompareContainer` vía `@/features/compare` (`0` *deep imports*).
-- [x] **`05-qa` (`B15-QA-01` — `434460f` · `docs/audit/23_CYCLE15_COMPARE_CORE_QA.md`):** Gate QA **APROBADO** (`0` errores TS, `18/18` `expo-doctor`, **0 deps nuevas**, `490/490 × 10`, **46/46 barrels `.ts` puros**, `324/324` celdas en vivo, empates dobles `#6`/`#157` y triples `#6`/`#157`/`#151` verificados y `0` impacto fuera de `/compare`).
-
-### ✅ Track 2 — Perfil Defensivo, Ventaja Directa STAB, Identidad/Habilidades y Ficha (COMPLETADO)
-- [x] **`04-platform` (`B15-PLAT-03` — `8fc9791`):** Añadidas `18` llaves (`compare.{defenses,matchups,identity}.*`) en los **10 diccionarios JSON** hasta **paridad estricta 508/508** (`54/54` llaves del Ciclo 15 consumidas, `0` huérfanas, `0` duplicación, `0` deps nuevas).
-- [x] **`02-data` (`B15-DATA-02` — `88dc134`):** Implementados `buildCompareDefensiveProfiles` (solidez exacta `+14` Mawile a `-4` Aurorus con empates estrictos) y `buildCompareHeadToHeadSummary` (STAB directo 1v1 y 3–5 Pokémon `≥ 2×` ordenado descendente sin ruido neutral) a `0 ms` / `0` HTTP en `compare.engine.ts` y expuestos en `useComparePokemon`.
-- [x] **`03-ui` (`B15-UI-02` — `db4bb17`):** Creados `CompareDefensesSection` (`147` LOC), `CompareHeadToHeadSection` (`142` LOC) y `CompareIdentitySection` (`151` LOC) privados, más navegación directa a `/pokemon/[id]` desde `CompareContainer` preservando intacto `useCompareStore` al regresar.
-- [x] **`05-qa` (`B15-QA-02` — `5559331` · `docs/audit/24_CYCLE15_COMPARE_TACTICAL_QA.md`):** Gate QA Final **APROBADO** (`0` errores TS, `18/18` `expo-doctor`, **0 deps nuevas** acumuladas en ambos Tracks, **508/508 × 10 idiomas**, **46/46 barrels `.ts` puros**, AST `86/86` `.tsx` en `251` archivos, máximo UI Track 2 `151` LOC, perfiles defensivos, STAB 1v1/5-Pokémon e identidad/habilidades verificados en vivo y `0` regresiones en Ciclos 9–14).
-- [x] **Validación manual integral confirmada por el usuario en emulador (2026-12-22):** Funcionamiento fluido verificado en ambos Tracks (Home `3×2`, selección `2–5`, Veredicto, Stats, Defensas, Ventaja STAB, Identidad/Habilidades, navegación ida/vuelta `/compare ↔ /pokemon/[id]` y cero regresiones).
 
 ---
 
