@@ -1,14 +1,32 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-24
-- **Estado actual:** ✅ **Ciclo 17 COMPLETADO Y ARCHIVADO** (`docs/architecture/17_BLUEPRINT.md`) | Listo para definir el Ciclo 18 (`18_BLUEPRINT.md`)
+- **Estado actual:** 🚀 **Ciclo 18 INICIADO — Tracks 1 y 2 planificados** (`docs/architecture/18_BLUEPRINT.md`) | Juez de Estadísticas / Evaluador de IVs (`src/features/stats-judge/`)
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) · ✅ **Ciclo 17** (`17`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 530/530 llaves × 10 idiomas | 46/46 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 17 — Filtrado por Temas (Tags/Chips) en Pokémon News (COMPLETADO Y ARCHIVADO — 2026-12-24)
+## 1. Ciclo 18 — Juez de Estadísticas / Evaluador de IVs (Stats Judge) (EN CURSO)
+
+### 🚀 Track 1 — Juez Rápido (`0 ms`, `0` HTTP), Accesos Home/Detalle, Veredicto y Guía Clásica (`docs/architecture/18_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de Home (`3×2`), pestaña *Stats* en Detalle (`PokemonStats`/`PokemonDetailTabContent`), ausencia de Naturalezas, tema e i18n; diseño Feature-First de `src/features/stats-judge/` (meta **10 features**, **12 rutas**, **51 barrels `.ts` puros**) en 2 Tracks y creación de **`docs/architecture/18_BLUEPRINT.md`** con prefijos únicos `B18-`.
+- [ ] **`02-data` (`B18-DATA-01`):** Crear motor determinista `statsJudge.engine.ts` (escala Gen VII–IX + `Hyper Trained`, bandas `0–186` con rangos ambiguos honestos, perfiles competitivos, `0` estratégico y regla anti-Chapa Dorada), presets y hook `useStatsJudge` (`0` HTTP, `0` RN/Expo).
+- [ ] **`04-platform` (`B18-PLAT-01`):** Añadir llaves Track 1 del Juez de IVs y Guía Clásica con terminología oficial y paridad estricta en los **10 diccionarios JSON** (`0` deps nuevas).
+- [ ] **`03-ui` (`B18-UI-01`):** Añadir tokens `categories.statsJudge` (`#0EA5A4`) y `statsJudge.*` claro/oscuro; integrar tarjeta compacta en Home y botón contextual en `PokemonStats` (`0` imports de `stats-judge`); construir UI del Juez Rápido, `ClassicJudgeGuideModal` y barrel raíz `src/features/stats-judge/index.ts` (todos ≤ 180 LOC).
+- [ ] **`04-platform` (`B18-PLAT-02`):** Crear ruta wrapper ligera `app/stats-judge/index.tsx` (≤ 20 LOC) conectada a `StatsJudgeContainer`.
+- [ ] **`05-qa` (`B18-QA-01`):** Gate QA Track 1 (`docs/audit/27_CYCLE18_STATS_JUDGE_CORE_QA.md`) verificando CLI, `0` deps nuevas, `51/51` barrels `.ts`, DAG acíclico, paridad 10 idiomas y suite Node de rangos/perfiles/Chapas.
+
+### ⏳ Track 2 — Modo "Desde Stats Reales" (25 Naturalezas + Inverso Entero + Shedinja) (`docs/architecture/18_BLUEPRINT.md`)
+- [ ] **`02-data` (`B18-DATA-02`):** Crear tabla estática de las 25 Naturalezas, motor inverso entero `ivReverseCalculator.ts` (con Shedinja `#292` y detección de imposibles) y hook `useIvReverseCalculator` reutilizando caché `detail-v7`.
+- [ ] **`04-platform` (`B18-PLAT-03`):** Añadir las 25 Naturalezas y llaves de calculadora inversa con paridad estricta en los **10 diccionarios JSON**.
+- [ ] **`03-ui` (`B18-UI-02`):** Añadir switch de modo `Juez Rápido | Desde Stats`, `IvReverseCalculatorSection`, `NaturePickerModal` y `JudgePokemonPickerModal` reutilizando `@/features/pokedex` (todos ≤ 180 LOC).
+- [ ] **`05-qa` (`B18-QA-02`):** Gate QA Final (`docs/audit/28_CYCLE18_STATS_JUDGE_CALC_QA.md`) verificando aritmética entera, Shedinja, imposibles, 25 naturalezas × 10 idiomas y cero regresiones.
+
+---
+
+## 2. Ciclo 17 — Filtrado por Temas (Tags/Chips) en Pokémon News (COMPLETADO Y ARCHIVADO — 2026-12-24)
 
 ### ✅ Track 1 — Clasificador Determinista Multilingüe, Barra de Chips y Pull-to-Refresh (COMPLETADO)
 - [x] **`01-architect` (`e2ddc53`):** Auditoría en solo lectura de todo `src/features/news/`, `react-native-rss-parser.d.ts`, `queryClient.ts`, `pokeApiHelpers.ts`, `PokemonNewsSheet` en Home y `NewsListContainer`/`NewsFeedView` en `/news`; diseño de taxonomía (`Todos` + 8 temas), clasificador determinista precalculado anti-falsos-positivos (`newsClassifier.ts`), visibilidad dinámica de chips activos y creación/archivo de `docs/architecture/17_BLUEPRINT.md` (`2026-12-24`).
@@ -20,7 +38,7 @@
 
 ---
 
-## 2. Historial Consolidado de Gates QA Aprobados
+## 3. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -58,7 +76,7 @@
 
 ---
 
-## 3. Comandos rápidos para retomar
+## 4. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
