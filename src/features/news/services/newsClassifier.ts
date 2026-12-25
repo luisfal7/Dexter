@@ -122,12 +122,16 @@ const IGNORED_RSS_CATEGORIES: ReadonlySet<string> = new Set<string>(
     ].map(normalizeSearchText)
 );
 
-// English: Strict whitelist of monographic publishers whose name alone adds publisher-weight topical signal
-// Español: Lista blanca estricta de medios monográficos cuyo nombre aporta señal temática de peso de medio
-const MONOGRAPHIC_PUBLISHERS: readonly {
+// English: Strict whitelist entry binding a normalized monographic publisher token to its specific topic
+// Español: Entrada de lista blanca estricta que vincula un medio monográfico normalizado con su tema específico
+interface MonographicPublisherRule {
     readonly token: string;
     readonly topic: SpecificNewsTopicId;
-}[] = [
+}
+
+// English: Raw monographic publisher definitions pre-normalized once at module load
+// Español: Definiciones crudas de medios monográficos pre-normalizadas una sola vez al cargar el módulo
+const RAW_MONOGRAPHIC_PUBLISHERS: readonly MonographicPublisherRule[] = [
     { token: 'pokebeach', topic: 'tcg' },
     { token: 'tcgplayer', topic: 'tcg' },
     { token: 'justinbasil', topic: 'tcg' },
@@ -139,10 +143,17 @@ const MONOGRAPHIC_PUBLISHERS: readonly {
     { token: 'corocoro', topic: 'magazines' },
     { token: 'slickdeals', topic: 'deals' },
     { token: 'deku deals', topic: 'deals' },
-].map((entry) => ({
-    token: normalizeSearchText(entry.token),
-    topic: entry.topic,
-}));
+];
+
+// English: Strict whitelist of monographic publishers whose name alone adds publisher-weight topical signal
+// Español: Lista blanca estricta de medios monográficos cuyo nombre aporta señal temática de peso de medio
+const MONOGRAPHIC_PUBLISHERS: readonly MonographicPublisherRule[] =
+    RAW_MONOGRAPHIC_PUBLISHERS.map(
+        (entry): MonographicPublisherRule => ({
+            token: normalizeSearchText(entry.token),
+            topic: entry.topic,
+        })
+    );
 
 // English: Normalizes CJK/Hangul tokens once at module load so NFD input matches katakana dakuten and Hangul Jamo
 // Español: Normaliza los tokens CJK/Hangul una vez al cargar para que la entrada NFD coincida con katakana y Hangul
