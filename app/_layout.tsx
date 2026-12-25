@@ -89,7 +89,7 @@ function RootLayoutContent(): React.JSX.Element {
             <StatusBar style={statusBarStyle} />
             {isBootReady ? (
               <Stack screenOptions={stackScreenOptions}>
-                <Stack.Screen name="index" />
+                <Stack.Screen name="(tabs)" />
               </Stack>
             ) : (
               <View style={rootContainerStyle} />
