@@ -108,6 +108,17 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
     [pokemon, resolvedColor, router]
   );
 
+  // English: Navigates to the IV Stats Judge passing the current Pokémon context via route params
+  // Español: Navega al Juez de IVs pasando el contexto del Pokémon actual mediante parámetros de ruta
+  const handleOpenStatsJudge = useCallback((): void => {
+    const targetId = pokemon?.id ?? numericFallbackId;
+    const targetName = pokemon?.localizedName ?? resolvedName;
+    router.push({
+      pathname: '/stats-judge',
+      params: { pokemonId: String(targetId), pokemonName: targetName },
+    });
+  }, [numericFallbackId, pokemon?.id, pokemon?.localizedName, resolvedName, router]);
+
   return (
     <PokemonDetailView
       pokemon={pokemon}
@@ -129,6 +140,7 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
       onSelectEvolution={handleSelectEvolution}
       typeMatchups={typeMatchups}
       isMatchupsLoading={isMatchupsLoading}
+      onOpenStatsJudge={handleOpenStatsJudge}
     />
   );
 };

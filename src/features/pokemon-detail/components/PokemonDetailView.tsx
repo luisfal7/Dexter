@@ -47,6 +47,7 @@ export interface PokemonDetailViewProps {
   onSelectEvolution: (stage: EvolutionStage) => void;
   typeMatchups: TypeMatchupGroups;
   isMatchupsLoading: boolean;
+  onOpenStatsJudge?: () => void;
 }
 
 // English: Presentational Pokémon detail layout orchestrating parallax hero gallery, expandable sheet, and tabs
@@ -55,7 +56,7 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
   pokemon, normalHeroSprites, shinyHeroSprites, enrichedMoves, enrichedAbilities, isMovesCatalogLoading,
   fallbackId, fallbackName, fallbackColor,
   isLoading, isFavorite, onToggleFavorite, onBackPressed, evolutionChains, hasEvolutions,
-  isEvolutionLoading, onSelectEvolution, typeMatchups, isMatchupsLoading,
+  isEvolutionLoading, onSelectEvolution, typeMatchups, isMatchupsLoading, onOpenStatsJudge,
 }) => {
   const { t } = useTranslation();
   const isScreenFocused = useIsFocused();
@@ -156,6 +157,7 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
               accentColor={accentColor} evolutionChains={evolutionChains} hasEvolutions={hasEvolutions}
               isEvolutionLoading={isEvolutionLoading} onSelectEvolution={onSelectEvolution}
               typeMatchups={typeMatchups} isMatchupsLoading={isMatchupsLoading}
+              onOpenStatsJudge={onOpenStatsJudge}
             />
           </PokemonDetailTabs>
           <View style={styles.bottomSpacer} />

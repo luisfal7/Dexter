@@ -25,6 +25,7 @@ export interface HomeViewProps {
   onOpenTopTier: () => void;
   onOpenItems: () => void;
   onOpenCompare: () => void;
+  onOpenStatsJudge: () => void;
   onOpenPrivacyPolicy: () => void;
   searchBar: React.ReactNode;
   newsSheet: React.ReactNode;
@@ -36,7 +37,7 @@ export interface HomeViewProps {
 const HomeViewComponent: React.FC<HomeViewProps> = ({
   activeLanguageBadge, compareCount, maxCompareSlots, onOpenLanguageSelector, onOpenTypes,
   onOpenGenerations, onOpenFavorites, onOpenTopTier, onOpenItems, onOpenCompare,
-  onOpenPrivacyPolicy, searchBar, newsSheet, languageModal,
+  onOpenStatsJudge, onOpenPrivacyPolicy, searchBar, newsSheet, languageModal,
 }) => {
   const { t } = useTranslation();
   const compareBadgeText =
@@ -46,11 +47,7 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
 
   return (
     <View style={styles.container}>
-      <StatusBar
-        style="light"
-        backgroundColor={colors.transparent}
-        translucent
-      />
+      <StatusBar style="light" backgroundColor={colors.transparent} translucent />
 
       {/* English: Curved brand header background with decorative Pokéball circle */}
       {/* Español: Fondo curvo de cabecera de marca con círculo decorativo de Pokéball */}
@@ -60,32 +57,13 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
       </View>
 
       <SafeAreaView style={styles.safeArea}>
-        <ScrollView
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-        >
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           <View style={styles.headerTopRow}>
-            <Text style={styles.headerTitle} numberOfLines={1}>
-              {t('home.title')}
-            </Text>
+            <Text style={styles.headerTitle} numberOfLines={1}>{t('home.title')}</Text>
 
-            <TouchableOpacity
-              style={styles.languageButton}
-              activeOpacity={CONTROL_ACTIVE_OPACITY}
-              onPress={onOpenLanguageSelector}
-              hitSlop={metrics.hitSlop}
-              accessibilityRole="button"
-              accessibilityLabel={t('language.buttonLabel')}
-            >
-              <Ionicons
-                name="globe-outline"
-                size={metrics.icons.sm}
-                color={colors.textInverse}
-              />
-              <Text style={styles.languageButtonText}>
-                {activeLanguageBadge}
-              </Text>
+            <TouchableOpacity style={styles.languageButton} activeOpacity={CONTROL_ACTIVE_OPACITY} onPress={onOpenLanguageSelector} hitSlop={metrics.hitSlop} accessibilityRole="button" accessibilityLabel={t('language.buttonLabel')}>
+              <Ionicons name="globe-outline" size={metrics.icons.sm} color={colors.textInverse} />
+              <Text style={styles.languageButtonText}>{activeLanguageBadge}</Text>
             </TouchableOpacity>
           </View>
 
@@ -144,6 +122,23 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
                 onPress={onOpenCompare}
               />
             </View>
+
+            <TouchableOpacity
+              style={styles.utilityCard}
+              activeOpacity={CONTROL_ACTIVE_OPACITY}
+              onPress={onOpenStatsJudge}
+              accessibilityRole="button"
+              accessibilityLabel={`${t('home.categories.statsJudge')}. ${t('home.statsJudgeSubtitle')}`}
+            >
+              <View style={styles.utilityIconBox}>
+                <Ionicons name="shield-checkmark" size={metrics.icons.md} color={colors.textInverse} />
+              </View>
+              <View style={styles.utilityTextGroup}>
+                <Text style={styles.utilityTitle} numberOfLines={1}>{t('home.categories.statsJudge')}</Text>
+                <Text style={styles.utilitySubtitle} numberOfLines={1}>{t('home.statsJudgeSubtitle')}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={metrics.icons.md} color={colors.textInverse} />
+            </TouchableOpacity>
           </View>
 
           <TouchableOpacity

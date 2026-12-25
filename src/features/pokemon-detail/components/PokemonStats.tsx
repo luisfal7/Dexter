@@ -1,17 +1,20 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { colors, radii, spacing, typography } from '@/shared/theme';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { colors, metrics, radii, spacing, typography } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonStatItem } from '../types';
 
-// English: Official Pokédex maximum single base stat cap used to compute progress bar percentages
-// Español: Tope oficial de estadística base individual usado para calcular los porcentajes de barra
+// English: Official Pokédex maximum single base stat cap and touch feedback constants
+// Español: Tope oficial de estadística base individual y constantes de respuesta táctil
 const MAX_BASE_STAT = 255;
 const PERCENT_SCALE = 100;
 const STAT_LABEL_WIDTH = 72;
 const STAT_VALUE_WIDTH = 42;
 const PROGRESS_BAR_HEIGHT = 6;
 const TOTAL_DIVIDER_HEIGHT = 1;
+const CTA_BORDER_WIDTH = 1;
+const CTA_ACTIVE_OPACITY = 0.75;
 
 // English: Strictly typed props for the pure presentational PokemonStats component
 // Español: Props estrictamente tipadas para el componente presentacional puro PokemonStats
@@ -19,6 +22,7 @@ export interface PokemonStatsProps {
   stats: readonly PokemonStatItem[];
   totalStats: number;
   accentColor: string;
+  onOpenStatsJudge?: () => void;
 }
 
 // English: Clamps a base stat value into a safe 0-100 percentage width
@@ -34,6 +38,7 @@ const PokemonStatsComponent: React.FC<PokemonStatsProps> = ({
   stats,
   totalStats,
   accentColor,
+  onOpenStatsJudge,
 }) => {
   const { t } = useTranslation();
 
@@ -72,6 +77,24 @@ const PokemonStatsComponent: React.FC<PokemonStatsProps> = ({
           {totalStats}
         </Text>
       </View>
+
+      {onOpenStatsJudge ? (
+        <TouchableOpacity
+          style={[styles.judgeButton, { borderColor: accentColor }]}
+          activeOpacity={CTA_ACTIVE_OPACITY}
+          onPress={onOpenStatsJudge}
+          accessibilityRole="button"
+          accessibilityLabel={t('pokemonDetail.stats.evaluateIvsCta')}
+        >
+          <View style={styles.judgeButtonLeft}>
+            <Ionicons name="shield-checkmark-outline" size={metrics.icons.sm} color={accentColor} />
+            <Text style={[styles.judgeButtonText, { color: accentColor }]} numberOfLines={1}>
+              {t('pokemonDetail.stats.evaluateIvsCta')}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={metrics.icons.sm} color={accentColor} />
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 };
@@ -128,4 +151,18 @@ const styles = StyleSheet.create({
   totalValue: {
     ...typography.cardTitle,
   },
+  judgeButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+    marginTop: spacing.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: radii.lg,
+    backgroundColor: colors.surfaceSubtle,
+    borderWidth: CTA_BORDER_WIDTH,
+  },
+  judgeButtonLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flex: 1, minWidth: 0 },
+  judgeButtonText: { ...typography.badge, flexShrink: 1 },
 });

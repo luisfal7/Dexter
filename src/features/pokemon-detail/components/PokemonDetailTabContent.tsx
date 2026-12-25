@@ -38,6 +38,7 @@ export interface PokemonDetailTabContentProps {
   onSelectEvolution: (stage: EvolutionStage) => void;
   typeMatchups: TypeMatchupGroups;
   isMatchupsLoading: boolean;
+  onOpenStatsJudge?: () => void;
 }
 
 // English: Pure presentational dispatcher balancing biological info in About and combat/training info in Stats
@@ -59,6 +60,7 @@ const PokemonDetailTabContentComponent: React.FC<
   onSelectEvolution,
   typeMatchups,
   isMatchupsLoading,
+  onOpenStatsJudge,
 }) => {
   const { t } = useTranslation();
 
@@ -83,6 +85,7 @@ const PokemonDetailTabContentComponent: React.FC<
           stats={pokemon.stats}
           totalStats={pokemon.totalStats}
           accentColor={accentColor}
+          onOpenStatsJudge={onOpenStatsJudge}
         />
         <PokemonTypeMatchups
           matchups={typeMatchups}

@@ -111,6 +111,8 @@ const rawPalette = {
   amberAlpha12: 'rgba(217, 119, 6, 0.12)',
   amberAlpha22: 'rgba(217, 119, 6, 0.22)',
   amberDark: '#92400E',
+  tealAlpha12: 'rgba(14, 165, 164, 0.12)',
+  tealAlpha20: 'rgba(14, 165, 164, 0.2)',
   transparent: 'transparent',
 } as const;
 
@@ -246,6 +248,17 @@ export interface ColorPalette {
     competitive: string;
     other: string;
   };
+  statsJudge: {
+    best: string;
+    hyperTrained: string;
+    fantastic: string;
+    veryGood: string;
+    prettyGood: string;
+    decent: string;
+    noGood: string;
+    strategicZero: string;
+    verdictSurface: string;
+  };
   categories: {
     types: string;
     generations: string;
@@ -253,6 +266,7 @@ export interface ColorPalette {
     topTier: string;
     items: string;
     compare: string;
+    statsJudge: string;
     locations: string;
   };
 }
@@ -362,6 +376,17 @@ export const lightColors: ColorPalette = {
     general: rawPalette.oceanBlue,
     other: rawPalette.itemOther,
   },
+  statsJudge: {
+    best: rawPalette.encounterHigh,
+    hyperTrained: rawPalette.itemMedicine,
+    fantastic: rawPalette.oceanBlue,
+    veryGood: rawPalette.itemMachines,
+    prettyGood: rawPalette.itemHeldBattle,
+    decent: rawPalette.matchupWeak,
+    noGood: rawPalette.matchupSuperWeak,
+    strategicZero: rawPalette.cobaltIndigo,
+    verdictSurface: rawPalette.tealAlpha12,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
@@ -369,6 +394,7 @@ export const lightColors: ColorPalette = {
     topTier: rawPalette.royalPurple,
     items: rawPalette.warmAmber,
     compare: rawPalette.cobaltIndigo,
+    statsJudge: rawPalette.itemMedicine,
     locations: rawPalette.coralRed,
   },
 };
@@ -478,6 +504,17 @@ export const darkColors: ColorPalette = {
     general: rawPalette.oceanBlue,
     other: rawPalette.itemOther,
   },
+  statsJudge: {
+    best: rawPalette.encounterHigh,
+    hyperTrained: rawPalette.itemMedicine,
+    fantastic: rawPalette.oceanBlue,
+    veryGood: rawPalette.itemMachines,
+    prettyGood: rawPalette.itemHeldBattle,
+    decent: rawPalette.matchupWeak,
+    noGood: rawPalette.matchupSuperWeak,
+    strategicZero: rawPalette.cobaltIndigo,
+    verdictSurface: rawPalette.tealAlpha20,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
@@ -485,6 +522,7 @@ export const darkColors: ColorPalette = {
     topTier: rawPalette.royalPurple,
     items: rawPalette.warmAmber,
     compare: rawPalette.cobaltIndigo,
+    statsJudge: rawPalette.itemMedicine,
     locations: rawPalette.coralRed,
   },
 };

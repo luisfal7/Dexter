@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
-import { colors, metrics, radii, spacing, typography } from '@/shared/theme';
+import { colors, metrics, radii, shadows, spacing, typography } from '@/shared/theme';
 
-// English: Named geometry constants for the curved red header and decorative Pokéball silhouette
-// Español: Constantes nombradas de geometría para la cabecera roja curva y la silueta decorativa de Pokéball
+// English: Named geometry constants for the curved red header, Pokéball silhouette, and IV Judge utility strip
+// Español: Constantes nombradas de geometría para cabecera curva, Pokéball y franja compacta del Juez de IVs
 const HERO_WRAPPER_HEIGHT = 420;
 const HERO_CURVE_HEIGHT = 380;
 const HERO_CURVE_RADIUS = 30;
@@ -10,6 +10,8 @@ const POKEBALL_DECORATION_SIZE = 250;
 const POKEBALL_DECORATION_OFFSET = -50;
 const SUBTITLE_OPACITY = 0.9;
 const NEWS_SHEET_CLEARANCE = 160;
+const UTILITY_CARD_HEIGHT = 56;
+const UTILITY_ICON_BOX_SIZE = 34;
 
 // English: Extracted styles for HomeView using shared design tokens
 // Español: Estilos extraídos para HomeView usando tokens compartidos del sistema de diseño
@@ -103,6 +105,28 @@ export const styles = StyleSheet.create({
   rightCard: {
     flex: 1,
   },
+  utilityCard: {
+    height: UTILITY_CARD_HEIGHT,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingHorizontal: spacing.base,
+    borderRadius: radii.lg,
+    backgroundColor: colors.categories.statsJudge,
+    ...shadows.md,
+  },
+  utilityIconBox: {
+    width: UTILITY_ICON_BOX_SIZE,
+    height: UTILITY_ICON_BOX_SIZE,
+    borderRadius: radii.md,
+    backgroundColor: colors.overlayLight,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexShrink: 0,
+  },
+  utilityTextGroup: { flex: 1, minWidth: 0 },
+  utilityTitle: { ...typography.cardTitle, color: colors.textInverse },
+  utilitySubtitle: { ...typography.caption, color: colors.textInverse, opacity: SUBTITLE_OPACITY },
   policyButton: {
     alignItems: 'center',
     paddingVertical: spacing.md,
