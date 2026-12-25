@@ -1,56 +1,31 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-25
-- **Estado actual:** 🚀 **Ciclo 19 INICIADO — Tracks 1 y 2 planificados** (`docs/architecture/19_BLUEPRINT.md`) | Soporte Completo de Tema Claro y Tema Oscuro (Sistema + Control Manual)
-- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) · ✅ **Ciclo 17** (`17`) · ✅ **Ciclo 18** (`18`) — *Todos ARCHIVADOS*
+- **Estado actual:** ✅ **Ciclo 19 COMPLETADO Y ARCHIVADO** (`docs/architecture/19_BLUEPRINT.md`) | Listo para definir el Ciclo 20 (`20_BLUEPRINT.md`)
+- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) · ✅ **Ciclo 17** (`17`) · ✅ **Ciclo 18** (`18`) · ✅ **Ciclo 19** (`19`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
-- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 637/637 llaves × 10 idiomas | 51/51 barrels `.ts` puros | 0 dependencias npm nuevas
+- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 644/644 llaves × 10 idiomas | 51/51 barrels `.ts` puros | 0/76 StyleSheets estáticos | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 19 — Soporte Completo de Tema Claro y Tema Oscuro (EN CURSO)
+## 1. Ciclo 19 — Soporte Completo de Tema Claro y Tema Oscuro (COMPLETADO Y ARCHIVADO — 2026-12-25)
 
-### 🚀 Track 1 — Motor de Tema Reactivo, Zero White Flash, Selector Home y Core (`docs/architecture/19_BLUEPRINT.md`)
-- [x] **`01-architect`:** Auditoría forense en solo lectura (`0` colores hardcodeados, `lightColors`/`darkColors` con paridad, `76` `StyleSheet.create` estáticos, `134` referencias a `colors`, `app.json` en `"light"`, `10` `<TextInput>` sin `keyboardAppearance`); diseño de motor reactivo `WeakMap` `O(1)` en 2 Tracks y creación de **`docs/architecture/19_BLUEPRINT.md`** con prefijos únicos `B19-`.
-- [ ] **`02-data` (`B19-DATA-01`):** Crear `src/shared/types/theme.types.ts` (`ThemePreference`, `ResolvedTheme`, `resolveEffectiveTheme`) y `src/shared/store/useThemeStore.ts` (Zustand v5 + `AsyncStorage` con fallback seguro a `'system'`, `0` RN/Expo).
-- [ ] **`04-platform` (`B19-PLAT-01`):** Añadir `7` llaves (`theme.*`) con paridad estricta **644/644** en los **10 diccionarios JSON** (`0` deps nuevas).
-- [ ] **`03-ui` (`B19-UI-01`):** Refinar `darkColors` (`textSubtle` AA, `heroBackground`, `spriteBackdrop`, `cardBorder`) + `createShadows`; crear `AppThemeProvider`/`useTheme`/`useThemedStyles` (`WeakMap` `O(1)`); añadir botón + `ThemeSelectorModal` en cabecera de Home y migrar `shared/components`, `home`, `news`, `pokedex` y `legal` (todos ≤ 180 LOC).
-- [ ] **`04-platform` (`B19-PLAT-02`):** Cambiar `app.json` a `"userInterfaceStyle": "automatic"` y conectar `AppThemeProvider` + React Navigation `ThemeProvider` + `StatusBar` dinámico + arranque monotónico en `app/_layout.tsx` (Zero White Flash).
-- [ ] **`05-qa` (`B19-QA-01`):** Gate QA Track 1 (`docs/audit/30_CYCLE19_THEME_CORE_QA.md`) validando CLI, `0` deps nuevas, persistencia/corrupción, resolución SO vs override, `644/644 × 10` y migración base.
+### ✅ Track 1 — Motor de Tema Reactivo, Zero White Flash, Selector Home y Core (COMPLETADO)
+- [x] **`01-architect` (`70dd7c3`):** Auditoría forense en solo lectura (`0` colores hardcodeados, `lightColors`/`darkColors` con paridad, `76` `StyleSheet.create` estáticos, `134` referencias a `colors`, `app.json` en `"light"`); diseño de motor reactivo `WeakMap` `O(1)` en 2 Tracks y creación/archivo de `docs/architecture/19_BLUEPRINT.md` (`2026-12-25`).
+- [x] **`02-data` (`B19-DATA-01` — `270e8f3`):** Creados `src/shared/types/theme.types.ts` (`ThemePreference`, `ResolvedTheme`, `resolveEffectiveTheme`) y `src/shared/store/useThemeStore.ts` (Zustand v5 + `AsyncStorage` con fallback seguro a `'system'`, `0` RN/Expo).
+- [x] **`04-platform` (`B19-PLAT-01` — `9e62c57`):** Añadidas `7` llaves (`theme.*`) con paridad estricta **644/644** en los **10 diccionarios JSON** (`7/7` consumidas, `0` huérfanas, `0` deps nuevas).
+- [x] **`03-ui` (`B19-UI-01` — `c4c17d5`):** Refinados `darkColors` (`textSubtle` AA, `heroBackground`, `spriteBackdrop`, `cardBorder`) + `createShadows`; creado `AppThemeProvider`/`useTheme`/`useThemedStyles` (`WeakMap` `O(1)`); añadido botón + `ThemeSelectorModal` en cabecera de Home y migrados `shared/components`, `home`, `news`, `pokedex` y `legal` (máximo `167` LOC ≤ 180).
+- [x] **`04-platform` (`B19-PLAT-02` — `d32dab7`):** `app.json` actualizado a `"userInterfaceStyle": "automatic"` y `app/_layout.tsx` (`112` LOC) con `AppThemeProvider` + `NavigationThemeProvider` + `StatusBar` dinámico + cerrojo monotónico `hasBooted` (Zero White Flash).
+- [x] **`05-qa` (`B19-QA-01` — `5ac7120` · `docs/audit/30_CYCLE19_THEME_CORE_QA.md`):** Gate QA Track 1 **APROBADO** (`0` TS, `18/18` `expo-doctor`, `0` deps nuevas, `644/644 × 10`, `51/51` barrels, `6/6 PASS` offline).
 
-### ⏳ Track 2 — Migración Total y Pulido Oscuro de los 6 Features Restantes (`docs/architecture/19_BLUEPRINT.md`)
-- [ ] **`03-ui` (`B19-UI-02`):** Migrar a `useTheme`/`useThemedStyles` los `52` StyleSheets restantes (`pokemon-detail`, `stats-judge`, `compare`, `items`, `favorites`, `top-tier`) con `spriteBackdrop`, `cardBorder` y `keyboardAppearance` en los `10/10` `<TextInput>` (todos ≤ 180 LOC).
-- [ ] **`05-qa` (`B19-QA-02`):** Gate QA Final (`docs/audit/31_CYCLE19_DARK_MODE_FULL_QA.md`) certificando **`0 / 76` StyleSheets estáticos**, `10/10` `<TextInput>` adaptados, `51/51` barrels `.ts` puros, `644/644 × 10` y validación manual integral sin destellos ni regresiones.
-
----
-
-## 2. Ciclo 18 — IV Check (Evaluador de IVs y Juez de Estadísticas) (COMPLETADO Y ARCHIVADO — 2026-12-25)
-
-### ✅ Track 1 — Juez Rápido (`0 ms`, `0` HTTP), Accesos Home/Detalle, Veredicto y Guía Clásica (COMPLETADO)
-- [x] **`01-architect` (`326e609`):** Auditoría y creación de `docs/architecture/18_BLUEPRINT.md` (`src/features/stats-judge/`, **10 features**, **12 rutas**, **51 barrels `.ts` puros**).
-- [x] **`04-platform` (`B18-PLAT-01` — `a179732`):** `60` llaves Track 1 con terminología oficial en los **10 idiomas** (`590/590`, `0` huérfanas, `0` deps nuevas).
-- [x] **`02-data` (`B18-DATA-01` — `c9c350a`):** Motor determinista `statsJudge.engine.ts`, presets y `useStatsJudge` (`0` HTTP, `0` RN/Expo).
-- [x] **`03-ui` (`B18-UI-01` — `ff6a16f`):** Tokens `statsJudge`, accesos Home/Detalle (`0` imports de `stats-judge`), UI Juez Rápido, `ClassicJudgeGuideModal` y barrels `.ts` puros.
-- [x] **`04-platform` (`B18-PLAT-02` — `ec43755`):** Ruta wrapper `app/stats-judge/index.tsx` (`17` LOC ≤ 20).
-- [x] **`05-qa` (`B18-QA-01` — `docs/audit/27_CYCLE18_STATS_JUDGE_CORE_QA.md`):** Gate QA Track 1 **APROBADO** (`0` TS, `18/18` `expo-doctor`, `51/51` barrels, `590/590 × 10`, `9/9 PASS` offline).
-
-### ✅ Track 2 — Modo "Desde Stats Reales" (25 Naturalezas + Inverso Entero + Shedinja) (COMPLETADO)
-- [x] **`04-platform` (`B18-PLAT-03` — `e72130c`):** `42` llaves (`25` Naturalezas únicas + `17` calculadora) en los **10 idiomas** (`632/632`, `0` huérfanas, `0` deps nuevas).
-- [x] **`02-data` (`B18-DATA-02` — `03dbfaa`):** `25` Naturalezas estáticas, aritmética entera exacta `ivReverseCalculator.ts` (Shedinja `#292` e imposibles) y `useIvReverseCalculator` con reúso `detail-v7`/`compare` a `0 ms`.
-- [x] **`03-ui` (`B18-UI-02` — `42e4c5c`):** Switch de modo, `IvReverseCalculatorSection`, `IvReverseStatInputsCard`, `NaturePickerModal` y `JudgePokemonPickerModal` (todos ≤ `161` LOC).
-- [x] **`05-qa` (`B18-QA-02` — `docs/audit/28_CYCLE18_STATS_JUDGE_CALC_QA.md`):** Gate QA Track 2 **APROBADO** (`0` TS, `18/18` `expo-doctor`, `632/632 × 10`, `17/17 PASS`, `0` deps nuevas).
-
-### ✅ Track 3 — Rediseño UX y Ergonomía (`IV Check` · Flujo Instantáneo Sin Fricción) (COMPLETADO)
-- [x] **`01-architect` (`ef0ca11`):** Auditoría en solo lectura de la fricción UX detectada en emulador y ampliación/archivo de `docs/architecture/18_BLUEPRINT.md` con **Track 3**: rebranding a **`IV Check`**, inversión de prioridad (**Desde Stats** 1.ª pestaña por defecto), prellenado válido a `0 ms` (`#25` Pikachu inicial desde Home), steppers `-`/`+` con pulsación continua, rango discreto y eliminación de errores rojos prematuros (`2026-12-25`).
-- [x] **`04-platform` (`B18-PLAT-04` — `831ba22`):** Rebranding unificado a **`IV Check`** en los 10 idiomas (Home, Detalle, título y subtítulo) y `5` llaves de rangos/steppers hasta **paridad estricta 637/637** (`107/107` llaves del Ciclo 18 consumidas, `0` huérfanas, `0` deps nuevas).
-- [x] **`02-data` (`B18-DATA-03` — `975ee39`):** Exportado `#25` Pikachu por defecto + `computeStatBoundsMap`, `buildDefaultObservedStats`, `adaptObservedStatsToConfig` y `stepObservedStatValue` en `ivReverseCalculator.ts`; `useIvReverseCalculator` prellena y adapta automáticamente las 6 stats (`0` errores rojos al cambiar Pokémon/Nivel/Naturaleza/EVs).
-- [x] **`03-ui` (`B18-UI-03` — `499f231`):** **Desde Stats** como 1.ª pestaña por defecto; creado `usePressAndHoldStepper` privado (`72` LOC, limpieza garantizada de timers, `0` deps nuevas); controles `-`/`+` acotados con rango discreto `min–max` y borrador local con validación diferida `onEndEditing` en `IvReverseStatInputsCard` (`171` LOC) y Nivel (todos ≤ 180 LOC, `51/51` barrels `.ts` puros).
-- [x] **`05-qa` (`B18-QA-03` — `docs/audit/29_CYCLE18_IV_CHECK_UX_QA.md`):** Gate QA Final **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas** en los 3 Tracks, **637/637 × 10 idiomas**, **51/51 barrels `.ts` puros**, AST `101` `.tsx` en `297` archivos, suite Node `22/22 PASS` con `0` HTTP y cero regresiones).
+### ✅ Track 2 — Migración Total, Pulido Oscuro y Endurecimiento Android Fabric (COMPLETADO)
+- [x] **`03-ui` (`B19-UI-02` — `4464970`, fix Android Fabric `60c2a2b`):** Migrados los `52` StyleSheets restantes (`pokemon-detail`, `stats-judge`, `compare`, `items`, `favorites`, `top-tier`) hasta **`0 / 76` StyleSheets estáticos**, `9/9` `<TextInput>` con `keyboardAppearance`/`selectionColor`, `3/3` `<RefreshControl>` con `progressBackgroundColor`, `11/11` modales Android-safe y `5/5` guardas Android Fabric (`shadows.ts`, `ThemeProvider.tsx`, `CategoryCard`, `GenerationCard`).
+- [x] **`05-qa` (`B19-QA-02` — `docs/audit/31_CYCLE19_DARK_MODE_FULL_QA.md`):** Gate QA Final **APROBADO** (`0` TS, `18/18` `expo-doctor`, **0 deps nuevas**, **`0 / 76` StyleSheets estáticos**, `51/51` barrels `.ts` puros, `644/644 × 10`, AST `103` `.tsx` en `302` archivos, `0` UI > `180` LOC y **`42/42 PASS`** en tema + no-regresión Ciclos 15–18).
 - [x] **Validación manual confirmada por el usuario en emulador (2026-12-25).**
 
 ---
 
-## 3. Historial Consolidado de Gates QA Aprobados
+## 2. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -83,15 +58,17 @@
 | **Ciclo 18 — Track 1** | `B18-DATA-01` (`c9c350a`), `B18-PLAT-01/02` (`a179732`, `ec43755`), `B18-UI-01` (`ff6a16f`) (Feature `stats-judge` + `/stats-judge` + accesos Home/Detalle + Juez Rápido `0` HTTP + Chapas + Guía Clásica + `590/590` × 10 idiomas) | `docs/audit/27_CYCLE18_STATS_JUDGE_CORE_QA.md` | 🟢 **APROBADO Y VALIDADO** (`d08150f`) |
 | **Ciclo 18 — Track 2** | `B18-DATA-02` (`03dbfaa`), `B18-PLAT-03` (`e72130c`), `B18-UI-02` (`42e4c5c`) (Modo *Desde Stats* + 25 Naturalezas × 10 idiomas + inverso entero exacto + Shedinja `#292` + reúso caché `detail-v7` + `632/632` × 10 idiomas) | `docs/audit/28_CYCLE18_STATS_JUDGE_CALC_QA.md` | 🟢 **APROBADO Y VALIDADO** (`62ece48`) |
 | **Ciclo 18 — Track 3** | `B18-DATA-03` (`975ee39`), `B18-PLAT-04` (`831ba22`), `B18-UI-03` (`499f231`) (Rebranding **`IV Check`** + *Desde Stats* 1.ª pestaña por defecto + `#25` Pikachu a `0 ms` + steppers `-`/`+` con pulsación continua + validación diferida + `637/637` × 10 idiomas + validación manual) | `docs/audit/29_CYCLE18_IV_CHECK_UX_QA.md` | 🟢 **APROBADO Y VALIDADO** |
+| **Ciclo 19 — Track 1** | `B19-DATA-01` (`270e8f3`), `B19-PLAT-01/02` (`9e62c57`, `d32dab7`), `B19-UI-01` (`c4c17d5`) (Motor reactivo `WeakMap` `O(1)` + `useThemeStore` + `app.json` `automatic` + `_layout.tsx` Zero White Flash + `ThemeSelectorModal` en Home + `644/644` × 10 idiomas) | `docs/audit/30_CYCLE19_THEME_CORE_QA.md` | 🟢 **APROBADO Y VALIDADO** (`5ac7120`) |
+| **Ciclo 19 — Track 2** | `B19-UI-02` (`4464970`, fix Android Fabric `60c2a2b`) (Migración total de los 6 features restantes + **`0 / 76` StyleSheets estáticos** + `9/9` `<TextInput>` + `3/3` `<RefreshControl>` + `42/42 PASS` + validación manual) | `docs/audit/31_CYCLE19_DARK_MODE_FULL_QA.md` | 🟢 **APROBADO Y VALIDADO** |
 
 ### Estado Limpio de la Arquitectura Base
-- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `18_BLUEPRINT.md` (Ciclo 18).
+- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `19_BLUEPRINT.md` (Ciclo 19).
 - **Capas verificadas:** `src/shared/` (7 módulos: `api`, `components`, `i18n`, `platform`, `store`, `theme`, `types`), `src/features/` (**10 features**: `compare`, `favorites`, `home`, `items`, `legal`, `news`, `pokedex`, `pokemon-detail`, `stats-judge`, `top-tier`) y `app/` (`_layout.tsx` + **12 rutas wrapper ligeras**).
-- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **51/51 barrels `.ts` puros**, DAG de features acíclico (`0` ciclos), `expo-image` exclusivo, **637/637 llaves × 10 idiomas** y **100% comentarios EN/ES**.
+- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **51/51 barrels `.ts` puros**, **`0 / 76` StyleSheets estáticos**, DAG de features acíclico (`0` ciclos), `expo-image` exclusivo, **644/644 llaves × 10 idiomas** y **100% comentarios EN/ES**.
 
 ---
 
-## 4. Comandos rápidos para retomar
+## 3. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
