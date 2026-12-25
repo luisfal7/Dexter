@@ -1,14 +1,14 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-25
-- **Estado actual:** 🚀 **Ciclo 18 EN CURSO — Tracks 1 y 2 completados · Track 3 de Rediseño UX (`IV Check`) planificado** (`docs/architecture/18_BLUEPRINT.md`)
-- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) · ✅ **Ciclo 17** (`17`) — *Todos ARCHIVADOS*
+- **Estado actual:** ✅ **Ciclo 18 COMPLETADO Y ARCHIVADO** (`docs/architecture/18_BLUEPRINT.md`) | Listo para definir el Ciclo 19 (`19_BLUEPRINT.md`)
+- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) · ✅ **Ciclo 17** (`17`) · ✅ **Ciclo 18** (`18`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
-- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 632/632 llaves × 10 idiomas | 51/51 barrels `.ts` puros | 0 dependencias npm nuevas
+- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 637/637 llaves × 10 idiomas | 51/51 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 18 — IV Check (Evaluador de IVs y Juez de Estadísticas) (EN CURSO)
+## 1. Ciclo 18 — IV Check (Evaluador de IVs y Juez de Estadísticas) (COMPLETADO Y ARCHIVADO — 2026-12-25)
 
 ### ✅ Track 1 — Juez Rápido (`0 ms`, `0` HTTP), Accesos Home/Detalle, Veredicto y Guía Clásica (COMPLETADO)
 - [x] **`01-architect` (`326e609`):** Auditoría y creación de `docs/architecture/18_BLUEPRINT.md` (`src/features/stats-judge/`, **10 features**, **12 rutas**, **51 barrels `.ts` puros**).
@@ -24,28 +24,17 @@
 - [x] **`03-ui` (`B18-UI-02` — `42e4c5c`):** Switch de modo, `IvReverseCalculatorSection`, `IvReverseStatInputsCard`, `NaturePickerModal` y `JudgePokemonPickerModal` (todos ≤ `161` LOC).
 - [x] **`05-qa` (`B18-QA-02` — `docs/audit/28_CYCLE18_STATS_JUDGE_CALC_QA.md`):** Gate QA Track 2 **APROBADO** (`0` TS, `18/18` `expo-doctor`, `632/632 × 10`, `17/17 PASS`, `0` deps nuevas).
 
-### 🚀 Track 3 — Rediseño UX y Ergonomía (`IV Check` · Flujo Instantáneo Sin Fricción) (`docs/architecture/18_BLUEPRINT.md`)
-- [x] **`01-architect`:** Auditoría en solo lectura de la fricción UX detectada en emulador y ampliación de `docs/architecture/18_BLUEPRINT.md` con **Track 3**: rebranding a **`IV Check`**, inversión de prioridad (**Desde Stats** 1.ª pestaña por defecto), prellenado válido a `0 ms` (`#25` Pikachu inicial desde Home), steppers `-`/`+` con pulsación continua, rango discreto y eliminación de errores rojos prematuros.
-- [ ] **`02-data` (`B18-DATA-03`):** Exportar `#25` Pikachu por defecto + `computeStatBoundsMap`, `buildDefaultObservedStats`, `adaptObservedStatsToConfig` y `stepObservedStatValue` en `ivReverseCalculator.ts`; actualizar `useIvReverseCalculator` para prellenado y adaptación automática (`0` errores rojos al cambiar Pokémon/Nivel/Naturaleza/EVs).
-- [ ] **`04-platform` (`B18-PLAT-04`):** Rebranding a **`IV Check`** en los 10 idiomas (Home, Detalle, título y subtítulo) y añadir `5` llaves de rangos/steppers (`632 → 637` llaves × 10 idiomas, `0` huérfanas, `0` deps nuevas).
-- [ ] **`03-ui` (`B18-UI-03`):** Poner **Desde Stats** como 1.ª pestaña por defecto; crear `usePressAndHoldStepper` (`0` deps nuevas); añadir controles `-`/`+` acotados con rango discreto `min–max` y borrador local con validación diferida `onEndEditing` en `IvReverseStatInputsCard` y Nivel (todos ≤ 180 LOC, `51/51` barrels `.ts` puros).
-- [ ] **`05-qa` (`B18-QA-03`):** Gate QA Final Track 3 (`docs/audit/29_CYCLE18_IV_CHECK_UX_QA.md`) verificando CLI, `0` deps nuevas, `51/51` barrels, `637/637 × 10`, suite Node Track 3 + regresión Track 1/2 y validación manual en emulador.
+### ✅ Track 3 — Rediseño UX y Ergonomía (`IV Check` · Flujo Instantáneo Sin Fricción) (COMPLETADO)
+- [x] **`01-architect` (`ef0ca11`):** Auditoría en solo lectura de la fricción UX detectada en emulador y ampliación/archivo de `docs/architecture/18_BLUEPRINT.md` con **Track 3**: rebranding a **`IV Check`**, inversión de prioridad (**Desde Stats** 1.ª pestaña por defecto), prellenado válido a `0 ms` (`#25` Pikachu inicial desde Home), steppers `-`/`+` con pulsación continua, rango discreto y eliminación de errores rojos prematuros (`2026-12-25`).
+- [x] **`04-platform` (`B18-PLAT-04` — `831ba22`):** Rebranding unificado a **`IV Check`** en los 10 idiomas (Home, Detalle, título y subtítulo) y `5` llaves de rangos/steppers hasta **paridad estricta 637/637** (`107/107` llaves del Ciclo 18 consumidas, `0` huérfanas, `0` deps nuevas).
+- [x] **`02-data` (`B18-DATA-03` — `975ee39`):** Exportado `#25` Pikachu por defecto + `computeStatBoundsMap`, `buildDefaultObservedStats`, `adaptObservedStatsToConfig` y `stepObservedStatValue` en `ivReverseCalculator.ts`; `useIvReverseCalculator` prellena y adapta automáticamente las 6 stats (`0` errores rojos al cambiar Pokémon/Nivel/Naturaleza/EVs).
+- [x] **`03-ui` (`B18-UI-03` — `499f231`):** **Desde Stats** como 1.ª pestaña por defecto; creado `usePressAndHoldStepper` privado (`72` LOC, limpieza garantizada de timers, `0` deps nuevas); controles `-`/`+` acotados con rango discreto `min–max` y borrador local con validación diferida `onEndEditing` en `IvReverseStatInputsCard` (`171` LOC) y Nivel (todos ≤ 180 LOC, `51/51` barrels `.ts` puros).
+- [x] **`05-qa` (`B18-QA-03` — `docs/audit/29_CYCLE18_IV_CHECK_UX_QA.md`):** Gate QA Final **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas** en los 3 Tracks, **637/637 × 10 idiomas**, **51/51 barrels `.ts` puros**, AST `101` `.tsx` en `297` archivos, suite Node `22/22 PASS` con `0` HTTP y cero regresiones).
+- [x] **Validación manual confirmada por el usuario en emulador (2026-12-25).**
 
 ---
 
-## 2. Ciclo 17 — Filtrado por Temas (Tags/Chips) en Pokémon News (COMPLETADO Y ARCHIVADO — 2026-12-24)
-
-### ✅ Track 1 — Clasificador Determinista Multilingüe, Barra de Chips y Pull-to-Refresh (COMPLETADO)
-- [x] **`01-architect` (`e2ddc53`):** Auditoría en solo lectura de todo `src/features/news/`, `react-native-rss-parser.d.ts`, `queryClient.ts`, `pokeApiHelpers.ts`, `PokemonNewsSheet` en Home y `NewsListContainer`/`NewsFeedView` en `/news`; diseño de taxonomía (`Todos` + 8 temas), clasificador determinista precalculado anti-falsos-positivos (`newsClassifier.ts`), visibilidad dinámica de chips activos y creación/archivo de `docs/architecture/17_BLUEPRINT.md` (`2026-12-24`).
-- [x] **`04-platform` (`B17-PLAT-01` — `46bb7cd`):** Añadidas `13` llaves (`news.topics.*` y `news.filters.*`) en los **10 diccionarios JSON** hasta **paridad estricta 530/530** (`13/13` consumidas, `0` huérfanas, `0` deps nuevas).
-- [x] **`02-data` (`B17-DATA-01` — `0a094b5`, `c20eee5`):** Añadido `categories?` a DTOs RSS; definidos `NewsTopicId`/`NewsTopicFilter`/`NewsTopicCounts` y `primaryTopic`+`topics` en `NewsArticle`; creado `newsClassifier.ts` (HTML decode, separación de medio Google News, reglas precompiladas en 10 idiomas, multi-tema hasta 2 y catch-all `'other'`); caché elevada a `articles-v2` + `isRefetching` en `usePokemonNews` y creado `useNewsTopicFilter` (`0` HTTP extra, `0` RN/Expo).
-- [x] **`03-ui` (`B17-UI-01` — `aab20a3`):** Añadidos tokens `newsTopics.*` (`9/9`, paridad claro/oscuro) en `colors.ts`; creado `NewsTopicFilterBar` (`129` LOC, auto-scroll, conteo y háptica ligera); añadido badge discreto del tema principal inline en `NewsCard` (`98` LOC, `0 px` extra); actualizados `NewsFeedView` (`142` LOC) y `NewsListContainer` (`62` LOC) con scroll-to-top, *pull-to-refresh* conservando filtro, estado de error y estado vacío con retorno en 1 toque (`PokemonNewsSheet` y Home sin cambios).
-- [x] **`05-qa` (`B17-QA-01` — `docs/audit/26_CYCLE17_NEWS_TOPIC_FILTERS_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas** desde `v2.1.0`, **530/530 × 10 idiomas**, **46/46 barrels `.ts` puros**, AST `90` `.tsx` en `264` archivos, `0` regex en UI, suite Node `7/7 PASS` en `2.09 ms` sobre 40 titulares y **306 artículos RSS en vivo** clasificados al 100%).
-- [x] **Cierre oficial confirmado por el usuario (2026-12-24).**
-
----
-
-## 3. Historial Consolidado de Gates QA Aprobados
+## 2. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -75,15 +64,18 @@
 | **Ciclo 15 — Track 2** | `B15-DATA-02` (`88dc134`), `B15-PLAT-03` (`8fc9791`), `B15-UI-02` (`db4bb17`) (Perfil Defensivo + Ventaja Directa STAB `0 ms` + Identidad/Habilidades localizadas + viaje `/compare ↔ /pokemon/[id]` + `508/508` × 10 idiomas + validación manual) | `docs/audit/24_CYCLE15_COMPARE_TACTICAL_QA.md` | 🟢 **APROBADO Y VALIDADO** (`5559331`) |
 | **Ciclo 16 — Track 1** | `B16-DATA-01` (`252b9e8`), `B16-PLAT-01` (`a45ed76`), `B16-UI-01` (`eecb4e3`) (Acciones rápidas Favorito + Comparativa `1–5` en el buscador desplegable + `useCompareStore` en `shared/store` + `0` red + pie *Comparar (N)* + insignia Home + `517/517` × 10 idiomas + validación manual) | `docs/audit/25_CYCLE16_SEARCH_QUICK_ACTIONS_QA.md` | 🟢 **APROBADO Y VALIDADO** |
 | **Ciclo 17 — Track 1** | `B17-DATA-01` (`0a094b5`, `c20eee5`), `B17-PLAT-01` (`46bb7cd`), `B17-UI-01` (`aab20a3`) (Filtrado por 8 temas + `Todos` en `/news` + clasificador multilingüe `newsClassifier.ts` + `articles-v2` + auto-scroll + pull-to-refresh + `530/530` × 10 idiomas + 306 artículos RSS en vivo) | `docs/audit/26_CYCLE17_NEWS_TOPIC_FILTERS_QA.md` | 🟢 **APROBADO Y VALIDADO** |
+| **Ciclo 18 — Track 1** | `B18-DATA-01` (`c9c350a`), `B18-PLAT-01/02` (`a179732`, `ec43755`), `B18-UI-01` (`ff6a16f`) (Feature `stats-judge` + `/stats-judge` + accesos Home/Detalle + Juez Rápido `0` HTTP + Chapas + Guía Clásica + `590/590` × 10 idiomas) | `docs/audit/27_CYCLE18_STATS_JUDGE_CORE_QA.md` | 🟢 **APROBADO Y VALIDADO** (`d08150f`) |
+| **Ciclo 18 — Track 2** | `B18-DATA-02` (`03dbfaa`), `B18-PLAT-03` (`e72130c`), `B18-UI-02` (`42e4c5c`) (Modo *Desde Stats* + 25 Naturalezas × 10 idiomas + inverso entero exacto + Shedinja `#292` + reúso caché `detail-v7` + `632/632` × 10 idiomas) | `docs/audit/28_CYCLE18_STATS_JUDGE_CALC_QA.md` | 🟢 **APROBADO Y VALIDADO** (`62ece48`) |
+| **Ciclo 18 — Track 3** | `B18-DATA-03` (`975ee39`), `B18-PLAT-04` (`831ba22`), `B18-UI-03` (`499f231`) (Rebranding **`IV Check`** + *Desde Stats* 1.ª pestaña por defecto + `#25` Pikachu a `0 ms` + steppers `-`/`+` con pulsación continua + validación diferida + `637/637` × 10 idiomas + validación manual) | `docs/audit/29_CYCLE18_IV_CHECK_UX_QA.md` | 🟢 **APROBADO Y VALIDADO** |
 
 ### Estado Limpio de la Arquitectura Base
-- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `17_BLUEPRINT.md` (Ciclo 17).
-- **Capas verificadas:** `src/shared/` (7 módulos: `api`, `components`, `i18n`, `platform`, `store`, `theme`, `types`), `src/features/` (**9 features**: `compare`, `favorites`, `home`, `items`, `legal`, `news`, `pokedex`, `pokemon-detail`, `top-tier`) y `app/` (`_layout.tsx` + **11 rutas wrapper ligeras**).
-- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **46/46 barrels `.ts` puros**, DAG de features acíclico (`0` ciclos), `expo-image` exclusivo, **530/530 llaves × 10 idiomas** y **100% comentarios EN/ES**.
+- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `18_BLUEPRINT.md` (Ciclo 18).
+- **Capas verificadas:** `src/shared/` (7 módulos: `api`, `components`, `i18n`, `platform`, `store`, `theme`, `types`), `src/features/` (**10 features**: `compare`, `favorites`, `home`, `items`, `legal`, `news`, `pokedex`, `pokemon-detail`, `stats-judge`, `top-tier`) y `app/` (`_layout.tsx` + **12 rutas wrapper ligeras**).
+- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **51/51 barrels `.ts` puros**, DAG de features acíclico (`0` ciclos), `expo-image` exclusivo, **637/637 llaves × 10 idiomas** y **100% comentarios EN/ES**.
 
 ---
 
-## 4. Comandos rápidos para retomar
+## 3. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
