@@ -521,6 +521,17 @@
       "zh-Hant": "繁體中文"
     }
   },
+  "theme": {
+    "buttonLabel": "Change theme",
+    "selectorTitle": "Appearance",
+    "selectorSubtitle": "Choose how Dexter looks on your device",
+    "systemDetected": "Detected: {{theme}}",
+    "options": {
+      "system": "Automatic (System)",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
   "items": {
     "title": "Items & Berries",
     "searchPlaceholder": "Search items, TMs, or berries",

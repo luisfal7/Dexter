@@ -521,6 +521,17 @@
       "zh-Hant": "繁體中文"
     }
   },
+  "theme": {
+    "buttonLabel": "테마 변경",
+    "selectorTitle": "화면 테마",
+    "selectorSubtitle": "Dexter에 적용할 테마를 선택하세요",
+    "systemDetected": "감지됨: {{theme}}",
+    "options": {
+      "system": "자동 (시스템)",
+      "light": "라이트",
+      "dark": "다크"
+    }
+  },
   "items": {
     "title": "도구 및 나무열매",
     "searchPlaceholder": "도구, 기술머신, 나무열매 검색",

@@ -521,6 +521,17 @@
       "zh-Hant": "繁體中文"
     }
   },
+  "theme": {
+    "buttonLabel": "Alterar tema",
+    "selectorTitle": "Aparência",
+    "selectorSubtitle": "Escolha a aparência do Dexter no seu dispositivo",
+    "systemDetected": "Detectado: {{theme}}",
+    "options": {
+      "system": "Automático (Sistema)",
+      "light": "Claro",
+      "dark": "Escuro"
+    }
+  },
   "items": {
     "title": "Itens e Frutas",
     "searchPlaceholder": "Buscar itens, TMs ou frutas",

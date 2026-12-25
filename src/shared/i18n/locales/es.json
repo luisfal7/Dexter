@@ -521,6 +521,17 @@
       "zh-Hant": "繁體中文"
     }
   },
+  "theme": {
+    "buttonLabel": "Cambiar tema",
+    "selectorTitle": "Apariencia",
+    "selectorSubtitle": "Elige cómo se ve Dexter en tu dispositivo",
+    "systemDetected": "Detectado: {{theme}}",
+    "options": {
+      "system": "Automático (Sistema)",
+      "light": "Claro",
+      "dark": "Oscuro"
+    }
+  },
   "items": {
     "title": "Objetos y Bayas",
     "searchPlaceholder": "Buscar objetos, MTs o bayas",

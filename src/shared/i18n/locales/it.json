@@ -521,6 +521,17 @@
       "zh-Hant": "繁體中文"
     }
   },
+  "theme": {
+    "buttonLabel": "Cambia tema",
+    "selectorTitle": "Aspetto",
+    "selectorSubtitle": "Scegli l'aspetto di Dexter sul tuo dispositivo",
+    "systemDetected": "Rilevato: {{theme}}",
+    "options": {
+      "system": "Automatico (Sistema)",
+      "light": "Chiaro",
+      "dark": "Scuro"
+    }
+  },
   "items": {
     "title": "Strumenti e Bacche",
     "searchPlaceholder": "Cerca strumenti, MT o bacche",
