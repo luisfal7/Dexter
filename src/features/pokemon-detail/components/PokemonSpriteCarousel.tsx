@@ -4,12 +4,12 @@ import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { triggerLightImpact } from '@/shared/platform';
 import type { PokemonSpriteItem } from '../types';
 import { formatSpriteLabel } from './formatSpriteLabel';
-import { styles } from './PokemonSpriteCarousel.styles';
+import { createPokemonSpriteCarouselStyles } from './PokemonSpriteCarousel.styles';
 import { getCircularSpriteIndex, getVisibleDotIndices } from './spriteCarouselMath';
 import {
   type SpriteStepDirection,
@@ -35,6 +35,8 @@ const PokemonSpriteCarouselComponent: React.FC<PokemonSpriteCarouselProps> = ({
   pokemonId, pokemonDisplayName, sprites, accentColor,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonSpriteCarouselStyles);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const total = sprites.length;
@@ -46,22 +48,16 @@ const PokemonSpriteCarouselComponent: React.FC<PokemonSpriteCarouselProps> = ({
 
   // English: Resets active sprite back to debut slot 0 whenever the previewed Pokémon changes
   // Español: Reinicia el sprite activo al slot 0 de debut cada vez que cambia el Pokémon previsualizado
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [pokemonId]);
+  useEffect(() => { setActiveIndex(0); }, [pokemonId]);
 
   // English: Prefetches only immediate circular neighbors [prev, next] into memory-disk cache
   // Español: Pre-carga únicamente los vecinos circulares inmediatos [prev, next] en caché memory-disk
   useEffect(() => {
-    if (!hasMultipleSprites) {
-      return;
-    }
+    if (!hasMultipleSprites) return;
     const urls = [sprites[prevIndex]?.url, sprites[nextIndex]?.url].filter(
       (url): url is string => typeof url === 'string' && url.length > 0
     );
-    if (urls.length > 0) {
-      void Image.prefetch(urls, 'memory-disk').catch(() => undefined);
-    }
+    if (urls.length > 0) void Image.prefetch(urls, 'memory-disk').catch(() => undefined);
   }, [hasMultipleSprites, nextIndex, prevIndex, sprites]);
 
   // English: Commits a circular sprite step with subtle haptic feedback
@@ -78,9 +74,7 @@ const PokemonSpriteCarouselComponent: React.FC<PokemonSpriteCarouselProps> = ({
   const handlePreviousPress = useCallback((): void => animateStep(-1), [animateStep]);
   const handleNextPress = useCallback((): void => animateStep(1), [animateStep]);
 
-  if (!activeSprite) {
-    return null;
-  }
+  if (!activeSprite) return null;
 
   const caption = formatSpriteLabel(activeSprite, t);
   const visibleDotIndices = hasMultipleSprites ? getVisibleDotIndices(safeActiveIndex, total) : [];
@@ -107,10 +101,7 @@ const PokemonSpriteCarouselComponent: React.FC<PokemonSpriteCarouselProps> = ({
   );
 
   const carouselRow = (
-    <View
-      style={styles.carouselRow}
-      accessibilityHint={hasMultipleSprites ? t('quickPreview.sprites.swipeHint') : undefined}
-    >
+    <View style={styles.carouselRow} accessibilityHint={hasMultipleSprites ? t('quickPreview.sprites.swipeHint') : undefined}>
       {hasMultipleSprites ? (
         <TouchableOpacity style={styles.navButton} activeOpacity={BUTTON_ACTIVE_OPACITY} hitSlop={metrics.hitSlop} onPress={handlePreviousPress} accessibilityRole="button" accessibilityLabel={t('quickPreview.sprites.previous')}>
           <Ionicons name="chevron-back" size={metrics.icons.md} color={colors.textPrimary} />

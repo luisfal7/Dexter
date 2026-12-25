@@ -2,11 +2,11 @@ import React, { useMemo, type ComponentProps } from 'react';
 import { ScrollView, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { EmptyState, LoadingState, TypeBadge } from '@/shared/components';
-import { colors, getPokemonTypeColor, metrics } from '@/shared/theme';
+import { getPokemonTypeColor, metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonMoveDamageClass, PokemonMoveDetail, PokemonMoveSummary } from '../types';
 import { formatMoveMechanics } from './formatMoveMechanics';
-import { styles } from './MoveDetailCard.styles';
+import { createMoveDetailCardStyles } from './MoveDetailCard.styles';
 
 // English: Layout ratio, opacity, and icon constants for the Move Detail Card
 // Español: Proporción de diseño, opacidad y constantes de íconos para Move Detail Card
@@ -54,6 +54,8 @@ const MoveDetailCardComponent: React.FC<MoveDetailCardProps> = ({
   move, detail, isLoading, isError, onRetry, onClose, testID,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createMoveDetailCardStyles);
   const { height: windowHeight } = useWindowDimensions();
   const maxCardHeight = Math.round(windowHeight * CARD_MAX_HEIGHT_RATIO);
   const notAvailable = t('pokemonDetail.moves.metrics.notAvailable');
@@ -65,7 +67,7 @@ const MoveDetailCardComponent: React.FC<MoveDetailCardProps> = ({
   const accuracy = detail?.accuracy ?? move.accuracy;
   const pp = detail?.pp ?? move.pp;
   const priority = detail?.priority ?? move.priority;
-  const accentColor = activeType ? getPokemonTypeColor(activeType) : colors.primary;
+  const accentColor = activeType ? getPokemonTypeColor(activeType, colors) : colors.primary;
 
   const learnLabel =
     move.learnMethod === 'level-up'

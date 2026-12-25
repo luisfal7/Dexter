@@ -1,19 +1,13 @@
 import React, { useCallback, useRef } from 'react';
-import {
-  View,
-  Text,
-  FlatList,
-  TouchableOpacity,
-  type ListRenderItemInfo,
-} from 'react-native';
+import { View, Text, FlatList, RefreshControl, TouchableOpacity, type ListRenderItemInfo } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { EmptyState, LoadingState, ScreenHeader } from '@/shared/components';
-import { colors } from '@/shared/theme';
+import { useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { TopTierPokemon, TopTierSortOrder } from '../types';
 import { TOP_TIER_ROW_STRIDE, TopTierItem } from './TopTierItem';
 import { TopTierSortButton } from './TopTierSortButton';
-import { styles } from './TopTierView.styles';
+import { createTopTierViewStyles } from './TopTierView.styles';
 
 // English: Virtualization tuning constants for 1,300+ row FlatList rendering at 60fps
 // Español: Constantes de ajuste de virtualización para renderizar más de 1,300 filas en FlatList a 60fps
@@ -54,20 +48,12 @@ const getItemLayout = (
 // English: Pure presentational full-catalog Top Tier ranking view with O(1) virtualization and pull-to-refresh
 // Español: Vista presentacional pura del ranking Top Tier completo con virtualización O(1) y pull-to-refresh
 const TopTierViewComponent: React.FC<TopTierViewProps> = ({
-  pokemonList,
-  totalAvailable,
-  isPartial,
-  sortOrder,
-  isLoading,
-  isRefetching,
-  isError,
-  onToggleSortOrder,
-  onRefresh,
-  onSelectPokemon,
-  onLongPressPokemon,
-  onBack,
+  pokemonList, totalAvailable, isPartial, sortOrder, isLoading, isRefetching, isError,
+  onToggleSortOrder, onRefresh, onSelectPokemon, onLongPressPokemon, onBack,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createTopTierViewStyles);
   const listRef = useRef<FlatList<TopTierPokemon>>(null);
 
   // English: Alternates sort direction and scrolls back to rank #1 cleanly
@@ -81,70 +67,40 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
   // Español: Renderiza una fila memoizada individual sin closures inline en onPress ni onLongPress
   const renderItem = useCallback(
     ({ item, index }: ListRenderItemInfo<TopTierPokemon>) => (
-      <TopTierItem
-        item={item}
-        rank={index + 1}
-        onPress={onSelectPokemon}
-        onLongPress={onLongPressPokemon}
-      />
+      <TopTierItem item={item} rank={index + 1} onPress={onSelectPokemon} onLongPress={onLongPressPokemon} />
     ),
     [onLongPressPokemon, onSelectPokemon]
   );
 
   // English: Extracts stable unique keys from numeric Pokémon identifiers
   // Español: Extrae claves únicas estables a partir de los identificadores numéricos de Pokémon
-  const keyExtractor = useCallback(
-    (item: TopTierPokemon): string => String(item.id),
-    []
-  );
+  const keyExtractor = useCallback((item: TopTierPokemon): string => String(item.id), []);
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScreenHeader
-        title={t('topTier.title')}
-        onBack={onBack}
-        backAccessibilityLabel={t('common.back')}
-      />
+      <ScreenHeader title={t('topTier.title')} onBack={onBack} backAccessibilityLabel={t('common.back')} />
 
       <View style={styles.controls}>
-        <Text style={styles.infoText}>
-          {t('topTier.rankingInfo', { count: pokemonList.length })}
-        </Text>
-        <TopTierSortButton
-          sortOrder={sortOrder}
-          onPress={handleToggleSortOrder}
-        />
+        <Text style={styles.infoText}>{t('topTier.rankingInfo', { count: pokemonList.length })}</Text>
+        <TopTierSortButton sortOrder={sortOrder} onPress={handleToggleSortOrder} />
       </View>
 
       {isPartial && pokemonList.length > 0 ? (
         <View style={styles.partialBanner}>
           <Text style={styles.partialBannerText}>
-            {t('topTier.partialNotice', {
-              loaded: pokemonList.length,
-              total: totalAvailable,
-            })}
+            {t('topTier.partialNotice', { loaded: pokemonList.length, total: totalAvailable })}
           </Text>
         </View>
       ) : null}
 
       {isLoading ? (
-        <LoadingState
-          color={colors.accentPurple}
-          message={t('common.loading')}
-          subtitle={t('topTier.fetchingGenerations')}
-        />
+        <LoadingState color={colors.accentPurple} message={t('common.loading')} subtitle={t('topTier.fetchingGenerations')} />
       ) : isError && pokemonList.length === 0 ? (
         <EmptyState
           iconName="alert-circle-outline"
           title={t('topTier.error')}
           action={
-            <TouchableOpacity
-              style={styles.retryButton}
-              activeOpacity={RETRY_ACTIVE_OPACITY}
-              onPress={onRefresh}
-              accessibilityRole="button"
-              accessibilityLabel={t('common.retry')}
-            >
+            <TouchableOpacity style={styles.retryButton} activeOpacity={RETRY_ACTIVE_OPACITY} onPress={onRefresh} accessibilityRole="button" accessibilityLabel={t('common.retry')}>
               <Text style={styles.retryLabel}>{t('common.retry')}</Text>
             </TouchableOpacity>
           }
@@ -163,8 +119,15 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
           windowSize={LIST_WINDOW_SIZE}
           updateCellsBatchingPeriod={UPDATE_CELLS_BATCHING_PERIOD_MS}
           removeClippedSubviews
-          refreshing={isRefetching}
-          onRefresh={onRefresh}
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefetching}
+              onRefresh={onRefresh}
+              tintColor={colors.accentPurple}
+              colors={[colors.accentPurple]}
+              progressBackgroundColor={colors.surface}
+            />
+          }
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
         />

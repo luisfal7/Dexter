@@ -6,11 +6,11 @@ import {
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState, LoadingState } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { usePokemonSearch, type PokemonSearchResult } from '@/features/pokedex';
 import type { CompareSelectionSummary } from '../types';
-import { styles } from './ComparePickerModal.styles';
+import { createComparePickerModalStyles } from './ComparePickerModal.styles';
 
 // English: Modal height budget, search result limit, and touch opacity constants
 // Español: Proporción de altura del modal, límite de resultados y opacidad táctil
@@ -44,14 +44,14 @@ const ComparePickerModalComponent: React.FC<ComparePickerModalProps> = ({
   visible, mode, replacingName, selectedIds, showDuplicateNotice, onSelectPokemon, onClose,
 }) => {
   const { t } = useTranslation();
+  const { colors, keyboardAppearance } = useTheme();
+  const styles = useThemedStyles(createComparePickerModalStyles);
   const { height: windowHeight } = useWindowDimensions();
   const [query, setQuery] = useState('');
 
   // English: Resets the search input each time the modal closes
   // Español: Reinicia el campo de búsqueda cada vez que el modal se cierra
-  useEffect(() => {
-    if (!visible) setQuery('');
-  }, [visible]);
+  useEffect(() => { if (!visible) setQuery(''); }, [visible]);
 
   const { results, isLoading, isError, refetch } = usePokemonSearch(query, PICKER_MAX_RESULTS);
   const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
@@ -102,7 +102,7 @@ const ComparePickerModalComponent: React.FC<ComparePickerModalProps> = ({
         </TouchableOpacity>
       );
     },
-    [mode, onSelectPokemon, selectedIdSet, t]
+    [colors, mode, onSelectPokemon, selectedIdSet, styles, t]
   );
 
   const keyExtractor = useCallback((item: PokemonSearchResult): string => String(item.id), []);
@@ -127,7 +127,17 @@ const ComparePickerModalComponent: React.FC<ComparePickerModalProps> = ({
 
           <View style={styles.searchBox}>
             <Ionicons name="search" size={metrics.icons.sm} color={colors.textMuted} />
-            <TextInput style={styles.searchInput} value={query} onChangeText={setQuery} placeholder={t('pokedex.searchPlaceholder')} placeholderTextColor={colors.textSubtle} autoCorrect={false} returnKeyType="search" />
+            <TextInput
+              style={styles.searchInput}
+              value={query}
+              onChangeText={setQuery}
+              placeholder={t('pokedex.searchPlaceholder')}
+              placeholderTextColor={colors.textSubtle}
+              selectionColor={colors.primary}
+              keyboardAppearance={keyboardAppearance}
+              autoCorrect={false}
+              returnKeyType="search"
+            />
             {query.length > 0 ? (
               <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} hitSlop={metrics.hitSlop} onPress={handleClearQuery} accessibilityRole="button" accessibilityLabel={t('common.close')}>
                 <Ionicons name="close-circle" size={metrics.icons.sm} color={colors.textMuted} />

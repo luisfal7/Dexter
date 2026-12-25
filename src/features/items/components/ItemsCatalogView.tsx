@@ -1,14 +1,14 @@
 import React, { useCallback, useRef } from 'react';
-import { FlatList, Text, TextInput, TouchableOpacity, View, type ListRenderItemInfo } from 'react-native';
+import { FlatList, RefreshControl, Text, TextInput, TouchableOpacity, View, type ListRenderItemInfo } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState, LoadingState, ScreenHeader } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { ItemCatalogEntry, ItemCategoryCounts, ItemCategoryFilter } from '../types';
 import { ITEM_ROW_STRIDE, ItemCatalogRow } from './ItemCatalogRow';
 import { ItemsCategoryBar } from './ItemsCategoryBar';
-import { styles } from './ItemsCatalogView.styles';
+import { createItemsCatalogViewStyles } from './ItemsCatalogView.styles';
 
 // English: Virtualization tuning constants for 2,000+ row FlatList scrolling at 60fps
 // Español: Constantes de ajuste de virtualización para scroll de 2,000+ filas en FlatList a 60fps
@@ -58,6 +58,8 @@ const ItemsCatalogViewComponent: React.FC<ItemsCatalogViewProps> = ({
   onSelectCategory, onResetFilters, onRefresh, onSelectItem, onBack,
 }) => {
   const { t } = useTranslation();
+  const { colors, keyboardAppearance } = useTheme();
+  const styles = useThemedStyles(createItemsCatalogViewStyles);
   const listRef = useRef<FlatList<ItemCatalogEntry>>(null);
   const hasActiveFilters = selectedCategory !== 'all' || searchQuery.trim().length > 0;
   const loadedCatalogCount = categoryCounts.all;
@@ -72,9 +74,7 @@ const ItemsCatalogViewComponent: React.FC<ItemsCatalogViewProps> = ({
   // English: Renders an individual memoized item row with zero inline closures
   // Español: Renderiza una fila memoizada individual de objeto sin closures inline
   const renderItem = useCallback(
-    ({ item }: ListRenderItemInfo<ItemCatalogEntry>) => (
-      <ItemCatalogRow item={item} onPress={onSelectItem} />
-    ),
+    ({ item }: ListRenderItemInfo<ItemCatalogEntry>) => <ItemCatalogRow item={item} onPress={onSelectItem} />,
     [onSelectItem]
   );
 
@@ -94,6 +94,8 @@ const ItemsCatalogViewComponent: React.FC<ItemsCatalogViewProps> = ({
           onChangeText={onChangeSearch}
           placeholder={t('items.searchPlaceholder')}
           placeholderTextColor={colors.textSubtle}
+          selectionColor={colors.primary}
+          keyboardAppearance={keyboardAppearance}
           returnKeyType="search"
           autoCorrect={false}
           autoCapitalize="none"
@@ -109,9 +111,7 @@ const ItemsCatalogViewComponent: React.FC<ItemsCatalogViewProps> = ({
       <ItemsCategoryBar selectedCategory={selectedCategory} categoryCounts={categoryCounts} onSelectCategory={handleSelectCategory} />
 
       {!isLoading && loadedCatalogCount > 0 ? (
-        <View style={styles.metaRow}>
-          <Text style={styles.resultsCount}>{t('items.resultsCount', { count: items.length })}</Text>
-        </View>
+        <View style={styles.metaRow}><Text style={styles.resultsCount}>{t('items.resultsCount', { count: items.length })}</Text></View>
       ) : null}
 
       {isPartial && loadedCatalogCount > 0 ? (
@@ -152,7 +152,16 @@ const ItemsCatalogViewComponent: React.FC<ItemsCatalogViewProps> = ({
           getItemLayout={getItemLayout} initialNumToRender={INITIAL_NUM_TO_RENDER}
           maxToRenderPerBatch={MAX_TO_RENDER_PER_BATCH} windowSize={LIST_WINDOW_SIZE}
           updateCellsBatchingPeriod={UPDATE_CELLS_BATCHING_PERIOD_MS} removeClippedSubviews
-          refreshing={isRefetching} onRefresh={onRefresh} contentContainerStyle={styles.listContent}
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefetching}
+              onRefresh={onRefresh}
+              tintColor={colors.categories.items}
+              colors={[colors.categories.items]}
+              progressBackgroundColor={colors.surface}
+            />
+          }
+          contentContainerStyle={styles.listContent}
           keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
         />
       )}

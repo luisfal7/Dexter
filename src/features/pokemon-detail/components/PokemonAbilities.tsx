@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonAbilitySummary } from '../types';
 import { AbilityDetailModal } from './AbilityDetailModal';
-import { styles } from './PokemonAbilities.styles';
+import { createPokemonAbilitiesStyles } from './PokemonAbilities.styles';
 
 // English: Touch feedback opacity and micro badge icon size for interactive ability chips
 // Español: Opacidad táctil y tamaño de micro-ícono para los chips interactivos de habilidades
@@ -28,24 +28,19 @@ const PokemonAbilitiesComponent: React.FC<PokemonAbilitiesProps> = ({
   accentColor,
 }) => {
   const { t } = useTranslation();
-  const [selectedAbility, setSelectedAbility] =
-    useState<PokemonAbilitySummary | null>(null);
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonAbilitiesStyles);
+  const [selectedAbility, setSelectedAbility] = useState<PokemonAbilitySummary | null>(null);
 
   // English: Automatically closes any open ability modal when navigating to another Pokémon
   // Español: Cierra automáticamente cualquier modal de habilidad abierto al navegar a otro Pokémon
-  useEffect(() => {
-    setSelectedAbility(null);
-  }, [pokemonId]);
+  useEffect(() => { setSelectedAbility(null); }, [pokemonId]);
 
   // English: Closes the Ability Detail Card modal preserving About tab scroll position
   // Español: Cierra el modal Ability Detail Card preservando la posición de scroll de la pestaña About
-  const handleCloseModal = useCallback((): void => {
-    setSelectedAbility(null);
-  }, []);
+  const handleCloseModal = useCallback((): void => { setSelectedAbility(null); }, []);
 
-  if (abilities.length === 0) {
-    return null;
-  }
+  if (abilities.length === 0) return null;
 
   return (
     <View style={styles.section}>
@@ -65,32 +60,19 @@ const PokemonAbilitiesComponent: React.FC<PokemonAbilitiesProps> = ({
               accessibilityRole="button"
               accessibilityLabel={`${ability.name}, ${badgeLabel}`}
               accessibilityHint={t('pokemonDetail.abilities.tapHint')}
-              style={[
-                styles.abilityChip,
-                ability.isHidden && styles.abilityChipHidden,
-              ]}
+              style={[styles.abilityChip, ability.isHidden && styles.abilityChipHidden]}
             >
               <View style={styles.chipContent}>
-                <Text style={styles.abilityName} numberOfLines={1}>
-                  {ability.name}
-                </Text>
+                <Text style={styles.abilityName} numberOfLines={1}>{ability.name}</Text>
 
                 {ability.isHidden ? (
                   <View style={styles.hiddenBadge}>
-                    <Ionicons
-                      name="sparkles"
-                      size={HIDDEN_ICON_SIZE}
-                      color={colors.textInverse}
-                    />
-                    <Text style={styles.hiddenBadgeText} numberOfLines={1}>
-                      {badgeLabel}
-                    </Text>
+                    <Ionicons name="sparkles" size={HIDDEN_ICON_SIZE} color={colors.textInverse} />
+                    <Text style={styles.hiddenBadgeText} numberOfLines={1}>{badgeLabel}</Text>
                   </View>
                 ) : (
                   <View style={styles.normalBadge}>
-                    <Text style={styles.normalBadgeText} numberOfLines={1}>
-                      {badgeLabel}
-                    </Text>
+                    <Text style={styles.normalBadgeText} numberOfLines={1}>{badgeLabel}</Text>
                   </View>
                 )}
               </View>
@@ -105,11 +87,7 @@ const PokemonAbilitiesComponent: React.FC<PokemonAbilitiesProps> = ({
         })}
       </View>
 
-      <AbilityDetailModal
-        ability={selectedAbility}
-        accentColor={accentColor}
-        onClose={handleCloseModal}
-      />
+      <AbilityDetailModal ability={selectedAbility} accentColor={accentColor} onClose={handleCloseModal} />
     </View>
   );
 };

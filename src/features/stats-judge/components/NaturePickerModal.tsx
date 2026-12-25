@@ -2,11 +2,11 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, Text, TextInput, TouchableOpacity, useWindowDimensions, View, type ListRenderItemInfo } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { POKEMON_NATURES } from '../hooks';
 import type { NatureModifiableStatKey, PokemonNatureId, PokemonNatureInfo } from '../types';
-import { styles } from './NaturePickerModal.styles';
+import { createNaturePickerModalStyles } from './NaturePickerModal.styles';
 
 // English: Modal height proportion and touch opacity constants for the 25-Nature picker
 // Español: Proporción de altura del modal y opacidad táctil para el selector de 25 Naturalezas
@@ -48,14 +48,14 @@ const NaturePickerModalComponent: React.FC<NaturePickerModalProps> = ({
   visible, selectedNatureId, onSelectNature, onClose,
 }) => {
   const { t } = useTranslation();
+  const { colors, keyboardAppearance } = useTheme();
+  const styles = useThemedStyles(createNaturePickerModalStyles);
   const { height: windowHeight } = useWindowDimensions();
   const [query, setQuery] = useState('');
 
   // English: Clears the filter input whenever the modal closes
   // Español: Limpia el campo de filtro cada vez que el modal se cierra
-  useEffect(() => {
-    if (!visible) setQuery('');
-  }, [visible]);
+  useEffect(() => { if (!visible) setQuery(''); }, [visible]);
 
   const filteredNatures = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -94,7 +94,7 @@ const NaturePickerModalComponent: React.FC<NaturePickerModalProps> = ({
         </TouchableOpacity>
       );
     },
-    [onSelectNature, selectedNatureId, t]
+    [colors.categories.statsJudge, onSelectNature, selectedNatureId, styles, t]
   );
 
   const keyExtractor = useCallback((item: PokemonNatureInfo): string => item.id, []);
@@ -117,7 +117,7 @@ const NaturePickerModalComponent: React.FC<NaturePickerModalProps> = ({
 
           <View style={styles.searchBox}>
             <Ionicons name="search" size={metrics.icons.sm} color={colors.textMuted} />
-            <TextInput style={styles.searchInput} value={query} onChangeText={setQuery} placeholder={t('common.search')} placeholderTextColor={colors.textSubtle} autoCorrect={false} />
+            <TextInput style={styles.searchInput} value={query} onChangeText={setQuery} placeholder={t('common.search')} placeholderTextColor={colors.textSubtle} selectionColor={colors.primary} keyboardAppearance={keyboardAppearance} autoCorrect={false} />
             {query.length > 0 ? (
               <TouchableOpacity activeOpacity={ROW_ACTIVE_OPACITY} hitSlop={metrics.hitSlop} onPress={() => setQuery('')} accessibilityRole="button" accessibilityLabel={t('common.close')}>
                 <Ionicons name="close-circle" size={metrics.icons.sm} color={colors.textMuted} />

@@ -1,22 +1,13 @@
 import React, { useCallback } from 'react';
-import {
-  View,
-  Text,
-  FlatList,
-  type ListRenderItemInfo,
-} from 'react-native';
+import { View, Text, FlatList, type ListRenderItemInfo } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import {
-  EmptyState,
-  LoadingState,
-  ScreenHeader,
-  TypeBadge,
-} from '@/shared/components';
+import { EmptyState, LoadingState, ScreenHeader, TypeBadge } from '@/shared/components';
+import { useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { FavoritePokemon } from '@/shared/types';
 import type { FavoriteGroupKey, FavoriteTypeGroup } from '../types';
 import { FavoritePokemonCard } from './FavoritePokemonCard';
-import { styles } from './FavoritesView.styles';
+import { createFavoritesViewStyles } from './FavoritesView.styles';
 
 // English: Strictly typed props for the pure presentational FavoritesView component
 // Español: Props estrictamente tipadas para el componente presentacional puro FavoritesView
@@ -48,6 +39,7 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
   onBack,
 }) => {
   const { t } = useTranslation();
+  const styles = useThemedStyles(createFavoritesViewStyles);
 
   // English: Renders a single type section header followed by its two-column favorite cards grid
   // Español: Renderiza la cabecera de una sección de tipo seguida por su cuadrícula de tarjetas en dos columnas
@@ -97,7 +89,7 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
         </View>
       );
     },
-    [onLongPressPokemon, onRemoveFavorite, onSelectPokemon, t]
+    [onLongPressPokemon, onRemoveFavorite, onSelectPokemon, styles, t]
   );
 
   // English: Extracts stable unique keys from primary type group identifiers

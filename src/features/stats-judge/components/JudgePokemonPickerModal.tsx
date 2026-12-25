@@ -6,11 +6,11 @@ import {
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState, LoadingState } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { usePokemonSearch, type PokemonSearchResult } from '@/features/pokedex';
 import type { SelectedJudgePokemon } from '../types';
-import { styles } from './JudgePokemonPickerModal.styles';
+import { createJudgePokemonPickerModalStyles } from './JudgePokemonPickerModal.styles';
 
 // English: Modal height ratio, result cap, and touch opacity constants for the Pokémon picker
 // Español: Proporción de altura del modal, límite de resultados y opacidad táctil del selector
@@ -45,14 +45,14 @@ const JudgePokemonPickerModalComponent: React.FC<JudgePokemonPickerModalProps> =
   visible, selectedPokemonId, onSelectPokemon, onClose,
 }) => {
   const { t } = useTranslation();
+  const { colors, keyboardAppearance } = useTheme();
+  const styles = useThemedStyles(createJudgePokemonPickerModalStyles);
   const { height: windowHeight } = useWindowDimensions();
   const [query, setQuery] = useState('');
 
   // English: Resets the search text whenever the picker closes
   // Español: Reinicia el texto de búsqueda cada vez que el selector se cierra
-  useEffect(() => {
-    if (!visible) setQuery('');
-  }, [visible]);
+  useEffect(() => { if (!visible) setQuery(''); }, [visible]);
 
   const { results, isLoading, isError, refetch } = usePokemonSearch(query, PICKER_MAX_RESULTS);
   const modalHeight = Math.round(windowHeight * PICKER_HEIGHT_RATIO);
@@ -89,7 +89,7 @@ const JudgePokemonPickerModalComponent: React.FC<JudgePokemonPickerModalProps> =
         </TouchableOpacity>
       );
     },
-    [onSelectPokemon, selectedPokemonId]
+    [colors.categories.statsJudge, onSelectPokemon, selectedPokemonId, styles]
   );
 
   const keyExtractor = useCallback((item: PokemonSearchResult): string => String(item.id), []);
@@ -111,7 +111,7 @@ const JudgePokemonPickerModalComponent: React.FC<JudgePokemonPickerModalProps> =
 
           <View style={styles.searchBox}>
             <Ionicons name="search" size={metrics.icons.sm} color={colors.textMuted} />
-            <TextInput style={styles.searchInput} value={query} onChangeText={setQuery} placeholder={t('pokedex.searchPlaceholder')} placeholderTextColor={colors.textSubtle} autoCorrect={false} returnKeyType="search" />
+            <TextInput style={styles.searchInput} value={query} onChangeText={setQuery} placeholder={t('pokedex.searchPlaceholder')} placeholderTextColor={colors.textSubtle} selectionColor={colors.primary} keyboardAppearance={keyboardAppearance} autoCorrect={false} returnKeyType="search" />
             {query.length > 0 ? (
               <TouchableOpacity activeOpacity={ROW_ACTIVE_OPACITY} hitSlop={metrics.hitSlop} onPress={() => setQuery('')} accessibilityRole="button" accessibilityLabel={t('common.close')}>
                 <Ionicons name="close-circle" size={metrics.icons.sm} color={colors.textMuted} />

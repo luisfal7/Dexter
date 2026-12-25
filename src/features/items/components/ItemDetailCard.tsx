@@ -3,7 +3,7 @@ import { ScrollView, Text, TouchableOpacity, useWindowDimensions, View } from 'r
 import { Image } from 'expo-image';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { EmptyState, LoadingState } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
   ItemAttributeKey,
@@ -13,7 +13,7 @@ import type {
   ItemHeldByPokemon,
 } from '../types';
 import { BerryProfileSection } from './BerryProfileSection';
-import { styles } from './ItemDetailCard.styles';
+import { createItemDetailCardStyles } from './ItemDetailCard.styles';
 import { ItemDetailExtras } from './ItemDetailExtras';
 
 // English: Layout ratio and touch feedback opacity constants for ItemDetailCard
@@ -70,6 +70,8 @@ const ItemDetailCardComponent: React.FC<ItemDetailCardProps> = ({
   item, detail, isLoading, isError, onRetry, onSelectPokemon, onClose, testID,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createItemDetailCardStyles);
   const { height: windowHeight } = useWindowDimensions();
   const [failedSpriteUrl, setFailedSpriteUrl] = useState<string | null>(null);
 
@@ -87,9 +89,7 @@ const ItemDetailCardComponent: React.FC<ItemDetailCardProps> = ({
 
   // English: Records a failed sprite URL to display the clean category icon fallback immediately
   // Español: Registra una URL de sprite fallida para mostrar el respaldo vectorial de categoría de inmediato
-  const handleSpriteError = useCallback((): void => {
-    setFailedSpriteUrl(activeSpriteUrl);
-  }, [activeSpriteUrl]);
+  const handleSpriteError = useCallback((): void => { setFailedSpriteUrl(activeSpriteUrl); }, [activeSpriteUrl]);
 
   return (
     <View style={[styles.card, { maxHeight: maxCardHeight }]} testID={testID}>

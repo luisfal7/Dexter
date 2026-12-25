@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
-import { colors, getPokemonTypeColor } from '@/shared/theme';
+import { getPokemonTypeColor, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
   EvolutionStage,
@@ -16,7 +16,7 @@ import type {
 import { PokemonDetailHeroGallery } from './PokemonDetailHeroGallery';
 import { PokemonDetailTabContent } from './PokemonDetailTabContent';
 import { PokemonDetailTabs, type PokemonDetailTab } from './PokemonDetailTabs';
-import { styles } from './PokemonDetailView.styles';
+import { createPokemonDetailViewStyles } from './PokemonDetailView.styles';
 import { PokemonHeader } from './PokemonHeader';
 import { useDetailHeroGallery } from './useDetailHeroGallery';
 import { usePokemonDetailParallax } from './usePokemonDetailParallax';
@@ -59,6 +59,8 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
   isEvolutionLoading, onSelectEvolution, typeMatchups, isMatchupsLoading, onOpenStatsJudge,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonDetailViewStyles);
   const isScreenFocused = useIsFocused();
   const [activeTab, setActiveTab] = useState<PokemonDetailTab>('about');
   const [isShiny, setIsShiny] = useState(false);
@@ -79,13 +81,11 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
   });
 
   const accentColor =
-    pokemon && pokemon.types.length > 0 ? getPokemonTypeColor(pokemon.types[0]) : fallbackColor ?? colors.primary;
+    pokemon && pokemon.types.length > 0 ? getPokemonTypeColor(pokemon.types[0], colors) : fallbackColor ?? colors.primary;
 
   // English: Toggles normal and shiny hero sprite collections, resetting immediately to slot 0
   // Español: Alterna las colecciones de sprites del hero normal y shiny, reiniciando de inmediato al slot 0
-  const handleToggleShiny = useCallback((): void => {
-    setIsShiny((previous) => !previous);
-  }, []);
+  const handleToggleShiny = useCallback((): void => { setIsShiny((previous) => !previous); }, []);
 
   const sharedHeaderProps = {
     id: displayId, name: pokemon?.localizedName ?? fallbackName,

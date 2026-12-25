@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { colors, getPokemonTypeColor } from '@/shared/theme';
+import { getPokemonTypeColor, useTheme } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import {
   usePokemonDetail,
@@ -28,18 +28,14 @@ export interface PokemonDetailContainerProps {
 
 // English: Normalizes a route parameter that may arrive as a string array
 // Español: Normaliza un parámetro de ruta que puede llegar como un arreglo de cadenas
-const resolveParamValue = (
-  value: string | string[] | undefined
-): string | undefined => {
+const resolveParamValue = (value: string | string[] | undefined): string | undefined => {
   return Array.isArray(value) ? value[0] : value;
 };
 
 // English: Parses a numeric Pokémon identifier safely with zero fallback
 // Español: Parsea un identificador numérico de Pokémon de forma segura con respaldo cero
 const parseNumericId = (value: number | string | undefined): number => {
-  if (typeof value === 'number' && Number.isFinite(value)) {
-    return value;
-  }
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
   const parsed = Number.parseInt(String(value ?? '0'), 10);
   return Number.isNaN(parsed) ? 0 : parsed;
 };
@@ -53,6 +49,7 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
 }) => {
   const router = useRouter();
   const { i18n } = useTranslation();
+  const { colors } = useTheme();
   const routeParams = useLocalSearchParams<PokemonDetailRouteParams>();
 
   const resolvedId = propId ?? resolveParamValue(routeParams.id);
@@ -83,9 +80,7 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
 
   // English: Returns to the previous screen in the navigation stack
   // Español: Regresa a la pantalla anterior en la pila de navegación
-  const handleBackPressed = useCallback((): void => {
-    router.back();
-  }, [router]);
+  const handleBackPressed = useCallback((): void => { router.back(); }, [router]);
 
   // English: Navigates to a selected evolution stage reusing the current accent color fallback
   // Español: Navega hacia una etapa evolutiva seleccionada reutilizando el color de acento actual como respaldo
@@ -93,19 +88,15 @@ export const PokemonDetailContainer: React.FC<PokemonDetailContainerProps> = ({
     (stage: EvolutionStage): void => {
       const nextColor =
         pokemon && pokemon.types.length > 0
-          ? getPokemonTypeColor(pokemon.types[0])
+          ? getPokemonTypeColor(pokemon.types[0], colors)
           : resolvedColor ?? colors.primary;
 
       router.push({
         pathname: '/pokemon/[id]',
-        params: {
-          id: String(stage.id),
-          name: stage.name,
-          color: nextColor,
-        },
+        params: { id: String(stage.id), name: stage.name, color: nextColor },
       });
     },
-    [pokemon, resolvedColor, router]
+    [colors, pokemon, resolvedColor, router]
   );
 
   // English: Navigates to the IV Stats Judge passing the current Pokémon context via route params

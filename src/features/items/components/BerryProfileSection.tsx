@@ -1,10 +1,10 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { TypeBadge } from '@/shared/components';
-import { colors } from '@/shared/theme';
+import { useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { BerryFirmnessKey, BerryFlavorKey, BerryProfile } from '../types';
-import { styles } from './BerryProfileSection.styles';
+import { createBerryProfileSectionStyles } from './BerryProfileSection.styles';
 
 // English: Maximum official PokeAPI berry flavor potency scale (0..40) used for bar proportions
 // Español: Escala máxima oficial de potencia de sabor de bayas en PokéAPI (0..40) usada en las barras
@@ -46,6 +46,8 @@ const getFlavorBarWidthPercent = (potency: number): `${number}%` => {
 // Español: Bloque presentacional de Perfil de Baya con grilla 2x2 de cultivo, Don Natural y barras de sabores activos
 const BerryProfileSectionComponent: React.FC<BerryProfileSectionProps> = ({ profile }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createBerryProfileSectionStyles);
 
   const firmnessLabel = profile.firmness
     ? t(FIRMNESS_LABEL_KEYS[profile.firmness])

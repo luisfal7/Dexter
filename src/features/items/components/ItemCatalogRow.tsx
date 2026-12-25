@@ -3,10 +3,10 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { TypeBadge } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { ItemCatalogEntry, ItemCategoryBucket } from '../types';
-import { ITEM_ROW_STRIDE, styles } from './ItemCatalogRow.styles';
+import { createItemCatalogRowStyles, ITEM_ROW_STRIDE } from './ItemCatalogRow.styles';
 
 // English: Active touch opacity constant for flat catalog rows
 // Español: Constante de opacidad táctil activa para filas planas del catálogo
@@ -29,13 +29,8 @@ const CATEGORY_LABEL_KEYS = {
 // English: Semantic fallback icons displayed cleanly when an item lacks a sprite or fails to load
 // Español: Íconos semánticos de respaldo mostrados limpiamente cuando un objeto no tiene sprite o falla al cargar
 const CATEGORY_FALLBACK_ICONS: Readonly<Record<ItemCategoryBucket, MaterialIconName>> = {
-  berries: 'fruit-cherries',
-  pokeballs: 'pokeball',
-  heldBattle: 'shield-sword',
-  evolution: 'crystal-ball',
-  medicine: 'pill',
-  machines: 'disc',
-  other: 'bag-personal',
+  berries: 'fruit-cherries', pokeballs: 'pokeball', heldBattle: 'shield-sword',
+  evolution: 'crystal-ball', medicine: 'pill', machines: 'disc', other: 'bag-personal',
 };
 
 // English: Strictly typed props for the private memoized ItemCatalogRow component
@@ -49,6 +44,8 @@ export interface ItemCatalogRowProps {
 // Español: Fila plana de altura fija con caché expo-image, respaldo vectorial, insignia de categoría y precio/etiqueta
 const ItemCatalogRowComponent: React.FC<ItemCatalogRowProps> = ({ item, onPress }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createItemCatalogRowStyles);
   const [failedSpriteUrl, setFailedSpriteUrl] = useState<string | null>(null);
 
   const categoryColor = colors.itemCategories[item.categoryBucket];
@@ -70,15 +67,11 @@ const ItemCatalogRowComponent: React.FC<ItemCatalogRowProps> = ({ item, onPress 
 
   // English: Emits the tapped item entry without inline closures in FlatList.renderItem
   // Español: Emite el objeto pulsado sin closures inline en FlatList.renderItem
-  const handlePress = useCallback((): void => {
-    onPress?.(item);
-  }, [item, onPress]);
+  const handlePress = useCallback((): void => { onPress?.(item); }, [item, onPress]);
 
   // English: Records the failed URL so recycled rows immediately show the clean vector fallback
   // Español: Registra la URL fallida para que las filas recicladas muestren de inmediato el respaldo vectorial
-  const handleImageError = useCallback((): void => {
-    setFailedSpriteUrl(item.spriteUrl);
-  }, [item.spriteUrl]);
+  const handleImageError = useCallback((): void => { setFailedSpriteUrl(item.spriteUrl); }, [item.spriteUrl]);
 
   return (
     <TouchableOpacity
@@ -115,12 +108,7 @@ const ItemCatalogRowComponent: React.FC<ItemCatalogRowProps> = ({ item, onPress 
 
       <View style={styles.rightColumn}>
         {item.isMachine && item.machineMoveType !== null && machineTypeLabel !== null ? (
-          <TypeBadge
-            type={item.machineMoveType}
-            label={machineTypeLabel}
-            variant="pill"
-            size="sm"
-          />
+          <TypeBadge type={item.machineMoveType} label={machineTypeLabel} variant="pill" size="sm" />
         ) : kindTagLabel ? (
           <View style={[styles.kindTag, { borderColor: categoryColor }]}>
             <Text style={[styles.kindTagText, { color: categoryColor }]} numberOfLines={1}>{kindTagLabel}</Text>

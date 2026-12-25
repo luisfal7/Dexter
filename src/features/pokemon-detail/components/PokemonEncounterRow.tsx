@@ -1,10 +1,10 @@
 import React, { type ComponentProps } from 'react';
 import { Text, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonEncounterConditionKey, PokemonEncounterEntry, PokemonEncounterMethodKey } from '../types';
-import { styles } from './PokemonEncounterRow.styles';
+import { createPokemonEncounterRowStyles } from './PokemonEncounterRow.styles';
 
 // English: Semantic capture chance thresholds separating high, medium, and rare encounter probabilities
 // Español: Umbrales semánticos de probabilidad que distinguen encuentros frecuentes, medios y raros
@@ -67,7 +67,7 @@ const FALLBACK_METHOD_ICON: MaterialIconName = 'map-marker-outline';
 
 // English: Resolves the semantic pill color token from the consolidated encounter percentage
 // Español: Resuelve el token de color semántico de la píldora a partir del porcentaje consolidado
-const getEncounterChanceColor = (chance: number): string => {
+const getEncounterChanceColor = (chance: number, colors: ColorPalette): string => {
   if (chance >= HIGH_CHANCE_THRESHOLD) return colors.encounterChance.high;
   if (chance >= MEDIUM_CHANCE_THRESHOLD) return colors.encounterChance.medium;
   return colors.encounterChance.low;
@@ -83,6 +83,8 @@ export interface PokemonEncounterRowProps {
 // Español: Fila escaneable de encuentro salvaje con ubicación, probabilidad, ícono de método, nivel y condiciones
 const PokemonEncounterRowComponent: React.FC<PokemonEncounterRowProps> = ({ entry }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonEncounterRowStyles);
 
   const methodLabel = entry.methodKey ? t(METHOD_LABEL_KEYS[entry.methodKey]) : entry.methodFallbackLabel;
   const methodIcon = entry.methodKey ? METHOD_ICONS[entry.methodKey] : FALLBACK_METHOD_ICON;
@@ -98,7 +100,7 @@ const PokemonEncounterRowComponent: React.FC<PokemonEncounterRowProps> = ({ entr
       <View style={styles.topRow}>
         <Text style={styles.locationName} numberOfLines={2}>{entry.locationName}</Text>
         {entry.chance !== null ? (
-          <View style={[styles.chancePill, { backgroundColor: getEncounterChanceColor(entry.chance) }]}>
+          <View style={[styles.chancePill, { backgroundColor: getEncounterChanceColor(entry.chance, colors) }]}>
             <Text style={styles.chanceText} numberOfLines={1}>
               {t('pokemonDetail.encounters.chanceValue', { chance: entry.chance })}
             </Text>

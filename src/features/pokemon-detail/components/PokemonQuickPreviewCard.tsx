@@ -2,12 +2,12 @@ import React, { useMemo } from 'react';
 import { TouchableOpacity, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState, LoadingState, TypeBadge } from '@/shared/components';
-import { colors, getPokemonTypeColor, metrics } from '@/shared/theme';
+import { getPokemonTypeColor, metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { CryPlaybackStatus } from '@/shared/platform';
 import type { PokemonSummary } from '@/shared/types';
 import type { PokemonDetail, PokemonSpriteItem } from '../types';
-import { styles } from './PokemonQuickPreviewCard.styles';
+import { createPokemonQuickPreviewCardStyles } from './PokemonQuickPreviewCard.styles';
 import { PokemonSpriteCarousel } from './PokemonSpriteCarousel';
 
 // English: Formatting and interaction constants for the quick preview card
@@ -48,11 +48,13 @@ const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> =
   pokemon, detail, isLoading, isError, cryStatus, onReplayCry, onRetry, onClose, onOpenDetail, testID,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonQuickPreviewCardStyles);
   const displayId = detail?.id ?? pokemon.id;
   const displayName = detail?.localizedName ?? formatDisplayName(pokemon.name);
   const formattedId = `#${String(displayId).padStart(POKEDEX_ID_PAD_LENGTH, '0')}`;
   const accentColor =
-    detail && detail.types.length > 0 ? getPokemonTypeColor(detail.types[0]) : colors.primary;
+    detail && detail.types.length > 0 ? getPokemonTypeColor(detail.types[0], colors) : colors.primary;
   const isCryDisabled = cryStatus === 'unavailable' || !detail?.cryUrl;
   const cryIconColor = cryStatus === 'playing' ? colors.shinyGold : colors.textInverse;
   const descriptionText =
@@ -63,9 +65,7 @@ const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> =
   // English: Guarantees a safe single-sprite fallback array while full detail data is loading
   // Español: Garantiza un arreglo seguro de un sprite de respaldo mientras los datos de detalle cargan
   const carouselSprites = useMemo<readonly PokemonSpriteItem[]>(() => {
-    if (detail && detail.sprites.length > 0) {
-      return detail.sprites;
-    }
+    if (detail && detail.sprites.length > 0) return detail.sprites;
     return [{ id: `loading-fallback-${pokemon.id}`, url: detail?.classicSpriteUrl ?? pokemon.imageUrl, category: 'classic', variant: 'front', isAnimated: false }];
   }, [detail, pokemon.id, pokemon.imageUrl]);
 
@@ -114,22 +114,16 @@ const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> =
                 <TypeBadge key={typeName} type={typeName} label={t(`pokedex.types.${typeName}`, { defaultValue: formatDisplayName(typeName) })} variant="pill" size="sm" />
               ))}
             </View>
-            <Text style={styles.description} numberOfLines={DESCRIPTION_MAX_LINES}>
-              {descriptionText}
-            </Text>
+            <Text style={styles.description} numberOfLines={DESCRIPTION_MAX_LINES}>{descriptionText}</Text>
             <View style={styles.metricsCard}>
               <View style={styles.metricItem}>
                 <Text style={styles.metricLabel}>{t('pokemonDetail.about.height')}</Text>
-                <Text style={styles.metricValue}>
-                  {t('common.units.meters', { value: detail.heightInMeters })}
-                </Text>
+                <Text style={styles.metricValue}>{t('common.units.meters', { value: detail.heightInMeters })}</Text>
               </View>
               <View style={styles.metricDivider} />
               <View style={styles.metricItem}>
                 <Text style={styles.metricLabel}>{t('pokemonDetail.about.weight')}</Text>
-                <Text style={styles.metricValue}>
-                  {t('common.units.kilograms', { value: detail.weightInKg })}
-                </Text>
+                <Text style={styles.metricValue}>{t('common.units.kilograms', { value: detail.weightInKg })}</Text>
               </View>
             </View>
           </>

@@ -2,10 +2,10 @@ import React from 'react';
 import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, getPokemonTypeColor, metrics } from '@/shared/theme';
+import { getPokemonTypeColor, metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { ComparePokemonSlotState } from '../types';
-import { styles } from './CompareSlotBar.styles';
+import { createCompareSlotBarStyles } from './CompareSlotBar.styles';
 
 // English: Touch feedback opacity and micro icon sizes for the persistent compare dock
 // Español: Opacidad táctil y tamaños de micro-íconos para el dock persistente de comparativa
@@ -38,6 +38,8 @@ const CompareSlotBarComponent: React.FC<CompareSlotBarProps> = ({
   slots, maxSlots, onAddPress, onReplaceSlot, onRemoveSlot,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createCompareSlotBarStyles);
   const isFull = slots.length >= maxSlots;
 
   return (
@@ -54,7 +56,7 @@ const CompareSlotBarComponent: React.FC<CompareSlotBarProps> = ({
           const spriteUrl = slot.entry?.spriteUrl ?? slot.summary.imageUrl;
           const ringColor =
             slot.entry && slot.entry.types.length > 0
-              ? getPokemonTypeColor(slot.entry.types[0])
+              ? getPokemonTypeColor(slot.entry.types[0], colors)
               : slot.isError
                 ? colors.danger
                 : colors.compare.slotBorder;

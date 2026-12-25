@@ -1,7 +1,7 @@
 import React, { type ComponentProps } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonMoveDamageClass, PokemonMoveLearnMethod } from '../types';
 import {
@@ -9,7 +9,7 @@ import {
   type MoveCategoryFilter,
   type MoveMethodFilter,
 } from './moveFilters';
-import { styles } from './PokemonMovesFilterBar.styles';
+import { createPokemonMovesFilterBarStyles } from './PokemonMovesFilterBar.styles';
 
 // English: Active opacity and icon size constants for flat filter controls
 // Español: Constantes de opacidad activa y tamaño de ícono para los controles planos de filtro
@@ -59,6 +59,8 @@ const PokemonMovesFilterBarComponent: React.FC<PokemonMovesFilterBarProps> = ({
   isCatalogLoading, accentColor, onSelectMethod, onSelectCategory, onResetFilters,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonMovesFilterBarStyles);
   const methodOptions: readonly MoveMethodFilter[] = ['all', ...availableMethods];
   const allCategoriesLabel = t('pokemonDetail.moves.filters.allCategories');
   const activeCategoryAccessibilityLabel =
@@ -90,10 +92,7 @@ const PokemonMovesFilterBarComponent: React.FC<PokemonMovesFilterBarProps> = ({
         })}
       </View>
 
-      <View
-        style={styles.categoryTray}
-        accessibilityLabel={activeCategoryAccessibilityLabel}
-      >
+      <View style={styles.categoryTray} accessibilityLabel={activeCategoryAccessibilityLabel}>
         {ORDERED_DAMAGE_CATEGORIES.map((category) => {
           const isSelected = selectedCategory === category;
           const label = t(`pokemonDetail.moves.categories.${category}`);

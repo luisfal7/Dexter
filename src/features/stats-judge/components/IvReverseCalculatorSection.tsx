@@ -4,14 +4,14 @@ import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { getSpriteUrl } from '@/shared/api';
 import { LoadingState } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { MAX_POKEMON_LEVEL, MAX_TOTAL_EV, MIN_POKEMON_LEVEL, POKEMON_NATURES_BY_ID, SHEDINJA_POKEMON_ID } from '../hooks';
 import type {
   JudgeStatKey, PokemonBaseStatsMap, PokemonEvMap, PokemonNatureId,
   PokemonObservedStatsMap, PokemonStatBoundsMap, ReverseStatCalcResult, SelectedJudgePokemon,
 } from '../types';
-import { styles } from './IvReverseCalculatorSection.styles';
+import { createIvReverseCalculatorSectionStyles } from './IvReverseCalculatorSection.styles';
 import { IvReverseStatInputsCard } from './IvReverseStatInputsCard';
 import { NATURE_LABEL_KEYS, NATURE_STAT_LABEL_KEYS } from './NaturePickerModal';
 import { usePressAndHoldStepper } from './usePressAndHoldStepper';
@@ -52,6 +52,8 @@ const IvReverseCalculatorSectionComponent: React.FC<IvReverseCalculatorSectionPr
   onChangeStatEv, onStepObservedStat, onCommitObservedStat, onRetryBaseStats,
 }) => {
   const { t } = useTranslation();
+  const { colors, keyboardAppearance } = useTheme();
+  const styles = useThemedStyles(createIvReverseCalculatorSectionStyles);
   const [showEvs, setShowEvs] = useState(false);
   const [levelDraft, setLevelDraft] = useState<string | null>(null);
   const levelDraftRef = useRef<string | null>(null);
@@ -130,7 +132,7 @@ const IvReverseCalculatorSectionComponent: React.FC<IvReverseCalculatorSectionPr
             <TouchableOpacity style={[styles.stepButton, !canDecLevel && styles.stepButtonDisabled]} activeOpacity={CONTROL_OPACITY} disabled={!canDecLevel} hitSlop={metrics.hitSlop} accessibilityRole="button" accessibilityState={{ disabled: !canDecLevel }} accessibilityLabel={t('statsJudge.calculator.stepStatDecreaseA11y', { stat: levelLabel })} {...decLevelHandlers}>
               <Ionicons name="remove" size={metrics.icons.xs} color={canDecLevel ? colors.textPrimary : colors.textSubtle} />
             </TouchableOpacity>
-            <TextInput style={styles.levelInput} value={levelDraft ?? String(level)} onChangeText={handleLevelChange} onEndEditing={handleCommitLevel} onSubmitEditing={handleCommitLevel} keyboardType="number-pad" returnKeyType="done" maxLength={3} accessibilityLabel={levelLabel} />
+            <TextInput style={styles.levelInput} value={levelDraft ?? String(level)} onChangeText={handleLevelChange} onEndEditing={handleCommitLevel} onSubmitEditing={handleCommitLevel} keyboardType="number-pad" keyboardAppearance={keyboardAppearance} selectionColor={colors.primary} placeholderTextColor={colors.textSubtle} returnKeyType="done" maxLength={3} accessibilityLabel={levelLabel} />
             <TouchableOpacity style={[styles.stepButton, !canIncLevel && styles.stepButtonDisabled]} activeOpacity={CONTROL_OPACITY} disabled={!canIncLevel} hitSlop={metrics.hitSlop} accessibilityRole="button" accessibilityState={{ disabled: !canIncLevel }} accessibilityLabel={t('statsJudge.calculator.stepStatIncreaseA11y', { stat: levelLabel })} {...incLevelHandlers}>
               <Ionicons name="add" size={metrics.icons.xs} color={canIncLevel ? colors.textPrimary : colors.textSubtle} />
             </TouchableOpacity>

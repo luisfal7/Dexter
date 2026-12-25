@@ -1,22 +1,15 @@
 import React from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { colors } from '@/shared/theme';
+import { useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { ItemCategoryCounts, ItemCategoryFilter } from '../types';
-import { styles } from './ItemsCategoryBar.styles';
+import { createItemsCategoryBarStyles } from './ItemsCategoryBar.styles';
 
 // English: Touch feedback opacity and curated 8-category display order keeping All and Berries first
 // Español: Opacidad táctil y orden curado de 8 categorías manteniendo Todos y Bayas primero
 const CHIP_ACTIVE_OPACITY = 0.75;
 const ORDERED_CATEGORY_FILTERS: readonly ItemCategoryFilter[] = [
-  'all',
-  'berries',
-  'pokeballs',
-  'medicine',
-  'machines',
-  'heldBattle',
-  'evolution',
-  'other',
+  'all', 'berries', 'pokeballs', 'medicine', 'machines', 'heldBattle', 'evolution', 'other',
 ];
 
 // English: Strictly typed literal i18n key map covering all 8 curated item categories
@@ -48,6 +41,8 @@ const ItemsCategoryBarComponent: React.FC<ItemsCategoryBarProps> = ({
   onSelectCategory,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createItemsCategoryBarStyles);
 
   return (
     <View style={styles.wrapper}>

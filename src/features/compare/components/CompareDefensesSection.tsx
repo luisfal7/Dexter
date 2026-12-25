@@ -3,11 +3,11 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { TypeBadge } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonTypeName } from '@/shared/types';
 import type { CompareDefensiveProfile, ComparePokemonEntry } from '../types';
-import { styles } from './CompareDefensesSection.styles';
+import { createCompareDefensesSectionStyles } from './CompareDefensesSection.styles';
 
 // English: Touch feedback opacity for per-card defensive breakdown toggles
 // Español: Opacidad táctil para los interruptores de desglose defensivo por tarjeta
@@ -28,6 +28,8 @@ const formatSignedScore = (value: number): string => (value > 0 ? `+${value}` : 
 // Español: Tarjetas de perfil defensivo por tipos con conteos 4x/2x/resiste/inmune, líder de solidez y desglose opcional
 const CompareDefensesSectionComponent: React.FC<CompareDefensesSectionProps> = ({ profiles, entries }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createCompareDefensesSectionStyles);
   const [expandedMap, setExpandedMap] = useState<Readonly<Record<number, boolean>>>({});
 
   const entryById = useMemo(() => {

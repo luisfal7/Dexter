@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState } from '@/shared/components';
-import { colors, metrics, radii, spacing, typography } from '@/shared/theme';
+import { metrics, radii, spacing, typography, useTheme, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonMoveSummary } from '../types';
 import {
@@ -31,12 +31,30 @@ export interface PokemonMovesProps {
   onSelectMove?: (move: PokemonMoveSummary) => void;
 }
 
+// English: Builds reactive styles for PokemonMoves from the active theme palette
+// Español: Construye estilos reactivos para PokemonMoves desde la paleta de tema activa
+const createPokemonMovesStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: { paddingVertical: spacing.xs },
+    showMoreButton: {
+      flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs,
+      marginTop: spacing.base, paddingVertical: spacing.md, paddingHorizontal: spacing.lg,
+      borderRadius: radii.pill, backgroundColor: colors.surfaceSubtle,
+      borderWidth: SHOW_MORE_BORDER_WIDTH, borderColor: colors.border,
+    },
+    showMoreText: { ...typography.bodyBold, color: colors.textPrimary },
+    emptyResetButton: { paddingVertical: spacing.sm, paddingHorizontal: spacing.lg, borderRadius: radii.pill },
+    emptyResetButtonText: { ...typography.bodyBold, color: colors.textInverse },
+  });
+
 // English: Enriched Moves tab displaying wrapping filters, flat move rows, and progressive reveal without fixed truncation
 // Español: Pestaña Moves enriquecida con filtros envolventes, filas planas y revelación progresiva sin truncamiento fijo
 const PokemonMovesComponent: React.FC<PokemonMovesProps> = ({
   pokemonId, moves, isCatalogLoading = false, accentColor, onSelectMove,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonMovesStyles);
   const [selectedMethod, setSelectedMethod] = useState<MoveMethodFilter>('all');
   const [selectedCategory, setSelectedCategory] = useState<MoveCategoryFilter>('all');
   const [visibleCount, setVisibleCount] = useState(MOVES_PAGE_SIZE);
@@ -60,46 +78,25 @@ const PokemonMovesComponent: React.FC<PokemonMovesProps> = ({
   const remainingCount = Math.max(0, filteredMoves.length - visibleMoves.length);
   const hasActiveFilters = selectedMethod !== 'all' || selectedCategory !== 'all';
 
-  // English: Updates learn method filter and resets visible move count to the initial batch
-  // Español: Actualiza el filtro de método de aprendizaje y reinicia el conteo visible al bloque inicial
+  // English: Updates method/category filters, resets pagination, or reveals next batch of 25 moves
+  // Español: Actualiza filtros de método/categoría, reinicia paginación o revela el siguiente bloque de 25 ataques
   const handleSelectMethod = useCallback((method: MoveMethodFilter): void => {
-    setSelectedMethod(method);
-    setVisibleCount(MOVES_PAGE_SIZE);
+    setSelectedMethod(method); setVisibleCount(MOVES_PAGE_SIZE);
   }, []);
-
-  // English: Updates damage category filter and resets visible move count to the initial batch
-  // Español: Actualiza el filtro de categoría de daño y reinicia el conteo visible al bloque inicial
   const handleSelectCategory = useCallback((category: MoveCategoryFilter): void => {
-    setSelectedCategory(category);
-    setVisibleCount(MOVES_PAGE_SIZE);
+    setSelectedCategory(category); setVisibleCount(MOVES_PAGE_SIZE);
   }, []);
-
-  // English: Clears active filters and restores initial progressive reveal size
-  // Español: Limpia los filtros activos y restaura el tamaño inicial de revelación progresiva
   const handleResetFilters = useCallback((): void => {
-    setSelectedMethod('all');
-    setSelectedCategory('all');
-    setVisibleCount(MOVES_PAGE_SIZE);
+    setSelectedMethod('all'); setSelectedCategory('all'); setVisibleCount(MOVES_PAGE_SIZE);
   }, []);
+  const handleShowMore = useCallback((): void => { setVisibleCount((current) => current + MOVES_PAGE_SIZE); }, []);
 
-  // English: Reveals the next batch of 25 moves inside the parent vertical ScrollView
-  // Español: Revela el siguiente bloque de 25 movimientos dentro del ScrollView vertical padre
-  const handleShowMore = useCallback((): void => {
-    setVisibleCount((current) => current + MOVES_PAGE_SIZE);
-  }, []);
-
-  // English: Opens the Move Detail Card modal for the tapped move while preserving list state
-  // Español: Abre el modal Move Detail Card para el movimiento pulsado preservando el estado de la lista
+  // English: Opens or closes the Move Detail Card modal while preserving list filters and scroll
+  // Español: Abre o cierra el modal Move Detail Card preservando los filtros y el desplazamiento
   const handleSelectMove = useCallback((move: PokemonMoveSummary): void => {
-    setSelectedMove(move);
-    onSelectMove?.(move);
+    setSelectedMove(move); onSelectMove?.(move);
   }, [onSelectMove]);
-
-  // English: Closes the Move Detail Card modal without altering filters or scroll position
-  // Español: Cierra el modal Move Detail Card sin alterar filtros ni posición de desplazamiento
-  const handleCloseMoveModal = useCallback((): void => {
-    setSelectedMove(null);
-  }, []);
+  const handleCloseMoveModal = useCallback((): void => { setSelectedMove(null); }, []);
 
   if (moves.length === 0) {
     return (
@@ -157,16 +154,3 @@ const PokemonMovesComponent: React.FC<PokemonMovesProps> = ({
 // English: Memoized export preventing redundant Moves tab re-renders during detail parallax
 // Español: Exportación memoizada que evita re-renderizados redundantes de la pestaña Moves durante el paralaje
 export const PokemonMoves = React.memo(PokemonMovesComponent);
-
-const styles = StyleSheet.create({
-  container: { paddingVertical: spacing.xs },
-  showMoreButton: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs,
-    marginTop: spacing.base, paddingVertical: spacing.md, paddingHorizontal: spacing.lg,
-    borderRadius: radii.pill, backgroundColor: colors.surfaceSubtle,
-    borderWidth: SHOW_MORE_BORDER_WIDTH, borderColor: colors.border,
-  },
-  showMoreText: { ...typography.bodyBold, color: colors.textPrimary },
-  emptyResetButton: { paddingVertical: spacing.sm, paddingHorizontal: spacing.lg, borderRadius: radii.pill },
-  emptyResetButtonText: { ...typography.bodyBold, color: colors.textInverse },
-});

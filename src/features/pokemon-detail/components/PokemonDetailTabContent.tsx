@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { LoadingState } from '@/shared/components';
+import { useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
   EvolutionStage,
@@ -13,7 +14,7 @@ import { PokemonAbilities } from './PokemonAbilities';
 import { PokemonAbout } from './PokemonAbout';
 import { PokemonBreeding } from './PokemonBreeding';
 import type { PokemonDetailTab } from './PokemonDetailTabs';
-import { styles } from './PokemonDetailView.styles';
+import { createPokemonDetailViewStyles } from './PokemonDetailView.styles';
 import { PokemonEncounters } from './PokemonEncounters';
 import { PokemonEvolution } from './PokemonEvolution';
 import { PokemonMoves } from './PokemonMoves';
@@ -63,6 +64,7 @@ const PokemonDetailTabContentComponent: React.FC<
   onOpenStatsJudge,
 }) => {
   const { t } = useTranslation();
+  const styles = useThemedStyles(createPokemonDetailViewStyles);
 
   if (isLoading && !pokemon) {
     return (

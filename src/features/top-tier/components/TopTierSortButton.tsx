@@ -1,7 +1,14 @@
 import React from 'react';
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics, radii, shadows } from '@/shared/theme';
+import {
+  metrics,
+  radii,
+  useTheme,
+  useThemedStyles,
+  type ColorPalette,
+  type ShadowPalette,
+} from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { TopTierSortOrder } from '../types';
 
@@ -17,6 +24,25 @@ export interface TopTierSortButtonProps {
   onPress: () => void;
 }
 
+// English: Builds reactive styles for TopTierSortButton from active theme tokens
+// Español: Construye estilos reactivos para TopTierSortButton desde tokens activos del tema
+const createTopTierSortButtonStyles = (
+  colors: ColorPalette,
+  _isDark: boolean,
+  shadows: ShadowPalette
+) =>
+  StyleSheet.create({
+    button: {
+      backgroundColor: colors.accentPurple,
+      width: SORT_BUTTON_SIZE,
+      height: SORT_BUTTON_SIZE,
+      borderRadius: radii.pill,
+      justifyContent: 'center',
+      alignItems: 'center',
+      ...shadows.md,
+    },
+  });
+
 // English: Pure presentational sort toggle kept outside TopTierView render body to preserve identity
 // Español: Botón presentacional puro de ordenamiento mantenido fuera del render de TopTierView para preservar identidad
 const TopTierSortButtonComponent: React.FC<TopTierSortButtonProps> = ({
@@ -24,6 +50,8 @@ const TopTierSortButtonComponent: React.FC<TopTierSortButtonProps> = ({
   onPress,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createTopTierSortButtonStyles);
   const isDescending = sortOrder === 'desc';
 
   return (
@@ -49,15 +77,3 @@ const TopTierSortButtonComponent: React.FC<TopTierSortButtonProps> = ({
 // English: Memoized export preventing unnecessary sort control re-renders
 // Español: Exportación memoizada que evita re-renderizados innecesarios del control de ordenamiento
 export const TopTierSortButton = React.memo(TopTierSortButtonComponent);
-
-const styles = StyleSheet.create({
-  button: {
-    backgroundColor: colors.accentPurple,
-    width: SORT_BUTTON_SIZE,
-    height: SORT_BUTTON_SIZE,
-    borderRadius: radii.pill,
-    justifyContent: 'center',
-    alignItems: 'center',
-    ...shadows.md,
-  },
-});

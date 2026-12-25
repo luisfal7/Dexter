@@ -1,17 +1,11 @@
 import React from 'react';
 import {
-  Modal,
-  Pressable,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  useWindowDimensions,
-  View,
+  Modal, Pressable, ScrollView, Text, TouchableOpacity, useWindowDimensions, View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
-import { styles } from './ClassicJudgeGuideModal.styles';
+import { createClassicJudgeGuideModalStyles } from './ClassicJudgeGuideModal.styles';
 
 // English: Maximum height ratio and touch opacity constants for the Classic Judge reference modal
 // Español: Proporción de altura máxima y opacidad táctil para el modal de referencia del Juez Clásico
@@ -32,6 +26,8 @@ const ClassicJudgeGuideModalComponent: React.FC<ClassicJudgeGuideModalProps> = (
   onClose,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createClassicJudgeGuideModalStyles);
   const { height: windowHeight } = useWindowDimensions();
   const maxCardHeight = Math.round(windowHeight * MODAL_MAX_HEIGHT_RATIO);
 

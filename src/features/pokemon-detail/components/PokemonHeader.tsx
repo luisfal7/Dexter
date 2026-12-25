@@ -5,10 +5,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 import { TypeBadge } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonTypeName } from '@/shared/types';
-import { styles } from './PokemonHeader.styles';
+import { createPokemonHeaderStyles } from './PokemonHeader.styles';
 
 // English: Animated expo-image component preserving disk/memory caching with Reanimated styles
 // Español: Componente animado de expo-image que preserva caché en disco/memoria con estilos de Reanimated
@@ -44,9 +44,7 @@ const LEADING_LOWERCASE_ASCII_PATTERN = /^[a-z]/;
 // English: Capitalizes only a leading lowercase ASCII letter while preserving official localized and CJK casing
 // Español: Capitaliza solo una letra inicial ASCII minúscula preservando la capitalización oficial localizada y CJK
 const formatDisplayName = (name: string): string => {
-  if (name.length === 0 || !LEADING_LOWERCASE_ASCII_PATTERN.test(name)) {
-    return name;
-  }
+  if (name.length === 0 || !LEADING_LOWERCASE_ASCII_PATTERN.test(name)) return name;
   return name.charAt(0).toUpperCase() + name.slice(1);
 };
 
@@ -58,6 +56,8 @@ const PokemonHeaderComponent: React.FC<PokemonHeaderProps> = ({
   showHeroMedia = true, heroContent,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonHeaderStyles);
   const formattedId = `#${String(id).padStart(POKEDEX_ID_PAD_LENGTH, '0')}`;
   const activeArtworkUrl = isShiny ? shinyArtworkUrl : artworkUrl;
 
@@ -88,17 +88,13 @@ const PokemonHeaderComponent: React.FC<PokemonHeaderProps> = ({
 
         <View style={styles.headerContent}>
           <View style={styles.identityGroup}>
-            <Text style={styles.name} numberOfLines={1}>
-              {formatDisplayName(name)}
-            </Text>
+            <Text style={styles.name} numberOfLines={1}>{formatDisplayName(name)}</Text>
             <View style={styles.badges}>
               {types.map((typeName) => (
                 <TypeBadge
                   key={typeName}
                   type={typeName}
-                  label={t(`pokedex.types.${typeName}`, {
-                    defaultValue: formatDisplayName(typeName),
-                  })}
+                  label={t(`pokedex.types.${typeName}`, { defaultValue: formatDisplayName(typeName) })}
                   variant="translucent"
                   size="sm"
                   style={styles.typeBadge}
@@ -117,16 +113,10 @@ const PokemonHeaderComponent: React.FC<PokemonHeaderProps> = ({
       {/* Español: Escenario visual flotante del hero montado exclusivamente en headerLayer visible */}
       {showHeroMedia ? (
         heroContent !== undefined ? (
-          <View style={styles.imageContainer} pointerEvents="none">
-            {heroContent}
-          </View>
+          <View style={styles.imageContainer} pointerEvents="none">{heroContent}</View>
         ) : activeArtworkUrl.length > 0 ? (
           <View style={styles.imageContainer} pointerEvents="none">
-            <AnimatedExpoImage
-              source={{ uri: activeArtworkUrl }}
-              style={[styles.image, imageStyle]}
-              contentFit="contain"
-            />
+            <AnimatedExpoImage source={{ uri: activeArtworkUrl }} style={[styles.image, imageStyle]} contentFit="contain" />
           </View>
         ) : null
       ) : null}

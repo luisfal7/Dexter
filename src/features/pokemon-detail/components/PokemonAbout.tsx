@@ -1,7 +1,15 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, radii, shadows, spacing, typography } from '@/shared/theme';
+import {
+  radii,
+  spacing,
+  typography,
+  useTheme,
+  useThemedStyles,
+  type ColorPalette,
+  type ShadowPalette,
+} from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonSpeciesSpecialKind } from '../types';
 
@@ -27,12 +35,54 @@ export interface PokemonAboutProps {
   weightInKg: number;
 }
 
+// English: Builds reactive styles for PokemonAbout using active theme colors and shadows
+// Español: Construye estilos reactivos para PokemonAbout usando colores y sombras activos
+const createPokemonAboutStyles = (
+  colors: ColorPalette,
+  _isDark: boolean,
+  shadows: ShadowPalette
+) =>
+  StyleSheet.create({
+    identityRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: spacing.sm,
+      marginBottom: spacing.sm,
+    },
+    genusText: { ...typography.caption, color: colors.textMuted, flexShrink: 1 },
+    specialBadge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.xs,
+      paddingHorizontal: spacing.sm,
+      paddingVertical: spacing.xxs,
+      borderRadius: radii.pill,
+    },
+    specialBadgeText: { ...typography.micro, color: colors.textInverse },
+    description: { ...typography.body, color: colors.textPrimary, marginBottom: spacing.lg },
+    metricsCard: {
+      flexDirection: 'row',
+      backgroundColor: colors.surface,
+      borderRadius: radii.lg,
+      padding: spacing.lg,
+      marginBottom: spacing.lg,
+      justifyContent: 'space-around',
+      ...shadows.md,
+    },
+    metricItem: { alignItems: 'center' },
+    metricLabel: { ...typography.caption, color: colors.textMuted, marginBottom: spacing.xs },
+    metricValue: { ...typography.cardTitle, color: colors.textPrimary },
+  });
+
 // English: Pure presentational section rendering species identity, localized description, and physical metrics
 // Español: Sección presentacional pura que renderiza identidad de especie, descripción localizada y medidas físicas
 const PokemonAboutComponent: React.FC<PokemonAboutProps> = ({
   genus, specialKind = null, description, heightInMeters, weightInKg,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonAboutStyles);
   const trimmedGenus = genus?.trim() ?? '';
   const hasIdentityHeader = trimmedGenus.length > 0 || specialKind !== null;
   const displayDescription =
@@ -81,36 +131,3 @@ const PokemonAboutComponent: React.FC<PokemonAboutProps> = ({
 // English: Memoized export preventing unnecessary re-renders when switching tabs
 // Español: Exportación memoizada que evita re-renderizados innecesarios al cambiar de pestaña
 export const PokemonAbout = React.memo(PokemonAboutComponent);
-
-const styles = StyleSheet.create({
-  identityRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: spacing.sm,
-    marginBottom: spacing.sm,
-  },
-  genusText: { ...typography.caption, color: colors.textMuted, flexShrink: 1 },
-  specialBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xxs,
-    borderRadius: radii.pill,
-  },
-  specialBadgeText: { ...typography.micro, color: colors.textInverse },
-  description: { ...typography.body, color: colors.textPrimary, marginBottom: spacing.lg },
-  metricsCard: {
-    flexDirection: 'row',
-    backgroundColor: colors.surface,
-    borderRadius: radii.lg,
-    padding: spacing.lg,
-    marginBottom: spacing.lg,
-    justifyContent: 'space-around',
-    ...shadows.md,
-  },
-  metricItem: { alignItems: 'center' },
-  metricLabel: { ...typography.caption, color: colors.textMuted, marginBottom: spacing.xs },
-  metricValue: { ...typography.cardTitle, color: colors.textPrimary },
-});

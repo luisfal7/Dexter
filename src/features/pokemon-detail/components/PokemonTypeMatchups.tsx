@@ -1,11 +1,11 @@
 import React, { useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { LoadingState, TypeBadge } from '@/shared/components';
-import { colors } from '@/shared/theme';
+import { useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonTypeName } from '@/shared/types';
 import type { TypeMatchupGroups } from '../types';
-import { styles } from './PokemonTypeMatchups.styles';
+import { createPokemonTypeMatchupsStyles } from './PokemonTypeMatchups.styles';
 
 // English: Strictly typed props for the redesigned 0ms PokemonTypeMatchups component
 // Español: Props estrictamente tipadas para el componente rediseñado PokemonTypeMatchups a 0ms
@@ -56,6 +56,8 @@ const PokemonTypeMatchupsComponent: React.FC<PokemonTypeMatchupsProps> = ({
   isLoading = false,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonTypeMatchupsStyles);
 
   const groups = useMemo<readonly MatchupGroupBlock[]>(() => {
     const weaknesses: MatchupChipEntry[] = [
@@ -80,15 +82,10 @@ const PokemonTypeMatchupsComponent: React.FC<PokemonTypeMatchupsProps> = ({
     ];
 
     return candidates.filter((group) => group.items.length > 0);
-  }, [matchups]);
+  }, [colors.matchupBadges, matchups]);
 
-  if (isLoading) {
-    return <LoadingState fullScreen={false} size="small" />;
-  }
-
-  if (groups.length === 0) {
-    return null;
-  }
+  if (isLoading) return <LoadingState fullScreen={false} size="small" />;
+  if (groups.length === 0) return null;
 
   return (
     <View style={styles.section}>
@@ -115,15 +112,8 @@ const PokemonTypeMatchupsComponent: React.FC<PokemonTypeMatchupsProps> = ({
                     ]}
                   >
                     <TypeBadge type={item.type} variant="icon" size="sm" label={typeLabel} />
-                    <Text style={styles.typeLabel} numberOfLines={1}>
-                      {typeLabel}
-                    </Text>
-                    <View
-                      style={[
-                        styles.multiplierPill,
-                        item.isExtreme && { backgroundColor: item.badgeColor },
-                      ]}
-                    >
+                    <Text style={styles.typeLabel} numberOfLines={1}>{typeLabel}</Text>
+                    <View style={[styles.multiplierPill, item.isExtreme && { backgroundColor: item.badgeColor }]}>
                       <Text
                         style={
                           item.isExtreme

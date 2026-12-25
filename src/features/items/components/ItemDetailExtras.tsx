@@ -3,10 +3,10 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { TypeBadge } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { ItemHeldByPokemon, ItemMachineInfo, ItemMoveDamageClass } from '../types';
-import { styles } from './ItemDetailExtras.styles';
+import { createItemDetailExtrasStyles } from './ItemDetailExtras.styles';
 
 // English: Active opacity and micro icon constants for TM category badges and Pokémon chips
 // Español: Constantes de opacidad activa y micro-íconos para categorías MT y chips de Pokémon
@@ -42,6 +42,8 @@ const ItemDetailExtrasComponent: React.FC<ItemDetailExtrasProps> = ({
   machineInfo, heldByPokemon, onSelectPokemon,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createItemDetailExtrasStyles);
   const notAvailable = t('pokemonDetail.moves.metrics.notAvailable');
 
   if (!machineInfo && heldByPokemon.length === 0) {

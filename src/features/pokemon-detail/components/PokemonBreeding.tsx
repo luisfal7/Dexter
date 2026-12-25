@@ -1,8 +1,9 @@
 import React from 'react';
 import { Text, View } from 'react-native';
+import { useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonBreedingProfile, PokemonEggGroupKey } from '../types';
-import { styles } from './PokemonBreeding.styles';
+import { createPokemonBreedingStyles } from './PokemonBreeding.styles';
 
 // English: Percentage bounds for safe bipartite gender bar rendering
 // Español: Límites porcentuales para renderizar de forma segura la barra bipartita de género
@@ -48,6 +49,7 @@ const clampPercent = (value: number | null): number =>
 // Español: Tarjeta presentacional pura que renderiza barra de género, grupos huevo localizados y ciclos de eclosión
 const PokemonBreedingComponent: React.FC<PokemonBreedingProps> = ({ breeding }) => {
   const { t } = useTranslation();
+  const styles = useThemedStyles(createPokemonBreedingStyles);
   const notAvailable = t('pokemonDetail.moves.metrics.notAvailable');
 
   const isGenderless =
@@ -90,12 +92,8 @@ const PokemonBreedingComponent: React.FC<PokemonBreedingProps> = ({ breeding }) 
           ) : (
             <>
               <View style={styles.genderBarTrack}>
-                {malePercent > MIN_PERCENT ? (
-                  <View style={[styles.genderBarMale, { flex: malePercent }]} />
-                ) : null}
-                {femalePercent > MIN_PERCENT ? (
-                  <View style={[styles.genderBarFemale, { flex: femalePercent }]} />
-                ) : null}
+                {malePercent > MIN_PERCENT ? <View style={[styles.genderBarMale, { flex: malePercent }]} /> : null}
+                {femalePercent > MIN_PERCENT ? <View style={[styles.genderBarFemale, { flex: femalePercent }]} /> : null}
               </View>
 
               <View style={styles.genderLabelsRow}>
@@ -121,27 +119,20 @@ const PokemonBreedingComponent: React.FC<PokemonBreedingProps> = ({ breeding }) 
             <View style={styles.pillGroup}>
               {breeding.eggGroups.map((group) => (
                 <View key={group} style={styles.eggPill}>
-                  <Text style={styles.eggPillText} numberOfLines={1}>
-                    {t(EGG_GROUP_KEYS[group])}
-                  </Text>
+                  <Text style={styles.eggPillText} numberOfLines={1}>{t(EGG_GROUP_KEYS[group])}</Text>
                 </View>
               ))}
             </View>
           ) : (
             <View style={styles.eggPill}>
-              <Text style={styles.eggPillText} numberOfLines={1}>
-                {t('pokemonDetail.breeding.cannotBreed')}
-              </Text>
+              <Text style={styles.eggPillText} numberOfLines={1}>{t('pokemonDetail.breeding.cannotBreed')}</Text>
             </View>
           )}
         </View>
 
         <View style={styles.inlineRow}>
           <Text style={styles.rowLabel}>{t('pokemonDetail.breeding.hatchTime')}</Text>
-          <Text
-            style={[styles.rowValue, hatchLabel === notAvailable && styles.rowValueMuted]}
-            numberOfLines={2}
-          >
+          <Text style={[styles.rowValue, hatchLabel === notAvailable && styles.rowValueMuted]} numberOfLines={2}>
             {hatchLabel}
           </Text>
         </View>

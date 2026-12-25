@@ -2,12 +2,12 @@ import React, { useMemo, type ComponentProps } from 'react';
 import { Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
   CompareLeaderSummary, ComparePokemonEntry, CompareVerdict, CompareVerdictCategory,
 } from '../types';
-import { styles } from './CompareVerdictCard.styles';
+import { createCompareVerdictCardStyles } from './CompareVerdictCard.styles';
 
 type MaterialIconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 
@@ -52,6 +52,8 @@ const chunkLeaderPairs = (leaders: readonly CompareLeaderSummary[]): readonly (r
 // Español: Tarjeta de Veredicto objetivo destacando líder general BST y 6 liderazgos con visibilidad total de empates
 const CompareVerdictCardComponent: React.FC<CompareVerdictCardProps> = ({ verdict, entries }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createCompareVerdictCardStyles);
 
   const entryById = useMemo(() => {
     const map = new Map<number, ComparePokemonEntry>();

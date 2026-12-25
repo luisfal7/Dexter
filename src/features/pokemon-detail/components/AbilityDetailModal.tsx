@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import { colors, spacing } from '@/shared/theme';
+import { spacing, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { useAbilityDetail } from '../hooks';
 import type { PokemonAbilitySummary } from '../types';
@@ -15,6 +15,22 @@ export interface AbilityDetailModalProps {
   testID?: string;
 }
 
+// English: Builds reactive overlay styles for AbilityDetailModal from the active theme palette
+// Español: Construye estilos reactivos del overlay para AbilityDetailModal desde la paleta activa
+const createAbilityDetailModalStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    modalRoot: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: spacing.xl,
+    },
+    backdrop: {
+      ...StyleSheet.absoluteFillObject,
+      backgroundColor: colors.overlay,
+    },
+  });
+
 // English: Private Android-safe modal loading on-demand ability details via useAbilityDetail
 // Español: Modal privado seguro en Android que carga detalles bajo demanda vía useAbilityDetail
 const AbilityDetailModalComponent: React.FC<AbilityDetailModalProps> = ({
@@ -24,6 +40,7 @@ const AbilityDetailModalComponent: React.FC<AbilityDetailModalProps> = ({
   testID,
 }) => {
   const { i18n, t } = useTranslation();
+  const styles = useThemedStyles(createAbilityDetailModalStyles);
   const isOpen = ability !== null;
 
   const { abilityDetail, isLoading, isError, refetch } = useAbilityDetail(
@@ -33,9 +50,7 @@ const AbilityDetailModalComponent: React.FC<AbilityDetailModalProps> = ({
 
   // English: Retries fetching on-demand ability details after a transient network error
   // Español: Reintenta descargar el detalle bajo demanda de la habilidad tras un error transitorio
-  const handleRetry = useCallback((): void => {
-    void refetch();
-  }, [refetch]);
+  const handleRetry = useCallback((): void => { void refetch(); }, [refetch]);
 
   return (
     <Modal
@@ -75,16 +90,3 @@ const AbilityDetailModalComponent: React.FC<AbilityDetailModalProps> = ({
 // English: Memoized export preventing redundant modal renders while browsing the About tab
 // Español: Exportación memoizada que evita renderizados redundantes del modal al navegar en About
 export const AbilityDetailModal = React.memo(AbilityDetailModalComponent);
-
-const styles = StyleSheet.create({
-  modalRoot: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: spacing.xl,
-  },
-  backdrop: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: colors.overlay,
-  },
-});

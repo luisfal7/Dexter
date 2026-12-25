@@ -3,7 +3,7 @@ import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { ScreenHeader } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import {
   ORDERED_JUDGE_STAT_KEYS,
@@ -13,7 +13,7 @@ import {
 import { JudgePresetsBar } from './JudgePresetsBar';
 import { JudgeStatInputRow } from './JudgeStatInputRow';
 import { JudgeVerdictCard } from './JudgeVerdictCard';
-import { styles } from './StatsJudgeView.styles';
+import { createStatsJudgeViewStyles } from './StatsJudgeView.styles';
 
 // English: Supported input modes for the unified IV Check screen (From Stats primary, Quick Judge secondary)
 // Español: Modos de entrada soportados para IV Check (Desde Stats principal, Juez Rápido secundario)
@@ -50,6 +50,8 @@ const StatsJudgeViewComponent: React.FC<StatsJudgeViewProps> = ({
   onOpenClassicGuide, onBack, reverseCalculatorSection,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStatsJudgeViewStyles);
   const isFromStatsMode = mode === 'fromStats';
 
   const guideTrigger = (

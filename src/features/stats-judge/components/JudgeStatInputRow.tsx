@@ -2,10 +2,10 @@ import React, { useCallback } from 'react';
 import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { triggerLightImpact } from '@/shared/platform';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { ORDERED_JUDGE_RATINGS, type EvaluatedStatRange, type JudgeStatInput, type JudgeStatKey, type JudgeStatRating } from '../types';
-import { styles } from './JudgeStatInputRow.styles';
+import { createJudgeStatInputRowStyles } from './JudgeStatInputRow.styles';
 
 // English: Official IV bounds and touch opacity constants for per-stat selectors
 // Español: Límites oficiales de IV y opacidad táctil para los selectores por estadística
@@ -35,7 +35,7 @@ const RATING_NUMERIC_HINTS: Readonly<Record<JudgeStatRating, string>> = {
 
 // English: Resolves the semantic accent color protecting strategic 0 IVs from looking like errors
 // Español: Resuelve el color semántico protegiendo los IV 0 estratégicos para que no parezcan errores
-const resolveEvaluatedColor = (evaluated: EvaluatedStatRange): string => {
+const resolveEvaluatedColor = (evaluated: EvaluatedStatRange, colors: ColorPalette): string => {
   if (evaluated.isStrategicZero) return colors.statsJudge.strategicZero;
   if (evaluated.isHyperTrained) return colors.statsJudge.hyperTrained;
   if (evaluated.rating) return colors.statsJudge[evaluated.rating];
@@ -62,10 +62,12 @@ const JudgeStatInputRowComponent: React.FC<JudgeStatInputRowProps> = ({
   statKey, input, evaluated, onSelectRating, onChangeExactValue, onToggleExactMode,
 }) => {
   const { t } = useTranslation();
+  const { colors, keyboardAppearance } = useTheme();
+  const styles = useThemedStyles(createJudgeStatInputRowStyles);
   const isExactMode = input.mode === 'exact';
   const exactValue = input.mode === 'exact' ? input.value : evaluated.combatMax;
   const statLabel = t(STAT_LABEL_KEYS[statKey]);
-  const accentColor = resolveEvaluatedColor(evaluated);
+  const accentColor = resolveEvaluatedColor(evaluated, colors);
   const statusText = evaluated.isStrategicZero
     ? t('statsJudge.verdict.strategicZeroBadge')
     : evaluated.isExact ? String(evaluated.combatMax) : `${evaluated.combatMin}–${evaluated.combatMax}`;
@@ -107,7 +109,7 @@ const JudgeStatInputRowComponent: React.FC<JudgeStatInputRowProps> = ({
             <TouchableOpacity style={styles.stepButton} activeOpacity={CONTROL_ACTIVE_OPACITY} onPress={() => handleStep(-1)} accessibilityRole="button" accessibilityLabel={`${statLabel} -1`}>
               <Ionicons name="remove" size={metrics.icons.sm} color={colors.textPrimary} />
             </TouchableOpacity>
-            <TextInput style={styles.exactInput} value={String(exactValue)} onChangeText={handleChangeText} keyboardType="number-pad" maxLength={2} accessibilityLabel={`${statLabel} ${t('statsJudge.exactModeToggle')}`} />
+            <TextInput style={styles.exactInput} value={String(exactValue)} onChangeText={handleChangeText} keyboardType="number-pad" keyboardAppearance={keyboardAppearance} selectionColor={colors.primary} placeholderTextColor={colors.textSubtle} maxLength={2} accessibilityLabel={`${statLabel} ${t('statsJudge.exactModeToggle')}`} />
             <TouchableOpacity style={styles.stepButton} activeOpacity={CONTROL_ACTIVE_OPACITY} onPress={() => handleStep(1)} accessibilityRole="button" accessibilityLabel={`${statLabel} +1`}>
               <Ionicons name="add" size={metrics.icons.sm} color={colors.textPrimary} />
             </TouchableOpacity>

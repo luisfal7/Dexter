@@ -2,11 +2,11 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState, LoadingState } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { usePokemonEncounters } from '../hooks';
 import { PokemonEncounterVersionGroup } from './PokemonEncounterVersionGroup';
-import { styles } from './PokemonEncounters.styles';
+import { createPokemonEncountersStyles } from './PokemonEncounters.styles';
 
 // English: Progressive reveal and default accordion expansion constants keeping omnipresent Pokémon fast
 // Español: Constantes de revelación progresiva y expansión por defecto para mantener ágiles Pokémon omnipresentes
@@ -26,6 +26,8 @@ export interface PokemonEncountersProps {
 // Español: Pestaña "Dónde capturarlo" montada bajo demanda que agrupa encuentros en tarjetas acordeón por edición
 const PokemonEncountersComponent: React.FC<PokemonEncountersProps> = ({ pokemonId, accentColor }) => {
   const { i18n, t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonEncountersStyles);
   const activeLanguage = i18n.resolvedLanguage ?? i18n.language;
 
   const { groups, totalEditions, totalLocations, isLoading, isError, refetch } =
@@ -44,9 +46,7 @@ const PokemonEncountersComponent: React.FC<PokemonEncountersProps> = ({ pokemonI
   // English: Expands only the newest edition by default (or both when 2 or fewer editions exist)
   // Español: Expande solo la edición más reciente por defecto (o ambas cuando existen 2 o menos ediciones)
   const defaultExpandedMap = useMemo((): Readonly<Record<string, boolean>> => {
-    if (groups.length === 0) {
-      return {};
-    }
+    if (groups.length === 0) return {};
     if (groups.length <= AUTO_EXPAND_MAX_EDITIONS) {
       return Object.fromEntries(groups.map((group) => [group.versionSlug, true]));
     }
@@ -67,17 +67,12 @@ const PokemonEncountersComponent: React.FC<PokemonEncountersProps> = ({ pokemonI
     [defaultExpandedMap]
   );
 
-  // English: Reveals the next batch of 8 older game editions on demand
-  // Español: Revela bajo demanda el siguiente bloque de 8 ediciones anteriores del juego
+  // English: Reveals the next batch of 8 older game editions or retries after a transient error
+  // Español: Revela el siguiente bloque de 8 ediciones anteriores o reintenta tras un error transitorio
   const handleShowMoreEditions = useCallback((): void => {
     setVisibleEditionsCount((current) => current + EDITIONS_PAGE_STEP);
   }, []);
-
-  // English: Retries loading encounter locations after a transient network error
-  // Español: Reintenta cargar las ubicaciones de encuentro tras un error transitorio de red
-  const handleRetry = useCallback((): void => {
-    void refetch();
-  }, [refetch]);
+  const handleRetry = useCallback((): void => { void refetch(); }, [refetch]);
 
   if (isLoading && groups.length === 0) {
     return <LoadingState fullScreen={false} message={t('common.loading')} color={accentColor} />;

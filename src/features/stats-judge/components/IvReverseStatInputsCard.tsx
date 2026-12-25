@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import {
   ORDERED_JUDGE_STAT_KEYS, type DeducedStatIvRange, type JudgeStatKey, type PokemonEvMap,
   type PokemonNatureInfo, type PokemonObservedStatsMap, type PokemonStatBoundsMap, type ReverseStatCalcResult,
 } from '../types';
-import { styles } from './IvReverseStatInputsCard.styles';
+import { createIvReverseStatInputsCardStyles } from './IvReverseStatInputsCard.styles';
 import { usePressAndHoldStepper } from './usePressAndHoldStepper';
 
 // English: Maximum official single-stat IV and touch opacity constants for stat steppers
@@ -48,6 +48,8 @@ interface StatStepButtonProps {
 // English: Private tactile stepper button powered by press-and-hold repeat logic
 // Español: Botón táctil privado de incremento/decremento impulsado por pulsación continua
 const StatStepButton: React.FC<StatStepButtonProps> = React.memo(({ icon, disabled, accessibilityLabel, onStep }) => {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createIvReverseStatInputsCardStyles);
   const handlers = usePressAndHoldStepper({ onStep, disabled });
   return (
     <TouchableOpacity style={[styles.stepButton, disabled && styles.stepButtonDisabled]} activeOpacity={STEP_OPACITY} disabled={disabled} hitSlop={metrics.hitSlop} accessibilityRole="button" accessibilityState={{ disabled }} accessibilityLabel={accessibilityLabel} {...handlers}>
@@ -58,7 +60,7 @@ const StatStepButton: React.FC<StatStepButtonProps> = React.memo(({ icon, disabl
 
 // English: Resolves a semantic pill color for a deduced IV range or confirmed out-of-range value
 // Español: Resuelve un color semántico de píldora para un rango IV deducido o valor fuera de rango confirmado
-const getDeducedBadgeColor = (deduced: DeducedStatIvRange): string => {
+const getDeducedBadgeColor = (deduced: DeducedStatIvRange, colors: ColorPalette): string => {
   if (deduced.isImpossible) return colors.danger;
   if (deduced.isExact && deduced.min === MAX_IV_VALUE) return colors.statsJudge.best;
   if (deduced.isExact && deduced.min === 0) return colors.statsJudge.strategicZero;
@@ -72,6 +74,8 @@ const IvReverseStatInputsCardComponent: React.FC<IvReverseStatInputsCardProps> =
   onStepStat, onCommitStat, onEvTextChange,
 }) => {
   const { t } = useTranslation();
+  const { colors, keyboardAppearance } = useTheme();
+  const styles = useThemedStyles(createIvReverseStatInputsCardStyles);
   const [draftValues, setDraftValues] = useState<Partial<Record<JudgeStatKey, string>>>({});
   const draftValuesRef = useRef<Partial<Record<JudgeStatKey, string>>>({});
 
@@ -81,19 +85,15 @@ const IvReverseStatInputsCardComponent: React.FC<IvReverseStatInputsCardProps> =
 
   const handleDraftChange = useCallback((stat: JudgeStatKey, text: string): void => {
     const next = { ...draftValuesRef.current, [stat]: text.replace(/[^0-9]/g, '') };
-    draftValuesRef.current = next;
-    setDraftValues(next);
+    draftValuesRef.current = next; setDraftValues(next);
   }, []);
 
   // English: Commits manual numeric text strictly on edit completion to avoid premature red errors
   // Español: Confirma texto numérico manual solo al finalizar la edición evitando errores rojos prematuros
   const handleCommitDraft = useCallback((stat: JudgeStatKey): void => {
-    const raw = draftValuesRef.current[stat];
-    if (raw === undefined) return;
-    const next = { ...draftValuesRef.current };
-    delete next[stat];
-    draftValuesRef.current = next;
-    setDraftValues(next);
+    const raw = draftValuesRef.current[stat]; if (raw === undefined) return;
+    const next = { ...draftValuesRef.current }; delete next[stat];
+    draftValuesRef.current = next; setDraftValues(next);
     onCommitStat(stat, raw.length === 0 ? null : Number.parseInt(raw, 10));
   }, [onCommitStat]);
 
@@ -132,30 +132,17 @@ const IvReverseStatInputsCardComponent: React.FC<IvReverseStatInputsCardProps> =
                 {nature.decreasedStat === statKey ? <Ionicons name="caret-down" size={metrics.icons.xs} color={colors.statsJudge.decent} /> : null}
                 {rangeHint ? <Text style={styles.rangeHint} numberOfLines={1}>{rangeHint}</Text> : null}
               </View>
-              <View style={[styles.deducedBadge, deduced && badgeText ? { backgroundColor: getDeducedBadgeColor(deduced) } : null]}>
+              <View style={[styles.deducedBadge, deduced && badgeText ? { backgroundColor: getDeducedBadgeColor(deduced, colors) } : null]}>
                 <Text style={badgeText ? styles.deducedText : styles.deducedEmpty} numberOfLines={1}>{badgeText ?? t('pokemonDetail.moves.metrics.notAvailable')}</Text>
               </View>
             </View>
             <View style={styles.rowControls}>
               <View style={styles.stepperGroup}>
                 <StatStepButton icon="remove" disabled={!canDecrease} accessibilityLabel={t('statsJudge.calculator.stepStatDecreaseA11y', { stat: statLabel })} onStep={() => handleStep(statKey, -1)} />
-                <TextInput
-                  style={[styles.statInput, isShedinjaHp && styles.statInputDisabled, isOutOfRange && styles.statInputError]}
-                  value={isDrafting ? draftText : (currentValue !== null ? String(currentValue) : '')}
-                  editable={!isShedinjaHp}
-                  onChangeText={(text) => handleDraftChange(statKey, text)}
-                  onEndEditing={() => handleCommitDraft(statKey)}
-                  onSubmitEditing={() => handleCommitDraft(statKey)}
-                  placeholder={t('statsJudge.calculator.statPlaceholder')}
-                  placeholderTextColor={colors.textSubtle}
-                  keyboardType="number-pad"
-                  returnKeyType="done"
-                  maxLength={4}
-                  accessibilityLabel={statLabel}
-                />
+                <TextInput style={[styles.statInput, isShedinjaHp && styles.statInputDisabled, isOutOfRange && styles.statInputError]} value={isDrafting ? draftText : (currentValue !== null ? String(currentValue) : '')} editable={!isShedinjaHp} onChangeText={(text) => handleDraftChange(statKey, text)} onEndEditing={() => handleCommitDraft(statKey)} onSubmitEditing={() => handleCommitDraft(statKey)} placeholder={t('statsJudge.calculator.statPlaceholder')} placeholderTextColor={colors.textSubtle} selectionColor={colors.primary} keyboardType="number-pad" keyboardAppearance={keyboardAppearance} returnKeyType="done" maxLength={4} accessibilityLabel={statLabel} />
                 <StatStepButton icon="add" disabled={!canIncrease} accessibilityLabel={t('statsJudge.calculator.stepStatIncreaseA11y', { stat: statLabel })} onStep={() => handleStep(statKey, 1)} />
               </View>
-              {showEvs ? <TextInput style={styles.evInput} value={evs[statKey] > 0 ? String(evs[statKey]) : ''} onChangeText={(text) => onEvTextChange(statKey, text)} placeholder="0" placeholderTextColor={colors.textSubtle} keyboardType="number-pad" maxLength={3} accessibilityLabel={`${statLabel} EV`} /> : null}
+              {showEvs ? <TextInput style={styles.evInput} value={evs[statKey] > 0 ? String(evs[statKey]) : ''} onChangeText={(text) => onEvTextChange(statKey, text)} placeholder="0" placeholderTextColor={colors.textSubtle} selectionColor={colors.primary} keyboardType="number-pad" keyboardAppearance={keyboardAppearance} maxLength={3} accessibilityLabel={`${statLabel} EV`} /> : null}
             </View>
             {isOutOfRange && bounds ? <Text style={styles.outOfRangeText}>{t('statsJudge.calculator.outOfRangeHint', { min: bounds.minPossibleStat, max: bounds.maxPossibleStat })}</Text> : null}
           </View>

@@ -3,10 +3,10 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { TypeBadge } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { ComparePokemonEntry, CompareSpecialKind } from '../types';
-import { styles } from './CompareIdentitySection.styles';
+import { createCompareIdentitySectionStyles } from './CompareIdentitySection.styles';
 
 // English: Touch feedback opacity and decimal formatting precision for height and weight metrics
 // Español: Opacidad táctil y precisión decimal para las métricas de altura y peso
@@ -37,6 +37,8 @@ const CompareIdentitySectionComponent: React.FC<CompareIdentitySectionProps> = (
   onOpenPokemonDetail,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createCompareIdentitySectionStyles);
 
   return (
     <View style={styles.section}>

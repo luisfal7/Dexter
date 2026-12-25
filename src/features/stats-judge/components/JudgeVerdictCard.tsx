@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
   JudgeCompetitiveProfile,
@@ -9,7 +9,7 @@ import type {
   JudgeStatKey,
   StatsJudgeVerdict,
 } from '../types';
-import { styles } from './JudgeVerdictCard.styles';
+import { createJudgeVerdictCardStyles } from './JudgeVerdictCard.styles';
 
 // English: Strictly typed literal i18n keys for potential tiers, profiles, and stat names
 // Español: Llaves literales estrictamente tipadas de i18n para bandas, perfiles y estadísticas
@@ -40,7 +40,7 @@ const STAT_LABEL_KEYS: Readonly<Record<JudgeStatKey, `pokemonDetail.stats.${Judg
 
 // English: Resolves a semantic accent color for each competitive diagnosis profile
 // Español: Resuelve un color de acento semántico para cada perfil de diagnóstico competitivo
-const getProfileColor = (profile: JudgeCompetitiveProfile): string => {
+const getProfileColor = (profile: JudgeCompetitiveProfile, colors: ColorPalette): string => {
   if (profile === 'perfect6Iv' || profile === 'competitivePhysical' || profile === 'competitiveSpecial' || profile === 'competitiveSpecialZeroAtk') {
     return colors.statsJudge.best;
   }
@@ -60,6 +60,8 @@ export interface JudgeVerdictCardProps {
 // Español: Tarjeta de veredicto en tiempo real con banda, rangos honestos, perfil, crianza y recomendación de Chapas
 const JudgeVerdictCardComponent: React.FC<JudgeVerdictCardProps> = ({ verdict }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createJudgeVerdictCardStyles);
 
   const tierTitle = verdict.isAmbiguousTier
     ? t('statsJudge.tierRange', { min: t(TIER_LABEL_KEYS[verdict.minTier]), max: t(TIER_LABEL_KEYS[verdict.maxTier]) })
@@ -101,7 +103,7 @@ const JudgeVerdictCardComponent: React.FC<JudgeVerdictCardProps> = ({ verdict })
       {verdict.isAmbiguousTier ? <Text style={styles.ambiguousNote}>{t('statsJudge.verdict.ambiguousNote')}</Text> : null}
 
       <View style={styles.badgesRow}>
-        <View style={[styles.profileBadge, { backgroundColor: getProfileColor(verdict.profile) }]}>
+        <View style={[styles.profileBadge, { backgroundColor: getProfileColor(verdict.profile, colors) }]}>
           <Text style={styles.profileBadgeText} numberOfLines={1}>{t(PROFILE_LABEL_KEYS[verdict.profile])}</Text>
         </View>
         {hasStrategicZero ? (

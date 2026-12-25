@@ -1,8 +1,9 @@
 import React from 'react';
 import { Text, View } from 'react-native';
+import { useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonGrowthRateKey, PokemonTrainingProfile } from '../types';
-import { styles } from './PokemonTraining.styles';
+import { createPokemonTrainingStyles } from './PokemonTraining.styles';
 
 // English: Strictly typed literal i18n key map covering all 6 canonical PokéAPI growth rates
 // Español: Mapa literal estrictamente tipado de llaves i18n cubriendo los 6 ritmos de crecimiento canónicos
@@ -31,6 +32,7 @@ const PokemonTrainingComponent: React.FC<PokemonTrainingProps> = ({
   accentColor,
 }) => {
   const { t } = useTranslation();
+  const styles = useThemedStyles(createPokemonTrainingStyles);
   const notAvailable = t('pokemonDetail.moves.metrics.notAvailable');
 
   const catchRateLabel =
@@ -66,14 +68,8 @@ const PokemonTrainingComponent: React.FC<PokemonTrainingProps> = ({
           {training.evYields.length > 0 ? (
             <View style={styles.evPillGroup}>
               {training.evYields.map((item) => (
-                <View
-                  key={item.statKey}
-                  style={[styles.evPill, { borderColor: accentColor }]}
-                >
-                  <Text
-                    style={[styles.evPillText, { color: accentColor }]}
-                    numberOfLines={1}
-                  >
+                <View key={item.statKey} style={[styles.evPill, { borderColor: accentColor }]}>
+                  <Text style={[styles.evPillText, { color: accentColor }]} numberOfLines={1}>
                     {t('pokemonDetail.training.evItem', {
                       value: item.value,
                       stat: t(`pokemonDetail.stats.${item.statKey}`),
@@ -88,15 +84,9 @@ const PokemonTrainingComponent: React.FC<PokemonTrainingProps> = ({
         </View>
 
         {metricRows.map((row, index) => (
-          <View
-            key={row.key}
-            style={[styles.row, index < metricRows.length - 1 && styles.rowDivider]}
-          >
+          <View key={row.key} style={[styles.row, index < metricRows.length - 1 && styles.rowDivider]}>
             <Text style={styles.rowLabel}>{row.label}</Text>
-            <Text
-              style={[styles.rowValue, row.value === notAvailable && styles.rowValueMuted]}
-              numberOfLines={2}
-            >
+            <Text style={[styles.rowValue, row.value === notAvailable && styles.rowValueMuted]} numberOfLines={2}>
               {row.value}
             </Text>
           </View>

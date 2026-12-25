@@ -3,11 +3,11 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { LoadingState } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { EvolutionStage } from '../types';
 import { formatEvolutionTriggerGroup } from './formatEvolutionTriggers';
-import { styles } from './PokemonEvolution.styles';
+import { createPokemonEvolutionStyles } from './PokemonEvolution.styles';
 
 // English: Touch feedback opacity for selectable evolution stage nodes
 // Español: Opacidad de respuesta táctil para nodos seleccionables de etapas evolutivas
@@ -27,9 +27,7 @@ export interface PokemonEvolutionProps {
 // English: Formats an evolution species name with an uppercase initial letter
 // Español: Formatea el nombre de especie de evolución con la primera letra en mayúscula
 const formatStageName = (name: string): string => {
-  if (name.length === 0) {
-    return name;
-  }
+  if (name.length === 0) return name;
   return name.charAt(0).toUpperCase() + name.slice(1);
 };
 
@@ -44,20 +42,15 @@ const PokemonEvolutionComponent: React.FC<PokemonEvolutionProps> = ({
   onSelectPokemon,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonEvolutionStyles);
 
-  if (isLoading) {
-    return <LoadingState fullScreen={false} size="small" />;
-  }
-
-  if (chains.length === 0 || !hasEvolutions) {
-    return null;
-  }
+  if (isLoading) return <LoadingState fullScreen={false} size="small" />;
+  if (chains.length === 0 || !hasEvolutions) return null;
 
   return (
     <View style={styles.container}>
-      <Text style={styles.sectionTitle}>
-        {t('pokemonDetail.evolution.title')}
-      </Text>
+      <Text style={styles.sectionTitle}>{t('pokemonDetail.evolution.title')}</Text>
 
       <View style={styles.columnContainer}>
         {chains.map((chain, chainIndex) => (
@@ -73,19 +66,11 @@ const PokemonEvolutionComponent: React.FC<PokemonEvolutionProps> = ({
                 <React.Fragment key={`${chainIndex}-${stage.id}`}>
                   {stageIndex > 0 ? (
                     <View style={styles.arrowContainer}>
-                      <Ionicons
-                        name="arrow-forward"
-                        size={metrics.icons.sm}
-                        color={colors.textSubtle}
-                      />
+                      <Ionicons name="arrow-forward" size={metrics.icons.sm} color={colors.textSubtle} />
                       {triggerLabels.length > 0 ? (
                         <View style={styles.triggersContainer}>
                           {triggerLabels.map((label, labelIndex) => (
-                            <Text
-                              key={`${stage.id}-trigger-${labelIndex}`}
-                              style={styles.triggerText}
-                              numberOfLines={2}
-                            >
+                            <Text key={`${stage.id}-trigger-${labelIndex}`} style={styles.triggerText} numberOfLines={2}>
                               {label}
                             </Text>
                           ))}
@@ -102,25 +87,10 @@ const PokemonEvolutionComponent: React.FC<PokemonEvolutionProps> = ({
                     accessibilityRole="button"
                     accessibilityLabel={formatStageName(stage.name)}
                   >
-                    <View
-                      style={[
-                        styles.imageCircle,
-                        isCurrent && styles.activeImageCircle,
-                      ]}
-                    >
-                      <Image
-                        source={{ uri: imageUri }}
-                        style={styles.stageImage}
-                        contentFit="contain"
-                      />
+                    <View style={[styles.imageCircle, isCurrent && styles.activeImageCircle]}>
+                      <Image source={{ uri: imageUri }} style={styles.stageImage} contentFit="contain" />
                     </View>
-                    <Text
-                      style={[
-                        styles.stageName,
-                        isCurrent && styles.activeStageName,
-                      ]}
-                      numberOfLines={1}
-                    >
+                    <Text style={[styles.stageName, isCurrent && styles.activeStageName]} numberOfLines={1}>
                       {formatStageName(stage.name)}
                     </Text>
                   </TouchableOpacity>

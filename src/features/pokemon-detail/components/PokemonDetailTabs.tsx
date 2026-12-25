@@ -2,7 +2,7 @@ import React, { useCallback, useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { runOnJS } from 'react-native-reanimated';
-import { colors, radii, spacing, typography } from '@/shared/theme';
+import { radii, spacing, typography, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 
 // English: Supported tab identifiers inside the Pokémon detail sheet
@@ -33,6 +33,19 @@ export interface PokemonDetailTabsProps {
   children: React.ReactNode;
 }
 
+// English: Builds reactive styles for PokemonDetailTabs from the active theme palette
+// Español: Construye estilos reactivos para PokemonDetailTabs desde la paleta de tema activa
+const createPokemonDetailTabsStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    wrapper: { flex: 1 },
+    tabBar: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.xs, marginBottom: spacing.lg },
+    tabButton: { flex: 1, minWidth: 0, paddingBottom: spacing.sm, paddingHorizontal: spacing.xxs, alignItems: 'center' },
+    tabLabel: { ...typography.bodyBold, color: colors.textSubtle, textAlign: 'center' },
+    activeTabLabel: { color: colors.textPrimary },
+    activeIndicator: { height: TAB_INDICATOR_HEIGHT, width: '100%', borderRadius: radii.pill, marginTop: spacing.xs },
+    contentArea: { flex: 1, minHeight: TAB_CONTENT_MIN_HEIGHT },
+  });
+
 // English: Isolated tab header and horizontal swipe gesture container for Pokémon detail content
 // Español: Cabecera de pestañas aislada y contenedor de gestos horizontales para el contenido de detalle Pokémon
 const PokemonDetailTabsComponent: React.FC<PokemonDetailTabsProps> = ({
@@ -42,6 +55,7 @@ const PokemonDetailTabsComponent: React.FC<PokemonDetailTabsProps> = ({
   children,
 }) => {
   const { t } = useTranslation();
+  const styles = useThemedStyles(createPokemonDetailTabsStyles);
 
   // English: Advances or rewinds the active tab safely within bounds
   // Español: Avanza o retrocede la pestaña activa de forma segura dentro de los límites
@@ -111,13 +125,3 @@ const PokemonDetailTabsComponent: React.FC<PokemonDetailTabsProps> = ({
 // English: Memoized export keeping tab bar and swipe gesture instances stable
 // Español: Exportación memoizada que mantiene estables la barra de pestañas y las instancias de gestos
 export const PokemonDetailTabs = React.memo(PokemonDetailTabsComponent);
-
-const styles = StyleSheet.create({
-  wrapper: { flex: 1 },
-  tabBar: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.xs, marginBottom: spacing.lg },
-  tabButton: { flex: 1, minWidth: 0, paddingBottom: spacing.sm, paddingHorizontal: spacing.xxs, alignItems: 'center' },
-  tabLabel: { ...typography.bodyBold, color: colors.textSubtle, textAlign: 'center' },
-  activeTabLabel: { color: colors.textPrimary },
-  activeIndicator: { height: TAB_INDICATOR_HEIGHT, width: '100%', borderRadius: radii.pill, marginTop: spacing.xs },
-  contentArea: { flex: 1, minHeight: TAB_CONTENT_MIN_HEIGHT },
-});

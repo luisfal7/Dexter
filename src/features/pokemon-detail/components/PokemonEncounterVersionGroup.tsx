@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonVersionEncounterGroup } from '../types';
 import { PokemonEncounterRow } from './PokemonEncounterRow';
-import { styles } from './PokemonEncounterVersionGroup.styles';
+import { createPokemonEncounterVersionGroupStyles } from './PokemonEncounterVersionGroup.styles';
 
 // English: Progressive reveal batch size and touch opacity for game-edition accordions
 // Español: Tamaño de bloque de revelación progresiva y opacidad táctil para acordeones por edición
@@ -43,19 +43,17 @@ const PokemonEncounterVersionGroupComponent: React.FC<PokemonEncounterVersionGro
   group, isExpanded, accentColor, onToggle,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonEncounterVersionGroupStyles);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_LOCATIONS);
 
   // English: Resets local pagination cleanly when switching editions or Pokémon
   // Español: Reinicia la paginación local limpiamente al cambiar de edición o Pokémon
-  useEffect(() => {
-    setVisibleCount(INITIAL_VISIBLE_LOCATIONS);
-  }, [group.versionSlug, group.entries]);
+  useEffect(() => { setVisibleCount(INITIAL_VISIBLE_LOCATIONS); }, [group.versionSlug, group.entries]);
 
   // English: Notifies the parent encounters list to expand or collapse this game edition
   // Español: Notifica a la lista padre de encuentros para expandir o contraer esta edición del juego
-  const handleToggle = useCallback((): void => {
-    onToggle(group.versionSlug);
-  }, [group.versionSlug, onToggle]);
+  const handleToggle = useCallback((): void => { onToggle(group.versionSlug); }, [group.versionSlug, onToggle]);
 
   // English: Reveals the next batch of 10 locations inside this expanded edition
   // Español: Revela el siguiente bloque de 10 ubicaciones dentro de esta edición expandida

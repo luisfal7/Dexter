@@ -2,10 +2,10 @@ import React, { useCallback, type ComponentProps } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { TypeBadge } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonMoveDamageClass, PokemonMoveSummary } from '../types';
-import { styles } from './PokemonMoveRow.styles';
+import { createPokemonMoveRowStyles } from './PokemonMoveRow.styles';
 
 // English: Interaction opacity and micro icon size constants for flat move rows
 // Español: Constantes de opacidad de interacción y tamaño de micro-ícono para filas planas de movimientos
@@ -48,13 +48,13 @@ const formatMetric = (value: number | null, notAvailable: string): string =>
 // Español: Fila presentacional plana sin sombras que muestra tipo, categoría, aprendizaje y métricas del movimiento
 const PokemonMoveRowComponent: React.FC<PokemonMoveRowProps> = ({ move, onPress }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonMoveRowStyles);
   const notAvailable = t('pokemonDetail.moves.metrics.notAvailable');
 
-  // English: Emits the selected move summary preparing Track 2 modal navigation
-  // Español: Emite el resumen del movimiento seleccionado preparando la navegación al modal del Track 2
-  const handlePress = useCallback((): void => {
-    onPress?.(move);
-  }, [move, onPress]);
+  // English: Emits the selected move summary opening the move detail modal
+  // Español: Emite el resumen del movimiento seleccionado abriendo el modal de detalle
+  const handlePress = useCallback((): void => { onPress?.(move); }, [move, onPress]);
 
   const learnLabel =
     move.learnMethod === 'level-up'
@@ -98,9 +98,7 @@ const PokemonMoveRowComponent: React.FC<PokemonMoveRowProps> = ({ move, onPress 
         )}
 
         <View style={styles.infoColumn}>
-          <Text style={styles.moveName} numberOfLines={1} ellipsizeMode="tail">
-            {move.name}
-          </Text>
+          <Text style={styles.moveName} numberOfLines={1} ellipsizeMode="tail">{move.name}</Text>
 
           <View style={styles.metaRow}>
             <View style={styles.learnBadge}>

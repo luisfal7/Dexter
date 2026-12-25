@@ -2,14 +2,14 @@ import React, { useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { colors, getPokemonTypeColor } from '@/shared/theme';
+import { getPokemonTypeColor, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
   ComparePokemonEntry,
   CompareStatRow,
   CompareStatRowKey,
 } from '../types';
-import { styles } from './CompareStatsSection.styles';
+import { createCompareStatsSectionStyles } from './CompareStatsSection.styles';
 
 // English: Percentage scale and crown icon sizing constants for grouped stat bars
 // Español: Constantes de escala porcentual y tamaño de corona para las barras agrupadas de estadísticas
@@ -39,9 +39,7 @@ export interface CompareStatsSectionProps {
 // English: Computes a proportional percentage bar width relative to the leading Pokémon in the row
 // Español: Calcula un ancho proporcional de barra relativo al Pokémon líder de la fila
 const computeBarWidthPercent = (value: number, maxValue: number): `${number}%` => {
-  if (maxValue <= 0 || value <= 0) {
-    return '0%';
-  }
+  if (maxValue <= 0 || value <= 0) return '0%';
   const percent = Math.round((value / maxValue) * FULL_PERCENT);
   return `${Math.min(FULL_PERCENT, Math.max(MIN_BAR_PERCENT, percent))}%`;
 };
@@ -50,12 +48,12 @@ const computeBarWidthPercent = (value: number, maxValue: number): `${number}%` =
 // Español: Barras horizontales agrupadas de estadísticas base y Total legibles para 2-5 Pokémon en pantallas estrechas
 const CompareStatsSectionComponent: React.FC<CompareStatsSectionProps> = ({ statRows, entries }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createCompareStatsSectionStyles);
 
   const entryById = useMemo(() => {
     const map = new Map<number, ComparePokemonEntry>();
-    for (const entry of entries) {
-      map.set(entry.id, entry);
-    }
+    for (const entry of entries) map.set(entry.id, entry);
     return map;
   }, [entries]);
 
@@ -81,11 +79,9 @@ const CompareStatsSectionComponent: React.FC<CompareStatsSectionProps> = ({ stat
 
               {row.values.map((cell) => {
                 const entry = entryById.get(cell.pokemonId);
-                if (!entry) {
-                  return null;
-                }
+                if (!entry) return null;
                 const barColor =
-                  entry.types.length > 0 ? getPokemonTypeColor(entry.types[0]) : colors.compare.winnerAccent;
+                  entry.types.length > 0 ? getPokemonTypeColor(entry.types[0], colors) : colors.compare.winnerAccent;
                 const barWidth = computeBarWidthPercent(cell.value, row.maxValue);
                 const crownColor = row.isTie ? colors.compare.tieAccent : colors.compare.winnerAccent;
 

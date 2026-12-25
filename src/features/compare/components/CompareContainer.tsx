@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { colors, getPokemonTypeColor } from '@/shared/theme';
+import { getPokemonTypeColor, useTheme } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { MAX_COMPARE_SLOTS, useComparePokemon, useCompareStore } from '../hooks';
 import type { ComparePokemonEntry, CompareSelectionSummary } from '../types';
@@ -25,6 +25,7 @@ export interface CompareContainerProps {
 export const CompareContainer: React.FC<CompareContainerProps> = () => {
   const router = useRouter();
   const { i18n } = useTranslation();
+  const { colors } = useTheme();
   const activeLanguage = i18n.resolvedLanguage ?? i18n.language;
 
   const selectedPokemon = useCompareStore((state) => state.selectedPokemon);
@@ -51,13 +52,13 @@ export const CompareContainer: React.FC<CompareContainerProps> = () => {
   // Español: Navega a la ficha de un Pokémon comparado conservando intacta la selección en sesión
   const handleOpenPokemonDetail = useCallback(
     (entry: ComparePokemonEntry): void => {
-      const accentColor = entry.types.length > 0 ? getPokemonTypeColor(entry.types[0]) : colors.primary;
+      const accentColor = entry.types.length > 0 ? getPokemonTypeColor(entry.types[0], colors) : colors.primary;
       router.push({
         pathname: '/pokemon/[id]',
         params: { id: String(entry.id), name: entry.localizedName, color: accentColor },
       });
     },
-    [router]
+    [colors, router]
   );
 
   // English: Opens the Pokémon picker modal in add mode for the next available slot

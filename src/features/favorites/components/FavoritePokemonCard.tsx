@@ -3,10 +3,10 @@ import { TouchableOpacity, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { TypeBadge } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { FavoritePokemon } from '@/shared/types';
-import { styles } from './FavoritePokemonCard.styles';
+import { createFavoritePokemonCardStyles } from './FavoritePokemonCard.styles';
 
 // English: Formatting and touch feedback constants for favorite cards
 // Español: Constantes de formato y respuesta táctil para las tarjetas de favoritos
@@ -28,9 +28,7 @@ export interface FavoritePokemonCardProps {
 // English: Formats a Pokémon name with an uppercase initial letter
 // Español: Formatea el nombre de un Pokémon con la primera letra en mayúscula
 const formatPokemonName = (name: string): string => {
-  if (name.length === 0) {
-    return name;
-  }
+  if (name.length === 0) return name;
   return name.charAt(0).toUpperCase() + name.slice(1);
 };
 
@@ -44,26 +42,22 @@ const FavoritePokemonCardComponent: React.FC<FavoritePokemonCardProps> = ({
   testID,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createFavoritePokemonCardStyles);
   const formattedId = `#${String(pokemon.id).padStart(ID_PAD_LENGTH, '0')}`;
   const displayName = formatPokemonName(pokemon.name);
 
   // English: Navigates to detail view when the main card body is tapped
   // Español: Navega a la vista de detalle cuando se pulsa el cuerpo principal de la tarjeta
-  const handlePress = useCallback((): void => {
-    onPress(pokemon);
-  }, [onPress, pokemon]);
+  const handlePress = useCallback((): void => { onPress(pokemon); }, [onPress, pokemon]);
 
   // English: Opens quick preview when the card body is long pressed without affecting removeButton
   // Español: Abre la vista rápida al mantener presionado el cuerpo de la tarjeta sin afectar a removeButton
-  const handleLongPress = useCallback((): void => {
-    onLongPress?.(pokemon);
-  }, [onLongPress, pokemon]);
+  const handleLongPress = useCallback((): void => { onLongPress?.(pokemon); }, [onLongPress, pokemon]);
 
   // English: Removes this Pokémon from persisted favorites without propagating to cardBody
   // Español: Elimina este Pokémon de los favoritos persistidos sin propagar el toque a cardBody
-  const handleRemove = useCallback((): void => {
-    onRemove(pokemon.id);
-  }, [onRemove, pokemon.id]);
+  const handleRemove = useCallback((): void => { onRemove(pokemon.id); }, [onRemove, pokemon.id]);
 
   return (
     <View style={styles.card} testID={testID}>
@@ -76,11 +70,7 @@ const FavoritePokemonCardComponent: React.FC<FavoritePokemonCardProps> = ({
         delayLongPress={LONG_PRESS_DELAY_MS}
         accessibilityRole="button"
         accessibilityLabel={`${displayName} ${formattedId}`}
-        accessibilityHint={
-          onLongPress
-            ? t('quickPreview.longPressHint', { name: displayName })
-            : undefined
-        }
+        accessibilityHint={onLongPress ? t('quickPreview.longPressHint', { name: displayName }) : undefined}
         style={styles.cardBody}
       >
         <View style={styles.topRow}>
@@ -89,13 +79,15 @@ const FavoritePokemonCardComponent: React.FC<FavoritePokemonCardProps> = ({
           </View>
         </View>
 
-        <Image
-          source={{ uri: pokemon.imageUrl }}
-          recyclingKey={String(pokemon.id)}
-          cachePolicy="memory-disk"
-          style={styles.artwork}
-          contentFit="contain"
-        />
+        <View style={styles.artworkBackdrop}>
+          <Image
+            source={{ uri: pokemon.imageUrl }}
+            recyclingKey={String(pokemon.id)}
+            cachePolicy="memory-disk"
+            style={styles.artwork}
+            contentFit="contain"
+          />
+        </View>
 
         <Text style={styles.name} numberOfLines={1} ellipsizeMode="tail">
           {displayName}
@@ -117,9 +109,7 @@ const FavoritePokemonCardComponent: React.FC<FavoritePokemonCardProps> = ({
                 type={typeName}
                 variant="icon"
                 size="sm"
-                accessibilityLabel={t(`pokedex.types.${typeName}`, {
-                  defaultValue: typeName,
-                })}
+                accessibilityLabel={t(`pokedex.types.${typeName}`, { defaultValue: typeName })}
               />
             ))}
           </View>
@@ -136,11 +126,7 @@ const FavoritePokemonCardComponent: React.FC<FavoritePokemonCardProps> = ({
         accessibilityLabel={t('favorites.removeAction', { name: displayName })}
         style={styles.removeButton}
       >
-        <Ionicons
-          name="close-circle"
-          size={metrics.icons.lg}
-          color={colors.danger}
-        />
+        <Ionicons name="close-circle" size={metrics.icons.lg} color={colors.danger} />
       </TouchableOpacity>
     </View>
   );

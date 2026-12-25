@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { EmptyState, LoadingState, ScreenHeader, TypeBadge } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
   CompareDefensiveProfile, CompareHeadToHeadSummary, ComparePokemonEntry,
@@ -16,7 +16,7 @@ import { CompareIdentitySection } from './CompareIdentitySection';
 import { CompareSlotBar } from './CompareSlotBar';
 import { CompareStatsSection } from './CompareStatsSection';
 import { CompareVerdictCard } from './CompareVerdictCard';
-import { styles } from './CompareView.styles';
+import { createCompareViewStyles } from './CompareView.styles';
 
 // English: Touch feedback opacity for interactive controls inside CompareView
 // Español: Opacidad táctil para controles interactivos dentro de CompareView
@@ -51,6 +51,8 @@ const CompareViewComponent: React.FC<CompareViewProps> = ({
   onReplaceSlot, onRemoveSlot, onOpenPokemonDetail,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createCompareViewStyles);
   const errorSlots = slots.filter((slot) => slot.isError);
   const singleSlot = slots.length === 1 ? slots[0] : null;
 

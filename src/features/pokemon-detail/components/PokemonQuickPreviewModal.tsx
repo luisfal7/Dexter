@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { Modal, Pressable, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { colors, spacing } from '@/shared/theme';
+import { spacing, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { usePokemonCryPlayer } from '@/shared/platform';
 import type { PokemonSummary } from '@/shared/types';
@@ -24,12 +24,29 @@ export interface PokemonQuickPreviewModalProps {
   testID?: string;
 }
 
+// English: Builds reactive overlay styles for PokemonQuickPreviewModal from the active theme palette
+// Español: Construye estilos reactivos del overlay para PokemonQuickPreviewModal desde la paleta activa
+const createQuickPreviewModalStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    modalRoot: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: spacing.xl,
+    },
+    backdrop: {
+      ...StyleSheet.absoluteFillObject,
+      backgroundColor: colors.overlay,
+    },
+  });
+
 // English: Public modal container connecting cached Pokémon detail and platform cry playback with the quick preview card
 // Español: Contenedor modal público que conecta el detalle cacheado del Pokémon y el audio de plataforma con la vista rápida
 export const PokemonQuickPreviewModal: React.FC<
   PokemonQuickPreviewModalProps
 > = ({ pokemon, onClose, onOpenDetail, testID }) => {
   const { i18n, t } = useTranslation();
+  const styles = useThemedStyles(createQuickPreviewModalStyles);
   const isOpen = pokemon !== null;
 
   const {
@@ -50,16 +67,12 @@ export const PokemonQuickPreviewModal: React.FC<
 
   // English: Retries loading Pokémon detail metadata after a transient error
   // Español: Reintenta cargar los metadatos de detalle del Pokémon tras un error transitorio
-  const handleRetry = useCallback((): void => {
-    void refetch();
-  }, [refetch]);
+  const handleRetry = useCallback((): void => { void refetch(); }, [refetch]);
 
   // English: Delegates navigation to full Pokémon details when the footer CTA is pressed
   // Español: Delega la navegación al detalle completo del Pokémon cuando se pulsa el botón inferior
   const handleOpenDetail = useCallback((): void => {
-    if (pokemon && onOpenDetail) {
-      onOpenDetail(pokemon);
-    }
+    if (pokemon && onOpenDetail) onOpenDetail(pokemon);
   }, [onOpenDetail, pokemon]);
 
   return (
@@ -100,16 +113,3 @@ export const PokemonQuickPreviewModal: React.FC<
     </Modal>
   );
 };
-
-const styles = StyleSheet.create({
-  modalRoot: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: spacing.xl,
-  },
-  backdrop: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: colors.overlay,
-  },
-});

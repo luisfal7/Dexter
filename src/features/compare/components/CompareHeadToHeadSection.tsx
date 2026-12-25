@@ -3,10 +3,10 @@ import { Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { TypeBadge } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { CompareDirectMatchupEdge, CompareHeadToHeadSummary, ComparePokemonEntry } from '../types';
-import { styles } from './CompareHeadToHeadSection.styles';
+import { createCompareHeadToHeadSectionStyles } from './CompareHeadToHeadSection.styles';
 
 // English: Neutral 1x multiplier fallback text used when a direct 1v1 STAB attack deals standard damage
 // Español: Texto de respaldo de multiplicador neutro 1x usado cuando un ataque STAB 1v1 causa daño estándar
@@ -21,7 +21,7 @@ export interface CompareHeadToHeadSectionProps {
 
 // English: Resolves the semantic pill color token matching a direct STAB effectiveness multiplier
 // Español: Resuelve el token de color semántico correspondiente a un multiplicador STAB directo
-const getMultiplierColor = (multiplier: number): string => {
+const getMultiplierColor = (multiplier: number, colors: ColorPalette): string => {
   if (multiplier >= 4) return colors.matchupBadges.superWeak;
   if (multiplier >= 2) return colors.matchupBadges.weak;
   if (multiplier === 0) return colors.matchupBadges.immune;
@@ -33,6 +33,8 @@ const getMultiplierColor = (multiplier: number): string => {
 // Español: Sección de ventaja directa STAB que se adapta limpiamente entre vista 1v1 y resumen de 3 a 5 Pokémon
 const CompareHeadToHeadSectionComponent: React.FC<CompareHeadToHeadSectionProps> = ({ summary, entries }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createCompareHeadToHeadSectionStyles);
 
   const entryById = useMemo(() => new Map(entries.map((entry) => [entry.id, entry])), [entries]);
 
@@ -59,7 +61,7 @@ const CompareHeadToHeadSectionComponent: React.FC<CompareHeadToHeadSectionProps>
           {edge.bestAttackingType ? (
             <TypeBadge type={edge.bestAttackingType} label={t(`pokedex.types.${edge.bestAttackingType}`, { defaultValue: edge.bestAttackingType })} variant="pill" size="sm" />
           ) : null}
-          <View style={[styles.multiplierBadge, { backgroundColor: getMultiplierColor(edge.bestMultiplier) }]}>
+          <View style={[styles.multiplierBadge, { backgroundColor: getMultiplierColor(edge.bestMultiplier, colors) }]}>
             <Text style={styles.multiplierText}>{formatMultiplier(edge.bestMultiplier)}</Text>
           </View>
         </View>
@@ -121,7 +123,7 @@ const CompareHeadToHeadSectionComponent: React.FC<CompareHeadToHeadSectionProps>
                           <View key={edge.defenderId} style={styles.advantageChip}>
                             <Image source={{ uri: defender.spriteUrl }} recyclingKey={String(defender.id)} cachePolicy="memory-disk" contentFit="contain" style={styles.miniSprite} />
                             <Text style={styles.chipName} numberOfLines={1}>{defender.localizedName}</Text>
-                            <View style={[styles.multiplierBadge, { backgroundColor: getMultiplierColor(edge.bestMultiplier) }]}><Text style={styles.multiplierText}>{formatMultiplier(edge.bestMultiplier)}</Text></View>
+                            <View style={[styles.multiplierBadge, { backgroundColor: getMultiplierColor(edge.bestMultiplier, colors) }]}><Text style={styles.multiplierText}>{formatMultiplier(edge.bestMultiplier)}</Text></View>
                           </View>
                         );
                       })}

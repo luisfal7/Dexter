@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import { colors, spacing } from '@/shared/theme';
+import { spacing, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { useMoveDetail } from '../hooks';
 import type { PokemonMoveSummary } from '../types';
@@ -14,6 +14,22 @@ export interface MoveDetailModalProps {
   testID?: string;
 }
 
+// English: Builds reactive overlay styles for MoveDetailModal from the active theme palette
+// Español: Construye estilos reactivos del overlay para MoveDetailModal desde la paleta activa
+const createMoveDetailModalStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    modalRoot: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: spacing.xl,
+    },
+    backdrop: {
+      ...StyleSheet.absoluteFillObject,
+      backgroundColor: colors.overlay,
+    },
+  });
+
 // English: Private modal container loading on-demand move details via useMoveDetail without altering Moves list state
 // Español: Contenedor modal privado que carga detalles bajo demanda vía useMoveDetail sin alterar el estado de Moves
 const MoveDetailModalComponent: React.FC<MoveDetailModalProps> = ({
@@ -22,6 +38,7 @@ const MoveDetailModalComponent: React.FC<MoveDetailModalProps> = ({
   testID,
 }) => {
   const { i18n, t } = useTranslation();
+  const styles = useThemedStyles(createMoveDetailModalStyles);
   const isOpen = move !== null;
 
   const { moveDetail, isLoading, isError, refetch } = useMoveDetail(
@@ -31,9 +48,7 @@ const MoveDetailModalComponent: React.FC<MoveDetailModalProps> = ({
 
   // English: Retries fetching on-demand move details after a transient network error
   // Español: Reintenta descargar el detalle bajo demanda del movimiento tras un error transitorio de red
-  const handleRetry = useCallback((): void => {
-    void refetch();
-  }, [refetch]);
+  const handleRetry = useCallback((): void => { void refetch(); }, [refetch]);
 
   return (
     <Modal
@@ -72,16 +87,3 @@ const MoveDetailModalComponent: React.FC<MoveDetailModalProps> = ({
 // English: Memoized export preventing unnecessary modal renders while scrolling the Moves list
 // Español: Exportación memoizada que evita renderizados innecesarios del modal al desplazar la lista de Moves
 export const MoveDetailModal = React.memo(MoveDetailModalComponent);
-
-const styles = StyleSheet.create({
-  modalRoot: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: spacing.xl,
-  },
-  backdrop: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: colors.overlay,
-  },
-});

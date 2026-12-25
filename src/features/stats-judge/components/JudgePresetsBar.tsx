@@ -2,10 +2,10 @@ import React, { useCallback } from 'react';
 import { ScrollView, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { triggerLightImpact } from '@/shared/platform';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { ORDERED_JUDGE_PRESET_IDS, type JudgePresetId } from '../types';
-import { styles } from './JudgePresetsBar.styles';
+import { createJudgePresetsBarStyles } from './JudgePresetsBar.styles';
 
 // English: Touch feedback opacity for preset and reset chips
 // Español: Opacidad de respuesta táctil para chips de presets y reinicio
@@ -34,6 +34,8 @@ const JudgePresetsBarComponent: React.FC<JudgePresetsBarProps> = ({
   activePresetId, onSelectPreset, onReset,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createJudgePresetsBarStyles);
 
   // English: Applies a competitive preset or resets all 6 stats with light haptic confirmation
   // Español: Aplica un preset competitivo o restablece las 6 estadísticas con háptica ligera

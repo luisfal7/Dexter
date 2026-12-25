@@ -2,13 +2,14 @@ import React, { useCallback } from 'react';
 import { TouchableOpacity, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { TypeBadge } from '@/shared/components';
+import { useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { TopTierPokemon } from '../types';
 import {
   TOP_TIER_ITEM_HEIGHT,
   TOP_TIER_ITEM_MARGIN_BOTTOM,
   TOP_TIER_ROW_STRIDE,
-  styles,
+  createTopTierItemStyles,
 } from './TopTierItem.styles';
 
 // English: Re-export deterministic row geometry constants privately for TopTierView O(1) layout
@@ -37,9 +38,7 @@ export interface TopTierItemProps {
 // English: Formats a Pokémon name with an uppercase initial letter
 // Español: Formatea el nombre de un Pokémon con la primera letra en mayúscula
 const formatPokemonName = (name: string): string => {
-  if (name.length === 0) {
-    return name;
-  }
+  if (name.length === 0) return name;
   return name.charAt(0).toUpperCase() + name.slice(1);
 };
 
@@ -53,19 +52,16 @@ const TopTierItemComponent: React.FC<TopTierItemProps> = ({
   testID,
 }) => {
   const { t } = useTranslation();
+  const styles = useThemedStyles(createTopTierItemStyles);
   const displayName = formatPokemonName(item.name);
 
   // English: Invokes parent selection handler without requiring inline closures in renderItem
   // Español: Invoca el manejador de selección del padre sin requerir closures inline en renderItem
-  const handlePress = useCallback((): void => {
-    onPress(item);
-  }, [item, onPress]);
+  const handlePress = useCallback((): void => { onPress(item); }, [item, onPress]);
 
   // English: Invokes parent quick-preview handler without breaking React.memo in renderItem
   // Español: Invoca el manejador de vista rápida del padre sin romper React.memo en renderItem
-  const handleLongPress = useCallback((): void => {
-    onLongPress?.(item);
-  }, [item, onLongPress]);
+  const handleLongPress = useCallback((): void => { onLongPress?.(item); }, [item, onLongPress]);
 
   return (
     <TouchableOpacity
@@ -75,11 +71,7 @@ const TopTierItemComponent: React.FC<TopTierItemProps> = ({
       delayLongPress={LONG_PRESS_DELAY_MS}
       accessibilityRole="button"
       accessibilityLabel={`#${rank} ${displayName}`}
-      accessibilityHint={
-        onLongPress
-          ? t('quickPreview.longPressHint', { name: displayName })
-          : undefined
-      }
+      accessibilityHint={onLongPress ? t('quickPreview.longPressHint', { name: displayName }) : undefined}
       testID={testID}
       style={styles.container}
     >
@@ -87,13 +79,15 @@ const TopTierItemComponent: React.FC<TopTierItemProps> = ({
         <Text style={styles.rankText}>#{rank}</Text>
       </View>
 
-      <Image
-        source={{ uri: item.imageUrl }}
-        recyclingKey={String(item.id)}
-        cachePolicy="memory-disk"
-        style={styles.artwork}
-        contentFit="contain"
-      />
+      <View style={styles.artworkBackdrop}>
+        <Image
+          source={{ uri: item.imageUrl }}
+          recyclingKey={String(item.id)}
+          cachePolicy="memory-disk"
+          style={styles.artwork}
+          contentFit="contain"
+        />
+      </View>
 
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={1}>
@@ -114,9 +108,7 @@ const TopTierItemComponent: React.FC<TopTierItemProps> = ({
               type={typeName}
               variant="icon"
               size="sm"
-              accessibilityLabel={t(`pokedex.types.${typeName}`, {
-                defaultValue: typeName,
-              })}
+              accessibilityLabel={t(`pokedex.types.${typeName}`, { defaultValue: typeName })}
               style={styles.typeBadge}
             />
           ))}
