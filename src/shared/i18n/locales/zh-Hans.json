@@ -521,6 +521,17 @@
       "zh-Hant": "繁體中文"
     }
   },
+  "theme": {
+    "buttonLabel": "切换主题",
+    "selectorTitle": "外观",
+    "selectorSubtitle": "选择 Dexter 的界面主题",
+    "systemDetected": "已检测：{{theme}}",
+    "options": {
+      "system": "自动（跟随系统）",
+      "light": "浅色",
+      "dark": "深色"
+    }
+  },
   "items": {
     "title": "道具与树果",
     "searchPlaceholder": "搜索道具、招式机或树果",
