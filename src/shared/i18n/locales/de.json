@@ -6,7 +6,10 @@
     "generations": "Generationen",
     "favorites": "Favoriten",
     "topTier": "TOP Tier",
-    "news": "Neuigkeiten"
+    "news": "Neuigkeiten",
+    "ivCheck": "IV Check",
+    "compare": "Vergleich",
+    "menu": "Menü"
   },
   "screens": {
     "home": "Pokédex",
@@ -67,6 +70,7 @@
     "searchError": "Pokémon-Suchindex konnte nicht geladen werden.",
     "typeHeaderTitle": "Typ {{type}}",
     "emptyList": "Keine Pokémon gefunden.",
+    "nationalSubtitle": "Alle Pokémon · #001–#{{count}}",
     "searchQuickActions": {
       "addFavorite": "{{name}} zu Favoriten hinzufügen",
       "removeFavorite": "{{name}} aus Favoriten entfernen",
@@ -531,6 +535,12 @@
       "light": "Hell",
       "dark": "Dunkel"
     }
+  },
+  "menu": {
+    "title": "Einstellungen",
+    "appearance": "Darstellung",
+    "language": "Sprache",
+    "openA11y": "Einstellungsmenü öffnen"
   },
   "items": {
     "title": "Items & Beeren",

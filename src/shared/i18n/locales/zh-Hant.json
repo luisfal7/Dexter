@@ -6,7 +6,10 @@
     "generations": "世代",
     "favorites": "收藏",
     "topTier": "TOP Tier",
-    "news": "資訊"
+    "news": "資訊",
+    "ivCheck": "個體值",
+    "compare": "對比",
+    "menu": "選單"
   },
   "screens": {
     "home": "寶可夢圖鑑",
@@ -67,6 +70,7 @@
     "searchError": "無法載入寶可夢搜尋索引。",
     "typeHeaderTitle": "{{type}}屬性",
     "emptyList": "找不到寶可夢。",
+    "nationalSubtitle": "全部寶可夢 · #001–#{{count}}",
     "searchQuickActions": {
       "addFavorite": "將 {{name}} 加入收藏",
       "removeFavorite": "從收藏移除 {{name}}",
@@ -531,6 +535,12 @@
       "light": "淺色",
       "dark": "深色"
     }
+  },
+  "menu": {
+    "title": "設定",
+    "appearance": "外觀",
+    "language": "語言",
+    "openA11y": "開啟設定選單"
   },
   "items": {
     "title": "道具與樹果",

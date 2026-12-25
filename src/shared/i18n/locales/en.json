@@ -6,7 +6,10 @@
     "generations": "Generations",
     "favorites": "Favorites",
     "topTier": "TOP Tier",
-    "news": "News"
+    "news": "News",
+    "ivCheck": "IV Check",
+    "compare": "Compare",
+    "menu": "Menu"
   },
   "screens": {
     "home": "Pokédex",
@@ -67,6 +70,7 @@
     "searchError": "Could not load Pokémon search index.",
     "typeHeaderTitle": "{{type}} Type",
     "emptyList": "No Pokémon found.",
+    "nationalSubtitle": "All Pokémon · #001–#{{count}}",
     "searchQuickActions": {
       "addFavorite": "Add {{name}} to favorites",
       "removeFavorite": "Remove {{name}} from favorites",
@@ -531,6 +535,12 @@
       "light": "Light",
       "dark": "Dark"
     }
+  },
+  "menu": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "language": "Language",
+    "openA11y": "Open settings menu"
   },
   "items": {
     "title": "Items & Berries",

@@ -6,7 +6,10 @@
     "generations": "Générations",
     "favorites": "Favoris",
     "topTier": "TOP Tier",
-    "news": "Actualités"
+    "news": "Actualités",
+    "ivCheck": "IV Check",
+    "compare": "Comparer",
+    "menu": "Menu"
   },
   "screens": {
     "home": "Pokédex",
@@ -67,6 +70,7 @@
     "searchError": "Impossible de charger l'index de recherche Pokémon.",
     "typeHeaderTitle": "Type {{type}}",
     "emptyList": "Aucun Pokémon trouvé.",
+    "nationalSubtitle": "Tous les Pokémon · #001–#{{count}}",
     "searchQuickActions": {
       "addFavorite": "Ajouter {{name}} aux favoris",
       "removeFavorite": "Retirer {{name}} des favoris",
@@ -531,6 +535,12 @@
       "light": "Clair",
       "dark": "Sombre"
     }
+  },
+  "menu": {
+    "title": "Paramètres",
+    "appearance": "Apparence",
+    "language": "Langue",
+    "openA11y": "Ouvrir le menu des paramètres"
   },
   "items": {
     "title": "Objets et Baies",

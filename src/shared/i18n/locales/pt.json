@@ -6,7 +6,10 @@
     "generations": "Gerações",
     "favorites": "Favoritos",
     "topTier": "TOP Tier",
-    "news": "Notícias"
+    "news": "Notícias",
+    "ivCheck": "IV Check",
+    "compare": "Comparar",
+    "menu": "Menu"
   },
   "screens": {
     "home": "Pokédex",
@@ -67,6 +70,7 @@
     "searchError": "Não foi possível carregar o índice de busca Pokémon.",
     "typeHeaderTitle": "Tipo {{type}}",
     "emptyList": "Nenhum Pokémon encontrado.",
+    "nationalSubtitle": "Todos os Pokémon · #001–#{{count}}",
     "searchQuickActions": {
       "addFavorite": "Adicionar {{name}} aos favoritos",
       "removeFavorite": "Remover {{name}} dos favoritos",
@@ -531,6 +535,12 @@
       "light": "Claro",
       "dark": "Escuro"
     }
+  },
+  "menu": {
+    "title": "Configurações",
+    "appearance": "Aparência",
+    "language": "Idioma",
+    "openA11y": "Abrir menu de configurações"
   },
   "items": {
     "title": "Itens e Frutas",
