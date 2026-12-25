@@ -27,4 +27,17 @@ export {
   type TypographyVariant,
 } from './typography';
 
-export { shadows, type ShadowPreset } from './shadows';
+export {
+  shadows,
+  createShadows,
+  type ShadowPreset,
+  type ShadowPalette,
+} from './shadows';
+
+export {
+  AppThemeProvider,
+  useTheme,
+  useThemedStyles,
+  type ThemeContextValue,
+  type ThemedStyleFactory,
+} from './ThemeProvider';

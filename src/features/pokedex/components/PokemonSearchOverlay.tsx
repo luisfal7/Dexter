@@ -11,10 +11,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonSearchResult } from '../types';
-import { styles } from './PokemonSearchOverlay.styles';
+import { createPokemonSearchOverlayStyles } from './PokemonSearchOverlay.styles';
 import { PokemonSearchOverlayBody } from './PokemonSearchOverlayBody';
 import { PokemonSearchOverlayFooter } from './PokemonSearchOverlayFooter';
 import { PokemonSearchOverlayStatusBar } from './PokemonSearchOverlayStatusBar';
@@ -58,6 +58,8 @@ const PokemonSearchOverlayComponent: React.FC<PokemonSearchOverlayProps> = ({
   onRetry, onClose, onSelectPokemon, onToggleFavorite, onToggleCompare, onOpenCompare,
 }) => {
   const { t } = useTranslation();
+  const { colors, keyboardAppearance } = useTheme();
+  const styles = useThemedStyles(createPokemonSearchOverlayStyles);
   const inputRef = useRef<TextInput>(null);
   const resolvedPlaceholder = placeholder ?? t('pokedex.searchPlaceholder');
   const shouldShowMetaBar = hasMore && !isLoading && !isError && results.length > 0;
@@ -91,6 +93,8 @@ const PokemonSearchOverlayComponent: React.FC<PokemonSearchOverlayProps> = ({
                     style={styles.input}
                     placeholder={resolvedPlaceholder}
                     placeholderTextColor={colors.textSubtle}
+                    selectionColor={colors.primary}
+                    keyboardAppearance={keyboardAppearance}
                     value={query}
                     onChangeText={onChangeQuery}
                     autoFocus

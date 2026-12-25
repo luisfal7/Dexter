@@ -8,7 +8,14 @@ import {
 } from 'react-native';
 import { Image, type ImageProps } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics, spacing, typography } from '@/shared/theme';
+import {
+  metrics,
+  spacing,
+  typography,
+  useTheme,
+  useThemedStyles,
+  type ColorPalette,
+} from '@/shared/theme';
 
 // English: Default square dimension for optional empty state artwork rendered via expo-image
 // Español: Dimensión cuadrada por defecto para la ilustración opcional del estado vacío renderizada con expo-image
@@ -33,6 +40,24 @@ export interface EmptyStateProps {
   testID?: string;
 }
 
+// English: Builds reactive styles for EmptyState from the active ColorPalette
+// Español: Construye estilos reactivos para EmptyState a partir de la ColorPalette activa
+const createEmptyStateStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: spacing.xxl,
+    },
+    fullScreen: { flex: 1, paddingVertical: spacing.xxl },
+    inline: { paddingVertical: spacing.xl },
+    icon: { marginBottom: spacing.md },
+    image: { width: EMPTY_IMAGE_SIZE, height: EMPTY_IMAGE_SIZE, marginBottom: spacing.md },
+    title: { ...typography.sectionTitle, color: colors.textMuted, textAlign: 'center' },
+    description: { ...typography.body, color: colors.textSubtle, marginTop: spacing.sm, textAlign: 'center' },
+    actionContainer: { marginTop: spacing.lg },
+  });
+
 // English: Reusable presentational empty state supporting full-screen and inline layout modes
 // Español: Estado vacío presentacional reutilizable compatible con modos de pantalla completa y en línea
 const EmptyStateComponent: React.FC<EmptyStateProps> = ({
@@ -40,13 +65,16 @@ const EmptyStateComponent: React.FC<EmptyStateProps> = ({
   description,
   iconName,
   iconSize = metrics.icons.hero,
-  iconColor = colors.textSubtle,
+  iconColor,
   imageSource,
   action,
   fullScreen = true,
   style,
   testID,
 }) => {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createEmptyStateStyles);
+
   return (
     <View
       style={[
@@ -67,7 +95,7 @@ const EmptyStateComponent: React.FC<EmptyStateProps> = ({
         <Ionicons
           name={iconName}
           size={iconSize}
-          color={iconColor}
+          color={iconColor ?? colors.textSubtle}
           style={styles.icon}
         />
       ) : null}
@@ -86,40 +114,3 @@ const EmptyStateComponent: React.FC<EmptyStateProps> = ({
 // English: Memoized export for stable empty view rendering across lists
 // Español: Exportación memoizada para un renderizado estable de vistas vacías en listas
 export const EmptyState = React.memo(EmptyStateComponent);
-
-const styles = StyleSheet.create({
-  container: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: spacing.xxl,
-  },
-  fullScreen: {
-    flex: 1,
-    paddingVertical: spacing.xxl,
-  },
-  inline: {
-    paddingVertical: spacing.xl,
-  },
-  icon: {
-    marginBottom: spacing.md,
-  },
-  image: {
-    width: EMPTY_IMAGE_SIZE,
-    height: EMPTY_IMAGE_SIZE,
-    marginBottom: spacing.md,
-  },
-  title: {
-    ...typography.sectionTitle,
-    color: colors.textMuted,
-    textAlign: 'center',
-  },
-  description: {
-    ...typography.body,
-    color: colors.textSubtle,
-    marginTop: spacing.sm,
-    textAlign: 'center',
-  },
-  actionContainer: {
-    marginTop: spacing.lg,
-  },
-});

@@ -10,7 +10,14 @@ import {
 import { useRouter } from 'expo-router';
 import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet';
 import { EmptyState, LoadingState } from '@/shared/components';
-import { colors, metrics, spacing, typography } from '@/shared/theme';
+import {
+  metrics,
+  spacing,
+  typography,
+  useThemedStyles,
+  type ColorPalette,
+  type ShadowPalette,
+} from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { usePokemonNews } from '../hooks';
 import type { NewsArticle } from '../types';
@@ -32,6 +39,29 @@ export interface PokemonNewsSheetProps {
   onArticlePress?: (article: NewsArticle) => void;
 }
 
+// English: Builds reactive styles for PokemonNewsSheet adapting surface and elevation borders to dark mode
+// Español: Construye estilos reactivos para PokemonNewsSheet adaptando superficie y bordes al modo oscuro
+const createNewsSheetStyles = (colors: ColorPalette, _isDark: boolean, shadows: ShadowPalette) =>
+  StyleSheet.create({
+    sheetBackground: {
+      backgroundColor: colors.surface,
+      borderRadius: SHEET_BORDER_RADIUS,
+      ...shadows.xl,
+    },
+    handleIndicator: { backgroundColor: colors.textSubtle },
+    container: { flex: 1, paddingHorizontal: metrics.screenHorizontalPadding },
+    header: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginTop: spacing.xs,
+      marginBottom: spacing.base,
+    },
+    title: { ...typography.sectionTitle, color: colors.textPrimary },
+    viewAll: { ...typography.bodyBold, color: colors.tertiary },
+    listContent: { paddingBottom: spacing.lg },
+  });
+
 // English: Expandable bottom sheet connected to the cached usePokemonNews facade hook
 // Español: Hoja inferior expandible conectada al hook fachada cacheado usePokemonNews
 export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
@@ -41,6 +71,7 @@ export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
 }) => {
   const router = useRouter();
   const { t } = useTranslation();
+  const styles = useThemedStyles(createNewsSheetStyles);
   const bottomSheetRef = useRef<BottomSheet>(null);
   const { articles, localeTag, isLoading } = usePokemonNews(limit);
 
@@ -54,7 +85,6 @@ export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
         onArticlePress(article);
         return;
       }
-
       if (article.url.trim().length > 0) {
         void Linking.openURL(article.url);
       }
@@ -89,10 +119,7 @@ export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
 
   // English: Extracts stable unique keys from adapted NewsArticle identifiers
   // Español: Extrae claves únicas estables a partir de los identificadores de NewsArticle
-  const keyExtractor = useCallback(
-    (item: NewsArticle): string => item.id,
-    []
-  );
+  const keyExtractor = useCallback((item: NewsArticle): string => item.id, []);
 
   return (
     <BottomSheet
@@ -134,35 +161,3 @@ export const PokemonNewsSheet: React.FC<PokemonNewsSheetProps> = ({
     </BottomSheet>
   );
 };
-
-const styles = StyleSheet.create({
-  sheetBackground: {
-    backgroundColor: colors.surface,
-    borderRadius: SHEET_BORDER_RADIUS,
-  },
-  handleIndicator: {
-    backgroundColor: colors.textSubtle,
-  },
-  container: {
-    flex: 1,
-    paddingHorizontal: metrics.screenHorizontalPadding,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: spacing.xs,
-    marginBottom: spacing.base,
-  },
-  title: {
-    ...typography.sectionTitle,
-    color: colors.textPrimary,
-  },
-  viewAll: {
-    ...typography.bodyBold,
-    color: colors.tertiary,
-  },
-  listContent: {
-    paddingBottom: spacing.lg,
-  },
-});

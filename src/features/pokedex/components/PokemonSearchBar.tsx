@@ -6,9 +6,9 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
-import { styles } from './PokemonSearchBar.styles';
+import { createPokemonSearchBarStyles } from './PokemonSearchBar.styles';
 
 // English: Touch feedback opacity for the compact search bar trigger
 // Español: Opacidad de respuesta táctil para el disparador compacto de la barra de búsqueda
@@ -34,6 +34,8 @@ const PokemonSearchBarComponent: React.FC<PokemonSearchBarProps> = ({
   testID,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonSearchBarStyles);
   const resolvedPlaceholder = placeholder ?? t('pokedex.searchPlaceholder');
 
   return (

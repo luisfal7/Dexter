@@ -2,10 +2,14 @@ import React, { useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
-import { colors } from '@/shared/theme';
+import { useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonSearchResult } from '../types';
-import { QUICK_ACTION_HIT_SLOP, SEARCH_RESULT_ROW_HEIGHT, styles } from './PokemonSearchResultRow.styles';
+import {
+  createSearchResultRowStyles,
+  QUICK_ACTION_HIT_SLOP,
+  SEARCH_RESULT_ROW_HEIGHT,
+} from './PokemonSearchResultRow.styles';
 
 // English: Formatting, icon sizing, and touch feedback constants for search result quick-action rows
 // Español: Constantes de formato, tamaño de íconos y opacidad táctil para filas con acciones rápidas
@@ -45,6 +49,8 @@ const PokemonSearchResultRowComponent: React.FC<PokemonSearchResultRowProps> = (
   onSelectPokemon, onToggleFavorite, onToggleCompare,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createSearchResultRowStyles);
   const displayName = formatDisplayName(pokemon.name);
   const fullLabel = `#${String(pokemon.id).padStart(POKEDEX_ID_PAD_LENGTH, '0')} ${displayName}`;
   const isCompareSelected = comparePosition !== null;
@@ -75,7 +81,9 @@ const PokemonSearchResultRowComponent: React.FC<PokemonSearchResultRowProps> = (
       {/* English: Sibling 1 - primary touchable opening the Pokémon detail route */}
       {/* Español: Hermano 1 - área táctil principal que abre la ruta de detalle del Pokémon */}
       <TouchableOpacity style={styles.mainTouchable} activeOpacity={ROW_ACTIVE_OPACITY} onPress={handleSelect} accessibilityRole="button" accessibilityLabel={fullLabel}>
-        <Image source={{ uri: pokemon.imageUrl }} recyclingKey={String(pokemon.id)} cachePolicy="memory-disk" contentFit="contain" style={styles.sprite} />
+        <View style={styles.spriteFrame}>
+          <Image source={{ uri: pokemon.imageUrl }} recyclingKey={String(pokemon.id)} cachePolicy="memory-disk" contentFit="contain" style={styles.sprite} />
+        </View>
         <Text style={styles.label} numberOfLines={1} ellipsizeMode="tail">{fullLabel}</Text>
       </TouchableOpacity>
 

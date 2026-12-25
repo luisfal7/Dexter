@@ -7,8 +7,8 @@ import {
   type StyleProp,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
-import { styles } from './CategoryCard.styles';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
+import { createCategoryCardStyles } from './CategoryCard.styles';
 
 // English: Touch feedback opacity for interactive category navigation cards
 // Español: Opacidad de respuesta táctil para tarjetas interactivas de navegación por categoría
@@ -39,15 +39,6 @@ export interface CategoryCardProps {
   testID?: string;
 }
 
-// English: Decorative Pokéball silhouette rendered in the corner of each category card
-// Español: Silueta decorativa de Pokéball renderizada en la esquina de cada tarjeta de categoría
-const PokeballOverlay: React.FC = () => (
-  <View style={styles.pokeballOverlay} pointerEvents="none">
-    <View style={styles.pokeballRing} />
-    <View style={styles.pokeballCenter} />
-  </View>
-);
-
 // English: Reusable category navigation card shared across Home and Pokédex Type screens
 // Español: Tarjeta reutilizable de navegación por categoría compartida entre Home y pantallas de tipos de Pokédex
 const CategoryCardComponent: React.FC<CategoryCardProps> = ({
@@ -61,6 +52,9 @@ const CategoryCardComponent: React.FC<CategoryCardProps> = ({
   accessibilityLabel,
   testID,
 }) => {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createCategoryCardStyles);
+
   const iconProps: CategoryCardIconProps = {
     size: metrics.icons.lg,
     color: colors.overlayMedium,
@@ -106,7 +100,12 @@ const CategoryCardComponent: React.FC<CategoryCardProps> = ({
         ) : null}
       </View>
 
-      <PokeballOverlay />
+      {/* English: Decorative Pokéball silhouette rendered in the top-right corner */}
+      {/* Español: Silueta decorativa de Pokéball renderizada en la esquina superior derecha */}
+      <View style={styles.pokeballOverlay} pointerEvents="none">
+        <View style={styles.pokeballRing} />
+        <View style={styles.pokeballCenter} />
+      </View>
     </TouchableOpacity>
   );
 };

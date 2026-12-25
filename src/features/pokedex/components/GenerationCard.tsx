@@ -2,11 +2,12 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
 import {
-  colors,
   radii,
-  shadows,
   spacing,
   typography,
+  useThemedStyles,
+  type ColorPalette,
+  type ShadowPalette,
 } from '@/shared/theme';
 import type { GenerationStarter } from '../types';
 
@@ -31,6 +32,32 @@ export interface GenerationCardProps {
   testID?: string;
 }
 
+// English: Builds reactive styles for GenerationCard using active theme colors and shadows
+// Español: Construye estilos reactivos para GenerationCard usando colores y sombras activos del tema
+const createGenerationCardStyles = (
+  colors: ColorPalette,
+  _isDark: boolean,
+  shadows: ShadowPalette
+) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.surface,
+      borderRadius: radii.lg,
+      marginBottom: spacing.base,
+      height: CARD_HEIGHT,
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      paddingHorizontal: spacing.lg,
+      overflow: 'hidden',
+      ...shadows.md,
+    },
+    cardContent: { justifyContent: 'center', alignItems: 'flex-start', flex: 1 },
+    generationName: { ...typography.sectionTitle, color: colors.textPrimary, textAlign: 'left' },
+    regionName: { ...typography.body, color: colors.textMuted, marginTop: spacing.xs, textAlign: 'left' },
+    startersContainer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' },
+  });
+
 // English: Pure presentational card displaying a Pokémon generation, region, and starter trio via expo-image
 // Español: Tarjeta presentacional pura que muestra una generación Pokémon, su región y el trío inicial con expo-image
 const GenerationCardComponent: React.FC<GenerationCardProps> = ({
@@ -40,6 +67,8 @@ const GenerationCardComponent: React.FC<GenerationCardProps> = ({
   onPress,
   testID,
 }) => {
+  const styles = useThemedStyles(createGenerationCardStyles);
+
   return (
     <TouchableOpacity
       style={styles.card}
@@ -89,39 +118,3 @@ const GenerationCardComponent: React.FC<GenerationCardProps> = ({
 // English: Memoized export preventing unnecessary starter artwork re-renders in lists
 // Español: Exportación memoizada que evita re-renderizados innecesarios de las ilustraciones iniciales en listas
 export const GenerationCard = React.memo(GenerationCardComponent);
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.lg,
-    marginBottom: spacing.base,
-    height: CARD_HEIGHT,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: spacing.lg,
-    overflow: 'hidden',
-    ...shadows.md,
-  },
-  cardContent: {
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-    flex: 1,
-  },
-  generationName: {
-    ...typography.sectionTitle,
-    color: colors.textPrimary,
-    textAlign: 'left',
-  },
-  regionName: {
-    ...typography.body,
-    color: colors.textMuted,
-    marginTop: spacing.xs,
-    textAlign: 'left',
-  },
-  startersContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-  },
-});

@@ -2,8 +2,9 @@ import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ScreenHeader } from '@/shared/components';
+import { useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
-import { styles } from './PrivacyPolicyView.styles';
+import { createPrivacyPolicyViewStyles } from './PrivacyPolicyView.styles';
 
 // English: Touch feedback opacity for external repository links
 // Español: Opacidad de respuesta táctil para enlaces externos al repositorio
@@ -16,13 +17,14 @@ export interface PrivacyPolicyViewProps {
   onOpenProjectRepository: () => void;
 }
 
-// English: Pure presentational privacy policy screen with full i18next localization and design tokens
-// Español: Pantalla presentacional pura de política de privacidad con localización completa i18next y tokens de diseño
+// English: Pure presentational privacy policy screen with full i18next localization and reactive theme styles
+// Español: Pantalla presentacional pura de política de privacidad con i18next y estilos de tema reactivo
 const PrivacyPolicyViewComponent: React.FC<PrivacyPolicyViewProps> = ({
   onBack,
   onOpenProjectRepository,
 }) => {
   const { t } = useTranslation();
+  const styles = useThemedStyles(createPrivacyPolicyViewStyles);
 
   return (
     <SafeAreaView style={styles.container}>

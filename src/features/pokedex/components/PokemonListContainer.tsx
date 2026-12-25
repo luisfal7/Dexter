@@ -1,7 +1,13 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { colors, getPokemonTypeColor, shadows } from '@/shared/theme';
+import {
+  getPokemonTypeColor,
+  useTheme,
+  useThemedStyles,
+  type ColorPalette,
+  type ShadowPalette,
+} from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { triggerMediumImpact } from '@/shared/platform';
 import type { PokemonSummary } from '@/shared/types';
@@ -26,6 +32,20 @@ export interface PokemonListContainerProps {
   title?: string;
 }
 
+// English: Builds reactive search trigger override styles for PokemonListContainer
+// Español: Construye estilos reactivos del disparador de búsqueda para PokemonListContainer
+const createPokemonListContainerStyles = (
+  colors: ColorPalette,
+  _isDark: boolean,
+  shadows: ShadowPalette
+) =>
+  StyleSheet.create({
+    searchInput: {
+      backgroundColor: colors.surface,
+      ...shadows.none,
+    },
+  });
+
 // English: Normalizes a route parameter that may arrive as a string array
 // Español: Normaliza un parámetro de ruta que puede llegar como un arreglo de cadenas
 const resolveParamValue = (
@@ -43,14 +63,13 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
 }) => {
   const router = useRouter();
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createPokemonListContainerStyles);
   const routeParams = useLocalSearchParams<PokemonListRouteParams>();
-  const [previewPokemon, setPreviewPokemon] = useState<PokemonSummary | null>(
-    null
-  );
+  const [previewPokemon, setPreviewPokemon] = useState<PokemonSummary | null>(null);
 
   const resolvedType = propType ?? resolveParamValue(routeParams.type);
-  const resolvedGeneration =
-    propGeneration ?? resolveParamValue(routeParams.generation);
+  const resolvedGeneration = propGeneration ?? resolveParamValue(routeParams.generation);
   const resolvedTitleParam = propTitle ?? resolveParamValue(routeParams.title);
 
   const { pokemons, isLoading } = usePokemonList({
@@ -61,33 +80,22 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
   // English: Computes the localized screen header title reactively from generation, route title, or type
   // Español: Calcula el título localizado de la cabecera reactivamente desde generación, título o tipo
   const screenTitle = useMemo<string>(() => {
-    if (
-      resolvedGeneration !== undefined &&
-      String(resolvedGeneration).trim().length > 0
-    ) {
+    if (resolvedGeneration !== undefined && String(resolvedGeneration).trim().length > 0) {
       const normalizedGeneration = String(resolvedGeneration).trim();
       const fallbackTitle =
         resolvedTitleParam && resolvedTitleParam.trim().length > 0
           ? resolvedTitleParam
           : t('pokedex.title');
-      return t(`pokedex.generations.${normalizedGeneration}.name`, {
-        defaultValue: fallbackTitle,
-      });
+      return t(`pokedex.generations.${normalizedGeneration}.name`, { defaultValue: fallbackTitle });
     }
-
-    if (resolvedTitleParam && resolvedTitleParam.trim().length > 0) {
-      return resolvedTitleParam;
-    }
-
+    if (resolvedTitleParam && resolvedTitleParam.trim().length > 0) return resolvedTitleParam;
     if (resolvedType && resolvedType.trim().length > 0) {
       const normalizedType = resolvedType.trim().toLowerCase();
       const translatedType = t(`pokedex.types.${normalizedType}`, {
-        defaultValue:
-          normalizedType.charAt(0).toUpperCase() + normalizedType.slice(1),
+        defaultValue: normalizedType.charAt(0).toUpperCase() + normalizedType.slice(1),
       });
       return t('pokedex.typeHeaderTitle', { type: translatedType });
     }
-
     return t('pokedex.title');
   }, [resolvedGeneration, resolvedTitleParam, resolvedType, t]);
 
@@ -96,36 +104,23 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
   const handleSelectPokemon = useCallback(
     (pokemon: PokemonSummary): void => {
       const accentColor = resolvedType
-        ? getPokemonTypeColor(resolvedType)
+        ? getPokemonTypeColor(resolvedType, colors)
         : colors.primary;
-
       router.push({
         pathname: '/pokemon/[id]',
-        params: {
-          id: String(pokemon.id),
-          name: pokemon.name,
-          color: accentColor,
-        },
+        params: { id: String(pokemon.id), name: pokemon.name, color: accentColor },
       });
     },
-    [resolvedType, router]
+    [colors, resolvedType, router]
   );
 
-  // English: Triggers haptic feedback and opens the quick preview modal on card long press
-  // Español: Dispara respuesta háptica y abre el modal de vista rápida al mantener presionada una tarjeta
+  // English: Triggers haptic feedback and opens or closes the quick preview modal
+  // Español: Dispara respuesta háptica y abre o cierra el modal de vista rápida
   const handleLongPressPokemon = useCallback((pokemon: PokemonSummary): void => {
     triggerMediumImpact();
     setPreviewPokemon(pokemon);
   }, []);
-
-  // English: Closes the active quick preview modal
-  // Español: Cierra el modal de vista rápida activo
-  const handleClosePreview = useCallback((): void => {
-    setPreviewPokemon(null);
-  }, []);
-
-  // English: Closes the quick preview modal and opens the full detail screen
-  // Español: Cierra el modal de vista rápida y abre la pantalla de detalle completo
+  const handleClosePreview = useCallback((): void => { setPreviewPokemon(null); }, []);
   const handleOpenPreviewDetail = useCallback(
     (pokemon: PokemonSummary): void => {
       setPreviewPokemon(null);
@@ -133,12 +128,7 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
     },
     [handleSelectPokemon]
   );
-
-  // English: Returns to the previous screen in the navigation stack
-  // Español: Regresa a la pantalla anterior en la pila de navegación
-  const handleBack = useCallback((): void => {
-    router.back();
-  }, [router]);
+  const handleBack = useCallback((): void => { router.back(); }, [router]);
 
   return (
     <>
@@ -164,10 +154,3 @@ export const PokemonListContainer: React.FC<PokemonListContainerProps> = ({
     </>
   );
 };
-
-const styles = StyleSheet.create({
-  searchInput: {
-    backgroundColor: colors.surface,
-    ...shadows.none,
-  },
-});

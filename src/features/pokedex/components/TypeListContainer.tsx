@@ -1,10 +1,5 @@
 import React, { useCallback } from 'react';
-import {
-  View,
-  StyleSheet,
-  FlatList,
-  type ListRenderItemInfo,
-} from 'react-native';
+import { View, StyleSheet, FlatList, type ListRenderItemInfo } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -15,11 +10,13 @@ import {
   type CategoryCardIconProps,
 } from '@/shared/components';
 import {
-  colors,
   getPokemonTypeColor,
   metrics,
-  shadows,
   spacing,
+  useTheme,
+  useThemedStyles,
+  type ColorPalette,
+  type ShadowPalette,
 } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { usePokemonTypes } from '../hooks';
@@ -32,11 +29,29 @@ const TYPE_GRID_COLUMNS = 2;
 const TYPE_CARD_FLEX = 0.48;
 const TYPE_CARD_HEIGHT = 60;
 
+// English: Builds reactive styles for TypeListContainer using active theme colors and shadows
+// Español: Construye estilos reactivos para TypeListContainer usando colores y sombras activos
+const createTypeListContainerStyles = (
+  colors: ColorPalette,
+  _isDark: boolean,
+  shadows: ShadowPalette
+) =>
+  StyleSheet.create({
+    container: { flex: 1, backgroundColor: colors.background },
+    searchContainer: { paddingHorizontal: metrics.screenHorizontalPadding, marginBottom: spacing.sm },
+    searchInput: { backgroundColor: colors.surfaceMuted, ...shadows.none },
+    listContent: { paddingHorizontal: metrics.screenHorizontalPadding, paddingBottom: spacing.lg },
+    columnWrapper: { justifyContent: 'space-between' },
+    card: { flex: TYPE_CARD_FLEX, height: TYPE_CARD_HEIGHT, marginBottom: spacing.base },
+  });
+
 // English: Container connecting usePokemonTypes facade hook with shared CategoryCard and ScreenHeader primitives
 // Español: Contenedor que conecta el hook fachada usePokemonTypes con los primitivos compartidos CategoryCard y ScreenHeader
 export const TypeListContainer: React.FC = () => {
   const router = useRouter();
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createTypeListContainerStyles);
   const { types } = usePokemonTypes();
 
   // English: Returns to the previous screen in the navigation stack
@@ -49,19 +64,14 @@ export const TypeListContainer: React.FC = () => {
   // Español: Renderiza una tarjeta CategoryCard de tipo elemental estrictamente tipada sin usar any
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<PokemonTypeCatalogItem>) => {
-      const typeColor = getPokemonTypeColor(item.name);
+      const typeColor = getPokemonTypeColor(item.name, colors);
       const typeIconName = getPokemonTypeIcon(item.name);
       const localizedTitle = t(`pokedex.types.${item.name}`, {
-        defaultValue:
-          item.name.charAt(0).toUpperCase() + item.name.slice(1),
+        defaultValue: item.name.charAt(0).toUpperCase() + item.name.slice(1),
       });
 
       const renderTypeIcon = ({ size, color }: CategoryCardIconProps) => (
-        <MaterialCommunityIcons
-          name={typeIconName}
-          size={size}
-          color={color}
-        />
+        <MaterialCommunityIcons name={typeIconName} size={size} color={color} />
       );
 
       return (
@@ -79,7 +89,7 @@ export const TypeListContainer: React.FC = () => {
         />
       );
     },
-    [router, t]
+    [colors, router, styles.card, t]
   );
 
   // English: Extracts stable unique keys from canonical Pokémon type names
@@ -116,30 +126,3 @@ export const TypeListContainer: React.FC = () => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  searchContainer: {
-    paddingHorizontal: metrics.screenHorizontalPadding,
-    marginBottom: spacing.sm,
-  },
-  searchInput: {
-    backgroundColor: colors.surfaceMuted,
-    ...shadows.none,
-  },
-  listContent: {
-    paddingHorizontal: metrics.screenHorizontalPadding,
-    paddingBottom: spacing.lg,
-  },
-  columnWrapper: {
-    justifyContent: 'space-between',
-  },
-  card: {
-    flex: TYPE_CARD_FLEX,
-    height: TYPE_CARD_HEIGHT,
-    marginBottom: spacing.base,
-  },
-});

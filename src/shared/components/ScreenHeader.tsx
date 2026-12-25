@@ -9,7 +9,7 @@ import {
   type TextStyle,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics, spacing, typography } from '@/shared/theme';
+import { metrics, spacing, typography, useTheme } from '@/shared/theme';
 
 // English: Touch feedback opacity for header icon buttons
 // Español: Opacidad de respuesta táctil para botones de icono en la cabecera
@@ -35,11 +35,14 @@ const ScreenHeaderComponent: React.FC<ScreenHeaderProps> = ({
   onBack,
   backAccessibilityLabel,
   rightElement,
-  tintColor = colors.textPrimary,
+  tintColor,
   style,
   titleStyle,
   testID,
 }) => {
+  const { colors } = useTheme();
+  const resolvedTint = tintColor ?? colors.textPrimary;
+
   return (
     <View style={[styles.container, style]} testID={testID}>
       <View style={styles.leftGroup}>
@@ -55,7 +58,7 @@ const ScreenHeaderComponent: React.FC<ScreenHeaderProps> = ({
             <Ionicons
               name="arrow-back"
               size={metrics.icons.xl}
-              color={tintColor}
+              color={resolvedTint}
             />
           </TouchableOpacity>
         ) : null}
@@ -63,7 +66,7 @@ const ScreenHeaderComponent: React.FC<ScreenHeaderProps> = ({
         <Text
           numberOfLines={1}
           ellipsizeMode="tail"
-          style={[styles.title, { color: tintColor }, titleStyle]}
+          style={[styles.title, { color: resolvedTint }, titleStyle]}
         >
           {title}
         </Text>

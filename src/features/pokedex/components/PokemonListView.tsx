@@ -1,17 +1,8 @@
 import React, { useCallback } from 'react';
-import {
-  View,
-  StyleSheet,
-  FlatList,
-  type ListRenderItemInfo,
-} from 'react-native';
+import { View, StyleSheet, FlatList, type ListRenderItemInfo } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import {
-  EmptyState,
-  LoadingState,
-  ScreenHeader,
-} from '@/shared/components';
-import { colors, metrics, spacing } from '@/shared/theme';
+import { EmptyState, LoadingState, ScreenHeader } from '@/shared/components';
+import { metrics, spacing, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonSummary } from '@/shared/types';
 import { PokemonCard } from './PokemonCard';
@@ -36,6 +27,21 @@ export interface PokemonListViewProps {
   emptyMessage?: string;
 }
 
+// English: Builds reactive styles for PokemonListView from the active theme palette
+// Español: Construye estilos reactivos para PokemonListView desde la paleta de tema activa
+const createPokemonListViewStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: { flex: 1, backgroundColor: colors.surfaceSubtle },
+    searchContainer: { paddingHorizontal: metrics.screenHorizontalPadding, marginBottom: spacing.sm },
+    listContent: {
+      paddingHorizontal: metrics.screenHorizontalPadding,
+      paddingBottom: spacing.lg,
+      paddingTop: spacing.sm,
+    },
+    columnWrapper: { gap: spacing.sm },
+    card: { flex: 1 },
+  });
+
 // English: Pure presentational Pokémon grid screen using shared header, loading, and empty states
 // Español: Pantalla presentacional pura de cuadrícula Pokémon usando cabecera, carga y estado vacío compartidos
 const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
@@ -49,6 +55,7 @@ const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
   emptyMessage,
 }) => {
   const { t } = useTranslation();
+  const styles = useThemedStyles(createPokemonListViewStyles);
 
   // English: Renders a single memoized Pokémon card inside the two-column grid
   // Español: Renderiza una tarjeta memoizada de Pokémon dentro de la cuadrícula de dos columnas
@@ -65,7 +72,7 @@ const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
         }
       />
     ),
-    [onLongPressPokemon, onSelectPokemon]
+    [onLongPressPokemon, onSelectPokemon, styles.card]
   );
 
   // English: Extracts stable unique keys from numeric Pokémon identifiers
@@ -116,25 +123,3 @@ const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
 // English: Memoized export preventing redundant grid re-renders
 // Español: Exportación memoizada que evita re-renderizados redundantes de la cuadrícula
 export const PokemonListView = React.memo(PokemonListViewComponent);
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.surfaceSubtle,
-  },
-  searchContainer: {
-    paddingHorizontal: metrics.screenHorizontalPadding,
-    marginBottom: spacing.sm,
-  },
-  listContent: {
-    paddingHorizontal: metrics.screenHorizontalPadding,
-    paddingBottom: spacing.lg,
-    paddingTop: spacing.sm,
-  },
-  columnWrapper: {
-    gap: spacing.sm,
-  },
-  card: {
-    flex: 1,
-  },
-});

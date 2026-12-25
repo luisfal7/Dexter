@@ -2,10 +2,10 @@ import React, { useCallback, useEffect, useRef, type ComponentProps } from 'reac
 import { ScrollView, Text, TouchableOpacity, View, type LayoutChangeEvent } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { triggerLightImpact } from '@/shared/platform';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { NewsTopicCounts, NewsTopicFilter } from '../types';
-import { styles } from './NewsTopicFilterBar.styles';
+import { createNewsTopicFilterBarStyles } from './NewsTopicFilterBar.styles';
 
 // English: Touch feedback opacity and icon sizing for horizontal topic filter chips
 // Español: Opacidad táctil y tamaño de ícono para los chips horizontales de temas
@@ -47,6 +47,8 @@ const NewsTopicFilterBarComponent: React.FC<NewsTopicFilterBarProps> = ({
   onSelectTopic,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createNewsTopicFilterBarStyles);
   const scrollViewRef = useRef<ScrollView>(null);
   const chipLayoutsRef = useRef<Partial<Record<NewsTopicFilter, ChipLayout>>>({});
   const containerWidthRef = useRef(0);

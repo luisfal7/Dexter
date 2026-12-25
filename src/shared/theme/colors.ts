@@ -26,6 +26,7 @@ const rawPalette = {
   grey50: '#F7F7F7',
 
   coralRed: '#FC6C6D',
+  heroDarkRed: '#B83B45',
   mintGreen: '#48D0B0',
   skyBlue: '#76BDFE',
   oceanBlue: '#58ABF6',
@@ -100,6 +101,7 @@ const rawPalette = {
 
   // English: Translucent overlay values for decorative shapes and surfaces
   // Español: Valores translúcidos de superposición para formas decorativas y superficies
+  whiteAlpha06: 'rgba(255, 255, 255, 0.06)',
   whiteAlpha10: 'rgba(255, 255, 255, 0.1)',
   whiteAlpha20: 'rgba(255, 255, 255, 0.2)',
   whiteAlpha40: 'rgba(255, 255, 255, 0.4)',
@@ -153,6 +155,9 @@ export interface ColorPalette {
   surfaceMuted: string;
   border: string;
   borderStrong: string;
+  cardBorder: string;
+  heroBackground: string;
+  spriteBackdrop: string;
   textPrimary: string;
   textSecondary: string;
   textMuted: string;
@@ -281,6 +286,9 @@ export const lightColors: ColorPalette = {
   surfaceMuted: rawPalette.grey150,
   border: rawPalette.grey200,
   borderStrong: rawPalette.grey300,
+  cardBorder: rawPalette.transparent,
+  heroBackground: rawPalette.coralRed,
+  spriteBackdrop: rawPalette.grey50,
   textPrimary: rawPalette.charcoal900,
   textSecondary: rawPalette.charcoal800,
   textMuted: rawPalette.grey500,
@@ -409,10 +417,13 @@ export const darkColors: ColorPalette = {
   surfaceMuted: rawPalette.slate700,
   border: rawPalette.slate650,
   borderStrong: rawPalette.slate600,
+  cardBorder: rawPalette.slate650,
+  heroBackground: rawPalette.heroDarkRed,
+  spriteBackdrop: rawPalette.whiteAlpha06,
   textPrimary: rawPalette.slate100,
   textSecondary: rawPalette.slate200,
   textMuted: rawPalette.slate400,
-  textSubtle: rawPalette.slate500,
+  textSubtle: rawPalette.slate400,
   textInverse: rawPalette.white,
   overlay: rawPalette.blackAlpha70,
   overlayLight: rawPalette.whiteAlpha20,

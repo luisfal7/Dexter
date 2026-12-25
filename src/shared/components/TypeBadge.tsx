@@ -1,28 +1,21 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { View, Text, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
-  colors,
   getPokemonTypeColor,
   metrics,
   radii,
   spacing,
   typography,
+  useTheme,
+  useThemedStyles,
+  type ColorPalette,
 } from '@/shared/theme';
 import { getPokemonTypeIcon } from './pokemonTypeIcons';
 
-// English: Supported visual variants for TypeBadge across detail headers and matchup tables
-// Español: Variantes visuales soportadas para TypeBadge en cabeceras de detalle y tablas de tipos
+// English: Supported visual variants and size presets for TypeBadge across detail headers and lists
+// Español: Variantes visuales y presets de tamaño soportados para TypeBadge en cabeceras y listas
 export type TypeBadgeVariant = 'pill' | 'icon' | 'translucent';
-
-// English: Supported size presets for TypeBadge
-// Español: Presets de tamaño soportados para TypeBadge
 export type TypeBadgeSize = 'sm' | 'md' | 'lg';
 
 // English: Strictly typed layout measurements per badge size preset
@@ -35,24 +28,9 @@ interface BadgeSizeMetrics {
 }
 
 const BADGE_SIZE_CONFIG: Record<TypeBadgeSize, BadgeSizeMetrics> = {
-  sm: {
-    iconOnlySize: 26,
-    iconSize: metrics.icons.xs,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xxs,
-  },
-  md: {
-    iconOnlySize: 30,
-    iconSize: metrics.icons.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-  },
-  lg: {
-    iconOnlySize: 36,
-    iconSize: metrics.icons.md,
-    paddingHorizontal: spacing.base,
-    paddingVertical: spacing.sm,
-  },
+  sm: { iconOnlySize: 26, iconSize: metrics.icons.xs, paddingHorizontal: spacing.sm, paddingVertical: spacing.xxs },
+  md: { iconOnlySize: 30, iconSize: metrics.icons.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
+  lg: { iconOnlySize: 36, iconSize: metrics.icons.md, paddingHorizontal: spacing.base, paddingVertical: spacing.sm },
 };
 
 // English: Strictly typed props for the shared TypeBadge component
@@ -68,13 +46,21 @@ export interface TypeBadgeProps {
   testID?: string;
 }
 
+// English: Builds reactive styles for TypeBadge from the active ColorPalette
+// Español: Construye estilos reactivos para TypeBadge a partir de la ColorPalette activa
+const createTypeBadgeStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    iconBadge: { justifyContent: 'center', alignItems: 'center' },
+    pillBadge: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderRadius: radii.pill },
+    pillIcon: { marginRight: spacing.xs },
+    pillText: { ...typography.badge, color: colors.textInverse },
+  });
+
 // English: Formats a raw type identifier into a display-ready capitalized label
 // Español: Formatea un identificador crudo de tipo en una etiqueta capitalizada lista para mostrar
 const formatTypeLabel = (type: string): string => {
   const trimmed = type.trim();
-  if (trimmed.length === 0) {
-    return '';
-  }
+  if (trimmed.length === 0) return '';
   return trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase();
 };
 
@@ -90,13 +76,15 @@ const TypeBadgeComponent: React.FC<TypeBadgeProps> = ({
   accessibilityLabel,
   testID,
 }) => {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createTypeBadgeStyles);
   const sizeMetrics = BADGE_SIZE_CONFIG[size];
   const iconName = getPokemonTypeIcon(type);
   const displayLabel = label ?? formatTypeLabel(type);
   const backgroundColor =
     variant === 'translucent'
       ? colors.overlayLight
-      : getPokemonTypeColor(type);
+      : getPokemonTypeColor(type, colors);
 
   if (variant === 'icon') {
     return (
@@ -157,23 +145,3 @@ const TypeBadgeComponent: React.FC<TypeBadgeProps> = ({
 // English: Memoized export for optimal rendering inside matchup lists and cards
 // Español: Exportación memoizada para un renderizado óptimo dentro de listas de debilidades y tarjetas
 export const TypeBadge = React.memo(TypeBadgeComponent);
-
-const styles = StyleSheet.create({
-  iconBadge: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  pillBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radii.pill,
-  },
-  pillIcon: {
-    marginRight: spacing.xs,
-  },
-  pillText: {
-    ...typography.badge,
-    color: colors.textInverse,
-  },
-});

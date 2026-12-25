@@ -1,10 +1,10 @@
 import React from 'react';
 import { TouchableOpacity, Text, View } from 'react-native';
 import { Image } from 'expo-image';
-import { colors } from '@/shared/theme';
+import { useTheme, useThemedStyles } from '@/shared/theme';
 import { formatLocalizedDate, useTranslation } from '@/shared/i18n';
 import type { NewsArticle, NewsTopicId } from '../types';
-import { styles } from './NewsCard.styles';
+import { createNewsCardStyles } from './NewsCard.styles';
 
 // English: Touch feedback opacity and default headline line clamp for reusable news cards
 // Español: Opacidad táctil y límite de líneas por defecto para tarjetas reutilizables de noticias
@@ -50,6 +50,8 @@ const NewsCardComponent: React.FC<NewsCardProps> = ({
   testID,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createNewsCardStyles);
   const formattedDate = formatLocalizedDate(article.publishedAt, localeTag);
   const topicLabel = t(ARTICLE_TOPIC_KEYS[article.primaryTopic]);
   const topicColor = colors.newsTopics[article.primaryTopic];

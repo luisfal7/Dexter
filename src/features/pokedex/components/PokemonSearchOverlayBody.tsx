@@ -1,10 +1,10 @@
 import React, { useCallback, useMemo } from 'react';
 import { View, Text, TouchableOpacity, FlatList, type ListRenderItemInfo } from 'react-native';
 import { EmptyState, LoadingState } from '@/shared/components';
-import { metrics } from '@/shared/theme';
+import { metrics, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonSearchResult } from '../types';
-import { styles } from './PokemonSearchOverlay.styles';
+import { createPokemonSearchOverlayStyles } from './PokemonSearchOverlay.styles';
 import { PokemonSearchResultRow, SEARCH_RESULT_ROW_HEIGHT } from './PokemonSearchResultRow';
 
 // English: Virtualization and touch feedback constants for search result lists
@@ -50,6 +50,7 @@ const PokemonSearchOverlayBodyComponent: React.FC<PokemonSearchOverlayBodyProps>
   comparePositions, isCompareFull, onRetry, onSelectPokemon, onToggleFavorite, onToggleCompare,
 }) => {
   const { t } = useTranslation();
+  const styles = useThemedStyles(createPokemonSearchOverlayStyles);
   const trimmedQuery = query.trim();
 
   // English: Signals FlatList to re-evaluate visible rows only when quick-action sets change

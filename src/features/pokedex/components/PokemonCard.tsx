@@ -9,19 +9,21 @@ import {
 } from 'react-native';
 import { Image } from 'expo-image';
 import {
-  colors,
   radii,
-  shadows,
   spacing,
   typography,
+  useThemedStyles,
+  type ColorPalette,
+  type ShadowPalette,
 } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 
-// English: Layout and gesture constants for Pokédex grid cards
-// Español: Constantes de diseño y gestos para las tarjetas de la cuadrícula de Pokédex
+// English: Layout and gesture constants for Pokédex grid cards and sprite halo backdrop
+// Español: Constantes de diseño y gestos para las tarjetas de Pokédex y el halo de fondo del sprite
 const CARD_ACTIVE_OPACITY = 0.8;
 const CARD_GRID_FLEX = 0.48;
-const POKEMON_ARTWORK_SIZE = 100;
+const POKEMON_ARTWORK_SIZE = 96;
+const ARTWORK_BACKDROP_SIZE = 104;
 const ID_PAD_LENGTH = 3;
 const LONG_PRESS_DELAY_MS = 350;
 
@@ -37,12 +39,53 @@ export interface PokemonCardProps {
   testID?: string;
 }
 
+// English: Builds reactive styles for PokemonCard including subtle spriteBackdrop halo in dark mode
+// Español: Construye estilos reactivos para PokemonCard incluyendo halo sutil spriteBackdrop en oscuro
+const createPokemonCardStyles = (
+  colors: ColorPalette,
+  _isDark: boolean,
+  shadows: ShadowPalette
+) =>
+  StyleSheet.create({
+    container: {
+      flex: CARD_GRID_FLEX,
+      backgroundColor: colors.surface,
+      borderRadius: radii.md,
+      padding: spacing.md,
+      alignItems: 'center',
+      marginBottom: spacing.base,
+      ...shadows.md,
+    },
+    idBadge: {
+      alignSelf: 'flex-end',
+      backgroundColor: colors.badgeSoftGreen,
+      paddingHorizontal: spacing.xs,
+      paddingVertical: spacing.xxs,
+      borderRadius: radii.xs,
+    },
+    idText: { ...typography.micro, color: colors.secondary },
+    artworkBackdrop: {
+      width: ARTWORK_BACKDROP_SIZE,
+      height: ARTWORK_BACKDROP_SIZE,
+      borderRadius: ARTWORK_BACKDROP_SIZE / 2,
+      backgroundColor: colors.spriteBackdrop,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginVertical: spacing.xs,
+    },
+    artwork: { width: POKEMON_ARTWORK_SIZE, height: POKEMON_ARTWORK_SIZE },
+    name: {
+      ...typography.bodyBold,
+      color: colors.textPrimary,
+      marginBottom: spacing.xs,
+      textAlign: 'center',
+    },
+  });
+
 // English: Formats a Pokémon name with an uppercase initial letter
 // Español: Formatea el nombre de un Pokémon con la primera letra en mayúscula
 const formatPokemonName = (name: string): string => {
-  if (name.length === 0) {
-    return name;
-  }
+  if (name.length === 0) return name;
   return name.charAt(0).toUpperCase() + name.slice(1);
 };
 
@@ -58,6 +101,7 @@ const PokemonCardComponent: React.FC<PokemonCardProps> = ({
   testID,
 }) => {
   const { t } = useTranslation();
+  const styles = useThemedStyles(createPokemonCardStyles);
   const formattedId = `#${String(id).padStart(ID_PAD_LENGTH, '0')}`;
   const displayName = formatPokemonName(name);
 
@@ -81,11 +125,15 @@ const PokemonCardComponent: React.FC<PokemonCardProps> = ({
         <Text style={styles.idText}>{formattedId}</Text>
       </View>
 
-      <Image
-        source={{ uri: imageUrl }}
-        style={styles.artwork}
-        contentFit="contain"
-      />
+      <View style={styles.artworkBackdrop}>
+        <Image
+          source={{ uri: imageUrl }}
+          recyclingKey={String(id)}
+          cachePolicy="memory-disk"
+          style={styles.artwork}
+          contentFit="contain"
+        />
+      </View>
 
       <Text style={styles.name} numberOfLines={1} ellipsizeMode="tail">
         {displayName}
@@ -97,37 +145,3 @@ const PokemonCardComponent: React.FC<PokemonCardProps> = ({
 // English: Memoized export to ensure smooth 60fps FlatList scrolling
 // Español: Exportación memoizada para garantizar un desplazamiento fluido a 60fps en FlatList
 export const PokemonCard = React.memo(PokemonCardComponent);
-
-const styles = StyleSheet.create({
-  container: {
-    flex: CARD_GRID_FLEX,
-    backgroundColor: colors.surface,
-    borderRadius: radii.md,
-    padding: spacing.md,
-    alignItems: 'center',
-    marginBottom: spacing.base,
-    ...shadows.md,
-  },
-  idBadge: {
-    alignSelf: 'flex-end',
-    backgroundColor: colors.badgeSoftGreen,
-    paddingHorizontal: spacing.xs,
-    paddingVertical: spacing.xxs,
-    borderRadius: radii.xs,
-  },
-  idText: {
-    ...typography.micro,
-    color: colors.secondary,
-  },
-  artwork: {
-    width: POKEMON_ARTWORK_SIZE,
-    height: POKEMON_ARTWORK_SIZE,
-    marginVertical: spacing.xs,
-  },
-  name: {
-    ...typography.bodyBold,
-    color: colors.textPrimary,
-    marginBottom: spacing.xs,
-    textAlign: 'center',
-  },
-});

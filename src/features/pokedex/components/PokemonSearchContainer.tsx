@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Keyboard, type StyleProp, type ViewStyle } from 'react-native';
 import { useRouter } from 'expo-router';
 import { triggerLightImpact } from '@/shared/platform';
-import { colors } from '@/shared/theme';
+import { useTheme } from '@/shared/theme';
 import { usePokemonSearch, usePokemonSearchActions } from '../hooks';
 import type { PokemonSearchResult } from '../types';
 import { PokemonSearchBar } from './PokemonSearchBar';
@@ -29,6 +29,7 @@ export const PokemonSearchContainer: React.FC<PokemonSearchContainerProps> = ({
   placeholder, enableQuickActions = true, onSelectPokemon, style, inputContainerStyle, testID,
 }) => {
   const router = useRouter();
+  const { colors } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [showLimitBanner, setShowLimitBanner] = useState(false);
@@ -80,7 +81,7 @@ export const PokemonSearchContainer: React.FC<PokemonSearchContainerProps> = ({
       }
       router.push({ pathname: '/pokemon/[id]', params: { id: String(pokemon.id), name: pokemon.name, color: colors.primary } });
     },
-    [closeAndReset, onSelectPokemon, router]
+    [closeAndReset, colors.primary, onSelectPokemon, router]
   );
 
   // English: Toggles a favorite in place with subtle haptic feedback keeping keyboard and query open

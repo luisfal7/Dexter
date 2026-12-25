@@ -9,25 +9,15 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { LanguagePreference } from '@/shared/types';
-import { styles } from './LanguageSelectorModal.styles';
+import { createLanguageSelectorModalStyles } from './LanguageSelectorModal.styles';
 
 // English: Ordered language options presented inside the selector modal (system + all 10 official PokeAPI languages)
 // Español: Opciones ordenadas de idioma presentadas dentro del modal selector (sistema + los 10 idiomas oficiales de PokéAPI)
 const ORDERED_LANGUAGE_OPTIONS: readonly LanguagePreference[] = [
-  'system',
-  'en',
-  'es',
-  'pt',
-  'fr',
-  'de',
-  'it',
-  'ja',
-  'ko',
-  'zh-Hans',
-  'zh-Hant',
+  'system', 'en', 'es', 'pt', 'fr', 'de', 'it', 'ja', 'ko', 'zh-Hans', 'zh-Hant',
 ] as const;
 
 // English: Touch feedback opacity and viewport height ratio capping the scrollable modal card
@@ -57,6 +47,8 @@ const LanguageSelectorModalComponent: React.FC<LanguageSelectorModalProps> = ({
   testID,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createLanguageSelectorModalStyles);
   const { height: windowHeight } = useWindowDimensions();
   const maxModalHeight = Math.round(windowHeight * MODAL_MAX_HEIGHT_RATIO);
 
@@ -83,9 +75,7 @@ const LanguageSelectorModalComponent: React.FC<LanguageSelectorModalProps> = ({
           <View style={styles.headerRow}>
             <View style={styles.headerTextGroup}>
               <Text style={styles.title}>{t('language.selectorTitle')}</Text>
-              <Text style={styles.subtitle}>
-                {t('language.selectorSubtitle')}
-              </Text>
+              <Text style={styles.subtitle}>{t('language.selectorSubtitle')}</Text>
             </View>
 
             <TouchableOpacity
@@ -96,11 +86,7 @@ const LanguageSelectorModalComponent: React.FC<LanguageSelectorModalProps> = ({
               accessibilityLabel={t('common.close')}
               style={styles.closeButton}
             >
-              <Ionicons
-                name="close"
-                size={metrics.icons.md}
-                color={colors.textPrimary}
-              />
+              <Ionicons name="close" size={metrics.icons.md} color={colors.textPrimary} />
             </TouchableOpacity>
           </View>
 
@@ -122,37 +108,22 @@ const LanguageSelectorModalComponent: React.FC<LanguageSelectorModalProps> = ({
                   accessibilityRole="radio"
                   accessibilityState={{ selected: isSelected }}
                   accessibilityLabel={optionLabel}
-                  style={[
-                    styles.optionRow,
-                    isSelected && styles.optionRowSelected,
-                  ]}
+                  style={[styles.optionRow, isSelected && styles.optionRowSelected]}
                 >
                   <View style={styles.optionTextGroup}>
-                    <Text
-                      style={[
-                        styles.optionLabel,
-                        isSelected && styles.optionLabelSelected,
-                      ]}
-                      numberOfLines={1}
-                    >
+                    <Text style={[styles.optionLabel, isSelected && styles.optionLabelSelected]} numberOfLines={1}>
                       {optionLabel}
                     </Text>
 
                     {option === 'system' ? (
                       <Text style={styles.optionSubtitle} numberOfLines={1}>
-                        {t('language.systemDetected', {
-                          language: detectedLanguageLabel,
-                        })}
+                        {t('language.systemDetected', { language: detectedLanguageLabel })}
                       </Text>
                     ) : null}
                   </View>
 
                   {isSelected ? (
-                    <Ionicons
-                      name="checkmark-circle"
-                      size={metrics.icons.lg}
-                      color={colors.primary}
-                    />
+                    <Ionicons name="checkmark-circle" size={metrics.icons.lg} color={colors.primary} />
                   ) : (
                     <View style={styles.radioPlaceholder} />
                   )}

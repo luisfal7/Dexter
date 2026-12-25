@@ -2,11 +2,11 @@ import React, { useCallback, useEffect, useRef } from 'react';
 import { FlatList, RefreshControl, Text, TouchableOpacity, type ListRenderItemInfo } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { EmptyState, LoadingState, ScreenHeader } from '@/shared/components';
-import { colors, metrics } from '@/shared/theme';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { NewsArticle, NewsTopicCounts, NewsTopicFilter } from '../types';
 import { NewsCard } from './NewsCard';
-import { styles } from './NewsFeedView.styles';
+import { createNewsFeedViewStyles } from './NewsFeedView.styles';
 import { NewsTopicFilterBar } from './NewsTopicFilterBar';
 
 // English: Touch feedback opacity for empty and error state action buttons
@@ -49,6 +49,8 @@ const NewsFeedViewComponent: React.FC<NewsFeedViewProps> = ({
   onRefresh, onRetry, onArticlePress, onBack,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createNewsFeedViewStyles);
   const listRef = useRef<FlatList<NewsArticle>>(null);
   const previousTopicRef = useRef<NewsTopicFilter>(selectedTopic);
 
@@ -128,7 +130,13 @@ const NewsFeedViewComponent: React.FC<NewsFeedViewProps> = ({
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
           refreshControl={
-            <RefreshControl refreshing={isRefetching} onRefresh={onRefresh} tintColor={colors.primary} colors={[colors.primary]} />
+            <RefreshControl
+              refreshing={isRefetching}
+              onRefresh={onRefresh}
+              tintColor={colors.primary}
+              colors={[colors.primary]}
+              progressBackgroundColor={colors.surface}
+            />
           }
         />
       )}

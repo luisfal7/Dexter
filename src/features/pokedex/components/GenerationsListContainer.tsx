@@ -1,13 +1,9 @@
 import React, { useCallback } from 'react';
-import {
-  StyleSheet,
-  FlatList,
-  type ListRenderItemInfo,
-} from 'react-native';
+import { StyleSheet, FlatList, type ListRenderItemInfo } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ScreenHeader } from '@/shared/components';
-import { colors, metrics, spacing } from '@/shared/theme';
+import { metrics, spacing, useThemedStyles, type ColorPalette } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { GENERATIONS } from '../services';
 import type { GenerationInfo } from '../types';
@@ -19,6 +15,17 @@ export interface GenerationsListContainerProps {
   generations?: readonly GenerationInfo[];
 }
 
+// English: Builds reactive styles for GenerationsListContainer from the active theme palette
+// Español: Construye estilos reactivos para GenerationsListContainer desde la paleta de tema activa
+const createGenerationsListStyles = (colors: ColorPalette) =>
+  StyleSheet.create({
+    container: { flex: 1, backgroundColor: colors.surfaceAlt },
+    listContent: {
+      paddingHorizontal: metrics.screenHorizontalPadding,
+      paddingVertical: spacing.base,
+    },
+  });
+
 // English: Container rendering the localized Pokémon generations list without route header coupling
 // Español: Contenedor que renderiza la lista localizada de generaciones Pokémon sin acoplamiento al header de ruta
 export const GenerationsListContainer: React.FC<
@@ -26,6 +33,7 @@ export const GenerationsListContainer: React.FC<
 > = ({ generations = GENERATIONS }) => {
   const router = useRouter();
   const { t } = useTranslation();
+  const styles = useThemedStyles(createGenerationsListStyles);
 
   // English: Returns to the previous screen in the navigation stack
   // Español: Regresa a la pantalla anterior en la pila de navegación
@@ -89,14 +97,3 @@ export const GenerationsListContainer: React.FC<
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.surfaceAlt,
-  },
-  listContent: {
-    paddingHorizontal: metrics.screenHorizontalPadding,
-    paddingVertical: spacing.base,
-  },
-});
