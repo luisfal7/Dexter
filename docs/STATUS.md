@@ -1,10 +1,22 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-25
-- **Estado actual:** ✅ **Ciclo 19 COMPLETADO Y ARCHIVADO** (`docs/architecture/19_BLUEPRINT.md`) | Listo para definir el Ciclo 20 (`20_BLUEPRINT.md`)
+- **Estado actual:** 🟡 **Ciclo 20 EN PLANIFICACIÓN / LISTO PARA EJECUCIÓN** (`docs/architecture/20_BLUEPRINT.md` — Barra de Navegación Flotante + Pokédex Nacional `#1–último` + Menú de Ajustes) | Ciclos 1–19 COMPLETADOS Y ARCHIVADOS
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) · ✅ **Ciclo 17** (`17`) · ✅ **Ciclo 18** (`18`) · ✅ **Ciclo 19** (`19`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 644/644 llaves × 10 idiomas | 51/51 barrels `.ts` puros | 0/76 StyleSheets estáticos | 0 dependencias npm nuevas
+
+---
+
+## 0. Ciclo 20 — Barra de Navegación Flotante + Pokédex Nacional (#1–último) + Menú de Ajustes (EN CURSO — `docs/architecture/20_BLUEPRINT.md`)
+
+### 🟡 Track 1 — Floating Tab Bar, National Pokédex, Menú de Ajustes y Rutas `app/(tabs)/` (PENDIENTE)
+- [x] **`01-architect`:** Auditoría en solo lectura (`package.json`/`package-lock.json` confirmando `expo-router@6.0.24` + `@react-navigation/bottom-tabs@7.12.0` + `reanimated@4.1.6` + `@gorhom/bottom-sheet@5.2.8` con **0 dependencias npm nuevas**, rutas `app/`, caché `search-index` y `PokemonNewsSheet`) y redacción de `docs/architecture/20_BLUEPRINT.md` (`2026-12-25`).
+- [ ] **`02-data` (`B20-DATA-01`):** National Pokédex `#001–último` (`NATIONAL_DEX_MAX_SPECIES_ID = 9999`, `adaptSearchIndexToNationalPokedex` con `getOfficialArtworkUrl`, `mode: 'national'` en `usePokemonList` compartiendo `search-index` sin HTTP extra).
+- [ ] **`04-platform` (`B20-PLAT-01`):** Añadir `8` llaves (`tabs.ivCheck`, `tabs.compare`, `tabs.menu`, `pokedex.nationalSubtitle`, `menu.*`) con paridad estricta **652/652** en los **10 idiomas**.
+- [ ] **`03-ui` (`B20-UI-01`):** `metrics.floatingTabBar`, `TabBarVisibilityContext`, `PokeballTabIcon`, `FloatingTabBar` (5 botones + animación Reanimated UI-thread con `PokemonNewsSheet` + Android Fabric safe), `FloatingMenuModal` + promoción de `ThemeSelectorModal`/`LanguageSelectorModal` a `src/shared/components/`, limpieza cabecera `HomeView` y adaptación de `PokemonListView`, `StatsJudgeView` y `CompareView`.
+- [ ] **`04-platform` (`B20-PLAT-02`):** Grupo `app/(tabs)/` (`_layout.tsx`, `index.tsx`, `pokedex.tsx`, `stats-judge.tsx`, `compare.tsx`), limpieza de rutas migradas y `app/_layout.tsx` con `<Stack.Screen name="(tabs)" />`.
+- [ ] **`05-qa` (`B20-QA-01`):** Gate QA `docs/audit/32_CYCLE20_FLOATING_TAB_BAR_QA.md` y matriz de validación manual en emulador.
 
 ---
 
