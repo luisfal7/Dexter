@@ -117,6 +117,8 @@ export const createHomeViewStyles = (
       borderRadius: radii.lg,
       backgroundColor: colors.categories.statsJudge,
       ...shadows.md,
+      borderWidth: 0,
+      borderColor: colors.transparent,
     },
     utilityIconBox: {
       width: UTILITY_ICON_BOX_SIZE,

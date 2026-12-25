@@ -75,36 +75,40 @@ const CategoryCardComponent: React.FC<CategoryCardProps> = ({
       testID={testID}
       style={[styles.container, style, { backgroundColor: color }]}
     >
-      {/* English: Decorative top-left translucent accent circle */}
-      {/* Español: Círculo decorativo translúcido en la esquina superior izquierda */}
-      <View style={styles.decorativeCircle} pointerEvents="none" />
+      {/* English: Inner clipped surface isolates overflow clipping from Android outer elevation */}
+      {/* Español: Superficie interna recortada que aísla overflow hidden de la elevación externa en Android */}
+      <View style={styles.clipSurface}>
+        {/* English: Decorative top-left translucent accent circle */}
+        {/* Español: Círculo decorativo translúcido en la esquina superior izquierda */}
+        <View style={styles.decorativeCircle} pointerEvents="none" />
 
-      <View style={styles.content}>
-        <Text style={styles.title} numberOfLines={1} ellipsizeMode="tail">
-          {title}
-        </Text>
+        {/* English: Decorative Pokéball silhouette rendered in the top-right corner */}
+        {/* Español: Silueta decorativa de Pokéball renderizada en la esquina superior derecha */}
+        <View style={styles.pokeballOverlay} pointerEvents="none">
+          <View style={styles.pokeballRing} />
+          <View style={styles.pokeballCenter} />
+        </View>
 
-        {badgeText || renderedIcon ? (
-          <View style={styles.trailingGroup}>
-            {badgeText ? (
-              <View style={styles.badge}>
-                <Text style={styles.badgeText} numberOfLines={1}>
-                  {badgeText}
-                </Text>
-              </View>
-            ) : null}
-            {renderedIcon ? (
-              <View style={styles.iconContainer}>{renderedIcon}</View>
-            ) : null}
-          </View>
-        ) : null}
-      </View>
+        <View style={styles.content}>
+          <Text style={styles.title} numberOfLines={1} ellipsizeMode="tail">
+            {title}
+          </Text>
 
-      {/* English: Decorative Pokéball silhouette rendered in the top-right corner */}
-      {/* Español: Silueta decorativa de Pokéball renderizada en la esquina superior derecha */}
-      <View style={styles.pokeballOverlay} pointerEvents="none">
-        <View style={styles.pokeballRing} />
-        <View style={styles.pokeballCenter} />
+          {badgeText || renderedIcon ? (
+            <View style={styles.trailingGroup}>
+              {badgeText ? (
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText} numberOfLines={1}>
+                    {badgeText}
+                  </Text>
+                </View>
+              ) : null}
+              {renderedIcon ? (
+                <View style={styles.iconContainer}>{renderedIcon}</View>
+              ) : null}
+            </View>
+          ) : null}
+        </View>
       </View>
     </TouchableOpacity>
   );

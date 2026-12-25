@@ -87,6 +87,7 @@ export const AppThemeProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   );
   const [hydrationTimedOut, setHydrationTimedOut] = useState(false);
   const preferenceRef = useRef<ThemePreference>(preference);
+  const lastAppliedPreferenceRef = useRef<ThemePreference | null>(null);
   preferenceRef.current = preference;
 
   // English: Monotonic failsafe ensuring theme readiness never blocks startup beyond 1500 ms
@@ -97,10 +98,17 @@ export const AppThemeProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return (): void => { clearTimeout(timer); };
   }, [hasHydrated]);
 
-  // English: Syncs native Appearance override and refreshes live OS scheme when returning to 'system'
-  // Español: Sincroniza el override nativo de Appearance y refresca el esquema real del SO al volver a 'system'
+  // English: Applies native Appearance override once per preference change to avoid redundant Android re-layouts
+  // Español: Aplica el override nativo de Appearance una vez por cambio de preferencia evitando repintados en Android
   useEffect(() => {
+    if (lastAppliedPreferenceRef.current === preference) return;
+    lastAppliedPreferenceRef.current = preference;
     applyNativeColorScheme(preference);
+  }, [preference]);
+
+  // English: Keeps live OS theme synced only while preference is 'system' without re-invoking setColorScheme
+  // Español: Sincroniza el esquema real del SO solo en modo 'system' sin volver a invocar setColorScheme
+  useEffect(() => {
     if (preference === 'system') {
       setOsTheme(normalizeOsScheme(Appearance.getColorScheme() ?? rnColorScheme));
     }

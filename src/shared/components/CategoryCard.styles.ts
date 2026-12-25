@@ -19,8 +19,8 @@ const POKEBALL_CENTER_SIZE = 16;
 const POKEBALL_CENTER_OFFSET = 17;
 const POKEBALL_OVERLAY_OPACITY = 0.3;
 
-// English: Builds themed CategoryCard styles using reactive color and shadow tokens
-// Español: Construye los estilos tematizados de CategoryCard usando tokens reactivos de color y sombra
+// English: Builds themed CategoryCard styles separating outer elevation from inner clipped surface for Android
+// Español: Construye estilos de CategoryCard separando la elevación externa del recorte interno para Android
 export const createCategoryCardStyles = (
   colors: ColorPalette,
   _isDark: boolean,
@@ -30,19 +30,24 @@ export const createCategoryCardStyles = (
     container: {
       height: metrics.categoryCardHeight,
       borderRadius: radii.lg,
+      marginBottom: spacing.base,
+      ...shadows.lg,
+      borderWidth: 0,
+      borderColor: colors.transparent,
+    },
+    clipSurface: {
+      flex: 1,
+      borderRadius: radii.lg,
       paddingHorizontal: spacing.lg,
       justifyContent: 'center',
-      marginBottom: spacing.base,
       overflow: 'hidden',
       position: 'relative',
-      ...shadows.lg,
     },
     content: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
       gap: spacing.xs,
-      zIndex: 2,
     },
     title: {
       ...typography.cardTitle,
@@ -73,7 +78,6 @@ export const createCategoryCardStyles = (
       height: DECORATIVE_CIRCLE_SIZE,
       borderRadius: DECORATIVE_CIRCLE_SIZE / 2,
       backgroundColor: colors.overlayLight,
-      zIndex: 1,
     },
     pokeballOverlay: {
       position: 'absolute',
@@ -82,7 +86,6 @@ export const createCategoryCardStyles = (
       width: POKEBALL_CONTAINER_SIZE,
       height: POKEBALL_CONTAINER_SIZE,
       opacity: POKEBALL_OVERLAY_OPACITY,
-      zIndex: 1,
     },
     pokeballRing: {
       position: 'absolute',
@@ -101,7 +104,6 @@ export const createCategoryCardStyles = (
       backgroundColor: colors.overlayLight,
       right: POKEBALL_CENTER_OFFSET,
       top: POKEBALL_CENTER_OFFSET,
-      zIndex: 2,
     },
     iconContainer: {
       padding: spacing.xs,

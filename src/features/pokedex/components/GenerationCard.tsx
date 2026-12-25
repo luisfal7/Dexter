@@ -32,8 +32,8 @@ export interface GenerationCardProps {
   testID?: string;
 }
 
-// English: Builds reactive styles for GenerationCard using active theme colors and shadows
-// Español: Construye estilos reactivos para GenerationCard usando colores y sombras activos del tema
+// English: Builds reactive styles separating outer elevation from inner clipping for Android Fabric
+// Español: Construye estilos reactivos separando la elevación externa del recorte interno para Android Fabric
 const createGenerationCardStyles = (
   colors: ColorPalette,
   _isDark: boolean,
@@ -45,12 +45,16 @@ const createGenerationCardStyles = (
       borderRadius: radii.lg,
       marginBottom: spacing.base,
       height: CARD_HEIGHT,
+      ...shadows.md,
+    },
+    cardClip: {
+      flex: 1,
+      borderRadius: radii.lg,
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
       paddingHorizontal: spacing.lg,
       overflow: 'hidden',
-      ...shadows.md,
     },
     cardContent: { justifyContent: 'center', alignItems: 'flex-start', flex: 1 },
     generationName: { ...typography.sectionTitle, color: colors.textPrimary, textAlign: 'left' },
@@ -78,38 +82,40 @@ const GenerationCardComponent: React.FC<GenerationCardProps> = ({
       accessibilityLabel={`${name} - ${region}`}
       testID={testID}
     >
-      <View style={styles.cardContent}>
-        <Text style={styles.generationName} numberOfLines={1}>
-          {name}
-        </Text>
-        <Text style={styles.regionName} numberOfLines={1}>
-          {region}
-        </Text>
-      </View>
+      <View style={styles.cardClip}>
+        <View style={styles.cardContent}>
+          <Text style={styles.generationName} numberOfLines={1}>
+            {name}
+          </Text>
+          <Text style={styles.regionName} numberOfLines={1}>
+            {region}
+          </Text>
+        </View>
 
-      <View style={styles.startersContainer}>
-        {starters.map((starter, index) => {
-          const isMiddleStarter = index === MIDDLE_STARTER_INDEX;
-          const artworkSize = isMiddleStarter
-            ? MIDDLE_STARTER_SIZE
-            : SIDE_STARTER_SIZE;
+        <View style={styles.startersContainer}>
+          {starters.map((starter, index) => {
+            const isMiddleStarter = index === MIDDLE_STARTER_INDEX;
+            const artworkSize = isMiddleStarter
+              ? MIDDLE_STARTER_SIZE
+              : SIDE_STARTER_SIZE;
 
-          return (
-            <Image
-              key={starter.id}
-              source={{ uri: starter.imageUrl }}
-              style={{
-                width: artworkSize,
-                height: artworkSize,
-                zIndex: isMiddleStarter
-                  ? MIDDLE_STARTER_Z_INDEX
-                  : SIDE_STARTER_Z_INDEX,
-                marginLeft: index === 0 ? spacing.none : STARTER_OVERLAP_MARGIN,
-              }}
-              contentFit="contain"
-            />
-          );
-        })}
+            return (
+              <Image
+                key={starter.id}
+                source={{ uri: starter.imageUrl }}
+                style={{
+                  width: artworkSize,
+                  height: artworkSize,
+                  zIndex: isMiddleStarter
+                    ? MIDDLE_STARTER_Z_INDEX
+                    : SIDE_STARTER_Z_INDEX,
+                  marginLeft: index === 0 ? spacing.none : STARTER_OVERLAP_MARGIN,
+                }}
+                contentFit="contain"
+              />
+            );
+          })}
+        </View>
       </View>
     </TouchableOpacity>
   );
