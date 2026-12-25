@@ -411,7 +411,24 @@
     "viewAll": "Tout voir",
     "empty": "Aucun article disponible pour le moment.",
     "error": "Impossible de charger les actualités Pokémon.",
-    "openError": "Impossible d'ouvrir cet article."
+    "openError": "Impossible d'ouvrir cet article.",
+    "topics": {
+      "all": "Tous",
+      "general": "Général",
+      "tcg": "JCC",
+      "games": "Jeux",
+      "anime": "Anime",
+      "magazines": "Revues",
+      "deals": "Promos",
+      "competitive": "Compétitif",
+      "other": "Autres"
+    },
+    "filters": {
+      "filterChipA11y": "{{topic}}, {{count}} articles",
+      "emptyTitle": "Aucune actualité dans {{topic}} pour le moment",
+      "emptySubtitle": "Revenez plus tard ou consultez toutes les actualités Pokémon.",
+      "resetAction": "Voir toutes les actualités"
+    }
   },
   "privacy": {
     "title": "Politique de confidentialité",

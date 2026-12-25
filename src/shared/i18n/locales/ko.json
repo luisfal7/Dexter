@@ -411,7 +411,24 @@
     "viewAll": "모두 보기",
     "empty": "현재 표시할 뉴스가 없습니다.",
     "error": "포켓몬 뉴스를 불러올 수 없습니다.",
-    "openError": "이 기사를 열 수 없습니다."
+    "openError": "이 기사를 열 수 없습니다.",
+    "topics": {
+      "all": "전체",
+      "general": "종합",
+      "tcg": "TCG",
+      "games": "게임",
+      "anime": "애니",
+      "magazines": "잡지",
+      "deals": "할인",
+      "competitive": "대회",
+      "other": "기타"
+    },
+    "filters": {
+      "filterChipA11y": "{{topic}}, 기사 {{count}}건",
+      "emptyTitle": "현재 {{topic}} 관련 뉴스가 없습니다",
+      "emptySubtitle": "잠시 후 다시 확인하거나 전체 포켓몬 뉴스를 확인해 보세요.",
+      "resetAction": "모든 뉴스 보기"
+    }
   },
   "privacy": {
     "title": "개인정보 처리방침",

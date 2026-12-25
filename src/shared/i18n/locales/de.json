@@ -411,7 +411,24 @@
     "viewAll": "Alle anzeigen",
     "empty": "Derzeit sind keine Nachrichten verfügbar.",
     "error": "Pokémon-Neuigkeiten konnten nicht geladen werden.",
-    "openError": "Dieser Artikel konnte nicht geöffnet werden."
+    "openError": "Dieser Artikel konnte nicht geöffnet werden.",
+    "topics": {
+      "all": "Alle",
+      "general": "Allgemein",
+      "tcg": "TCG",
+      "games": "Spiele",
+      "anime": "Anime",
+      "magazines": "Magazine",
+      "deals": "Angebote",
+      "competitive": "Kompetitiv",
+      "other": "Sonstige"
+    },
+    "filters": {
+      "filterChipA11y": "{{topic}}, {{count}} Artikel",
+      "emptyTitle": "Derzeit keine News zu {{topic}}",
+      "emptySubtitle": "Schau später wieder vorbei oder sieh dir alle Pokémon-Neuigkeiten an.",
+      "resetAction": "Alle News anzeigen"
+    }
   },
   "privacy": {
     "title": "Datenschutzerklärung",

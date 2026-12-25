@@ -411,7 +411,24 @@
     "viewAll": "View All",
     "empty": "No news articles available right now.",
     "error": "Could not load Pokémon news.",
-    "openError": "Unable to open this article."
+    "openError": "Unable to open this article.",
+    "topics": {
+      "all": "All",
+      "general": "General",
+      "tcg": "TCG",
+      "games": "Games",
+      "anime": "Anime",
+      "magazines": "Magazines",
+      "deals": "Deals",
+      "competitive": "Competitive",
+      "other": "Other"
+    },
+    "filters": {
+      "filterChipA11y": "{{topic}}, {{count}} articles",
+      "emptyTitle": "No news in {{topic}} right now",
+      "emptySubtitle": "Check back later or view all Pokémon news.",
+      "resetAction": "Show all news"
+    }
   },
   "privacy": {
     "title": "Privacy Policy",
