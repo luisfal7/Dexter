@@ -34,3 +34,10 @@ export type {
     LanguageStore,
     PersistedLanguageState,
 } from './useLanguageStore';
+export {
+    DEFAULT_THEME_PREFERENCE,
+    THEME_STORE_VERSION,
+    migratePersistedTheme,
+    useThemeStore,
+} from './useThemeStore';
+export type { PersistedThemeState, ThemeStore } from './useThemeStore';

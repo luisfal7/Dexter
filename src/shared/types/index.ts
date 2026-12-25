@@ -16,3 +16,11 @@ export type {
     PokemonSummary,
     PokemonTypeName,
 } from './pokemon.types';
+export {
+    DEFAULT_THEME_PREFERENCE,
+    THEME_PREFERENCES,
+    isThemePreference,
+    normalizeThemePreference,
+    resolveEffectiveTheme,
+} from './theme.types';
+export type { ResolvedTheme, ThemePreference } from './theme.types';
