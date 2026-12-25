@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
 import { colors, metrics, radii, spacing, typography } from '@/shared/theme';
 
-// English: Named geometry constants for the Stats Judge header button and scroll layout
-// Español: Constantes nombradas de geometría para el botón de cabecera y layout del Juez de IVs
+// English: Named geometry constants for the Stats Judge header button, mode switch, and scroll layout
+// Español: Constantes nombradas de geometría para cabecera, selector de modo y layout del Juez de IVs
 const GUIDE_BUTTON_SIZE = 36;
 const CARD_BORDER_WIDTH = 1;
 
@@ -47,6 +47,35 @@ export const styles = StyleSheet.create({
   contextChipText: {
     ...typography.micro,
     color: colors.categories.statsJudge,
+  },
+  modeSwitch: {
+    flexDirection: 'row',
+    marginHorizontal: metrics.screenHorizontalPadding,
+    marginBottom: spacing.xs,
+    padding: spacing.xxs,
+    borderRadius: radii.pill,
+    backgroundColor: colors.surfaceMuted,
+    borderWidth: CARD_BORDER_WIDTH,
+    borderColor: colors.border,
+  },
+  modeTab: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.sm,
+    borderRadius: radii.pill,
+  },
+  modeTabActive: {
+    backgroundColor: colors.categories.statsJudge,
+  },
+  modeTabText: {
+    ...typography.caption,
+    color: colors.textSecondary,
+  },
+  modeTabTextActive: {
+    ...typography.badge,
+    color: colors.textInverse,
   },
   scrollContent: {
     paddingHorizontal: metrics.screenHorizontalPadding,

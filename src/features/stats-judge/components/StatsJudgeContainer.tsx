@@ -1,8 +1,12 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useStatsJudge } from '../hooks';
+import { useIvReverseCalculator, useStatsJudge } from '../hooks';
+import type { PokemonNatureId, SelectedJudgePokemon } from '../types';
 import { ClassicJudgeGuideModal } from './ClassicJudgeGuideModal';
-import { StatsJudgeView } from './StatsJudgeView';
+import { IvReverseCalculatorSection } from './IvReverseCalculatorSection';
+import { JudgePokemonPickerModal } from './JudgePokemonPickerModal';
+import { NaturePickerModal } from './NaturePickerModal';
+import { StatsJudgeView, type StatsJudgeMode } from './StatsJudgeView';
 
 // English: Strictly typed optional route parameters accepted when launched from a Pokémon detail screen
 // Español: Parámetros opcionales de ruta estrictamente tipados al abrir desde una ficha de Pokémon
@@ -19,75 +23,118 @@ export interface StatsJudgeContainerProps {
   testID?: string;
 }
 
-// English: Normalizes an optional route parameter that may arrive as a string array
-// Español: Normaliza un parámetro opcional de ruta que puede llegar como arreglo de cadenas
+// English: Normalizes optional string and numeric route parameters cleanly
+// Español: Normaliza de forma limpia parámetros opcionales de ruta en cadena y número
 const resolveParamValue = (value: string | string[] | undefined): string | null => {
   const raw = Array.isArray(value) ? value[0] : value;
   const trimmed = raw?.trim() ?? '';
   return trimmed.length > 0 ? trimmed : null;
 };
 
-// English: Container connecting the zero-network useStatsJudge hook, route context, and classic guide modal
-// Español: Contenedor que conecta el hook sin red useStatsJudge, el contexto de ruta y el modal de guía clásica
+const parseNumericId = (value: number | string | null | undefined): number | null => {
+  if (typeof value === 'number' && Number.isFinite(value) && value > 0) return Math.trunc(value);
+  const parsed = Number.parseInt(String(value ?? ''), 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+};
+
+// English: Container orchestrating Quick Judge, From Stats reverse calculator, and picker/guide modals
+// Español: Contenedor que orquesta Juez Rápido, calculadora inversa Desde Stats y modales de selección y guía
 export const StatsJudgeContainer: React.FC<StatsJudgeContainerProps> = ({
+  pokemonId: propPokemonId,
   pokemonName: propPokemonName,
 }) => {
   const router = useRouter();
   const routeParams = useLocalSearchParams<StatsJudgeRouteParams>();
+  const [mode, setMode] = useState<StatsJudgeMode>('quick');
   const [isGuideOpen, setIsGuideOpen] = useState(false);
+  const [isPokemonPickerOpen, setIsPokemonPickerOpen] = useState(false);
+  const [isNaturePickerOpen, setIsNaturePickerOpen] = useState(false);
 
-  const resolvedPokemonName =
-    resolveParamValue(propPokemonName) ?? resolveParamValue(routeParams.pokemonName);
+  const resolvedPokemonId = parseNumericId(propPokemonId ?? resolveParamValue(routeParams.pokemonId));
+  const resolvedPokemonName = resolveParamValue(propPokemonName) ?? resolveParamValue(routeParams.pokemonName);
+
+  const initialPokemon = useMemo<SelectedJudgePokemon | null>(() => {
+    if (resolvedPokemonId === null) return null;
+    return { id: resolvedPokemonId, name: resolvedPokemonName ?? `#${resolvedPokemonId}` };
+  }, [resolvedPokemonId, resolvedPokemonName]);
 
   const {
-    inputs,
-    verdict,
-    activePresetId,
-    setStatRating,
-    setStatExactValue,
-    toggleStatExactMode,
-    applyPreset,
-    resetInputs,
+    inputs, verdict, activePresetId, setStatRating, setStatExactValue,
+    toggleStatExactMode, applyPreset, resetInputs,
   } = useStatsJudge();
 
-  // English: Returns to the previous screen in the navigation stack
-  // Español: Regresa a la pantalla anterior en la pila de navegación
-  const handleBack = useCallback((): void => {
-    router.back();
-  }, [router]);
+  const {
+    selectedPokemon, baseStats, isLoadingBaseStats, isErrorBaseStats, level, natureId,
+    evs, observedStats, result, selectPokemon, setLevel, setNature, setStatEv,
+    setObservedStat, refetchBaseStats,
+  } = useIvReverseCalculator(initialPokemon);
 
-  // English: Opens the discrete classic Gen III-VI and Let's Go Judge reference modal
-  // Español: Abre el modal discreto de referencia del Juez clásico de Gen III-VI y Let's Go
-  const handleOpenClassicGuide = useCallback((): void => {
-    setIsGuideOpen(true);
-  }, []);
+  // English: Navigation and modal visibility callbacks keeping child components memoized
+  // Español: Callbacks de navegación y visibilidad de modales que preservan la memoización hija
+  const handleBack = useCallback((): void => { router.back(); }, [router]);
+  const handleOpenGuide = useCallback((): void => { setIsGuideOpen(true); }, []);
+  const handleCloseGuide = useCallback((): void => { setIsGuideOpen(false); }, []);
+  const handleOpenPokemonPicker = useCallback((): void => { setIsPokemonPickerOpen(true); }, []);
+  const handleClosePokemonPicker = useCallback((): void => { setIsPokemonPickerOpen(false); }, []);
+  const handleOpenNaturePicker = useCallback((): void => { setIsNaturePickerOpen(true); }, []);
+  const handleCloseNaturePicker = useCallback((): void => { setIsNaturePickerOpen(false); }, []);
+  const handleRetryBaseStats = useCallback((): void => { void refetchBaseStats(); }, [refetchBaseStats]);
 
-  // English: Closes the classic Judge reference modal
-  // Español: Cierra el modal de referencia del Juez clásico
-  const handleCloseClassicGuide = useCallback((): void => {
-    setIsGuideOpen(false);
-  }, []);
+  // English: Applies Pokémon or Nature selections from modals and closes the picker immediately
+  // Español: Aplica las selecciones de Pokémon o Naturaleza desde los modales y cierra el selector al instante
+  const handleSelectPokemon = useCallback((pokemon: SelectedJudgePokemon): void => {
+    selectPokemon(pokemon);
+    setIsPokemonPickerOpen(false);
+  }, [selectPokemon]);
+
+  const handleSelectNature = useCallback((nextNatureId: PokemonNatureId): void => {
+    setNature(nextNatureId);
+    setIsNaturePickerOpen(false);
+  }, [setNature]);
+
+  const reverseVerdict = result && result.canEvaluateVerdict ? result.verdict : null;
 
   return (
     <>
       <StatsJudgeView
+        mode={mode}
+        onChangeMode={setMode}
         pokemonName={resolvedPokemonName}
         inputs={inputs}
-        verdict={verdict}
+        quickVerdict={verdict}
+        reverseVerdict={reverseVerdict}
         activePresetId={activePresetId}
         onSelectPreset={applyPreset}
         onReset={resetInputs}
         onSelectRating={setStatRating}
         onChangeExactValue={setStatExactValue}
         onToggleExactMode={toggleStatExactMode}
-        onOpenClassicGuide={handleOpenClassicGuide}
+        onOpenClassicGuide={handleOpenGuide}
         onBack={handleBack}
+        reverseCalculatorSection={
+          <IvReverseCalculatorSection
+            selectedPokemon={selectedPokemon}
+            baseStats={baseStats}
+            isLoadingBaseStats={isLoadingBaseStats}
+            isErrorBaseStats={isErrorBaseStats}
+            level={level}
+            natureId={natureId}
+            evs={evs}
+            observedStats={observedStats}
+            result={result}
+            onOpenPokemonPicker={handleOpenPokemonPicker}
+            onOpenNaturePicker={handleOpenNaturePicker}
+            onChangeLevel={setLevel}
+            onChangeStatEv={setStatEv}
+            onChangeObservedStat={setObservedStat}
+            onRetryBaseStats={handleRetryBaseStats}
+          />
+        }
       />
 
-      <ClassicJudgeGuideModal
-        visible={isGuideOpen}
-        onClose={handleCloseClassicGuide}
-      />
+      <ClassicJudgeGuideModal visible={isGuideOpen} onClose={handleCloseGuide} />
+      <JudgePokemonPickerModal visible={isPokemonPickerOpen} selectedPokemonId={selectedPokemon?.id ?? null} onSelectPokemon={handleSelectPokemon} onClose={handleClosePokemonPicker} />
+      <NaturePickerModal visible={isNaturePickerOpen} selectedNatureId={natureId} onSelectNature={handleSelectNature} onClose={handleCloseNaturePicker} />
     </>
   );
 };
