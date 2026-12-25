@@ -1,15 +1,23 @@
 import React, { useCallback } from 'react';
 import { Linking } from 'react-native';
 import { useRouter } from 'expo-router';
-import { usePokemonNews } from '../hooks';
+import { useNewsTopicFilter, usePokemonNews } from '../hooks';
 import type { NewsArticle } from '../types';
 import { NewsFeedView } from './NewsFeedView';
 
-// English: Container connecting the cached usePokemonNews facade hook with NewsFeedView
-// Español: Contenedor que conecta el hook fachada cacheado usePokemonNews con NewsFeedView
+// English: Container connecting cached usePokemonNews and ephemeral useNewsTopicFilter with NewsFeedView
+// Español: Contenedor que conecta usePokemonNews cacheado y useNewsTopicFilter efímero con NewsFeedView
 export const NewsListContainer: React.FC = () => {
   const router = useRouter();
-  const { articles, localeTag, isLoading } = usePokemonNews();
+  const { articles, localeTag, isLoading, isRefetching, isError, refetch } = usePokemonNews();
+  const {
+    selectedTopic,
+    filteredArticles,
+    topicCounts,
+    visibleTopics,
+    selectTopic,
+    resetFilter,
+  } = useNewsTopicFilter(articles);
 
   // English: Opens an external news article link safely after validating its URL
   // Español: Abre un enlace externo de noticia de forma segura tras validar su URL
@@ -19,6 +27,12 @@ export const NewsListContainer: React.FC = () => {
     }
   }, []);
 
+  // English: Refreshes or retries the localized news RSS feed while keeping the active topic filter intact
+  // Español: Actualiza o reintenta el feed RSS localizado conservando intacto el filtro temático activo
+  const handleRefresh = useCallback((): void => {
+    void refetch();
+  }, [refetch]);
+
   // English: Returns to the previous screen in the navigation stack
   // Español: Regresa a la pantalla anterior en la pila de navegación
   const handleBack = useCallback((): void => {
@@ -27,9 +41,19 @@ export const NewsListContainer: React.FC = () => {
 
   return (
     <NewsFeedView
-      articles={articles}
+      articles={filteredArticles}
+      totalArticlesCount={articles.length}
+      selectedTopic={selectedTopic}
+      visibleTopics={visibleTopics}
+      topicCounts={topicCounts}
       isLoading={isLoading}
+      isRefetching={isRefetching}
+      isError={isError}
       localeTag={localeTag}
+      onSelectTopic={selectTopic}
+      onResetFilter={resetFilter}
+      onRefresh={handleRefresh}
+      onRetry={handleRefresh}
       onArticlePress={handleArticlePress}
       onBack={handleBack}
     />

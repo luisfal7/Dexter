@@ -235,6 +235,17 @@ export interface ColorPalette {
     limitBannerText: string;
     footerBg: string;
   };
+  newsTopics: {
+    all: string;
+    general: string;
+    tcg: string;
+    games: string;
+    anime: string;
+    magazines: string;
+    deals: string;
+    competitive: string;
+    other: string;
+  };
   categories: {
     types: string;
     generations: string;
@@ -340,6 +351,17 @@ export const lightColors: ColorPalette = {
     limitBannerText: rawPalette.amberDark,
     footerBg: rawPalette.grey50,
   },
+  newsTopics: {
+    all: rawPalette.coralRed,
+    games: rawPalette.encounterHigh,
+    tcg: rawPalette.itemEvolution,
+    competitive: rawPalette.cobaltIndigo,
+    anime: rawPalette.flavorSweet,
+    deals: rawPalette.itemPokeballs,
+    magazines: rawPalette.itemHeldBattle,
+    general: rawPalette.oceanBlue,
+    other: rawPalette.itemOther,
+  },
   categories: {
     types: rawPalette.mintGreen,
     generations: rawPalette.oceanBlue,
@@ -444,6 +466,17 @@ export const darkColors: ColorPalette = {
     limitBannerBorder: rawPalette.itemHeldBattle,
     limitBannerText: rawPalette.sunYellow,
     footerBg: rawPalette.slate850,
+  },
+  newsTopics: {
+    all: rawPalette.coralRed,
+    games: rawPalette.encounterHigh,
+    tcg: rawPalette.itemEvolution,
+    competitive: rawPalette.cobaltIndigo,
+    anime: rawPalette.flavorSweet,
+    deals: rawPalette.itemPokeballs,
+    magazines: rawPalette.itemHeldBattle,
+    general: rawPalette.oceanBlue,
+    other: rawPalette.itemOther,
   },
   categories: {
     types: rawPalette.mintGreen,
