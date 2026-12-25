@@ -5,6 +5,10 @@ import {
 } from '@/shared/types';
 import type { RssFeedDto, RssFeedItemDto } from '../types/news.dto';
 import type { NewsArticle } from '../types/news.types';
+import {
+    classifyNewsArticle,
+    stripHtmlAndDecodeEntities,
+} from './newsClassifier';
 
 // English: Default fallback metadata and official regional Pokémon portals for all 10 supported languages
 // Español: Metadatos por defecto y portales oficiales regionales de Pokémon para los 10 idiomas soportados
@@ -249,17 +253,40 @@ const getDefaultNewsThumbnailUrl = (): string => {
     return getItemSpriteUrl(DEFAULT_NEWS_THUMBNAIL_ITEM);
 };
 
-// English: Maps a single raw RSS item DTO into a validated camelCase NewsArticle domain model
-// Español: Mapea un elemento crudo DTO de RSS a un modelo de dominio NewsArticle validado en camelCase
+// English: Extracts non-empty category label strings from raw RSS item categories
+// Español: Extrae cadenas de etiquetas de categoría no vacías desde las categorías crudas del ítem RSS
+const extractRawCategoryNames = (item: RssFeedItemDto): string[] => {
+    if (!item.categories || item.categories.length === 0) {
+        return [];
+    }
+
+    const names: string[] = [];
+    for (const category of item.categories) {
+        const trimmed = category.name?.trim();
+        if (trimmed && trimmed.length > 0) {
+            names.push(trimmed);
+        }
+    }
+    return names;
+};
+
+// English: Maps a single raw RSS item DTO into a validated preclassified camelCase NewsArticle model
+// Español: Mapea un elemento crudo DTO de RSS a un modelo NewsArticle preclasificado y validado en camelCase
 export const adaptRssItemToNewsArticle = (
     item: RssFeedItemDto,
     index: number
 ): NewsArticle => {
     const rawUrl = item.links?.[0]?.url?.trim();
     const resolvedUrl = rawUrl && rawUrl.length > 0 ? rawUrl : DEFAULT_ARTICLE_URL;
-    const resolvedTitle = item.title?.trim() || DEFAULT_ARTICLE_TITLE;
+    const cleanedTitle = item.title ? stripHtmlAndDecodeEntities(item.title) : '';
+    const resolvedTitle = cleanedTitle.length > 0 ? cleanedTitle : DEFAULT_ARTICLE_TITLE;
     const resolvedPublishedAt = item.published?.trim() || new Date().toISOString();
     const resolvedId = item.id?.trim() || `${resolvedUrl}-${index}`;
+    const classification = classifyNewsArticle({
+        title: resolvedTitle,
+        description: item.description,
+        categories: extractRawCategoryNames(item),
+    });
 
     return {
         id: resolvedId,
@@ -267,6 +294,8 @@ export const adaptRssItemToNewsArticle = (
         publishedAt: resolvedPublishedAt,
         url: resolvedUrl,
         thumbnailUrl: getDefaultNewsThumbnailUrl(),
+        primaryTopic: classification.primaryTopic,
+        topics: classification.topics,
     };
 };
 
@@ -286,18 +315,26 @@ const selectFallbackTemplates = (
     return FALLBACK_TEMPLATES_BY_LANGUAGE[normalized];
 };
 
-// English: Builds localized offline fallback articles covering all 10 supported app languages
-// Español: Construye artículos de respaldo offline localizados cubriendo los 10 idiomas soportados
+// English: Builds preclassified localized offline fallback articles covering all 10 supported app languages
+// Español: Construye artículos de respaldo offline localizados y preclasificados para los 10 idiomas soportados
 export const buildFallbackNewsArticles = (languageCode?: string): NewsArticle[] => {
     const nowMs = Date.now();
     const thumbnailUrl = getDefaultNewsThumbnailUrl();
     const templates = selectFallbackTemplates(languageCode);
 
-    return templates.map((template) => ({
-        id: template.id,
-        title: template.title,
-        publishedAt: new Date(nowMs - template.ageOffsetMs).toISOString(),
-        url: template.url,
-        thumbnailUrl,
-    }));
+    return templates.map((template) => {
+        const classification = classifyNewsArticle({
+            title: template.title,
+        });
+
+        return {
+            id: template.id,
+            title: template.title,
+            publishedAt: new Date(nowMs - template.ageOffsetMs).toISOString(),
+            url: template.url,
+            thumbnailUrl,
+            primaryTopic: classification.primaryTopic,
+            topics: classification.topics,
+        };
+    });
 };

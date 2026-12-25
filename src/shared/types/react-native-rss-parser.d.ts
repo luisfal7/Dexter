@@ -9,6 +9,7 @@ declare module 'react-native-rss-parser' {
         description: string;
         links: { url: string }[];
         published: string;
+        categories?: { name?: string }[];
     }
 
     // English: Top-level parsed RSS feed container
