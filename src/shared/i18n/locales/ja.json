@@ -411,7 +411,24 @@
     "viewAll": "すべて見る",
     "empty": "現在表示できるニュースはありません。",
     "error": "ポケモンニュースを読み込めませんでした。",
-    "openError": "この記事を開けませんでした。"
+    "openError": "この記事を開けませんでした。",
+    "topics": {
+      "all": "すべて",
+      "general": "総合",
+      "tcg": "ポケカ",
+      "games": "ゲーム",
+      "anime": "アニメ",
+      "magazines": "雑誌",
+      "deals": "セール",
+      "competitive": "大会",
+      "other": "その他"
+    },
+    "filters": {
+      "filterChipA11y": "{{topic}}、{{count}}件の記事",
+      "emptyTitle": "{{topic}}のニュースは現在ありません",
+      "emptySubtitle": "時間をおいて確認するか、すべてのポケモンニュースをご覧ください。",
+      "resetAction": "すべてのニュースを見る"
+    }
   },
   "privacy": {
     "title": "プライバシーポリシー",

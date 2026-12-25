@@ -411,7 +411,24 @@
     "viewAll": "查看全部",
     "empty": "目前尚無可用資訊。",
     "error": "無法載入寶可夢資訊。",
-    "openError": "無法開啟此文章。"
+    "openError": "無法開啟此文章。",
+    "topics": {
+      "all": "全部",
+      "general": "綜合",
+      "tcg": "卡牌",
+      "games": "遊戲",
+      "anime": "動畫",
+      "magazines": "雜誌",
+      "deals": "優惠",
+      "competitive": "賽事",
+      "other": "其他"
+    },
+    "filters": {
+      "filterChipA11y": "{{topic}}，共 {{count}} 篇資訊",
+      "emptyTitle": "目前尚無{{topic}}相關資訊",
+      "emptySubtitle": "請稍後再試，或查看全部寶可夢資訊。",
+      "resetAction": "查看全部資訊"
+    }
   },
   "privacy": {
     "title": "隱私權政策",

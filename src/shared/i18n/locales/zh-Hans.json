@@ -411,7 +411,24 @@
     "viewAll": "查看全部",
     "empty": "当前暂无可用资讯。",
     "error": "无法加载宝可梦资讯。",
-    "openError": "无法打开此文章。"
+    "openError": "无法打开此文章。",
+    "topics": {
+      "all": "全部",
+      "general": "综合",
+      "tcg": "卡牌",
+      "games": "游戏",
+      "anime": "动画",
+      "magazines": "杂志",
+      "deals": "优惠",
+      "competitive": "赛事",
+      "other": "其他"
+    },
+    "filters": {
+      "filterChipA11y": "{{topic}}，共 {{count}} 篇资讯",
+      "emptyTitle": "当前暂无{{topic}}相关资讯",
+      "emptySubtitle": "请稍后再试，或查看全部宝可梦资讯。",
+      "resetAction": "查看全部资讯"
+    }
   },
   "privacy": {
     "title": "隐私政策",

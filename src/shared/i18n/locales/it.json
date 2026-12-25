@@ -411,7 +411,24 @@
     "viewAll": "Vedi tutto",
     "empty": "Nessuna notizia disponibile al momento.",
     "error": "Impossibile caricare le notizie Pokémon.",
-    "openError": "Impossibile aprire questo articolo."
+    "openError": "Impossibile aprire questo articolo.",
+    "topics": {
+      "all": "Tutte",
+      "general": "Generali",
+      "tcg": "GCC",
+      "games": "Giochi",
+      "anime": "Anime",
+      "magazines": "Riviste",
+      "deals": "Offerte",
+      "competitive": "Competitivo",
+      "other": "Altro"
+    },
+    "filters": {
+      "filterChipA11y": "{{topic}}, {{count}} articoli",
+      "emptyTitle": "Nessuna notizia in {{topic}} al momento",
+      "emptySubtitle": "Torna più tardi o guarda tutte le notizie Pokémon.",
+      "resetAction": "Mostra tutte le notizie"
+    }
   },
   "privacy": {
     "title": "Informativa sulla privacy",
