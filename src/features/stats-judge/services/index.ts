@@ -3,6 +3,8 @@
 export {
     BASE_STATS_STALE_TIME_MS,
     DEFAULT_CALCULATOR_LEVEL,
+    DEFAULT_REVERSE_BASE_STATS,
+    DEFAULT_REVERSE_POKEMON,
     MAX_POKEMON_LEVEL,
     MAX_SINGLE_EV,
     MAX_TOTAL_EV,
@@ -12,15 +14,19 @@ export {
     SHEDINJA_POKEMON_ID,
     adaptCachedCompareToBaseStats,
     adaptCachedDetailToBaseStats,
+    adaptObservedStatsToConfig,
+    buildDefaultObservedStats,
     calculateHpStat,
     calculateOtherStat,
     clampEvValue,
     clampPokemonLevel,
+    computeStatBoundsMap,
     createDefaultEvMap,
     createEmptyObservedStatsMap,
     deduceIvRangesFromStats,
     fetchPokemonBaseStats,
     isShedinjaPokemon,
+    stepObservedStatValue,
 } from './ivReverseCalculator';
 export type {
     CachedCompareBaseStatsSnapshot,

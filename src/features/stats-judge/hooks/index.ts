@@ -1,6 +1,8 @@
 // English: Public barrel export for stats-judge feature facade hooks and read-only Judge catalogs
 // Español: Barrel público de exportación para los hooks fachada y catálogos de solo lectura de stats-judge
 export {
+    DEFAULT_REVERSE_BASE_STATS,
+    DEFAULT_REVERSE_POKEMON,
     MAX_POKEMON_LEVEL,
     MAX_SINGLE_EV,
     MAX_TOTAL_EV,

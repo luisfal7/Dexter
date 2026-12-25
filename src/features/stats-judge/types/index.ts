@@ -25,8 +25,10 @@ export type {
     PokemonNatureId,
     PokemonNatureInfo,
     PokemonObservedStatsMap,
+    PokemonStatBoundsMap,
     ReverseStatCalcInput,
     ReverseStatCalcResult,
     SelectedJudgePokemon,
+    StatValidBounds,
     StatsJudgeVerdict,
 } from './statsJudge.types';

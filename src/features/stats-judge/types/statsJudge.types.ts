@@ -216,6 +216,18 @@ export type PokemonEvMap = Readonly<Record<JudgeStatKey, number>>;
 // Español: Mapa plano en camelCase de valores de estadísticas visibles ingresados (null mientras está vacío)
 export type PokemonObservedStatsMap = Readonly<Record<JudgeStatKey, number | null>>;
 
+// English: Valid inclusive minimum and maximum stat bounds for a single stat under active config
+// Español: Límites mínimo y máximo válidos inclusivos para una estadística bajo la configuración activa
+export interface StatValidBounds {
+    readonly minPossibleStat: number;
+    readonly maxPossibleStat: number;
+    readonly isShedinjaHp: boolean;
+}
+
+// English: Complete 6-stat valid bounds map powering bounded steppers and range hints in "From Stats" mode
+// Español: Mapa completo de límites válidos de 6 stats para steppers acotados y rangos en "Desde Stats"
+export type PokemonStatBoundsMap = Readonly<Record<JudgeStatKey, StatValidBounds>>;
+
 // English: Lightweight Pokémon reference selected inside the "From Stats" reverse IV calculator
 // Español: Referencia ligera de Pokémon seleccionada dentro de la calculadora inversa "Desde Stats"
 export interface SelectedJudgePokemon {

@@ -8,9 +8,13 @@ import {
     type NatureStatModifier,
     type PokemonBaseStatsMap,
     type PokemonEvMap,
+    type PokemonNatureId,
     type PokemonObservedStatsMap,
+    type PokemonStatBoundsMap,
     type ReverseStatCalcInput,
     type ReverseStatCalcResult,
+    type SelectedJudgePokemon,
+    type StatValidBounds,
 } from '../types/statsJudge.types';
 import { getNatureModifierForStat } from './pokemonNatures.constants';
 import {
@@ -24,6 +28,24 @@ import {
 // Español: ID de la Pokédex Nacional y PS fijo para la mecánica única de 1 PS de Shedinja
 export const SHEDINJA_POKEMON_ID = 292;
 export const SHEDINJA_FIXED_HP = 1;
+
+// English: Instant zero-network default Pokémon (#25 Pikachu) preselected when opening IV Check from Home
+// Español: Pokémon predeterminado instantáneo sin red (#25 Pikachu) preseleccionado al abrir IV Check desde Home
+export const DEFAULT_REVERSE_POKEMON: SelectedJudgePokemon = {
+    id: 25,
+    name: 'Pikachu',
+};
+
+// English: Canonical Base Stats for #25 Pikachu enabling 0 ms offline startup and immediate live verdict
+// Español: Base Stats canónicas de #25 Pikachu permitiendo arranque offline a 0 ms y veredicto inmediato
+export const DEFAULT_REVERSE_BASE_STATS: PokemonBaseStatsMap = {
+    hp: 35,
+    attack: 55,
+    defense: 40,
+    specialAttack: 50,
+    specialDefense: 50,
+    speed: 90,
+};
 
 // English: Official Pokémon level and Effort Value (EV) bounds
 // Español: Límites oficiales de Nivel y Puntos de Esfuerzo (EVs) de Pokémon
@@ -255,6 +277,230 @@ export const calculateOtherStat = (
         );
     }
     return preNature;
+};
+
+// English: Computes exact inclusive [minPossibleStat, maxPossibleStat] bounds for all 6 stats
+// Español: Calcula los límites exactos inclusivos [minPossibleStat, maxPossibleStat] para las 6 estadísticas
+export const computeStatBoundsMap = (
+    pokemonId: number,
+    baseStats: PokemonBaseStatsMap,
+    level: number,
+    natureId: PokemonNatureId,
+    evs: PokemonEvMap
+): PokemonStatBoundsMap => {
+    const isShedinja = isShedinjaPokemon(pokemonId);
+    const safeLevel = clampPokemonLevel(level);
+
+    const buildOtherBounds = (key: Exclude<JudgeStatKey, 'hp'>): StatValidBounds => {
+        const modifier = getNatureModifierForStat(natureId, key);
+        return {
+            minPossibleStat: calculateOtherStat(
+                baseStats[key],
+                MIN_SINGLE_IV,
+                evs[key],
+                safeLevel,
+                modifier
+            ),
+            maxPossibleStat: calculateOtherStat(
+                baseStats[key],
+                MAX_SINGLE_IV,
+                evs[key],
+                safeLevel,
+                modifier
+            ),
+            isShedinjaHp: false,
+        };
+    };
+
+    return {
+        hp: {
+            minPossibleStat: calculateHpStat(
+                baseStats.hp,
+                MIN_SINGLE_IV,
+                evs.hp,
+                safeLevel,
+                isShedinja
+            ),
+            maxPossibleStat: calculateHpStat(
+                baseStats.hp,
+                MAX_SINGLE_IV,
+                evs.hp,
+                safeLevel,
+                isShedinja
+            ),
+            isShedinjaHp: isShedinja,
+        },
+        attack: buildOtherBounds('attack'),
+        defense: buildOtherBounds('defense'),
+        specialAttack: buildOtherBounds('specialAttack'),
+        specialDefense: buildOtherBounds('specialDefense'),
+        speed: buildOtherBounds('speed'),
+    };
+};
+
+// English: Builds valid real observed stats prefilled at IV 31 (and fixed 1 HP for Shedinja) for immediate verdict
+// Español: Construye estadísticas observadas válidas prellenadas en IV 31 (y PS 1 en Shedinja) para veredicto inmediato
+export const buildDefaultObservedStats = (
+    pokemonId: number,
+    baseStats: PokemonBaseStatsMap,
+    level: number,
+    natureId: PokemonNatureId,
+    evs: PokemonEvMap
+): PokemonObservedStatsMap => {
+    const bounds = computeStatBoundsMap(pokemonId, baseStats, level, natureId, evs);
+
+    return {
+        hp: bounds.hp.maxPossibleStat,
+        attack: bounds.attack.maxPossibleStat,
+        defense: bounds.defense.maxPossibleStat,
+        specialAttack: bounds.specialAttack.maxPossibleStat,
+        specialDefense: bounds.specialDefense.maxPossibleStat,
+        speed: bounds.speed.maxPossibleStat,
+    };
+};
+
+// English: Resolves a representative target IV [0..31] from a previous stat deduction preserving user proportion
+// Español: Resuelve un IV objetivo representativo [0..31] desde la deducción previa preservando proporción del usuario
+const resolvePreservedTargetIv = (
+    previousStat: DeducedStatIvRange | undefined,
+    previousObservedValue: number | null
+): number => {
+    if (
+        previousObservedValue === null ||
+        !previousStat ||
+        previousStat.isEmpty ||
+        previousStat.isImpossible ||
+        previousStat.isShedinjaHp ||
+        previousStat.min === null ||
+        previousStat.max === null
+    ) {
+        return MAX_SINGLE_IV;
+    }
+
+    if (previousStat.min === previousStat.max) {
+        return previousStat.min;
+    }
+
+    // English: Preserve extreme 0-IV intent on Lv.50 parity pairs (0..1) while rounding others cleanly
+    // Español: Preserva la intención de 0 IV en pares de paridad Nv.50 (0..1) redondeando el resto limpiamente
+    if (previousStat.min === MIN_SINGLE_IV && previousStat.max === 1) {
+        return MIN_SINGLE_IV;
+    }
+
+    return Math.round((previousStat.min + previousStat.max) / 2);
+};
+
+// English: Clamps a candidate stat value strictly inside its legal [minPossibleStat, maxPossibleStat] bounds
+// Español: Acota un valor candidato de estadística estrictamente dentro de [minPossibleStat, maxPossibleStat]
+const clampStatToBounds = (value: number, bounds: StatValidBounds): number => {
+    if (bounds.isShedinjaHp) {
+        return SHEDINJA_FIXED_HP;
+    }
+    if (value < bounds.minPossibleStat) {
+        return bounds.minPossibleStat;
+    }
+    if (value > bounds.maxPossibleStat) {
+        return bounds.maxPossibleStat;
+    }
+    return value;
+};
+
+// English: Adapts all 6 observed stats smoothly when Level/Nature/EVs change, or resets to defaults on species change
+// Español: Adapta las 6 stats suavemente al cambiar Nivel/Naturaleza/EVs, o aplica valores por defecto al cambiar especie
+export const adaptObservedStatsToConfig = (
+    previousObserved: PokemonObservedStatsMap,
+    previousResult: ReverseStatCalcResult | null,
+    nextPokemonId: number,
+    nextBaseStats: PokemonBaseStatsMap,
+    nextLevel: number,
+    nextNatureId: PokemonNatureId,
+    nextEvs: PokemonEvMap,
+    previousPokemonId?: number | null
+): PokemonObservedStatsMap => {
+    const isDifferentSpecies =
+        previousPokemonId !== undefined &&
+        previousPokemonId !== null &&
+        Math.trunc(previousPokemonId) !== Math.trunc(nextPokemonId);
+
+    if (isDifferentSpecies) {
+        return buildDefaultObservedStats(
+            nextPokemonId,
+            nextBaseStats,
+            nextLevel,
+            nextNatureId,
+            nextEvs
+        );
+    }
+
+    const isNextShedinja = isShedinjaPokemon(nextPokemonId);
+    const safeLevel = clampPokemonLevel(nextLevel);
+    const nextBounds = computeStatBoundsMap(
+        nextPokemonId,
+        nextBaseStats,
+        safeLevel,
+        nextNatureId,
+        nextEvs
+    );
+
+    const adaptNonHpStat = (key: Exclude<JudgeStatKey, 'hp'>): number => {
+        const targetIv = resolvePreservedTargetIv(
+            previousResult?.stats[key],
+            previousObserved[key]
+        );
+        const computed = calculateOtherStat(
+            nextBaseStats[key],
+            targetIv,
+            nextEvs[key],
+            safeLevel,
+            getNatureModifierForStat(nextNatureId, key)
+        );
+        return clampStatToBounds(computed, nextBounds[key]);
+    };
+
+    const nextHp = isNextShedinja
+        ? SHEDINJA_FIXED_HP
+        : clampStatToBounds(
+              calculateHpStat(
+                  nextBaseStats.hp,
+                  resolvePreservedTargetIv(
+                      previousResult?.stats.hp,
+                      previousObserved.hp
+                  ),
+                  nextEvs.hp,
+                  safeLevel,
+                  false
+              ),
+              nextBounds.hp
+          );
+
+    return {
+        hp: nextHp,
+        attack: adaptNonHpStat('attack'),
+        defense: adaptNonHpStat('defense'),
+        specialAttack: adaptNonHpStat('specialAttack'),
+        specialDefense: adaptNonHpStat('specialDefense'),
+        speed: adaptNonHpStat('speed'),
+    };
+};
+
+// English: Steps a single observed stat by delta (+1/-1) clamped strictly to [minPossibleStat, maxPossibleStat]
+// Español: Ajusta una estadística observada en delta (+1/-1) acotada estrictamente a [minPossibleStat, maxPossibleStat]
+export const stepObservedStatValue = (
+    currentValue: number | null,
+    delta: number,
+    bounds: StatValidBounds
+): number => {
+    if (bounds.isShedinjaHp) {
+        return SHEDINJA_FIXED_HP;
+    }
+
+    const safeDelta = Number.isFinite(delta) ? Math.trunc(delta) : 0;
+    const baseValue =
+        currentValue !== null && Number.isFinite(currentValue)
+            ? Math.trunc(currentValue)
+            : bounds.maxPossibleStat;
+
+    return clampStatToBounds(baseValue + safeDelta, bounds);
 };
 
 // English: Deduces exact possible IVs [0..31] for a single stat by exhaustively testing all 32 integer IVs
