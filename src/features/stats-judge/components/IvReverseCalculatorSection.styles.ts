@@ -7,6 +7,7 @@ const CARD_BORDER_WIDTH = 1;
 const POKEMON_SPRITE_SIZE = 42;
 const LEVEL_STEP_SIZE = 30;
 const LEVEL_INPUT_WIDTH = 44;
+const DISABLED_OPACITY = 0.42;
 
 // English: Extracted styles for the private IvReverseCalculatorSection component using shared theme tokens
 // Español: Estilos extraídos para el componente privado IvReverseCalculatorSection usando tokens del tema
@@ -40,6 +41,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.surfaceSubtle, borderWidth: CARD_BORDER_WIDTH, borderColor: colors.border,
     justifyContent: 'center', alignItems: 'center',
   },
+  stepButtonDisabled: { opacity: DISABLED_OPACITY },
   levelInput: {
     ...typography.bodyBold, color: colors.textPrimary, width: LEVEL_INPUT_WIDTH, height: LEVEL_STEP_SIZE,
     borderRadius: radii.sm, backgroundColor: colors.surfaceSubtle, borderWidth: CARD_BORDER_WIDTH,

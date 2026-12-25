@@ -5,6 +5,7 @@ import type { PokemonNatureId, SelectedJudgePokemon } from '../types';
 import { ClassicJudgeGuideModal } from './ClassicJudgeGuideModal';
 import { IvReverseCalculatorSection } from './IvReverseCalculatorSection';
 import { JudgePokemonPickerModal } from './JudgePokemonPickerModal';
+import { JudgeVerdictCard } from './JudgeVerdictCard';
 import { NaturePickerModal } from './NaturePickerModal';
 import { StatsJudgeView, type StatsJudgeMode } from './StatsJudgeView';
 
@@ -37,15 +38,15 @@ const parseNumericId = (value: number | string | null | undefined): number | nul
   return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 };
 
-// English: Container orchestrating Quick Judge, From Stats reverse calculator, and picker/guide modals
-// Español: Contenedor que orquesta Juez Rápido, calculadora inversa Desde Stats y modales de selección y guía
+// English: Container orchestrating IV Check (From Stats default, Quick Judge secondary, and pickers)
+// Español: Contenedor que orquesta IV Check (Desde Stats por defecto, Juez Rápido secundario y selectores)
 export const StatsJudgeContainer: React.FC<StatsJudgeContainerProps> = ({
   pokemonId: propPokemonId,
   pokemonName: propPokemonName,
 }) => {
   const router = useRouter();
   const routeParams = useLocalSearchParams<StatsJudgeRouteParams>();
-  const [mode, setMode] = useState<StatsJudgeMode>('quick');
+  const [mode, setMode] = useState<StatsJudgeMode>('fromStats');
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [isPokemonPickerOpen, setIsPokemonPickerOpen] = useState(false);
   const [isNaturePickerOpen, setIsNaturePickerOpen] = useState(false);
@@ -64,9 +65,9 @@ export const StatsJudgeContainer: React.FC<StatsJudgeContainerProps> = ({
   } = useStatsJudge();
 
   const {
-    selectedPokemon, baseStats, isLoadingBaseStats, isErrorBaseStats, level, natureId,
+    selectedPokemon, baseStats, statBounds, isLoadingBaseStats, isErrorBaseStats, level, natureId,
     evs, observedStats, result, selectPokemon, setLevel, setNature, setStatEv,
-    setObservedStat, refetchBaseStats,
+    stepObservedStat, commitObservedStat, refetchBaseStats,
   } = useIvReverseCalculator(initialPokemon);
 
   // English: Navigation and modal visibility callbacks keeping child components memoized
@@ -102,7 +103,6 @@ export const StatsJudgeContainer: React.FC<StatsJudgeContainerProps> = ({
         pokemonName={resolvedPokemonName}
         inputs={inputs}
         quickVerdict={verdict}
-        reverseVerdict={reverseVerdict}
         activePresetId={activePresetId}
         onSelectPreset={applyPreset}
         onReset={resetInputs}
@@ -115,6 +115,7 @@ export const StatsJudgeContainer: React.FC<StatsJudgeContainerProps> = ({
           <IvReverseCalculatorSection
             selectedPokemon={selectedPokemon}
             baseStats={baseStats}
+            statBounds={statBounds}
             isLoadingBaseStats={isLoadingBaseStats}
             isErrorBaseStats={isErrorBaseStats}
             level={level}
@@ -122,11 +123,13 @@ export const StatsJudgeContainer: React.FC<StatsJudgeContainerProps> = ({
             evs={evs}
             observedStats={observedStats}
             result={result}
+            verdictCard={reverseVerdict ? <JudgeVerdictCard verdict={reverseVerdict} /> : null}
             onOpenPokemonPicker={handleOpenPokemonPicker}
             onOpenNaturePicker={handleOpenNaturePicker}
             onChangeLevel={setLevel}
             onChangeStatEv={setStatEv}
-            onChangeObservedStat={setObservedStat}
+            onStepObservedStat={stepObservedStat}
+            onCommitObservedStat={commitObservedStat}
             onRetryBaseStats={handleRetryBaseStats}
           />
         }
