@@ -21,7 +21,7 @@
     "privacy": "Privacy Policy",
     "items": "Items & Berries",
     "compare": "Compare",
-    "statsJudge": "IV Judge"
+    "statsJudge": "IV Check"
   },
   "common": {
     "loading": "Loading...",
@@ -50,9 +50,9 @@
       "topTier": "TOP Tier",
       "items": "Items & Berries",
       "compare": "Compare",
-      "statsJudge": "IV Judge"
+      "statsJudge": "IV Check"
     },
-    "statsJudgeSubtitle": "Rate IVs, competitive builds & Bottle Caps",
+    "statsJudgeSubtitle": "Check IVs from your Pokémon's stats",
     "privacyPolicy": "Privacy Policy",
     "compareSelectedA11y": "Compare, {{count}} of {{max}} selected"
   },
@@ -140,7 +140,7 @@
       "specialAttack": "Sp. Atk",
       "specialDefense": "Sp. Def",
       "speed": "Speed",
-      "evaluateIvsCta": "Evaluate IVs with Judge"
+      "evaluateIvsCta": "Open IV Check"
     },
     "moves": {
       "title": "Moves",
@@ -669,8 +669,8 @@
     }
   },
   "statsJudge": {
-    "title": "IV Judge",
-    "subtitle": "Evaluate IVs, competitive potential & Bottle Caps",
+    "title": "IV Check",
+    "subtitle": "Check IVs from stats or Judge ratings",
     "evaluatingPokemon": "Evaluating {{name}}",
     "exactModeToggle": "Exact IV",
     "classicGuideButton": "Classic Judge guide",
@@ -783,7 +783,12 @@
       "shedinjaHpNotice": "Shedinja always has 1 HP regardless of its HP IV (0–31).",
       "deducedRange": "IV {{min}}–{{max}}",
       "deducedExact": "IV {{value}}",
-      "loadBaseStatsError": "Could not load base stats for this Pokémon."
+      "loadBaseStatsError": "Could not load base stats for this Pokémon.",
+      "validRangeHint": "{{min}}–{{max}}",
+      "outOfRangeHint": "Valid range: {{min}}–{{max}}",
+      "shedinjaFixedRangeHint": "Always 1",
+      "stepStatDecreaseA11y": "Decrease {{stat}}",
+      "stepStatIncreaseA11y": "Increase {{stat}}"
     }
   }
 }

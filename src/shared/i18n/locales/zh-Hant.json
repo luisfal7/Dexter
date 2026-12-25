@@ -21,7 +21,7 @@
     "privacy": "隱私權政策",
     "items": "道具與樹果",
     "compare": "對比",
-    "statsJudge": "個體值評定"
+    "statsJudge": "個體值檢測"
   },
   "common": {
     "loading": "載入中...",
@@ -50,9 +50,9 @@
       "topTier": "TOP Tier",
       "items": "道具與樹果",
       "compare": "對比",
-      "statsJudge": "個體值評定"
+      "statsJudge": "個體值檢測"
     },
-    "statsJudgeSubtitle": "評定個體值、對戰配置與王冠建議",
+    "statsJudgeSubtitle": "透過能力值快速推算個體值",
     "privacyPolicy": "隱私權政策",
     "compareSelectedA11y": "對比，已選 {{count}} / {{max}} 隻"
   },
@@ -140,7 +140,7 @@
       "specialAttack": "特攻",
       "specialDefense": "特防",
       "speed": "速度",
-      "evaluateIvsCta": "使用評定功能評估個體值"
+      "evaluateIvsCta": "開啟個體值檢測"
     },
     "moves": {
       "title": "招式",
@@ -669,8 +669,8 @@
     }
   },
   "statsJudge": {
-    "title": "個體值評定",
-    "subtitle": "評估個體值、對戰潛力與王冠需求",
+    "title": "個體值檢測",
+    "subtitle": "從能力值或評定等級推算個體值",
     "evaluatingPokemon": "正在評估 {{name}}",
     "exactModeToggle": "精確數值",
     "classicGuideButton": "經典評定對照",
@@ -783,7 +783,12 @@
       "shedinjaHpNotice": "脫殼忍者的 HP 恆為 1，不受 HP 個體值（0–31）影響。",
       "deducedRange": "個體 {{min}}–{{max}}",
       "deducedExact": "個體 {{value}}",
-      "loadBaseStatsError": "無法載入該寶可夢的種族值。"
+      "loadBaseStatsError": "無法載入該寶可夢的種族值。",
+      "validRangeHint": "{{min}}–{{max}}",
+      "outOfRangeHint": "有效範圍：{{min}}–{{max}}",
+      "shedinjaFixedRangeHint": "恆為 1",
+      "stepStatDecreaseA11y": "減少 {{stat}}",
+      "stepStatIncreaseA11y": "增加 {{stat}}"
     }
   }
 }

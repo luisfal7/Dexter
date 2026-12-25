@@ -21,7 +21,7 @@
     "privacy": "Informativa sulla privacy",
     "items": "Strumenti e Bacche",
     "compare": "Confronta",
-    "statsJudge": "Giudice IV"
+    "statsJudge": "IV Check"
   },
   "common": {
     "loading": "Caricamento...",
@@ -50,9 +50,9 @@
       "topTier": "TOP Tier",
       "items": "Strumenti e Bacche",
       "compare": "Confronta",
-      "statsJudge": "Giudice IV"
+      "statsJudge": "IV Check"
     },
-    "statsJudgeSubtitle": "Valuta IV, profili competitivi e Tappi",
+    "statsJudgeSubtitle": "Calcola gli IV dalle statistiche",
     "privacyPolicy": "Informativa sulla privacy",
     "compareSelectedA11y": "Confronta, {{count}} su {{max}} selezionati"
   },
@@ -140,7 +140,7 @@
       "specialAttack": "Att. Sp.",
       "specialDefense": "Dif. Sp.",
       "speed": "Velocità",
-      "evaluateIvsCta": "Valuta IV con il Giudice"
+      "evaluateIvsCta": "Apri IV Check"
     },
     "moves": {
       "title": "Mosse",
@@ -669,8 +669,8 @@
     }
   },
   "statsJudge": {
-    "title": "Giudice IV",
-    "subtitle": "Valuta IV, potenziale competitivo e Tappi",
+    "title": "IV Check",
+    "subtitle": "Calcola gli IV da stats o valutazioni del Giudice",
     "evaluatingPokemon": "Valutazione di {{name}}",
     "exactModeToggle": "IV esatto",
     "classicGuideButton": "Guida Giudice classico",
@@ -783,7 +783,12 @@
       "shedinjaHpNotice": "Shedinja ha sempre 1 PS indipendentemente dal suo IV PS (0–31).",
       "deducedRange": "IV {{min}}–{{max}}",
       "deducedExact": "IV {{value}}",
-      "loadBaseStatsError": "Impossibile caricare le statistiche base di questo Pokémon."
+      "loadBaseStatsError": "Impossibile caricare le statistiche base di questo Pokémon.",
+      "validRangeHint": "{{min}}–{{max}}",
+      "outOfRangeHint": "Intervallo valido: {{min}}–{{max}}",
+      "shedinjaFixedRangeHint": "Sempre 1",
+      "stepStatDecreaseA11y": "Diminuisci {{stat}}",
+      "stepStatIncreaseA11y": "Aumenta {{stat}}"
     }
   }
 }

@@ -21,7 +21,7 @@
     "privacy": "隐私政策",
     "items": "道具与树果",
     "compare": "对比",
-    "statsJudge": "个体值评定"
+    "statsJudge": "个体值检测"
   },
   "common": {
     "loading": "加载中...",
@@ -50,9 +50,9 @@
       "topTier": "TOP Tier",
       "items": "道具与树果",
       "compare": "对比",
-      "statsJudge": "个体值评定"
+      "statsJudge": "个体值检测"
     },
-    "statsJudgeSubtitle": "评定个体值、对战配置与王冠建议",
+    "statsJudgeSubtitle": "通过能力值快速推算个体值",
     "privacyPolicy": "隐私政策",
     "compareSelectedA11y": "对比，已选 {{count}} / {{max}} 只"
   },
@@ -140,7 +140,7 @@
       "specialAttack": "特攻",
       "specialDefense": "特防",
       "speed": "速度",
-      "evaluateIvsCta": "使用评定功能评估个体值"
+      "evaluateIvsCta": "打开个体值检测"
     },
     "moves": {
       "title": "招式",
@@ -669,8 +669,8 @@
     }
   },
   "statsJudge": {
-    "title": "个体值评定",
-    "subtitle": "评估个体值、对战潜力与王冠需求",
+    "title": "个体值检测",
+    "subtitle": "从能力值或评定等级推算个体值",
     "evaluatingPokemon": "正在评估 {{name}}",
     "exactModeToggle": "精确数值",
     "classicGuideButton": "经典评定对照",
@@ -783,7 +783,12 @@
       "shedinjaHpNotice": "脱壳忍者的 HP 恒为 1，不受 HP 个体值（0–31）影响。",
       "deducedRange": "个体 {{min}}–{{max}}",
       "deducedExact": "个体 {{value}}",
-      "loadBaseStatsError": "无法加载该宝可梦的种族值。"
+      "loadBaseStatsError": "无法加载该宝可梦的种族值。",
+      "validRangeHint": "{{min}}–{{max}}",
+      "outOfRangeHint": "有效范围：{{min}}–{{max}}",
+      "shedinjaFixedRangeHint": "恒为 1",
+      "stepStatDecreaseA11y": "减少 {{stat}}",
+      "stepStatIncreaseA11y": "增加 {{stat}}"
     }
   }
 }
