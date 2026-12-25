@@ -21,7 +21,7 @@
     "privacy": "プライバシーポリシー",
     "items": "どうぐ・きのみ",
     "compare": "比較",
-    "statsJudge": "個体値ジャッジ"
+    "statsJudge": "個体値チェック"
   },
   "common": {
     "loading": "読み込み中...",
@@ -50,9 +50,9 @@
       "topTier": "TOP Tier",
       "items": "どうぐ・きのみ",
       "compare": "比較",
-      "statsJudge": "個体値ジャッジ"
+      "statsJudge": "個体値チェック"
     },
-    "statsJudgeSubtitle": "個体値・育成適性・おうかんを診断",
+    "statsJudgeSubtitle": "実数値から個体値をかんたん診断",
     "privacyPolicy": "プライバシーポリシー",
     "compareSelectedA11y": "比較、{{max}}匹中{{count}}匹選択中"
   },
@@ -140,7 +140,7 @@
       "specialAttack": "とくこう",
       "specialDefense": "とくぼう",
       "speed": "すばやさ",
-      "evaluateIvsCta": "ジャッジで個体値を評価"
+      "evaluateIvsCta": "個体値チェックを開く"
     },
     "moves": {
       "title": "わざ",
@@ -669,8 +669,8 @@
     }
   },
   "statsJudge": {
-    "title": "個体値ジャッジ",
-    "subtitle": "個体値・対戦適性・おうかん必要数を診断",
+    "title": "個体値チェック",
+    "subtitle": "実数値やジャッジ評価から個体値を診断",
     "evaluatingPokemon": "{{name}}を評価中",
     "exactModeToggle": "数値入力",
     "classicGuideButton": "過去作ジャッジ対応表",
@@ -783,7 +783,12 @@
       "shedinjaHpNotice": "ヌケニンのHPは個体値（0–31）に関係なく常に1です。",
       "deducedRange": "個体値 {{min}}–{{max}}",
       "deducedExact": "個体値 {{value}}",
-      "loadBaseStatsError": "このポケモンの種族値を読み込めませんでした。"
+      "loadBaseStatsError": "このポケモンの種族値を読み込めませんでした。",
+      "validRangeHint": "{{min}}–{{max}}",
+      "outOfRangeHint": "有効範囲: {{min}}–{{max}}",
+      "shedinjaFixedRangeHint": "常に 1",
+      "stepStatDecreaseA11y": "{{stat}}を下げる",
+      "stepStatIncreaseA11y": "{{stat}}を上げる"
     }
   }
 }

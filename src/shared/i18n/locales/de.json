@@ -21,7 +21,7 @@
     "privacy": "Datenschutzerklärung",
     "items": "Items & Beeren",
     "compare": "Vergleich",
-    "statsJudge": "DV-Richter"
+    "statsJudge": "IV-Check"
   },
   "common": {
     "loading": "Wird geladen...",
@@ -50,9 +50,9 @@
       "topTier": "TOP Tier",
       "items": "Items & Beeren",
       "compare": "Vergleich",
-      "statsJudge": "DV-Richter"
+      "statsJudge": "IV-Check"
     },
-    "statsJudgeSubtitle": "DVs, Kampf-Builds & Kronkorken prüfen",
+    "statsJudgeSubtitle": "DVs direkt aus den Werten berechnen",
     "privacyPolicy": "Datenschutzerklärung",
     "compareSelectedA11y": "Vergleich, {{count}} von {{max}} ausgewählt"
   },
@@ -140,7 +140,7 @@
       "specialAttack": "Sp.-Ang.",
       "specialDefense": "Sp.-Vert.",
       "speed": "Initiative",
-      "evaluateIvsCta": "DVs mit Richter prüfen"
+      "evaluateIvsCta": "IV-Check öffnen"
     },
     "moves": {
       "title": "Attacken",
@@ -669,8 +669,8 @@
     }
   },
   "statsJudge": {
-    "title": "DV-Richter",
-    "subtitle": "DVs, Kampfpotenzial & Kronkorken bewerten",
+    "title": "IV-Check",
+    "subtitle": "DVs aus Werten oder Richter-Stufen prüfen",
     "evaluatingPokemon": "Bewertung: {{name}}",
     "exactModeToggle": "Exakter DV",
     "classicGuideButton": "Klassik-Richter-Guide",
@@ -783,7 +783,12 @@
       "shedinjaHpNotice": "Ninjatom hat unabhängig vom KP-DV (0–31) immer 1 KP.",
       "deducedRange": "DV {{min}}–{{max}}",
       "deducedExact": "DV {{value}}",
-      "loadBaseStatsError": "Basiswerte dieses Pokémon konnten nicht geladen werden."
+      "loadBaseStatsError": "Basiswerte dieses Pokémon konnten nicht geladen werden.",
+      "validRangeHint": "{{min}}–{{max}}",
+      "outOfRangeHint": "Gültiger Bereich: {{min}}–{{max}}",
+      "shedinjaFixedRangeHint": "Immer 1",
+      "stepStatDecreaseA11y": "{{stat}} verringern",
+      "stepStatIncreaseA11y": "{{stat}} erhöhen"
     }
   }
 }

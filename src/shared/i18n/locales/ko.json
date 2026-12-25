@@ -21,7 +21,7 @@
     "privacy": "개인정보 처리방침",
     "items": "도구 및 나무열매",
     "compare": "비교",
-    "statsJudge": "개체값 심판"
+    "statsJudge": "개체값 체크"
   },
   "common": {
     "loading": "불러오는 중...",
@@ -50,9 +50,9 @@
       "topTier": "TOP Tier",
       "items": "도구 및 나무열매",
       "compare": "비교",
-      "statsJudge": "개체값 심판"
+      "statsJudge": "개체값 체크"
     },
-    "statsJudgeSubtitle": "개체값, 실전 개체 및 왕관 가이드",
+    "statsJudgeSubtitle": "실능치로 개체값을 빠르게 확인",
     "privacyPolicy": "개인정보 처리방침",
     "compareSelectedA11y": "비교, {{max}}마리 중 {{count}}마리 선택됨"
   },
@@ -140,7 +140,7 @@
       "specialAttack": "특수공격",
       "specialDefense": "특수방어",
       "speed": "스피드",
-      "evaluateIvsCta": "심판으로 개체값 평가"
+      "evaluateIvsCta": "개체값 체크 열기"
     },
     "moves": {
       "title": "기술",
@@ -669,8 +669,8 @@
     }
   },
   "statsJudge": {
-    "title": "개체값 심판",
-    "subtitle": "개체값, 실전 잠재력 및 왕관 필요 수량 분석",
+    "title": "개체값 체크",
+    "subtitle": "실능치 또는 심판 등급으로 개체값 확인",
     "evaluatingPokemon": "{{name}} 평가 중",
     "exactModeToggle": "정확한 수치",
     "classicGuideButton": "구작 심판 가이드",
@@ -783,7 +783,12 @@
       "shedinjaHpNotice": "껍질몬의 HP는 개체값(0–31)과 관계없이 항상 1입니다.",
       "deducedRange": "개체값 {{min}}–{{max}}",
       "deducedExact": "개체값 {{value}}",
-      "loadBaseStatsError": "이 포켓몬의 종족값을 불러올 수 없습니다."
+      "loadBaseStatsError": "이 포켓몬의 종족값을 불러올 수 없습니다.",
+      "validRangeHint": "{{min}}–{{max}}",
+      "outOfRangeHint": "유효 범위: {{min}}–{{max}}",
+      "shedinjaFixedRangeHint": "항상 1",
+      "stepStatDecreaseA11y": "{{stat}} 감소",
+      "stepStatIncreaseA11y": "{{stat}} 증가"
     }
   }
 }

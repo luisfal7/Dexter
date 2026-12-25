@@ -21,7 +21,7 @@
     "privacy": "Politique de confidentialité",
     "items": "Objets et Baies",
     "compare": "Comparer",
-    "statsJudge": "Juge des IV"
+    "statsJudge": "Vérif. IV"
   },
   "common": {
     "loading": "Chargement...",
@@ -50,9 +50,9 @@
       "topTier": "TOP Tier",
       "items": "Objets et Baies",
       "compare": "Comparer",
-      "statsJudge": "Juge des IV"
+      "statsJudge": "Vérif. IV"
     },
-    "statsJudgeSubtitle": "Évaluez IV, profils compétitifs et Capsules",
+    "statsJudgeSubtitle": "Calculez les IV à partir des stats",
     "privacyPolicy": "Politique de confidentialité",
     "compareSelectedA11y": "Comparer, {{count}} sur {{max}} sélectionnés"
   },
@@ -140,7 +140,7 @@
       "specialAttack": "Atq. Spé.",
       "specialDefense": "Déf. Spé.",
       "speed": "Vitesse",
-      "evaluateIvsCta": "Évaluer les IV avec le Juge"
+      "evaluateIvsCta": "Ouvrir Vérif. IV"
     },
     "moves": {
       "title": "Capacités",
@@ -669,8 +669,8 @@
     }
   },
   "statsJudge": {
-    "title": "Juge des IV",
-    "subtitle": "Évaluez IV, potentiel compétitif et Capsules",
+    "title": "Vérif. IV",
+    "subtitle": "Calculez les IV via les stats ou le Juge",
     "evaluatingPokemon": "Évaluation de {{name}}",
     "exactModeToggle": "IV exact",
     "classicGuideButton": "Guide du Juge classique",
@@ -783,7 +783,12 @@
       "shedinjaHpNotice": "Munja a toujours 1 PV quel que soit son IV PV (0–31).",
       "deducedRange": "IV {{min}}–{{max}}",
       "deducedExact": "IV {{value}}",
-      "loadBaseStatsError": "Impossible de charger les stats de base de ce Pokémon."
+      "loadBaseStatsError": "Impossible de charger les stats de base de ce Pokémon.",
+      "validRangeHint": "{{min}}–{{max}}",
+      "outOfRangeHint": "Plage valide : {{min}}–{{max}}",
+      "shedinjaFixedRangeHint": "Toujours 1",
+      "stepStatDecreaseA11y": "Diminuer {{stat}}",
+      "stepStatIncreaseA11y": "Augmenter {{stat}}"
     }
   }
 }
