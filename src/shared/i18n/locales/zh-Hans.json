@@ -6,7 +6,10 @@
     "generations": "世代",
     "favorites": "收藏",
     "topTier": "TOP Tier",
-    "news": "资讯"
+    "news": "资讯",
+    "ivCheck": "个体值",
+    "compare": "对比",
+    "menu": "菜单"
   },
   "screens": {
     "home": "宝可梦图鉴",
@@ -67,6 +70,7 @@
     "searchError": "无法加载宝可梦搜索索引。",
     "typeHeaderTitle": "{{type}}属性",
     "emptyList": "未找到宝可梦。",
+    "nationalSubtitle": "全部宝可梦 · #001–#{{count}}",
     "searchQuickActions": {
       "addFavorite": "将 {{name}} 添加到收藏",
       "removeFavorite": "从收藏中移除 {{name}}",
@@ -531,6 +535,12 @@
       "light": "浅色",
       "dark": "深色"
     }
+  },
+  "menu": {
+    "title": "设置",
+    "appearance": "外观",
+    "language": "语言",
+    "openA11y": "打开设置菜单"
   },
   "items": {
     "title": "道具与树果",

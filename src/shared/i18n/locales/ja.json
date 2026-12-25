@@ -6,7 +6,10 @@
     "generations": "世代",
     "favorites": "お気に入り",
     "topTier": "TOP Tier",
-    "news": "ニュース"
+    "news": "ニュース",
+    "ivCheck": "個体値",
+    "compare": "比較",
+    "menu": "メニュー"
   },
   "screens": {
     "home": "ポケモン図鑑",
@@ -67,6 +70,7 @@
     "searchError": "ポケモン検索インデックスを読み込めませんでした。",
     "typeHeaderTitle": "{{type}}タイプ",
     "emptyList": "ポケモンが見つかりませんでした。",
+    "nationalSubtitle": "全ポケモン · #001〜#{{count}}",
     "searchQuickActions": {
       "addFavorite": "{{name}}をお気に入りに追加",
       "removeFavorite": "{{name}}をお気に入りから削除",
@@ -531,6 +535,12 @@
       "light": "ライト",
       "dark": "ダーク"
     }
+  },
+  "menu": {
+    "title": "設定",
+    "appearance": "外観",
+    "language": "言語",
+    "openA11y": "設定メニューを開く"
   },
   "items": {
     "title": "どうぐ・きのみ",

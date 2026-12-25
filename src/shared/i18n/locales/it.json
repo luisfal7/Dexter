@@ -6,7 +6,10 @@
     "generations": "Generazioni",
     "favorites": "Preferiti",
     "topTier": "TOP Tier",
-    "news": "Notizie"
+    "news": "Notizie",
+    "ivCheck": "IV Check",
+    "compare": "Confronta",
+    "menu": "Menu"
   },
   "screens": {
     "home": "Pokédex",
@@ -67,6 +70,7 @@
     "searchError": "Impossibile caricare l'indice di ricerca Pokémon.",
     "typeHeaderTitle": "Tipo {{type}}",
     "emptyList": "Nessun Pokémon trovato.",
+    "nationalSubtitle": "Tutti i Pokémon · #001–#{{count}}",
     "searchQuickActions": {
       "addFavorite": "Aggiungi {{name}} ai preferiti",
       "removeFavorite": "Rimuovi {{name}} dai preferiti",
@@ -531,6 +535,12 @@
       "light": "Chiaro",
       "dark": "Scuro"
     }
+  },
+  "menu": {
+    "title": "Impostazioni",
+    "appearance": "Aspetto",
+    "language": "Lingua",
+    "openA11y": "Apri menu impostazioni"
   },
   "items": {
     "title": "Strumenti e Bacche",

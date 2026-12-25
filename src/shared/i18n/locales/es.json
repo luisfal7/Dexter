@@ -6,7 +6,10 @@
     "generations": "Generaciones",
     "favorites": "Favoritos",
     "topTier": "TOP Tier",
-    "news": "Noticias"
+    "news": "Noticias",
+    "ivCheck": "IV Check",
+    "compare": "Comparar",
+    "menu": "Menú"
   },
   "screens": {
     "home": "Pokédex",
@@ -67,6 +70,7 @@
     "searchError": "No se pudo cargar el índice de búsqueda Pokémon.",
     "typeHeaderTitle": "Tipo {{type}}",
     "emptyList": "No se encontraron Pokémon.",
+    "nationalSubtitle": "Todos los Pokémon · #001–#{{count}}",
     "searchQuickActions": {
       "addFavorite": "Añadir a {{name}} a favoritos",
       "removeFavorite": "Quitar a {{name}} de favoritos",
@@ -531,6 +535,12 @@
       "light": "Claro",
       "dark": "Oscuro"
     }
+  },
+  "menu": {
+    "title": "Ajustes",
+    "appearance": "Apariencia",
+    "language": "Idioma",
+    "openA11y": "Abrir menú de ajustes"
   },
   "items": {
     "title": "Objetos y Bayas",
