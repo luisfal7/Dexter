@@ -6,6 +6,7 @@ export {
     ORDERED_JUDGE_STAT_KEYS,
 } from './statsJudge.types';
 export type {
+    DeducedStatIvRange,
     EvaluatedStatRange,
     JudgeBottleCapPlan,
     JudgeCompetitiveProfile,
@@ -17,5 +18,15 @@ export type {
     JudgeStatKey,
     JudgeStatRating,
     JudgeStatsInputMap,
+    NatureModifiableStatKey,
+    NatureStatModifier,
+    PokemonBaseStatsMap,
+    PokemonEvMap,
+    PokemonNatureId,
+    PokemonNatureInfo,
+    PokemonObservedStatsMap,
+    ReverseStatCalcInput,
+    ReverseStatCalcResult,
+    SelectedJudgePokemon,
     StatsJudgeVerdict,
 } from './statsJudge.types';

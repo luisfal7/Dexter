@@ -1,5 +1,37 @@
-// English: Internal barrel export for stats-judge pure evaluation engine and presets
-// Español: Barrel interno de exportación para el motor puro de evaluación y presets de stats-judge
+// English: Internal barrel export for stats-judge engines, presets, natures catalog, and reverse IV calculator
+// Español: Barrel interno de exportación para los motores, presets, catálogo de naturalezas y calculadora inversa
+export {
+    BASE_STATS_STALE_TIME_MS,
+    DEFAULT_CALCULATOR_LEVEL,
+    MAX_POKEMON_LEVEL,
+    MAX_SINGLE_EV,
+    MAX_TOTAL_EV,
+    MIN_POKEMON_LEVEL,
+    MIN_SINGLE_EV,
+    SHEDINJA_FIXED_HP,
+    SHEDINJA_POKEMON_ID,
+    adaptCachedCompareToBaseStats,
+    adaptCachedDetailToBaseStats,
+    calculateHpStat,
+    calculateOtherStat,
+    clampEvValue,
+    clampPokemonLevel,
+    createDefaultEvMap,
+    createEmptyObservedStatsMap,
+    deduceIvRangesFromStats,
+    fetchPokemonBaseStats,
+    isShedinjaPokemon,
+} from './ivReverseCalculator';
+export type {
+    CachedCompareBaseStatsSnapshot,
+    CachedDetailBaseStatsSnapshot,
+} from './ivReverseCalculator';
+export {
+    DEFAULT_POKEMON_NATURE_ID,
+    POKEMON_NATURES,
+    POKEMON_NATURES_BY_ID,
+    getNatureModifierForStat,
+} from './pokemonNatures.constants';
 export {
     JUDGE_RATING_RANGES,
     MAX_SINGLE_IV,

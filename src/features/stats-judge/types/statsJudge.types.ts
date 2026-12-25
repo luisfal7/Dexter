@@ -157,3 +157,111 @@ export interface StatsJudgeVerdict {
     readonly silverCapsNeeded: number;
     readonly priorityStatsToTrain: readonly JudgeStatKey[];
 }
+
+// English: Non-HP stat keys eligible to receive a +10% or -10% Pokémon Nature modifier
+// Español: Claves de estadísticas distintas de PS que pueden recibir modificador de Naturaleza (+10% o -10%)
+export type NatureModifiableStatKey = Exclude<JudgeStatKey, 'hp'>;
+
+// English: Relative effect of a Pokémon Nature on a single stat without floating-point representation
+// Español: Efecto relativo de una Naturaleza Pokémon sobre una estadística sin representación flotante
+export type NatureStatModifier = 'boosted' | 'hindered' | 'neutral';
+
+// English: Canonical union of all 25 official Pokémon Nature identifiers mapped to statsJudge.natures.*
+// Español: Unión canónica de los 25 identificadores oficiales de Naturalezas mapeados a statsJudge.natures.*
+export type PokemonNatureId =
+    | 'hardy'
+    | 'lonely'
+    | 'brave'
+    | 'adamant'
+    | 'naughty'
+    | 'bold'
+    | 'docile'
+    | 'relaxed'
+    | 'impish'
+    | 'lax'
+    | 'timid'
+    | 'hasty'
+    | 'serious'
+    | 'jolly'
+    | 'naive'
+    | 'modest'
+    | 'mild'
+    | 'quiet'
+    | 'bashful'
+    | 'rash'
+    | 'calm'
+    | 'gentle'
+    | 'sassy'
+    | 'careful'
+    | 'quirky';
+
+// English: Immutable metadata describing one of the 25 official Pokémon Natures
+// Español: Metadatos inmutables que describen una de las 25 Naturalezas oficiales de Pokémon
+export interface PokemonNatureInfo {
+    readonly id: PokemonNatureId;
+    readonly increasedStat: NatureModifiableStatKey | null;
+    readonly decreasedStat: NatureModifiableStatKey | null;
+    readonly isNeutral: boolean;
+}
+
+// English: Flat camelCase map of a Pokémon's 6 base stats used by the reverse IV calculator
+// Español: Mapa plano en camelCase con las 6 estadísticas base de un Pokémon usadas por la calculadora inversa
+export type PokemonBaseStatsMap = Readonly<Record<JudgeStatKey, number>>;
+
+// English: Flat camelCase map of optional per-stat EVs (0..252 each, combined total <= 510)
+// Español: Mapa plano en camelCase de EVs opcionales por estadística (0..252 cada uno, total <= 510)
+export type PokemonEvMap = Readonly<Record<JudgeStatKey, number>>;
+
+// English: Flat camelCase map of user-entered visible stat values (null when not yet filled)
+// Español: Mapa plano en camelCase de valores de estadísticas visibles ingresados (null mientras está vacío)
+export type PokemonObservedStatsMap = Readonly<Record<JudgeStatKey, number | null>>;
+
+// English: Lightweight Pokémon reference selected inside the "From Stats" reverse IV calculator
+// Español: Referencia ligera de Pokémon seleccionada dentro de la calculadora inversa "Desde Stats"
+export interface SelectedJudgePokemon {
+    readonly id: number;
+    readonly name: string;
+    readonly imageUrl?: string;
+}
+
+// English: Complete input bundle accepted by the exact-integer reverse IV deduction engine
+// Español: Conjunto completo de entrada aceptado por el motor de deducción inversa entera de IVs
+export interface ReverseStatCalcInput {
+    readonly pokemonId: number;
+    readonly baseStats: PokemonBaseStatsMap;
+    readonly level: number;
+    readonly natureId: PokemonNatureId;
+    readonly evs: PokemonEvMap;
+    readonly observedStats: PokemonObservedStatsMap;
+}
+
+// English: Per-stat deduction outcome distinguishing empty, valid range, Shedinja HP, and impossible values
+// Español: Resultado de deducción por estadística distinguiendo vacío, rango válido, PS de Shedinja e imposibles
+export interface DeducedStatIvRange {
+    readonly key: JudgeStatKey;
+    readonly observedValue: number | null;
+    readonly min: number | null;
+    readonly max: number | null;
+    readonly validIvs: readonly number[];
+    readonly isExact: boolean;
+    readonly isEmpty: boolean;
+    readonly isImpossible: boolean;
+    readonly isShedinjaHp: boolean;
+    readonly minPossibleStat: number;
+    readonly maxPossibleStat: number;
+}
+
+// English: Unified reverse IV deduction result feeding directly into Track 1's evaluateStatsJudge verdict
+// Español: Resultado unificado de deducción inversa de IVs conectado directamente al veredicto del Track 1
+export interface ReverseStatCalcResult {
+    readonly stats: Readonly<Record<JudgeStatKey, DeducedStatIvRange>>;
+    readonly totalEvs: number;
+    readonly isEvTotalExceeded: boolean;
+    readonly hasInvalidIndividualEv: boolean;
+    readonly isComplete: boolean;
+    readonly hasImpossibleStats: boolean;
+    readonly hasShedinjaHpNotice: boolean;
+    readonly canEvaluateVerdict: boolean;
+    readonly judgeInputs: JudgeStatsInputMap | null;
+    readonly verdict: StatsJudgeVerdict | null;
+}
