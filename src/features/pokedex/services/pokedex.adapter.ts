@@ -21,6 +21,11 @@ const POKEAPI_RESOURCE_ID_REGEX = /\/(\d+)\/?$/;
 // Español: Número máximo de resultados de búsqueda devueltos por consulta para el renderizado en lista virtualizada
 export const MAX_SEARCH_RESULTS = 50;
 
+// English: National Pokédex species ID bounds excluding alternate varieties (10001+)
+// Español: Límites de ID de especies del National Pokédex excluyendo variedades alternas (10001+)
+const NATIONAL_DEX_MIN_SPECIES_ID = 1;
+export const NATIONAL_DEX_MAX_SPECIES_ID = 9999;
+
 // English: Lookup set for O(1) validation of canonical elemental Pokémon types
 // Español: Conjunto de búsqueda para validación O(1) de tipos elementales canónicos de Pokémon
 const CANONICAL_TYPE_SET: ReadonlySet<string> = new Set<string>(CANONICAL_POKEMON_TYPES);
@@ -126,6 +131,36 @@ export const adaptPokemonListToSearchIndex = (
     }
 
     return adapted;
+};
+
+// English: Projects the cached global search index into the ascending National Pokédex (#001..last) with HD artwork
+// Español: Proyecta el índice global cacheado al National Pokédex ascendente (#001..último) con ilustración oficial HD
+export const adaptSearchIndexToNationalPokedex = (
+    searchIndex: readonly PokemonSearchResult[]
+): PokemonSummary[] => {
+    const seenIds = new Set<number>();
+    const nationalEntries: PokemonSummary[] = [];
+
+    for (const entry of searchIndex) {
+        const id = entry.id;
+        if (
+            !Number.isInteger(id) ||
+            id < NATIONAL_DEX_MIN_SPECIES_ID ||
+            id > NATIONAL_DEX_MAX_SPECIES_ID ||
+            seenIds.has(id)
+        ) {
+            continue;
+        }
+
+        seenIds.add(id);
+        nationalEntries.push({
+            id,
+            name: entry.name,
+            imageUrl: getOfficialArtworkUrl(id),
+        });
+    }
+
+    return nationalEntries.sort((first, second) => first.id - second.id);
 };
 
 // English: Adapts the raw PokeAPI types endpoint into the canonical elemental types catalog

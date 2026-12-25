@@ -34,9 +34,10 @@ export interface PokemonTypeCatalogItem {
     name: PokemonTypeName;
 }
 
-// English: Filter parameters accepted by the Pokémon list facade hook
-// Español: Parámetros de filtrado aceptados por el hook fachada de lista de Pokémon
+// English: Filter and mode parameters accepted by the Pokémon list facade hook
+// Español: Parámetros de filtrado y modo aceptados por el hook fachada de lista de Pokémon
 export interface UsePokemonListParams {
+    mode?: 'filtered' | 'national';
     type?: PokemonTypeName | string;
     generation?: number | string;
 }

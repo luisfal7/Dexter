@@ -6,10 +6,12 @@ export {
 } from './generations.constants';
 export {
     MAX_SEARCH_RESULTS,
+    NATIONAL_DEX_MAX_SPECIES_ID,
     adaptGenerationDetailToPokemonList,
     adaptNamedResourceToSearchResult,
     adaptNamedResourceToSummary,
     adaptPokemonListToSearchIndex,
+    adaptSearchIndexToNationalPokedex,
     adaptTypeDetailToPokemonList,
     adaptTypeListToCatalog,
     extractPokemonIdFromUrl,
