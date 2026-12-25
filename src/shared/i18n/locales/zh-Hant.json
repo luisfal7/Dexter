@@ -20,7 +20,8 @@
     "news": "寶可夢資訊",
     "privacy": "隱私權政策",
     "items": "道具與樹果",
-    "compare": "對比"
+    "compare": "對比",
+    "statsJudge": "個體值評定"
   },
   "common": {
     "loading": "載入中...",
@@ -48,8 +49,10 @@
       "favorites": "收藏",
       "topTier": "TOP Tier",
       "items": "道具與樹果",
-      "compare": "對比"
+      "compare": "對比",
+      "statsJudge": "個體值評定"
     },
+    "statsJudgeSubtitle": "評定個體值、對戰配置與王冠建議",
     "privacyPolicy": "隱私權政策",
     "compareSelectedA11y": "對比，已選 {{count}} / {{max}} 隻"
   },
@@ -136,7 +139,8 @@
       "defense": "防禦",
       "specialAttack": "特攻",
       "specialDefense": "特防",
-      "speed": "速度"
+      "speed": "速度",
+      "evaluateIvsCta": "使用評定功能評估個體值"
     },
     "moves": {
       "title": "招式",
@@ -662,6 +666,78 @@
       "title": "戰鬥定位與特性",
       "viewDetail": "查看詳情",
       "noAbilities": "尚無特性資訊"
+    }
+  },
+  "statsJudge": {
+    "title": "個體值評定",
+    "subtitle": "評估個體值、對戰潛力與王冠需求",
+    "evaluatingPokemon": "正在評估 {{name}}",
+    "exactModeToggle": "精確數值",
+    "classicGuideButton": "經典評定對照",
+    "tierRange": "{{min}} – {{max}}",
+    "ratings": {
+      "best": "最棒",
+      "fantastic": "了不起",
+      "veryGood": "非常好",
+      "prettyGood": "相當好",
+      "decent": "一般般",
+      "noGood": "也許不行",
+      "hyperTrained": "鍛鍊過！"
+    },
+    "tiers": {
+      "amazing": "非常出色",
+      "great": "相當優秀",
+      "good": "高於平均",
+      "ok": "馬馬虎虎"
+    },
+    "presets": {
+      "perfect6": "6V",
+      "physical5": "物攻5V",
+      "special5": "特攻5V 0攻",
+      "trickRoom": "空間0速",
+      "reset": "重設"
+    },
+    "verdict": {
+      "totalExact": "{{total}} / 186",
+      "totalRange": "{{min}}–{{max}} / 186",
+      "percentExact": "{{percent}}%",
+      "percentRange": "{{min}}–{{max}}%",
+      "ambiguousNote": "區間橫跨兩個檔位，輸入精確個體值可獲得準確評定。",
+      "combatMaxCount": "對戰：{{count}}/6 滿值",
+      "breedingMaxCount": "培育：{{count}}/6 可遺傳",
+      "hyperTrainedNote": "極限特訓在對戰中視為 31，但培育時仍遺傳原始個體值。",
+      "strategicZeroBadge": "戰術 0"
+    },
+    "profiles": {
+      "perfect6Iv": "完美 6V（對戰與培育）",
+      "perfect6IvBattleOnly": "對戰完美 6V（極限特訓）",
+      "competitivePhysical": "對戰物攻 5V",
+      "competitiveSpecial": "對戰特攻 5V",
+      "competitiveSpecialZeroAtk": "理想特攻 5V · 0 攻",
+      "trickRoomOptimal": "戲法空間理想 · 0 速",
+      "nearOptimal": "接近成型",
+      "solidCandidate": "優質潛力",
+      "needsTraining": "需要特訓"
+    },
+    "bottleCaps": {
+      "none": "可直接對戰 — 無需王冠",
+      "silver": "使用 {{count}} 個銀色王冠",
+      "gold": "1 個金色王冠（或 {{count}} 個銀色王冠）",
+      "silverPreserveZero": "使用 {{count}} 個銀色王冠 — 請勿使用金色王冠以保留 0 個體",
+      "priorityLabel": "優先順序"
+    },
+    "classicGuide": {
+      "title": "經典評定對照表",
+      "subtitle": "第 3–6 世代及 Let's Go 評定語與現行等級的對應關係。",
+      "modernCol": "第 7–9 世代",
+      "gen3To6Col": "第 3–6 世代",
+      "letsGoCol": "Let's Go",
+      "bestPhrase": "無與倫比（31）",
+      "zeroPhrase": "也許不行 / 糟糕（0）",
+      "amazingRange": "非常出色（151–186）",
+      "greatRange": "相當優秀（121–150）",
+      "goodRange": "高於平均（91–120）",
+      "okRange": "馬馬虎虎（0–90）"
     }
   }
 }

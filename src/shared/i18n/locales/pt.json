@@ -20,7 +20,8 @@
     "news": "Notícias Pokémon",
     "privacy": "Política de Privacidade",
     "items": "Itens e Frutas",
-    "compare": "Comparar"
+    "compare": "Comparar",
+    "statsJudge": "Juiz de IVs"
   },
   "common": {
     "loading": "Carregando...",
@@ -48,8 +49,10 @@
       "favorites": "Favoritos",
       "topTier": "TOP Tier",
       "items": "Itens e Frutas",
-      "compare": "Comparar"
+      "compare": "Comparar",
+      "statsJudge": "Juiz de IVs"
     },
+    "statsJudgeSubtitle": "Avalie IVs, perfis competitivos e Tampinhas",
     "privacyPolicy": "Política de Privacidade",
     "compareSelectedA11y": "Comparar, {{count}} de {{max}} selecionados"
   },
@@ -136,7 +139,8 @@
       "defense": "Defesa",
       "specialAttack": "Atq. Esp.",
       "specialDefense": "Def. Esp.",
-      "speed": "Velocidade"
+      "speed": "Velocidade",
+      "evaluateIvsCta": "Avaliar IVs com o Juiz"
     },
     "moves": {
       "title": "Golpes",
@@ -662,6 +666,78 @@
       "title": "Identidade e habilidades",
       "viewDetail": "Ver ficha",
       "noAbilities": "Sem habilidades disponíveis"
+    }
+  },
+  "statsJudge": {
+    "title": "Juiz de IVs",
+    "subtitle": "Avalie IVs, potencial competitivo e Tampinhas",
+    "evaluatingPokemon": "Avaliando {{name}}",
+    "exactModeToggle": "IV exato",
+    "classicGuideButton": "Guia do Juiz clássico",
+    "tierRange": "{{min}} – {{max}}",
+    "ratings": {
+      "best": "Perfeito",
+      "fantastic": "Fantástico",
+      "veryGood": "Muito bom",
+      "prettyGood": "Bom",
+      "decent": "Razoável",
+      "noGood": "Ruim",
+      "hyperTrained": "Hipertreinado!"
+    },
+    "tiers": {
+      "amazing": "Incrível",
+      "great": "Ótimo",
+      "good": "Bom",
+      "ok": "Normal"
+    },
+    "presets": {
+      "perfect6": "6IV",
+      "physical5": "5IV Fís.",
+      "special5": "5IV Esp. 0 Atk",
+      "trickRoom": "Trick Room",
+      "reset": "Limpar"
+    },
+    "verdict": {
+      "totalExact": "{{total}} / 186",
+      "totalRange": "{{min}}–{{max}} / 186",
+      "percentExact": "{{percent}}%",
+      "percentRange": "{{min}}–{{max}}%",
+      "ambiguousNote": "A faixa cruza dois níveis — informe IVs exatos para maior precisão.",
+      "combatMaxCount": "Batalha: {{count}}/6 máx.",
+      "breedingMaxCount": "Criação: {{count}}/6 herdáveis",
+      "hyperTrainedNote": "O Hiper Treinamento vale 31 em batalha, mas passa o IV original na criação.",
+      "strategicZeroBadge": "0 Estratégico"
+    },
+    "profiles": {
+      "perfect6Iv": "6IV Perfeito (Batalha e Criação)",
+      "perfect6IvBattleOnly": "6IV Perfeito em Batalha (Hiper)",
+      "competitivePhysical": "5IV Competitivo Físico",
+      "competitiveSpecial": "5IV Competitivo Especial",
+      "competitiveSpecialZeroAtk": "5IV Especial Ótimo · 0 Atk",
+      "trickRoomOptimal": "Trick Room Ótimo · 0 Vel.",
+      "nearOptimal": "Quase ótimo",
+      "solidCandidate": "Candidato sólido",
+      "needsTraining": "Precisa de treino"
+    },
+    "bottleCaps": {
+      "none": "Pronto para batalha — sem Tampinhas necessárias",
+      "silver": "Use {{count}} Tampinha(s) Prateada(s)",
+      "gold": "1 Tampinha Dourada (ou {{count}} Prateadas)",
+      "silverPreserveZero": "Use {{count}} Tampinha(s) Prateada(s) — evite Dourada para manter 0 IV",
+      "priorityLabel": "Ordem de prioridade"
+    },
+    "classicGuide": {
+      "title": "Equivalências do Juiz Clássico",
+      "subtitle": "Correspondência das frases de Gen III–VI e Let's Go com a escala atual.",
+      "modernCol": "Gen VII–IX",
+      "gen3To6Col": "Gen III–VI",
+      "letsGoCol": "Let's Go",
+      "bestPhrase": "Imbatível! (31 IV)",
+      "zeroPhrase": "Péssimo / Sem potencial (0 IV)",
+      "amazingRange": "Extraordinário (151–186)",
+      "greatRange": "Muito acima da média (121–150)",
+      "goodRange": "Acima da média (91–120)",
+      "okRange": "Razoável (0–90)"
     }
   }
 }

@@ -20,7 +20,8 @@
     "news": "Pokémon-Neuigkeiten",
     "privacy": "Datenschutzerklärung",
     "items": "Items & Beeren",
-    "compare": "Vergleich"
+    "compare": "Vergleich",
+    "statsJudge": "DV-Richter"
   },
   "common": {
     "loading": "Wird geladen...",
@@ -48,8 +49,10 @@
       "favorites": "Favoriten",
       "topTier": "TOP Tier",
       "items": "Items & Beeren",
-      "compare": "Vergleich"
+      "compare": "Vergleich",
+      "statsJudge": "DV-Richter"
     },
+    "statsJudgeSubtitle": "DVs, Kampf-Builds & Kronkorken prüfen",
     "privacyPolicy": "Datenschutzerklärung",
     "compareSelectedA11y": "Vergleich, {{count}} von {{max}} ausgewählt"
   },
@@ -136,7 +139,8 @@
       "defense": "Verteidigung",
       "specialAttack": "Sp.-Ang.",
       "specialDefense": "Sp.-Vert.",
-      "speed": "Initiative"
+      "speed": "Initiative",
+      "evaluateIvsCta": "DVs mit Richter prüfen"
     },
     "moves": {
       "title": "Attacken",
@@ -662,6 +666,78 @@
       "title": "Kampfprofil & Fähigkeiten",
       "viewDetail": "Details öffnen",
       "noAbilities": "Keine Fähigkeiten verfügbar"
+    }
+  },
+  "statsJudge": {
+    "title": "DV-Richter",
+    "subtitle": "DVs, Kampfpotenzial & Kronkorken bewerten",
+    "evaluatingPokemon": "Bewertung: {{name}}",
+    "exactModeToggle": "Exakter DV",
+    "classicGuideButton": "Klassik-Richter-Guide",
+    "tierRange": "{{min}} – {{max}}",
+    "ratings": {
+      "best": "Sensationell",
+      "fantastic": "Fantastisch",
+      "veryGood": "Sehr gut",
+      "prettyGood": "Gut",
+      "decent": "Nicht übel",
+      "noGood": "Schlecht",
+      "hyperTrained": "Maximiert!"
+    },
+    "tiers": {
+      "amazing": "Herausragend",
+      "great": "Sehr stark",
+      "good": "Gut",
+      "ok": "Akzeptabel"
+    },
+    "presets": {
+      "perfect6": "6DV",
+      "physical5": "5DV Phys.",
+      "special5": "5DV SpA 0 Ang",
+      "trickRoom": "Bizarroraum",
+      "reset": "Reset"
+    },
+    "verdict": {
+      "totalExact": "{{total}} / 186",
+      "totalRange": "{{min}}–{{max}} / 186",
+      "percentExact": "{{percent}}%",
+      "percentRange": "{{min}}–{{max}}%",
+      "ambiguousNote": "Bereich überspannt zwei Stufen — gib exakte DVs für Präzision ein.",
+      "combatMaxCount": "Kampf: {{count}}/6 max.",
+      "breedingMaxCount": "Zucht: {{count}}/6 vererbbar",
+      "hyperTrainedNote": "Super-Spezialtraining zählt im Kampf als 31, vererbt bei der Zucht aber den Original-DV.",
+      "strategicZeroBadge": "0 Strategisch"
+    },
+    "profiles": {
+      "perfect6Iv": "Perfekte 6DV (Kampf & Zucht)",
+      "perfect6IvBattleOnly": "Kampf-Perfekt 6DV (Maximiert)",
+      "competitivePhysical": "Kompetitiv 5DV Physisch",
+      "competitiveSpecial": "Kompetitiv 5DV Speziell",
+      "competitiveSpecialZeroAtk": "Optimal 5DV Spez. · 0 Ang",
+      "trickRoomOptimal": "Bizarroraum Optimal · 0 Init",
+      "nearOptimal": "Fast optimal",
+      "solidCandidate": "Solider Kandidat",
+      "needsTraining": "Training nötig"
+    },
+    "bottleCaps": {
+      "none": "Kampfbereit — keine Kronkorken nötig",
+      "silver": "{{count}} Silberkronkorken nutzen",
+      "gold": "1 Goldkronkorken (oder {{count}} Silber)",
+      "silverPreserveZero": "{{count}} Silberkronkorken nutzen — Goldkronkorken meiden für 0 DV",
+      "priorityLabel": "Priorität"
+    },
+    "classicGuide": {
+      "title": "Klassische Richter-Sprüche",
+      "subtitle": "Entsprechung der Gen-III–VI- & Let's-Go-Bewertungen zur aktuellen Skala.",
+      "modernCol": "Gen VII–IX",
+      "gen3To6Col": "Gen III–VI",
+      "letsGoCol": "Let's Go",
+      "bestPhrase": "Darin kann sich niemand messen (31 DV)",
+      "zeroPhrase": "Schlecht / Kein Potenzial (0 DV)",
+      "amazingRange": "Herausragend (151–186)",
+      "greatRange": "Weit überdurchschnittlich (121–150)",
+      "goodRange": "Überdurchschnittlich (91–120)",
+      "okRange": "Akzeptabel (0–90)"
     }
   }
 }

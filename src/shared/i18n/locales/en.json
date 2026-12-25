@@ -20,7 +20,8 @@
     "news": "Pokémon News",
     "privacy": "Privacy Policy",
     "items": "Items & Berries",
-    "compare": "Compare"
+    "compare": "Compare",
+    "statsJudge": "IV Judge"
   },
   "common": {
     "loading": "Loading...",
@@ -48,8 +49,10 @@
       "favorites": "Favorites",
       "topTier": "TOP Tier",
       "items": "Items & Berries",
-      "compare": "Compare"
+      "compare": "Compare",
+      "statsJudge": "IV Judge"
     },
+    "statsJudgeSubtitle": "Rate IVs, competitive builds & Bottle Caps",
     "privacyPolicy": "Privacy Policy",
     "compareSelectedA11y": "Compare, {{count}} of {{max}} selected"
   },
@@ -136,7 +139,8 @@
       "defense": "Defense",
       "specialAttack": "Sp. Atk",
       "specialDefense": "Sp. Def",
-      "speed": "Speed"
+      "speed": "Speed",
+      "evaluateIvsCta": "Evaluate IVs with Judge"
     },
     "moves": {
       "title": "Moves",
@@ -662,6 +666,78 @@
       "title": "Combat Identity & Abilities",
       "viewDetail": "View profile",
       "noAbilities": "No abilities available"
+    }
+  },
+  "statsJudge": {
+    "title": "IV Judge",
+    "subtitle": "Evaluate IVs, competitive potential & Bottle Caps",
+    "evaluatingPokemon": "Evaluating {{name}}",
+    "exactModeToggle": "Exact IV",
+    "classicGuideButton": "Classic Judge guide",
+    "tierRange": "{{min}} – {{max}}",
+    "ratings": {
+      "best": "Best",
+      "fantastic": "Fantastic",
+      "veryGood": "Very Good",
+      "prettyGood": "Pretty Good",
+      "decent": "Decent",
+      "noGood": "No Good",
+      "hyperTrained": "Hyper Trained!"
+    },
+    "tiers": {
+      "amazing": "Amazing",
+      "great": "Great",
+      "good": "Good",
+      "ok": "OK"
+    },
+    "presets": {
+      "perfect6": "6IV",
+      "physical5": "5IV Phys.",
+      "special5": "5IV SpA 0 Atk",
+      "trickRoom": "Trick Room",
+      "reset": "Reset"
+    },
+    "verdict": {
+      "totalExact": "{{total}} / 186",
+      "totalRange": "{{min}}–{{max}} / 186",
+      "percentExact": "{{percent}}%",
+      "percentRange": "{{min}}–{{max}}%",
+      "ambiguousNote": "Range spans two tiers — enter exact IVs for precision.",
+      "combatMaxCount": "Battle: {{count}}/6 max",
+      "breedingMaxCount": "Breeding: {{count}}/6 inheritable",
+      "hyperTrainedNote": "Hyper Trained stats act as 31 in battle, but pass down their original IV when breeding.",
+      "strategicZeroBadge": "0 Strategic"
+    },
+    "profiles": {
+      "perfect6Iv": "Perfect 6IV (Battle & Breeding)",
+      "perfect6IvBattleOnly": "Battle-Perfect 6IV (Hyper Trained)",
+      "competitivePhysical": "Competitive 5IV Physical",
+      "competitiveSpecial": "Competitive 5IV Special",
+      "competitiveSpecialZeroAtk": "Optimal 5IV Special · 0 Atk",
+      "trickRoomOptimal": "Optimal Trick Room · 0 Spe",
+      "nearOptimal": "Near Optimal",
+      "solidCandidate": "Solid Candidate",
+      "needsTraining": "Needs Training"
+    },
+    "bottleCaps": {
+      "none": "Battle-ready — no Bottle Caps needed",
+      "silver": "Use {{count}} Silver Bottle Cap(s)",
+      "gold": "1 Gold Bottle Cap (or {{count}} Silver)",
+      "silverPreserveZero": "Use {{count}} Silver Bottle Cap(s) — avoid Gold Cap to keep 0 IV",
+      "priorityLabel": "Priority order"
+    },
+    "classicGuide": {
+      "title": "Classic Judge Equivalents",
+      "subtitle": "How Gen III–VI & Let's Go judge phrases map to modern ratings.",
+      "modernCol": "Gen VII–IX",
+      "gen3To6Col": "Gen III–VI",
+      "letsGoCol": "Let's Go",
+      "bestPhrase": "Can't be beat! (31 IV)",
+      "zeroPhrase": "Terrible / No good (0 IV)",
+      "amazingRange": "Outstanding (151–186)",
+      "greatRange": "Relatively superior (121–150)",
+      "goodRange": "Above average (91–120)",
+      "okRange": "Decent (0–90)"
     }
   }
 }

@@ -20,7 +20,8 @@
     "news": "ポケモンニュース",
     "privacy": "プライバシーポリシー",
     "items": "どうぐ・きのみ",
-    "compare": "比較"
+    "compare": "比較",
+    "statsJudge": "個体値ジャッジ"
   },
   "common": {
     "loading": "読み込み中...",
@@ -48,8 +49,10 @@
       "favorites": "お気に入り",
       "topTier": "TOP Tier",
       "items": "どうぐ・きのみ",
-      "compare": "比較"
+      "compare": "比較",
+      "statsJudge": "個体値ジャッジ"
     },
+    "statsJudgeSubtitle": "個体値・育成適性・おうかんを診断",
     "privacyPolicy": "プライバシーポリシー",
     "compareSelectedA11y": "比較、{{max}}匹中{{count}}匹選択中"
   },
@@ -136,7 +139,8 @@
       "defense": "ぼうぎょ",
       "specialAttack": "とくこう",
       "specialDefense": "とくぼう",
-      "speed": "すばやさ"
+      "speed": "すばやさ",
+      "evaluateIvsCta": "ジャッジで個体値を評価"
     },
     "moves": {
       "title": "わざ",
@@ -662,6 +666,78 @@
       "title": "基本情報・とくせい",
       "viewDetail": "詳細を見る",
       "noAbilities": "とくせい情報なし"
+    }
+  },
+  "statsJudge": {
+    "title": "個体値ジャッジ",
+    "subtitle": "個体値・対戦適性・おうかん必要数を診断",
+    "evaluatingPokemon": "{{name}}を評価中",
+    "exactModeToggle": "数値入力",
+    "classicGuideButton": "過去作ジャッジ対応表",
+    "tierRange": "{{min}} ～ {{max}}",
+    "ratings": {
+      "best": "さいこう",
+      "fantastic": "すばらしい",
+      "veryGood": "すごくいい",
+      "prettyGood": "かなりいい",
+      "decent": "まあまあ",
+      "noGood": "ダメかも",
+      "hyperTrained": "きたえた！"
+    },
+    "tiers": {
+      "amazing": "すばらしい",
+      "great": "そうとう優秀",
+      "good": "平均以上",
+      "ok": "まずまず"
+    },
+    "presets": {
+      "perfect6": "6V",
+      "physical5": "物理5V",
+      "special5": "特殊5V A0",
+      "trickRoom": "トリル最遅",
+      "reset": "リセット"
+    },
+    "verdict": {
+      "totalExact": "{{total}} / 186",
+      "totalRange": "{{min}}–{{max}} / 186",
+      "percentExact": "{{percent}}%",
+      "percentRange": "{{min}}–{{max}}%",
+      "ambiguousNote": "評価帯をまたいでいます。正確な判定には数値入力をご利用ください。",
+      "combatMaxCount": "対戦: {{count}}/6 最大",
+      "breedingMaxCount": "孵化: {{count}}/6 遺伝可",
+      "hyperTrainedNote": "すごいとっくんは対戦で31相当になりますが、孵化では元の個体値が遺伝します。",
+      "strategicZeroBadge": "戦略的0"
+    },
+    "profiles": {
+      "perfect6Iv": "理想6V（対戦・孵化両用）",
+      "perfect6IvBattleOnly": "対戦用6V完成（特訓済）",
+      "competitivePhysical": "物理アタッカー理想5V",
+      "competitiveSpecial": "特殊アタッカー理想5V",
+      "competitiveSpecialZeroAtk": "理想特殊5V・攻撃0",
+      "trickRoomOptimal": "トリックルーム理想・素早さ0",
+      "nearOptimal": "あと少しで理想",
+      "solidCandidate": "育成候補として優秀",
+      "needsTraining": "育成・厳選が必要"
+    },
+    "bottleCaps": {
+      "none": "対戦準備完了 — おうかん不要",
+      "silver": "ぎんのおうかん {{count}}個を使用",
+      "gold": "きんのおうかん 1個（または銀 {{count}}個）",
+      "silverPreserveZero": "ぎんのおうかん {{count}}個を使用（0維持のため金は非推奨）",
+      "priorityLabel": "優先順位"
+    },
+    "classicGuide": {
+      "title": "過去作ジャッジ対応表",
+      "subtitle": "第3〜6世代・ピカブイの判定と現行ジャッジの対応。",
+      "modernCol": "第7〜9世代",
+      "gen3To6Col": "第3〜6世代",
+      "letsGoCol": "ピカブイ",
+      "bestPhrase": "最高の力を持っている (31)",
+      "zeroPhrase": "まるでダメ (0)",
+      "amazingRange": "すばらしい能力 (151–186)",
+      "greatRange": "そうとう優秀 (121–150)",
+      "goodRange": "平均以上 (91–120)",
+      "okRange": "まずまず (0–90)"
     }
   }
 }
