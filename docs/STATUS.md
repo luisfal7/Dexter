@@ -1,37 +1,26 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-24
-- **Estado actual:** 🚀 **Ciclo 17 INICIADO — Track 1 planificado** (`docs/architecture/17_BLUEPRINT.md`) | Filtrado por Temas (Tags/Chips) en Pokémon News (`/news`)
-- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) — *Todos ARCHIVADOS*
+- **Estado actual:** ✅ **Ciclo 17 COMPLETADO Y ARCHIVADO** (`docs/architecture/17_BLUEPRINT.md`) | Listo para definir el Ciclo 18 (`18_BLUEPRINT.md`)
+- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) · ✅ **Ciclo 17** (`17`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
-- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 517/517 llaves × 10 idiomas | 46/46 barrels `.ts` puros | 0 dependencias npm nuevas
+- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 530/530 llaves × 10 idiomas | 46/46 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 17 — Filtrado por Temas (Tags/Chips) en Pokémon News (EN CURSO)
+## 1. Ciclo 17 — Filtrado por Temas (Tags/Chips) en Pokémon News (COMPLETADO Y ARCHIVADO — 2026-12-24)
 
-### 🚀 Track 1 — Clasificador Determinista Multilingüe, Barra de Chips y Pull-to-Refresh (`docs/architecture/17_BLUEPRINT.md`)
-- [x] **`01-architect`:** Auditoría en solo lectura de todo `src/features/news/`, `react-native-rss-parser.d.ts`, `queryClient.ts`, `pokeApiHelpers.ts`, `PokemonNewsSheet` en Home y `NewsListContainer`/`NewsFeedView` en `/news`; diseño de taxonomía (`Todos` + 8 temas), clasificador determinista precalculado anti-falsos-positivos (`newsClassifier.ts`), visibilidad dinámica de chips activos y creación de **`docs/architecture/17_BLUEPRINT.md`** con prefijos únicos `B17-`.
-- [ ] **`02-data` (`B17-DATA-01`):** Añadir `categories?` a los DTOs RSS; definir `NewsTopicId`/`NewsTopicFilter`/`NewsTopicCounts` y `primaryTopic`+`topics` en `NewsArticle`; crear `newsClassifier.ts` (HTML decode, separación de medio Google News, reglas precompiladas en 10 idiomas, multi-tema hasta 2 y catch-all `'other'`); elevar caché a `articles-v2` + `isRefetching` en `usePokemonNews` y crear hook fachada `useNewsTopicFilter` (`0` HTTP extra, `0` RN/Expo).
-- [ ] **`04-platform` (`B17-PLAT-01`):** Añadir `13` llaves (`news.topics.*` y `news.filters.*`) con paridad estricta **530/530** en los **10 diccionarios JSON** (`0` deps nuevas).
-- [ ] **`03-ui` (`B17-UI-01`):** Añadir tokens `newsTopics.*` claro/oscuro en `colors.ts`; crear `NewsTopicFilterBar` (auto-scroll, conteo y háptica ligera); añadir badge discreto del tema principal inline en `NewsCard` (`0 px` extra); actualizar `NewsFeedView` y `NewsListContainer` con scroll-to-top, *pull-to-refresh* conservando filtro, estado de error y estado vacío con retorno en 1 toque (`PokemonNewsSheet` y Home sin cambios, todos ≤ 180 LOC).
-- [ ] **`05-qa` (`B17-QA-01`):** Gate QA Track 1 (`docs/audit/26_CYCLE17_NEWS_TOPIC_FILTERS_QA.md`) verificando CLI, `0` deps nuevas, `46/46` barrels `.ts`, `530/530 × 10`, suite Node de precisión (`≥ 25` titulares multilingües, multi-tema y guardias anti-falsos-positivos), smoke test RSS vivo y matriz manual en emulador.
-
----
-
-## 2. Ciclo 16 — Acciones Rápidas en el Buscador Desplegable (COMPLETADO Y ARCHIVADO — 2026-12-22)
-
-### ✅ Track 1 — Favorito y Comparativa con Orden `1–5`, Puente Contextual y Cero Red (COMPLETADO)
-- [x] **`01-architect` (`4dd2abf`):** Auditoría en solo lectura de los 3 puntos de uso de `PokemonSearchContainer` (Home, Tipos, Lista Pokémon), aislamiento frente a `ComparePickerModal`, DAG de `useCompareStore`/`useFavoritesStore`, `useSearchOverlayHeight` y `CategoryCard`; diseño en 1 Track cohesivo y creación de **`docs/architecture/16_BLUEPRINT.md`** con prefijos únicos `B16-`.
-- [x] **`02-data` (`B16-DATA-01` — `252b9e8`):** Promovido `useCompareStore` a `src/shared/store/useCompareStore.ts` (DAG acíclico verificado, `0` ciclos entre los 9 features, `togglePokemon` atómico `'added'|'removed'|'full'` + `buildComparePositionMap`), `buildFavoriteIdSet` en `useFavoritesStore.ts`, delegación retrocompatible en `compare` (misma instancia singleton) y fachada pura `usePokemonSearchActions` (`0` HTTP, `0` RN/Expo, `getOfficialArtworkUrl` en favoritos, suscripciones inactivas con el buscador cerrado).
-- [x] **`04-platform` (`B16-PLAT-01` — `a45ed76`):** Añadidas `9` llaves (`home.compareSelectedA11y` y `pokedex.searchQuickActions.*`) en los **10 diccionarios JSON** hasta **paridad estricta 517/517** (`9/9` consumidas, `0` huérfanas, `0` deps nuevas).
-- [x] **`03-ui` (`B16-UI-01` — `eecb4e3`):** Añadidos tokens `searchActions.*` (`7/7`, paridad claro/oscuro) en `colors.ts`; extraído `CategoryCard.styles.ts` + prop opcional `badgeText` con insignia `N/5` en Home solo cuando `compareCount > 0`; creados `PokemonSearchResultRow` (3 touchables hermanos, Favorito `36×36` + píldora fija `46×36` con orden `1–5`), `PokemonSearchOverlayStatusBar` (aviso de límite 5 con auto-cierre `3.5 s`) y `PokemonSearchOverlayFooter` (*Comparar (N)*); actualizados `useSearchOverlayHeight` y `PokemonSearchContainer` (máximo `170` LOC ≤ 180, `ComparePickerModal` intacto).
-- [x] **`05-qa` (`B16-QA-01` — `docs/audit/25_CYCLE16_SEARCH_QUICK_ACTIONS_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas** desde `blueprint-15-complete`, **517/517 × 10 idiomas**, **46/46 barrels `.ts` puros**, AST `89` `.tsx` en `258` archivos, DAG acíclico, suite Node `7/7 PASS` con `0` llamadas HTTP, renumeración `2` de `4`, límite 5 con reingreso en posición `5` e idempotencia verificados).
-- [x] **Validación manual confirmada por el usuario en emulador (2026-12-22):** Funcionamiento fluido verificado (toques independientes sin falsos disparos, flujo continuo con teclado, orden `1–5` y renumeración, aviso de límite, puente *Comparar (N)*, insignia en Home, sincronización con Favoritos/Detalle y cero regresiones).
+### ✅ Track 1 — Clasificador Determinista Multilingüe, Barra de Chips y Pull-to-Refresh (COMPLETADO)
+- [x] **`01-architect` (`e2ddc53`):** Auditoría en solo lectura de todo `src/features/news/`, `react-native-rss-parser.d.ts`, `queryClient.ts`, `pokeApiHelpers.ts`, `PokemonNewsSheet` en Home y `NewsListContainer`/`NewsFeedView` en `/news`; diseño de taxonomía (`Todos` + 8 temas), clasificador determinista precalculado anti-falsos-positivos (`newsClassifier.ts`), visibilidad dinámica de chips activos y creación/archivo de `docs/architecture/17_BLUEPRINT.md` (`2026-12-24`).
+- [x] **`04-platform` (`B17-PLAT-01` — `46bb7cd`):** Añadidas `13` llaves (`news.topics.*` y `news.filters.*`) en los **10 diccionarios JSON** hasta **paridad estricta 530/530** (`13/13` consumidas, `0` huérfanas, `0` deps nuevas).
+- [x] **`02-data` (`B17-DATA-01` — `0a094b5`, `c20eee5`):** Añadido `categories?` a DTOs RSS; definidos `NewsTopicId`/`NewsTopicFilter`/`NewsTopicCounts` y `primaryTopic`+`topics` en `NewsArticle`; creado `newsClassifier.ts` (HTML decode, separación de medio Google News, reglas precompiladas en 10 idiomas, multi-tema hasta 2 y catch-all `'other'`); caché elevada a `articles-v2` + `isRefetching` en `usePokemonNews` y creado `useNewsTopicFilter` (`0` HTTP extra, `0` RN/Expo).
+- [x] **`03-ui` (`B17-UI-01` — `aab20a3`):** Añadidos tokens `newsTopics.*` (`9/9`, paridad claro/oscuro) en `colors.ts`; creado `NewsTopicFilterBar` (`129` LOC, auto-scroll, conteo y háptica ligera); añadido badge discreto del tema principal inline en `NewsCard` (`98` LOC, `0 px` extra); actualizados `NewsFeedView` (`142` LOC) y `NewsListContainer` (`62` LOC) con scroll-to-top, *pull-to-refresh* conservando filtro, estado de error y estado vacío con retorno en 1 toque (`PokemonNewsSheet` y Home sin cambios).
+- [x] **`05-qa` (`B17-QA-01` — `docs/audit/26_CYCLE17_NEWS_TOPIC_FILTERS_QA.md`):** Gate QA **APROBADO** (`npx tsc --noEmit`: 0 errores, `npx expo-doctor`: 18/18, **0 deps nuevas** desde `v2.1.0`, **530/530 × 10 idiomas**, **46/46 barrels `.ts` puros**, AST `90` `.tsx` en `264` archivos, `0` regex en UI, suite Node `7/7 PASS` en `2.09 ms` sobre 40 titulares y **306 artículos RSS en vivo** clasificados al 100%).
+- [x] **Cierre oficial confirmado por el usuario (2026-12-24).**
 
 ---
 
-## 3. Historial Consolidado de Gates QA Aprobados
+## 2. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -60,15 +49,16 @@
 | **Ciclo 15 — Track 1** | `B15-DATA-01` (`344b97a`), `B15-PLAT-01/02` (`7a65dbb`, `b81dc93`), `B15-UI-01` (`07d2931`) (Home `3×2` + `/compare` + matriz `18×18` compartida + `useCompareStore` `2–5` + `useQueries` aislado + Veredicto/Stats con empates + `490/490` × 10 idiomas + validación manual) | `docs/audit/23_CYCLE15_COMPARE_CORE_QA.md` | 🟢 **APROBADO Y VALIDADO** (`434460f`) |
 | **Ciclo 15 — Track 2** | `B15-DATA-02` (`88dc134`), `B15-PLAT-03` (`8fc9791`), `B15-UI-02` (`db4bb17`) (Perfil Defensivo + Ventaja Directa STAB `0 ms` + Identidad/Habilidades localizadas + viaje `/compare ↔ /pokemon/[id]` + `508/508` × 10 idiomas + validación manual) | `docs/audit/24_CYCLE15_COMPARE_TACTICAL_QA.md` | 🟢 **APROBADO Y VALIDADO** (`5559331`) |
 | **Ciclo 16 — Track 1** | `B16-DATA-01` (`252b9e8`), `B16-PLAT-01` (`a45ed76`), `B16-UI-01` (`eecb4e3`) (Acciones rápidas Favorito + Comparativa `1–5` en el buscador desplegable + `useCompareStore` en `shared/store` + `0` red + pie *Comparar (N)* + insignia Home + `517/517` × 10 idiomas + validación manual) | `docs/audit/25_CYCLE16_SEARCH_QUICK_ACTIONS_QA.md` | 🟢 **APROBADO Y VALIDADO** |
+| **Ciclo 17 — Track 1** | `B17-DATA-01` (`0a094b5`, `c20eee5`), `B17-PLAT-01` (`46bb7cd`), `B17-UI-01` (`aab20a3`) (Filtrado por 8 temas + `Todos` en `/news` + clasificador multilingüe `newsClassifier.ts` + `articles-v2` + auto-scroll + pull-to-refresh + `530/530` × 10 idiomas + 306 artículos RSS en vivo) | `docs/audit/26_CYCLE17_NEWS_TOPIC_FILTERS_QA.md` | 🟢 **APROBADO Y VALIDADO** |
 
 ### Estado Limpio de la Arquitectura Base
-- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `16_BLUEPRINT.md` (Ciclo 16).
+- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `17_BLUEPRINT.md` (Ciclo 17).
 - **Capas verificadas:** `src/shared/` (7 módulos: `api`, `components`, `i18n`, `platform`, `store`, `theme`, `types`), `src/features/` (**9 features**: `compare`, `favorites`, `home`, `items`, `legal`, `news`, `pokedex`, `pokemon-detail`, `top-tier`) y `app/` (`_layout.tsx` + **11 rutas wrapper ligeras**).
-- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **46/46 barrels `.ts` puros**, DAG de features acíclico (`0` ciclos, `0` imports `pokedex`/`home` → `compare`), `expo-image` exclusivo, **517/517 llaves × 10 idiomas** y **100% comentarios EN/ES**.
+- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **46/46 barrels `.ts` puros**, DAG de features acíclico (`0` ciclos), `expo-image` exclusivo, **530/530 llaves × 10 idiomas** y **100% comentarios EN/ES**.
 
 ---
 
-## 4. Comandos rápidos para retomar
+## 3. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
