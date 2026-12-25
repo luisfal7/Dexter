@@ -1,6 +1,6 @@
-# 18 — Blueprint del Ciclo 18: Juez de Estadísticas / Evaluador de IVs (Stats Judge) (`B18-`)
+# 18 — Blueprint del Ciclo 18: IV Check — Evaluador de IVs y Juez de Estadísticas (`B18-`)
 
-- **Estado:** EN PLANIFICACIÓN / LISTO PARA EJECUCIÓN — 2026-12-24 (Track 1 y Track 2)
+- **Estado:** EN CURSO — 2026-12-25 (Tracks 1 y 2 completados · Track 3 de Rediseño UX planificado)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/01_BLUEPRINT.md) · [02_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/02_BLUEPRINT.md) · [03_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/03_BLUEPRINT.md) · [04_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/04_BLUEPRINT.md) · [05_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/05_BLUEPRINT.md) · [06_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/06_BLUEPRINT.md) · [07_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/07_BLUEPRINT.md) · [08_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/08_BLUEPRINT.md) · [09_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/09_BLUEPRINT.md) · [10_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/10_BLUEPRINT.md) · [11_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/11_BLUEPRINT.md) · [12_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/12_BLUEPRINT.md) · [13_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/13_BLUEPRINT.md) · [14_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/14_BLUEPRINT.md) · [15_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/15_BLUEPRINT.md) · [16_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/16_BLUEPRINT.md) · [17_BLUEPRINT.md](file:///Users/luisfalconi/Projects/Dexter-agents/01-architect/docs/architecture/17_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Referencia oficial de dominio:** Bulbapedia — *Stats judge* (`https://bulbapedia.bulbagarden.net/wiki/Stats_judge`)
@@ -22,8 +22,9 @@ La auditoría confirmó que Dexter **no cuenta aún con catálogo de las 25 Natu
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Acceso equilibrado en Home + atajo contextual en `/pokemon/[id]` (pestaña *Stats*) + ruta `/stats-judge` + motor puro de evaluación de IVs (`0–31`, `0–186`, rangos honestos, *Hyper Trained*, perfiles competitivos y Chapas) + presets 1 toque + guía clásica Gen III–VI / *Let's Go* (`0` HTTP, `0` deps nuevas) | **P0** | `B18-DATA-01`, `B18-PLAT-01`, `B18-UI-01`, `B18-PLAT-02`, `B18-QA-01` | ⏳ **PENDIENTE** |
-| **Track 2** | Modo **"Desde Stats"** dentro de `/stats-judge`: tabla estática de las **25 Naturalezas** (10 idiomas) + selector de Pokémon reutilizando `@/features/pokedex` y caché `detail-v7` + deducción entera exacta de rangos IV (`0..31`) con soporte **Shedinja** y validación de imposibles conectada al veredicto del Track 1 | **P1** | `B18-DATA-02`, `B18-PLAT-03`, `B18-UI-02`, `B18-QA-02` | ⏳ **PENDIENTE** |
+| **Track 1** | Acceso equilibrado en Home + atajo contextual en `/pokemon/[id]` (pestaña *Stats*) + ruta `/stats-judge` + motor puro de evaluación de IVs (`0–31`, `0–186`, rangos honestos, *Hyper Trained*, perfiles competitivos y Chapas) + presets 1 toque + guía clásica Gen III–VI / *Let's Go* (`0` HTTP, `0` deps nuevas) | **P0** | `B18-DATA-01`, `B18-PLAT-01`, `B18-UI-01`, `B18-PLAT-02`, `B18-QA-01` | ✅ **COMPLETADO** (`2026-12-24` · [27_CYCLE18_STATS_JUDGE_CORE_QA.md](../audit/27_CYCLE18_STATS_JUDGE_CORE_QA.md)) |
+| **Track 2** | Modo **"Desde Stats"** dentro de `/stats-judge`: tabla estática de las **25 Naturalezas** (10 idiomas) + selector de Pokémon reutilizando `@/features/pokedex` y caché `detail-v7` + deducción entera exacta de rangos IV (`0..31`) con soporte **Shedinja** y validación de imposibles conectada al veredicto del Track 1 | **P1** | `B18-DATA-02`, `B18-PLAT-03`, `B18-UI-02`, `B18-QA-02` | ✅ **COMPLETADO** (`2026-12-24` · [28_CYCLE18_STATS_JUDGE_CALC_QA.md](../audit/28_CYCLE18_STATS_JUDGE_CALC_QA.md)) |
+| **Track 3** | **Rediseño UX y Ergonomía (`IV Check`):** Rebranding corto a **`IV Check`** en 10 idiomas + invertir prioridad (**Desde Stats** 1.ª pestaña por defecto, *Juez Rápido* secundaria) + Pokémon y 6 stats válidas prellenadas a `0 ms` + controles `-`/`+` con pulsación continua y rango discreto + adaptación automática sin errores rojos prematuros + validación diferida en edición manual | **P0** | `B18-DATA-03`, `B18-PLAT-04`, `B18-UI-03`, `B18-QA-03` | ⏳ **PENDIENTE** |
 
 ---
 
@@ -343,9 +344,138 @@ flowchart LR
 
 ---
 
+## Track 3 — Rediseño UX y Ergonomía (`IV Check` · Flujo Instantáneo Sin Fricción)
+
+### Diagnóstico Real en Código Tras Pruebas en Emulador (`2026-12-25`)
+La auditoría de la implementación actual de Track 1 y Track 2 (`StatsJudgeContainer.tsx`, `StatsJudgeView.tsx`, `IvReverseCalculatorSection.tsx`, `IvReverseStatInputsCard.tsx` y `useIvReverseCalculator.ts`) detectó **4 causas raíz** de fricción UX:
+1. **Prioridad invertida de pestañas (`StatsJudgeContainer.tsx:48`, `StatsJudgeView.tsx:86-107`):** El modo por defecto es `'quick'` (*Juez Rápido*), ocultando `'fromStats'` (*Desde Stats*) como 2.ª pestaña aunque es el modo realmente preciso y práctico.
+2. **Arranque vacío que obliga a abrir el teclado 6 veces (`useIvReverseCalculator.ts:116-127`):** Entrar desde Home deja `selectedPokemon = null` (pantalla vacía sin veredicto) y `observedStats = createEmptyObservedStatsMap()` (6 cajas vacías).
+3. **Errores rojos prematuros al teclear o cambiar configuración (`IvReverseStatInputsCard.tsx:66-107`):** Cada tecla en `onChangeText` dispara validación inmediata (`"1"` → rojo `"Imposible"`, `"16"` → rojo `"Imposible"` antes de terminar `"165"`), y subir Nivel o cambiar Naturaleza/EVs deja las stats viejas fuera de rango disparando alertas rojas de golpe.
+4. **Nombre poco práctico en móvil:** `"Juez de IVs"` / `"IV Judge"` resulta más largo y menos directo que **`IV Check`**.
+
+### Diseño Corregido del Flujo de 2 Segundos (`360dp`, Claro y Oscuro)
+
+```text
+┌──────────────────────────────────────────────────────────┐
+│  ←   IV Check                                        [?] │ ← Nuevo nombre corto + [?] Guía Clásica
+├──────────────────────────────────────────────────────────┤
+│  [   Desde Stats (activa)   ]  [   Juez Rápido (2.ª)   ] │ ← Desde Stats primero por defecto
+├──────────────────────────────────────────────────────────┤
+│  [⚡ #025 Pikachu          ]                  [Cambiar]  │ ← Preseleccionado (#25 o ficha) a 0 ms
+│  [ Nivel:  -  50  + ]     [ Naturaleza: Firme (+At/-AtE)]│ ← Nivel con pulsación continua
+├──────────────────────────────────────────────────────────┤
+│ ┌──────────────────────────────────────────────────────┐ │
+│ │ ★ Potencial sobresaliente         186/186 (100%)     │ │ ← Veredicto en vivo inmediato (0 ms)
+│ │ [6IV Perfecto] · ✓ Listo para combate                │ │
+│ └──────────────────────────────────────────────────────┘ │
+│  PS      95–110   [ - ]  [ 110 ]  [ + ]       [IV 31]    │ ← Steppers -/+ acotados + rango discreto
+│  Ataque ▲ 62–77   [ - ]  [  77 ]  [ + ]       [IV 31]    │ ← Mantener pulsado ajusta rápido (75 ms)
+│  Defensa  55–70   [ - ]  [  70 ]  [ + ]       [IV 31]    │ ← Tocar el número permite teclado (commit
+│  ...                                                     │   diferido en onEndEditing, 0 rojo al escribir)
+│  ▸ EVs opcionales (0 / 510)                              │
+└──────────────────────────────────────────────────────────┘
+```
+
+### Dependencias del Track 3
+
+```mermaid
+flowchart LR
+    D3["B18-DATA-03<br/>(02-data — Pokémon inicial #25 + prellenado válido + adaptación automática + steppers acotados)"]
+    P4["B18-PLAT-04<br/>(04-platform — rebranding IV Check + llaves rango/steppers en 10 idiomas)"]
+    U3["B18-UI-03<br/>(03-ui — Desde Stats primero + usePressAndHoldStepper + validación diferida onEndEditing)"]
+    Q3["B18-QA-03<br/>(05-qa — Gate QA Track 3 y Cierre Final Ciclo 18)"]
+
+    D3 --> U3
+    P4 --> U3
+    U3 --> Q3
+```
+
+---
+
+### `B18-DATA-03` — [P0] Pokémon Inicial a `0 ms`, Prellenado Válido por Defecto, Adaptación Automática y Steppers Acotados
+- **Departamento dueño:** `02-data`
+- **Dependencias:** Cierre Track 2 (`B18-QA-02`; paralelizable con `B18-PLAT-04`)
+- **Archivos a modificar:**
+  - `src/features/stats-judge/types/{statsJudge.types.ts, index.ts}` *(exportar `StatValidBounds` con `{ minPossibleStat, maxPossibleStat, isShedinjaHp }` y `PokemonStatBoundsMap`)*
+  - `src/features/stats-judge/services/ivReverseCalculator.ts` y `services/index.ts`:
+    1. Exportar `DEFAULT_REVERSE_POKEMON: SelectedJudgePokemon = { id: 25, name: 'Pikachu' }` y `DEFAULT_REVERSE_BASE_STATS: PokemonBaseStatsMap = { hp: 35, attack: 55, defense: 40, specialAttack: 50, specialDefense: 50, speed: 90 }` para garantizar entrada instantánea a `0 ms` desde el Home incluso sin caché previa ni red.
+    2. Añadir `computeStatBoundsMap(pokemonId, baseStats, level, natureId, evs): PokemonStatBoundsMap` calculando `[minPossibleStat, maxPossibleStat]` exactos (con `1..1` para PS de Shedinja `#292`).
+    3. Añadir `buildDefaultObservedStats(pokemonId, baseStats, level, natureId, evs): PokemonObservedStatsMap` prellenando las 6 estadísticas con valores reales válidos (calculados en `IV = 31`, y `1` en PS para Shedinja) para mostrar el veredicto en vivo de inmediato.
+    4. Añadir `adaptObservedStatsToConfig(previousObserved, previousResult, nextPokemonId, nextBaseStats, nextLevel, nextNatureId, nextEvs): PokemonObservedStatsMap`: al cambiar Nivel, Naturaleza o EVs en la misma especie, preserva la intención aproximada del usuario (recalculando cada stat con el punto medio entero de su rango IV deducido previo —o `31` si era inválido/vacío— acotado estrictamente a `[minPossibleStat, maxPossibleStat]`, y `1` en Shedinja PS). Al cambiar a otra especie, aplica `buildDefaultObservedStats(...)` de la nueva especie.
+    5. Añadir `stepObservedStatValue(currentValue, delta, bounds): number`: incrementa o decrementa en `delta` (`±1`) acotado estrictamente a `[minPossibleStat, maxPossibleStat]` para que los botones `-`/`+` jamás generen números imposibles.
+  - `src/features/stats-judge/hooks/useIvReverseCalculator.ts` y `hooks/index.ts`:
+    - Si `initialPokemon` es `null` (entrada desde Home), arranca seleccionado con `DEFAULT_REVERSE_POKEMON` (`#25` Pikachu) e hidrata `DEFAULT_REVERSE_BASE_STATS` al instante (respetando `cachedBaseStats` si existe).
+    - Prellena `observedStats` automáticamente apenas existe `baseStats` y adapta automáticamente las 6 stats al cambiar `selectedPokemon`, `level`, `natureId` o `evs` (**0 errores rojos súbitos**).
+    - Expone `statBounds: PokemonStatBoundsMap | null`, `stepObservedStat(stat, delta)` y `commitObservedStat(stat, value)` (si el usuario borra el campo y confirma vacío, restaura el valor válido previo en lugar de romper el estado).
+- **Criterios de aceptación:**
+  - Al abrir `/stats-judge` desde Home o desde `/pokemon/[id]`, las 6 stats nacen prellenadas dentro de sus rangos válidos y `result.canEvaluateVerdict === true` desde el primer render con `baseStats`.
+  - Cambiar Pokémon, Nivel (`1–100`), Naturaleza (`25`) o EVs (`0–252`) produce **0 estadísticas imposibles** (`hasImpossibleStats === false`) de forma determinista.
+  - `stepObservedStatValue` jamás sale de `[minPossibleStat, maxPossibleStat]` (y mantiene PS = `1` en Shedinja `#292`).
+  - `0` dependencias nuevas, `0` RN/Expo en `02-data`, `0` `any`, `npx tsc --noEmit` limpio y `100%` comentarios EN/ES.
+
+---
+
+### `B18-PLAT-04` — [P0] Rebranding a **`IV Check`** y Llaves de Rangos/Steppers en los 10 Idiomas Oficiales
+- **Departamento dueño:** `04-platform`
+- **Dependencias:** Cierre Track 2 (`B18-QA-02`; paralelizable con `B18-DATA-03`)
+- **Archivos a modificar:**
+  - `src/shared/i18n/locales/{en,es,pt,fr,de,it,ja,ko,zh-Hans,zh-Hant}.json` *(10 archivos)*
+- **Especificación técnica:**
+  1. **Rebranding corto y natural a `IV Check` en los 10 idiomas** actualizando `screens.statsJudge`, `home.categories.statsJudge`, `home.statsJudgeSubtitle`, `pokemonDetail.stats.evaluateIvsCta`, `statsJudge.title` y `statsJudge.subtitle`:
+     - `en`: `"IV Check"` · `es`: `"IV Check"` · `pt`: `"IV Check"` · `fr`: `"Vérif. IV"` · `de`: `"IV-Check"` · `it`: `"IV Check"` · `ja`: `"個体値チェック"` · `ko`: `"개체값 체크"` · `zh-Hans`: `"个体值检测"` · `zh-Hant`: `"個體值檢測"`.
+     - Subtítulos y CTA breves y prácticos (ej. EN `"Check IVs from your Pokémon's stats"` / `"Open IV Check"`; ES `"Calcula IVs desde sus estadísticas"` / `"Abrir IV Check"`).
+  2. **Nuevas llaves del Track 3 bajo `statsJudge.calculator` (`5` llaves nuevas → `632 → 637` llaves hoja, `0` huérfanas):**
+     - `validRangeHint`: `"{{min}}–{{max}}"`
+     - `outOfRangeHint`: `"Valid range: {{min}}–{{max}}"` *(aviso claro y puntual solo al confirmar un valor manual fuera de rango)*
+     - `shedinjaFixedRangeHint`: `"Always 1"`
+     - `stepStatDecreaseA11y`: `"Decrease {{stat}}"`
+     - `stepStatIncreaseA11y`: `"Increase {{stat}}"`
+- **Criterios de aceptación:**
+  - Paridad estricta **637/637 llaves hoja** en los **10 diccionarios JSON**, `0` vacías, placeholders (`{{min}}`, `{{max}}`, `{{stat}}`) idénticos, `0` huérfanas, etiquetas cortas para `360dp`, `npx tsc --noEmit` limpio, `npx expo-doctor` 18/18 y **0 dependencias npm nuevas**.
+
+---
+
+### `B18-UI-03` — [P0] Prioridad "Desde Stats" por Defecto, Steppers `-`/`+` con Pulsación Continua y Validación Diferida
+- **Departamento dueño:** `03-ui`
+- **Dependencias:** `B18-DATA-03`, `B18-PLAT-04`
+- **Archivos a crear/modificar:**
+  - `src/features/stats-judge/components/usePressAndHoldStepper.ts` *(nuevo hook privado de UI, ≤ 75 LOC — `0` dependencias nuevas: `onPressIn` dispara paso inmediato + `triggerLightImpact()`, tras `350 ms` repite cada `75 ms` respetando límites y limpiando todos los timers en `onPressOut` y desmontaje)*
+  - `src/features/stats-judge/components/StatsJudgeContainer.tsx` *(≤ 145 LOC — cambiar estado inicial a `useState<StatsJudgeMode>('fromStats')`; conectar `statBounds`, `stepObservedStat`, `commitObservedStat` y `reverseVerdict`)*
+  - `src/features/stats-judge/components/StatsJudgeView.tsx` y `.styles.ts` *(≤ 145 / ≤ 70 LOC — invertir orden visual de pestañas: **Tab 1 = `Desde Stats` (principal)**, **Tab 2 = `Juez Rápido` (secundaria)**; simplificar flujo visual en `Desde Stats` mostrando selector de Pokémon + Nivel/Naturaleza → Veredicto en vivo → 6 controles `-`/`+`)*
+  - `src/features/stats-judge/components/IvReverseCalculatorSection.tsx` y `.styles.ts` *(≤ 165 / ≤ 115 LOC — dotar a los botones `-`/`+` de Nivel con `usePressAndHoldStepper`; colocar el `JudgeVerdictCard` integrado en el flujo claro justo bajo Pokémon/Nivel/Naturaleza y encima de las 6 stats; eliminar banners rojos prematuros al escribir y mostrar aviso global solo cuando existe una entrada manual confirmada fuera de rango)*
+  - `src/features/stats-judge/components/IvReverseStatInputsCard.tsx` y `.styles.ts` *(≤ 175 / ≤ 115 LOC — cada fila muestra: nombre + flecha de naturaleza + rango válido discreto `100–115` / `Always 1`, control táctil **`-` | `[valor]` | `+`** con `usePressAndHoldStepper` acotado a `[minPossible, maxPossible]` con estado deshabilitado en límites y Shedinja PS, e insignia IV deducida. El campo numérico central mantiene un borrador local `draftValues` mientras está enfocado: **0 bordes rojos ni errores mientras se escribe**; solo en `onEndEditing` / `onSubmitEditing` valida y, si el usuario ingresó un número fuera de rango, muestra `outOfRangeHint` puntual bajo esa fila sin romper las demás; al tocar `-`/`+` o cambiar Nivel/Naturaleza/Pokémon, descarta borradores y sincroniza al instante)*
+- **Criterios de aceptación:**
+  - Al entrar desde Home o desde `/pokemon/[id]`, la pantalla abre directamente en **Desde Stats** (1.ª pestaña) con Pokémon, 6 stats válidas y Veredicto visibles de inmediato sin abrir teclado.
+  - Mantener presionado `-` o `+` en cualquier stat o Nivel ajusta de forma fluida y se detiene limpiamente en los límites sin fugas de timers ni números imposibles.
+  - Escribir `"1"` o `"16"` camino a `"165"` produce **0 alertas rojas prematuras**; confirmar `"999"` tras `onEndEditing` muestra el rango válido esperado (`Valid range: ...`) de forma clara y amigable (y Shedinja PS siempre explica `"Always 1"`).
+  - Todos los archivos UI **≤ 180 LOC**, `0` colores/textos hardcodeados, `0` `any`, `0` imports `../services`, **51/51 barrels `.ts` puros**, `0` dependencias nuevas y `100%` comentarios EN/ES.
+
+---
+
+### `B18-QA-03` — [P0] Gate QA del Track 3 y Cierre Final del Ciclo 18 (`IV Check`)
+- **Departamento dueño:** `05-qa`
+- **Dependencias:** `B18-UI-03`
+- **Entregable:** `docs/audit/29_CYCLE18_IV_CHECK_UX_QA.md`
+- **Protocolo de verificación:**
+  1. `npx tsc --noEmit` (`0` errores), `npx expo-doctor --verbose` (`18/18`), `git diff blueprint-17-complete..HEAD -- package.json package-lock.json app.json` (**0 dependencias npm nuevas** en los 3 Tracks).
+  2. Auditoría AST/estática global: **51/51 barrels `.ts` puros** (`usePressAndHoldStepper` privado), DAG `0` ciclos, todos los UI **≤ 180 LOC**, `0` `any`, `0` colores/textos JSX hardcodeados, `0` RN/Expo en `02-data`, limpieza de timers en `usePressAndHoldStepper`, `mode` inicial `'fromStats'` y `100%` EN/ES.
+  3. Paridad estricta **637/637 llaves hoja** en los **10 idiomas**, rebranding consistente a `IV Check` en Home, Detalle y título, y **0 llaves huérfanas** (`107/107` llaves del Ciclo 18 consumidas).
+  4. **Suite Node offline Track 3 + no-regresión Track 1 y Track 2:**
+     - `DEFAULT_REVERSE_POKEMON` (`#25` Pikachu) + `buildDefaultObservedStats` produce `canEvaluateVerdict === true` y `hasImpossibleStats === false` para Lv.1, Lv.50, Lv.100 y las 25 naturalezas.
+     - `adaptObservedStatsToConfig` al cambiar Nivel (`50 → 100 → 1`), Naturaleza (`Hardy → Jolly → Modest`), EVs (`0 → 252`) y especie (`#25 → #445 → #292 Shedinja`) produce **0 stats imposibles**.
+     - `stepObservedStatValue` permanece estrictamente dentro de `[minPossibleStat, maxPossibleStat]` en todos los límites y fija `1` en Shedinja PS.
+     - Regresión completa de Track 1 (`9/9`) y Track 2 (`8/8`).
+  5. **Matriz de validación manual en emulador Android / iOS:**
+     - **Caso 1 (Flujo en 2 segundos sin teclado):** Abrir **`IV Check`** desde Home → abre directo en **Desde Stats** con Pikachu precargado, 6 stats válidas y Veredicto en vivo; cambiar a Garchomp, subir/bajar Nivel y stats manteniendo pulsados `-`/`+` comprobando fluidez y límites exactos.
+     - **Caso 2 (Cero errores rojos prematuros):** Tocar una stat, borrar y escribir `"1"` → `"16"` → `"165"` verificando **0 alertas rojas mientras se escribe**; cambiar Nivel y Naturaleza verificando adaptación automática sin alertas; confirmar `"999"` con `Done` comprobando aviso puntual con rango válido (`Valid range: ...`).
+     - **Caso 3 (Shedinja `#292`, atajo desde Ficha y pestaña secundaria):** Entrar desde la ficha de un Pokémon → abre **Desde Stats** ya precargado; probar Shedinja `#292` (PS bloqueado en `1` con `Always 1`); cambiar a pestaña **Juez Rápido** y abrir Guía Clásica `?` confirmando cero regresiones.
+     - **Caso 4 (10 idiomas y tema claro/oscuro):** Verificar `IV Check` en Home, Detalle y cabecera en `es`, `en`, `de`, `fr`, `ja`, `zh-Hans`, contraste en modo claro/oscuro y cero regresiones en Ciclos 9–17.
+
+---
+
 ## 6. Criterios de Cierre del Ciclo 18
 
 El Ciclo 18 se considerará **COMPLETADO Y ARCHIVADO** cuando:
-1. Track 1 (`B18-DATA-01`, `B18-PLAT-01`, `B18-UI-01`, `B18-PLAT-02`) haya aprobado `B18-QA-01` (`docs/audit/27_CYCLE18_STATS_JUDGE_CORE_QA.md`) con **51/51 barrels `.ts` puros**, `0` HTTP en modo rápido, paridad 100% en 10 idiomas y `0` dependencias npm nuevas.
-2. Track 2 (`B18-DATA-02`, `B18-PLAT-03`, `B18-UI-02`) haya aprobado `B18-QA-02` (`docs/audit/28_CYCLE18_STATS_JUDGE_CALC_QA.md`) validando las 25 naturalezas, aritmética entera exacta, Shedinja y cero regresiones.
-3. El usuario confirme la validación manual en emulador Android/iOS.
+1. Track 1 (`B18-QA-01`, `docs/audit/27_CYCLE18_STATS_JUDGE_CORE_QA.md`) ✅ y Track 2 (`B18-QA-02`, `docs/audit/28_CYCLE18_STATS_JUDGE_CALC_QA.md`) ✅ mantengan todas sus verificaciones en verde.
+2. Track 3 (`B18-DATA-03`, `B18-PLAT-04`, `B18-UI-03`) apruebe el Gate QA `B18-QA-03` (`docs/audit/29_CYCLE18_IV_CHECK_UX_QA.md`) con **51/51 barrels `.ts` puros**, paridad **637/637 × 10 idiomas**, rebranding `IV Check`, steppers `-`/`+` con pulsación continua, cero errores rojos prematuros y **0 dependencias npm nuevas**.
+3. El usuario confirme la validación manual en emulador Android/iOS de la nueva experiencia **`IV Check`** sin regresiones.

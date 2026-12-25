@@ -1,28 +1,35 @@
 # Dexter — Estado del Proyecto y Handoff
 
-- **Última actualización:** 2026-12-24
-- **Estado actual:** 🚀 **Ciclo 18 INICIADO — Tracks 1 y 2 planificados** (`docs/architecture/18_BLUEPRINT.md`) | Juez de Estadísticas / Evaluador de IVs (`src/features/stats-judge/`)
+- **Última actualización:** 2026-12-25
+- **Estado actual:** 🚀 **Ciclo 18 EN CURSO — Tracks 1 y 2 completados · Track 3 de Rediseño UX (`IV Check`) planificado** (`docs/architecture/18_BLUEPRINT.md`)
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) · ✅ **Ciclo 17** (`17`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
-- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 530/530 llaves × 10 idiomas | 46/46 barrels `.ts` puros | 0 dependencias npm nuevas
+- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 632/632 llaves × 10 idiomas | 51/51 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 18 — Juez de Estadísticas / Evaluador de IVs (Stats Judge) (EN CURSO)
+## 1. Ciclo 18 — IV Check (Evaluador de IVs y Juez de Estadísticas) (EN CURSO)
 
-### 🚀 Track 1 — Juez Rápido (`0 ms`, `0` HTTP), Accesos Home/Detalle, Veredicto y Guía Clásica (`docs/architecture/18_BLUEPRINT.md`)
-- [x] **`01-architect`:** Auditoría en solo lectura de Home (`3×2`), pestaña *Stats* en Detalle (`PokemonStats`/`PokemonDetailTabContent`), ausencia de Naturalezas, tema e i18n; diseño Feature-First de `src/features/stats-judge/` (meta **10 features**, **12 rutas**, **51 barrels `.ts` puros**) en 2 Tracks y creación de **`docs/architecture/18_BLUEPRINT.md`** con prefijos únicos `B18-`.
-- [ ] **`02-data` (`B18-DATA-01`):** Crear motor determinista `statsJudge.engine.ts` (escala Gen VII–IX + `Hyper Trained`, bandas `0–186` con rangos ambiguos honestos, perfiles competitivos, `0` estratégico y regla anti-Chapa Dorada), presets y hook `useStatsJudge` (`0` HTTP, `0` RN/Expo).
-- [ ] **`04-platform` (`B18-PLAT-01`):** Añadir llaves Track 1 del Juez de IVs y Guía Clásica con terminología oficial y paridad estricta en los **10 diccionarios JSON** (`0` deps nuevas).
-- [ ] **`03-ui` (`B18-UI-01`):** Añadir tokens `categories.statsJudge` (`#0EA5A4`) y `statsJudge.*` claro/oscuro; integrar tarjeta compacta en Home y botón contextual en `PokemonStats` (`0` imports de `stats-judge`); construir UI del Juez Rápido, `ClassicJudgeGuideModal` y barrel raíz `src/features/stats-judge/index.ts` (todos ≤ 180 LOC).
-- [ ] **`04-platform` (`B18-PLAT-02`):** Crear ruta wrapper ligera `app/stats-judge/index.tsx` (≤ 20 LOC) conectada a `StatsJudgeContainer`.
-- [ ] **`05-qa` (`B18-QA-01`):** Gate QA Track 1 (`docs/audit/27_CYCLE18_STATS_JUDGE_CORE_QA.md`) verificando CLI, `0` deps nuevas, `51/51` barrels `.ts`, DAG acíclico, paridad 10 idiomas y suite Node de rangos/perfiles/Chapas.
+### ✅ Track 1 — Juez Rápido (`0 ms`, `0` HTTP), Accesos Home/Detalle, Veredicto y Guía Clásica (COMPLETADO)
+- [x] **`01-architect` (`326e609`):** Auditoría y creación de `docs/architecture/18_BLUEPRINT.md` (`src/features/stats-judge/`, **10 features**, **12 rutas**, **51 barrels `.ts` puros**).
+- [x] **`04-platform` (`B18-PLAT-01` — `a179732`):** `60` llaves Track 1 con terminología oficial en los **10 idiomas** (`590/590`, `0` huérfanas, `0` deps nuevas).
+- [x] **`02-data` (`B18-DATA-01` — `c9c350a`):** Motor determinista `statsJudge.engine.ts`, presets y `useStatsJudge` (`0` HTTP, `0` RN/Expo).
+- [x] **`03-ui` (`B18-UI-01` — `ff6a16f`):** Tokens `statsJudge`, accesos Home/Detalle (`0` imports de `stats-judge`), UI Juez Rápido, `ClassicJudgeGuideModal` y barrels `.ts` puros.
+- [x] **`04-platform` (`B18-PLAT-02` — `ec43755`):** Ruta wrapper `app/stats-judge/index.tsx` (`17` LOC ≤ 20).
+- [x] **`05-qa` (`B18-QA-01` — `docs/audit/27_CYCLE18_STATS_JUDGE_CORE_QA.md`):** Gate QA Track 1 **APROBADO** (`0` TS, `18/18` `expo-doctor`, `51/51` barrels, `590/590 × 10`, `9/9 PASS` offline).
 
-### ⏳ Track 2 — Modo "Desde Stats Reales" (25 Naturalezas + Inverso Entero + Shedinja) (`docs/architecture/18_BLUEPRINT.md`)
-- [ ] **`02-data` (`B18-DATA-02`):** Crear tabla estática de las 25 Naturalezas, motor inverso entero `ivReverseCalculator.ts` (con Shedinja `#292` y detección de imposibles) y hook `useIvReverseCalculator` reutilizando caché `detail-v7`.
-- [ ] **`04-platform` (`B18-PLAT-03`):** Añadir las 25 Naturalezas y llaves de calculadora inversa con paridad estricta en los **10 diccionarios JSON**.
-- [ ] **`03-ui` (`B18-UI-02`):** Añadir switch de modo `Juez Rápido | Desde Stats`, `IvReverseCalculatorSection`, `NaturePickerModal` y `JudgePokemonPickerModal` reutilizando `@/features/pokedex` (todos ≤ 180 LOC).
-- [ ] **`05-qa` (`B18-QA-02`):** Gate QA Final (`docs/audit/28_CYCLE18_STATS_JUDGE_CALC_QA.md`) verificando aritmética entera, Shedinja, imposibles, 25 naturalezas × 10 idiomas y cero regresiones.
+### ✅ Track 2 — Modo "Desde Stats Reales" (25 Naturalezas + Inverso Entero + Shedinja) (COMPLETADO)
+- [x] **`04-platform` (`B18-PLAT-03` — `e72130c`):** `42` llaves (`25` Naturalezas únicas + `17` calculadora) en los **10 idiomas** (`632/632`, `0` huérfanas, `0` deps nuevas).
+- [x] **`02-data` (`B18-DATA-02` — `03dbfaa`):** `25` Naturalezas estáticas, aritmética entera exacta `ivReverseCalculator.ts` (Shedinja `#292` e imposibles) y `useIvReverseCalculator` con reúso `detail-v7`/`compare` a `0 ms`.
+- [x] **`03-ui` (`B18-UI-02` — `42e4c5c`):** Switch de modo, `IvReverseCalculatorSection`, `IvReverseStatInputsCard`, `NaturePickerModal` y `JudgePokemonPickerModal` (todos ≤ `161` LOC).
+- [x] **`05-qa` (`B18-QA-02` — `docs/audit/28_CYCLE18_STATS_JUDGE_CALC_QA.md`):** Gate QA Track 2 **APROBADO** (`0` TS, `18/18` `expo-doctor`, `632/632 × 10`, `17/17 PASS`, `0` deps nuevas).
+
+### 🚀 Track 3 — Rediseño UX y Ergonomía (`IV Check` · Flujo Instantáneo Sin Fricción) (`docs/architecture/18_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría en solo lectura de la fricción UX detectada en emulador y ampliación de `docs/architecture/18_BLUEPRINT.md` con **Track 3**: rebranding a **`IV Check`**, inversión de prioridad (**Desde Stats** 1.ª pestaña por defecto), prellenado válido a `0 ms` (`#25` Pikachu inicial desde Home), steppers `-`/`+` con pulsación continua, rango discreto y eliminación de errores rojos prematuros.
+- [ ] **`02-data` (`B18-DATA-03`):** Exportar `#25` Pikachu por defecto + `computeStatBoundsMap`, `buildDefaultObservedStats`, `adaptObservedStatsToConfig` y `stepObservedStatValue` en `ivReverseCalculator.ts`; actualizar `useIvReverseCalculator` para prellenado y adaptación automática (`0` errores rojos al cambiar Pokémon/Nivel/Naturaleza/EVs).
+- [ ] **`04-platform` (`B18-PLAT-04`):** Rebranding a **`IV Check`** en los 10 idiomas (Home, Detalle, título y subtítulo) y añadir `5` llaves de rangos/steppers (`632 → 637` llaves × 10 idiomas, `0` huérfanas, `0` deps nuevas).
+- [ ] **`03-ui` (`B18-UI-03`):** Poner **Desde Stats** como 1.ª pestaña por defecto; crear `usePressAndHoldStepper` (`0` deps nuevas); añadir controles `-`/`+` acotados con rango discreto `min–max` y borrador local con validación diferida `onEndEditing` en `IvReverseStatInputsCard` y Nivel (todos ≤ 180 LOC, `51/51` barrels `.ts` puros).
+- [ ] **`05-qa` (`B18-QA-03`):** Gate QA Final Track 3 (`docs/audit/29_CYCLE18_IV_CHECK_UX_QA.md`) verificando CLI, `0` deps nuevas, `51/51` barrels, `637/637 × 10`, suite Node Track 3 + regresión Track 1/2 y validación manual en emulador.
 
 ---
 
