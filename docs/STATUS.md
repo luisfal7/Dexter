@@ -1,14 +1,30 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-25
-- **Estado actual:** ✅ **Ciclo 18 COMPLETADO Y ARCHIVADO** (`docs/architecture/18_BLUEPRINT.md`) | Listo para definir el Ciclo 19 (`19_BLUEPRINT.md`)
+- **Estado actual:** 🚀 **Ciclo 19 INICIADO — Tracks 1 y 2 planificados** (`docs/architecture/19_BLUEPRINT.md`) | Soporte Completo de Tema Claro y Tema Oscuro (Sistema + Control Manual)
 - **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) · ✅ **Ciclo 17** (`17`) · ✅ **Ciclo 18** (`18`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
 - **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 637/637 llaves × 10 idiomas | 51/51 barrels `.ts` puros | 0 dependencias npm nuevas
 
 ---
 
-## 1. Ciclo 18 — IV Check (Evaluador de IVs y Juez de Estadísticas) (COMPLETADO Y ARCHIVADO — 2026-12-25)
+## 1. Ciclo 19 — Soporte Completo de Tema Claro y Tema Oscuro (EN CURSO)
+
+### 🚀 Track 1 — Motor de Tema Reactivo, Zero White Flash, Selector Home y Core (`docs/architecture/19_BLUEPRINT.md`)
+- [x] **`01-architect`:** Auditoría forense en solo lectura (`0` colores hardcodeados, `lightColors`/`darkColors` con paridad, `76` `StyleSheet.create` estáticos, `134` referencias a `colors`, `app.json` en `"light"`, `10` `<TextInput>` sin `keyboardAppearance`); diseño de motor reactivo `WeakMap` `O(1)` en 2 Tracks y creación de **`docs/architecture/19_BLUEPRINT.md`** con prefijos únicos `B19-`.
+- [ ] **`02-data` (`B19-DATA-01`):** Crear `src/shared/types/theme.types.ts` (`ThemePreference`, `ResolvedTheme`, `resolveEffectiveTheme`) y `src/shared/store/useThemeStore.ts` (Zustand v5 + `AsyncStorage` con fallback seguro a `'system'`, `0` RN/Expo).
+- [ ] **`04-platform` (`B19-PLAT-01`):** Añadir `7` llaves (`theme.*`) con paridad estricta **644/644** en los **10 diccionarios JSON** (`0` deps nuevas).
+- [ ] **`03-ui` (`B19-UI-01`):** Refinar `darkColors` (`textSubtle` AA, `heroBackground`, `spriteBackdrop`, `cardBorder`) + `createShadows`; crear `AppThemeProvider`/`useTheme`/`useThemedStyles` (`WeakMap` `O(1)`); añadir botón + `ThemeSelectorModal` en cabecera de Home y migrar `shared/components`, `home`, `news`, `pokedex` y `legal` (todos ≤ 180 LOC).
+- [ ] **`04-platform` (`B19-PLAT-02`):** Cambiar `app.json` a `"userInterfaceStyle": "automatic"` y conectar `AppThemeProvider` + React Navigation `ThemeProvider` + `StatusBar` dinámico + arranque monotónico en `app/_layout.tsx` (Zero White Flash).
+- [ ] **`05-qa` (`B19-QA-01`):** Gate QA Track 1 (`docs/audit/30_CYCLE19_THEME_CORE_QA.md`) validando CLI, `0` deps nuevas, persistencia/corrupción, resolución SO vs override, `644/644 × 10` y migración base.
+
+### ⏳ Track 2 — Migración Total y Pulido Oscuro de los 6 Features Restantes (`docs/architecture/19_BLUEPRINT.md`)
+- [ ] **`03-ui` (`B19-UI-02`):** Migrar a `useTheme`/`useThemedStyles` los `52` StyleSheets restantes (`pokemon-detail`, `stats-judge`, `compare`, `items`, `favorites`, `top-tier`) con `spriteBackdrop`, `cardBorder` y `keyboardAppearance` en los `10/10` `<TextInput>` (todos ≤ 180 LOC).
+- [ ] **`05-qa` (`B19-QA-02`):** Gate QA Final (`docs/audit/31_CYCLE19_DARK_MODE_FULL_QA.md`) certificando **`0 / 76` StyleSheets estáticos**, `10/10` `<TextInput>` adaptados, `51/51` barrels `.ts` puros, `644/644 × 10` y validación manual integral sin destellos ni regresiones.
+
+---
+
+## 2. Ciclo 18 — IV Check (Evaluador de IVs y Juez de Estadísticas) (COMPLETADO Y ARCHIVADO — 2026-12-25)
 
 ### ✅ Track 1 — Juez Rápido (`0 ms`, `0` HTTP), Accesos Home/Detalle, Veredicto y Guía Clásica (COMPLETADO)
 - [x] **`01-architect` (`326e609`):** Auditoría y creación de `docs/architecture/18_BLUEPRINT.md` (`src/features/stats-judge/`, **10 features**, **12 rutas**, **51 barrels `.ts` puros**).
@@ -34,7 +50,7 @@
 
 ---
 
-## 2. Historial Consolidado de Gates QA Aprobados
+## 3. Historial Consolidado de Gates QA Aprobados
 
 | Ciclo / Track | Resumen de Entregables | Reporte QA | Dictamen |
 |---|---|---|---|
@@ -75,7 +91,7 @@
 
 ---
 
-## 3. Comandos rápidos para retomar
+## 4. Comandos rápidos para retomar
 
 ### Sincronizar un departamento hacia `main` y repartir a los 5 worktrees
 ```bash
