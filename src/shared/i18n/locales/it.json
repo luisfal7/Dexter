@@ -20,7 +20,8 @@
     "news": "Notizie Pokémon",
     "privacy": "Informativa sulla privacy",
     "items": "Strumenti e Bacche",
-    "compare": "Confronta"
+    "compare": "Confronta",
+    "statsJudge": "Giudice IV"
   },
   "common": {
     "loading": "Caricamento...",
@@ -48,8 +49,10 @@
       "favorites": "Preferiti",
       "topTier": "TOP Tier",
       "items": "Strumenti e Bacche",
-      "compare": "Confronta"
+      "compare": "Confronta",
+      "statsJudge": "Giudice IV"
     },
+    "statsJudgeSubtitle": "Valuta IV, profili competitivi e Tappi",
     "privacyPolicy": "Informativa sulla privacy",
     "compareSelectedA11y": "Confronta, {{count}} su {{max}} selezionati"
   },
@@ -136,7 +139,8 @@
       "defense": "Difesa",
       "specialAttack": "Att. Sp.",
       "specialDefense": "Dif. Sp.",
-      "speed": "Velocità"
+      "speed": "Velocità",
+      "evaluateIvsCta": "Valuta IV con il Giudice"
     },
     "moves": {
       "title": "Mosse",
@@ -662,6 +666,78 @@
       "title": "Identità e abilità",
       "viewDetail": "Vedi scheda",
       "noAbilities": "Nessuna abilità disponibile"
+    }
+  },
+  "statsJudge": {
+    "title": "Giudice IV",
+    "subtitle": "Valuta IV, potenziale competitivo e Tappi",
+    "evaluatingPokemon": "Valutazione di {{name}}",
+    "exactModeToggle": "IV esatto",
+    "classicGuideButton": "Guida Giudice classico",
+    "tierRange": "{{min}} – {{max}}",
+    "ratings": {
+      "best": "Stellare",
+      "fantastic": "Eccezionale",
+      "veryGood": "Notevole",
+      "prettyGood": "Sufficiente",
+      "decent": "Normale",
+      "noGood": "Mediocre",
+      "hyperTrained": "Al massimo!"
+    },
+    "tiers": {
+      "amazing": "Eccellente",
+      "great": "Ottimo",
+      "good": "Buono",
+      "ok": "Nella media"
+    },
+    "presets": {
+      "perfect6": "6IV",
+      "physical5": "5IV Fis.",
+      "special5": "5IV Sp. 0 Att",
+      "trickRoom": "Distortozona",
+      "reset": "Reset"
+    },
+    "verdict": {
+      "totalExact": "{{total}} / 186",
+      "totalRange": "{{min}}–{{max}} / 186",
+      "percentExact": "{{percent}}%",
+      "percentRange": "{{min}}–{{max}}%",
+      "ambiguousNote": "L'intervallo copre due fasce — inserisci IV esatti per precisione.",
+      "combatMaxCount": "Lotta: {{count}}/6 max",
+      "breedingMaxCount": "Allev.: {{count}}/6 ereditabili",
+      "hyperTrainedNote": "L'Allenamento Pro vale 31 in lotta, ma trasmette l'IV originale nell'allevamento.",
+      "strategicZeroBadge": "0 Strategico"
+    },
+    "profiles": {
+      "perfect6Iv": "6IV Perfetto (Lotta e Allev.)",
+      "perfect6IvBattleOnly": "6IV Perfetto in Lotta (Pro)",
+      "competitivePhysical": "5IV Competitivo Fisico",
+      "competitiveSpecial": "5IV Competitivo Speciale",
+      "competitiveSpecialZeroAtk": "5IV Speciale Ottimale · 0 Att",
+      "trickRoomOptimal": "Distortozona Ottimale · 0 Vel",
+      "nearOptimal": "Quasi ottimale",
+      "solidCandidate": "Candidato solido",
+      "needsTraining": "Da allenare"
+    },
+    "bottleCaps": {
+      "none": "Pronto per la lotta — nessun Tappo necessario",
+      "silver": "Usa {{count}} Tappo/i d'argento",
+      "gold": "1 Tappo d'oro (o {{count}} d'argento)",
+      "silverPreserveZero": "Usa {{count}} Tappo/i d'argento — evita Tappo d'oro per mantenere 0 IV",
+      "priorityLabel": "Ordine di priorità"
+    },
+    "classicGuide": {
+      "title": "Equivalenze Giudice Classico",
+      "subtitle": "Corrispondenza tra le frasi di Gen III–VI e Let's Go e la scala attuale.",
+      "modernCol": "Gen VII–IX",
+      "gen3To6Col": "Gen III–VI",
+      "letsGoCol": "Let's Go",
+      "bestPhrase": "Non potrebbe essere migliore (31 IV)",
+      "zeroPhrase": "Mediocre / Scarso (0 IV)",
+      "amazingRange": "Eccellente (151–186)",
+      "greatRange": "Decisamente superiore (121–150)",
+      "goodRange": "Superiore alla media (91–120)",
+      "okRange": "Nella media (0–90)"
     }
   }
 }

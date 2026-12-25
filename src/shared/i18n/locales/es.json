@@ -20,7 +20,8 @@
     "news": "Noticias Pokémon",
     "privacy": "Política de Privacidad",
     "items": "Objetos y Bayas",
-    "compare": "Comparar"
+    "compare": "Comparar",
+    "statsJudge": "Juez de IVs"
   },
   "common": {
     "loading": "Cargando...",
@@ -48,8 +49,10 @@
       "favorites": "Favoritos",
       "topTier": "TOP Tier",
       "items": "Objetos y Bayas",
-      "compare": "Comparar"
+      "compare": "Comparar",
+      "statsJudge": "Juez de IVs"
     },
+    "statsJudgeSubtitle": "Evalúa IVs, perfiles competitivos y Chapas",
     "privacyPolicy": "Política de Privacidad",
     "compareSelectedA11y": "Comparar, {{count}} de {{max}} seleccionados"
   },
@@ -136,7 +139,8 @@
       "defense": "Defensa",
       "specialAttack": "At. Esp.",
       "specialDefense": "Def. Esp.",
-      "speed": "Velocidad"
+      "speed": "Velocidad",
+      "evaluateIvsCta": "Evaluar IVs con el Juez"
     },
     "moves": {
       "title": "Movimientos",
@@ -662,6 +666,78 @@
       "title": "Identidad y habilidades",
       "viewDetail": "Ver ficha",
       "noAbilities": "Sin habilidades disponibles"
+    }
+  },
+  "statsJudge": {
+    "title": "Juez de IVs",
+    "subtitle": "Evalúa IVs, potencial competitivo y Chapas",
+    "evaluatingPokemon": "Evaluando a {{name}}",
+    "exactModeToggle": "IV exacto",
+    "classicGuideButton": "Guía del Juez clásico",
+    "tierRange": "{{min}} – {{max}}",
+    "ratings": {
+      "best": "Inmejorable",
+      "fantastic": "Espectacular",
+      "veryGood": "Muy bueno",
+      "prettyGood": "Notable",
+      "decent": "Decente",
+      "noGood": "Cojea",
+      "hyperTrained": "¡Al máximo!"
+    },
+    "tiers": {
+      "amazing": "Sobresaliente",
+      "great": "Excelente",
+      "good": "Bueno",
+      "ok": "Normal"
+    },
+    "presets": {
+      "perfect6": "6IV",
+      "physical5": "5IV Fís.",
+      "special5": "5IV Esp. 0 Atk",
+      "trickRoom": "Trick Room",
+      "reset": "Reiniciar"
+    },
+    "verdict": {
+      "totalExact": "{{total}} / 186",
+      "totalRange": "{{min}}–{{max}} / 186",
+      "percentExact": "{{percent}}%",
+      "percentRange": "{{min}}–{{max}}%",
+      "ambiguousNote": "El rango cruza dos bandas; ingresa IVs exactos para mayor precisión.",
+      "combatMaxCount": "Combate: {{count}}/6 máx.",
+      "breedingMaxCount": "Crianza: {{count}}/6 heredables",
+      "hyperTrainedNote": "El Entrenamiento Extremo cuenta como 31 en combate, pero hereda su IV original al criar.",
+      "strategicZeroBadge": "0 Estratégico"
+    },
+    "profiles": {
+      "perfect6Iv": "6IV Perfecto (Combate y Crianza)",
+      "perfect6IvBattleOnly": "6IV Perfecto en Combate (Extremo)",
+      "competitivePhysical": "5IV Competitivo Físico",
+      "competitiveSpecial": "5IV Competitivo Especial",
+      "competitiveSpecialZeroAtk": "5IV Especial Óptimo · 0 Atk",
+      "trickRoomOptimal": "Trick Room Óptimo · 0 Vel.",
+      "nearOptimal": "Casi óptimo",
+      "solidCandidate": "Candidato sólido",
+      "needsTraining": "Necesita entrenamiento"
+    },
+    "bottleCaps": {
+      "none": "Listo para combate — sin Chapas necesarias",
+      "silver": "Usa {{count}} Chapa(s) Plateada(s)",
+      "gold": "1 Chapa Dorada (o {{count}} Plateadas)",
+      "silverPreserveZero": "Usa {{count}} Chapa(s) Plateada(s) — evita Chapa Dorada para conservar el 0 IV",
+      "priorityLabel": "Orden de prioridad"
+    },
+    "classicGuide": {
+      "title": "Equivalencias del Juez Clásico",
+      "subtitle": "Correspondencia de frases de Gen III–VI y Let's Go con la escala actual.",
+      "modernCol": "Gen VII–IX",
+      "gen3To6Col": "Gen III–VI",
+      "letsGoCol": "Let's Go",
+      "bestPhrase": "No puede ser mejor (31 IV)",
+      "zeroPhrase": "No te servirá de nada (0 IV)",
+      "amazingRange": "Extraordinario (151–186)",
+      "greatRange": "Muy superior a la media (121–150)",
+      "goodRange": "Superior a la media (91–120)",
+      "okRange": "Decente (0–90)"
     }
   }
 }

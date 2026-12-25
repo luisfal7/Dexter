@@ -20,7 +20,8 @@
     "news": "Actualités Pokémon",
     "privacy": "Politique de confidentialité",
     "items": "Objets et Baies",
-    "compare": "Comparer"
+    "compare": "Comparer",
+    "statsJudge": "Juge des IV"
   },
   "common": {
     "loading": "Chargement...",
@@ -48,8 +49,10 @@
       "favorites": "Favoris",
       "topTier": "TOP Tier",
       "items": "Objets et Baies",
-      "compare": "Comparer"
+      "compare": "Comparer",
+      "statsJudge": "Juge des IV"
     },
+    "statsJudgeSubtitle": "Évaluez IV, profils compétitifs et Capsules",
     "privacyPolicy": "Politique de confidentialité",
     "compareSelectedA11y": "Comparer, {{count}} sur {{max}} sélectionnés"
   },
@@ -136,7 +139,8 @@
       "defense": "Défense",
       "specialAttack": "Atq. Spé.",
       "specialDefense": "Déf. Spé.",
-      "speed": "Vitesse"
+      "speed": "Vitesse",
+      "evaluateIvsCta": "Évaluer les IV avec le Juge"
     },
     "moves": {
       "title": "Capacités",
@@ -662,6 +666,78 @@
       "title": "Identité et talents",
       "viewDetail": "Voir la fiche",
       "noAbilities": "Aucun talent disponible"
+    }
+  },
+  "statsJudge": {
+    "title": "Juge des IV",
+    "subtitle": "Évaluez IV, potentiel compétitif et Capsules",
+    "evaluatingPokemon": "Évaluation de {{name}}",
+    "exactModeToggle": "IV exact",
+    "classicGuideButton": "Guide du Juge classique",
+    "tierRange": "{{min}} – {{max}}",
+    "ratings": {
+      "best": "Exceptionnel",
+      "fantastic": "Fantastique",
+      "veryGood": "Très bon",
+      "prettyGood": "Bon",
+      "decent": "Passable",
+      "noGood": "Pas terrible",
+      "hyperTrained": "Au max !"
+    },
+    "tiers": {
+      "amazing": "Exceptionnel",
+      "great": "Excellent",
+      "good": "Bon",
+      "ok": "Correct"
+    },
+    "presets": {
+      "perfect6": "6IV",
+      "physical5": "5IV Phys.",
+      "special5": "5IV Spé 0 Atq",
+      "trickRoom": "Distorsion",
+      "reset": "Réinit."
+    },
+    "verdict": {
+      "totalExact": "{{total}} / 186",
+      "totalRange": "{{min}}–{{max}} / 186",
+      "percentExact": "{{percent}}%",
+      "percentRange": "{{min}}–{{max}}%",
+      "ambiguousNote": "La plage couvre deux paliers — saisissez des IV exacts pour plus de précision.",
+      "combatMaxCount": "Combat : {{count}}/6 max",
+      "breedingMaxCount": "Élevage : {{count}}/6 héritables",
+      "hyperTrainedNote": "L'Entraînement Ultime vaut 31 en combat, mais l'IV d'origine est transmis à l'élevage.",
+      "strategicZeroBadge": "0 Stratégique"
+    },
+    "profiles": {
+      "perfect6Iv": "6IV Parfait (Combat & Élevage)",
+      "perfect6IvBattleOnly": "6IV Parfait au Combat (Ultime)",
+      "competitivePhysical": "5IV Compétitif Physique",
+      "competitiveSpecial": "5IV Compétitif Spécial",
+      "competitiveSpecialZeroAtk": "5IV Spécial Optimal · 0 Atq",
+      "trickRoomOptimal": "Distorsion Optimal · 0 Vit.",
+      "nearOptimal": "Presque optimal",
+      "solidCandidate": "Candidat solide",
+      "needsTraining": "À entraîner"
+    },
+    "bottleCaps": {
+      "none": "Prêt au combat — aucune Capsule requise",
+      "silver": "Utilisez {{count}} Capsule(s) d'Argent",
+      "gold": "1 Capsule d'Or (ou {{count}} d'Argent)",
+      "silverPreserveZero": "Utilisez {{count}} Capsule(s) d'Argent — évitez la Capsule d'Or pour garder 0 IV",
+      "priorityLabel": "Ordre de priorité"
+    },
+    "classicGuide": {
+      "title": "Équivalences du Juge Classique",
+      "subtitle": "Correspondance des phrases Gén. III–VI et Let's Go avec l'échelle actuelle.",
+      "modernCol": "Gén. VII–IX",
+      "gen3To6Col": "Gén. III–VI",
+      "letsGoCol": "Let's Go",
+      "bestPhrase": "Imbattable ! (31 IV)",
+      "zeroPhrase": "Nul / Pas terrible (0 IV)",
+      "amazingRange": "Exceptionnel (151–186)",
+      "greatRange": "Nettement au-dessus (121–150)",
+      "goodRange": "Au-dessus de la moyenne (91–120)",
+      "okRange": "Correct (0–90)"
     }
   }
 }

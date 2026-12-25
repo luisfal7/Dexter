@@ -20,7 +20,8 @@
     "news": "宝可梦资讯",
     "privacy": "隐私政策",
     "items": "道具与树果",
-    "compare": "对比"
+    "compare": "对比",
+    "statsJudge": "个体值评定"
   },
   "common": {
     "loading": "加载中...",
@@ -48,8 +49,10 @@
       "favorites": "收藏",
       "topTier": "TOP Tier",
       "items": "道具与树果",
-      "compare": "对比"
+      "compare": "对比",
+      "statsJudge": "个体值评定"
     },
+    "statsJudgeSubtitle": "评定个体值、对战配置与王冠建议",
     "privacyPolicy": "隐私政策",
     "compareSelectedA11y": "对比，已选 {{count}} / {{max}} 只"
   },
@@ -136,7 +139,8 @@
       "defense": "防御",
       "specialAttack": "特攻",
       "specialDefense": "特防",
-      "speed": "速度"
+      "speed": "速度",
+      "evaluateIvsCta": "使用评定功能评估个体值"
     },
     "moves": {
       "title": "招式",
@@ -662,6 +666,78 @@
       "title": "战斗定位与特性",
       "viewDetail": "查看详情",
       "noAbilities": "暂无特性信息"
+    }
+  },
+  "statsJudge": {
+    "title": "个体值评定",
+    "subtitle": "评估个体值、对战潜力与王冠需求",
+    "evaluatingPokemon": "正在评估 {{name}}",
+    "exactModeToggle": "精确数值",
+    "classicGuideButton": "经典评定对照",
+    "tierRange": "{{min}} – {{max}}",
+    "ratings": {
+      "best": "最棒",
+      "fantastic": "了不起",
+      "veryGood": "非常好",
+      "prettyGood": "相当好",
+      "decent": "一般般",
+      "noGood": "也许不行",
+      "hyperTrained": "锻炼过！"
+    },
+    "tiers": {
+      "amazing": "非常出色",
+      "great": "相当优秀",
+      "good": "高于平均",
+      "ok": "马马虎虎"
+    },
+    "presets": {
+      "perfect6": "6V",
+      "physical5": "物攻5V",
+      "special5": "特攻5V 0攻",
+      "trickRoom": "空间0速",
+      "reset": "重置"
+    },
+    "verdict": {
+      "totalExact": "{{total}} / 186",
+      "totalRange": "{{min}}–{{max}} / 186",
+      "percentExact": "{{percent}}%",
+      "percentRange": "{{min}}–{{max}}%",
+      "ambiguousNote": "区间横跨两个档位，输入精确个体值可获得准确评定。",
+      "combatMaxCount": "对战：{{count}}/6 满值",
+      "breedingMaxCount": "培育：{{count}}/6 可遗传",
+      "hyperTrainedNote": "极限特训在对战中视为 31，但培育时仍遗传原始个体值。",
+      "strategicZeroBadge": "战术 0"
+    },
+    "profiles": {
+      "perfect6Iv": "完美 6V（对战与培育）",
+      "perfect6IvBattleOnly": "对战完美 6V（极限特训）",
+      "competitivePhysical": "对战物攻 5V",
+      "competitiveSpecial": "对战特攻 5V",
+      "competitiveSpecialZeroAtk": "理想特攻 5V · 0 攻",
+      "trickRoomOptimal": "戏法空间理想 · 0 速",
+      "nearOptimal": "接近成型",
+      "solidCandidate": "优质潜力",
+      "needsTraining": "需要特训"
+    },
+    "bottleCaps": {
+      "none": "可直接对战 — 无需王冠",
+      "silver": "使用 {{count}} 个银色王冠",
+      "gold": "1 个金色王冠（或 {{count}} 个银色王冠）",
+      "silverPreserveZero": "使用 {{count}} 个银色王冠 — 请勿使用金色王冠以保留 0 个体",
+      "priorityLabel": "优先顺序"
+    },
+    "classicGuide": {
+      "title": "经典评定对照表",
+      "subtitle": "第 3–6 世代及 Let's Go 评定语与现行等级的对应关系。",
+      "modernCol": "第 7–9 世代",
+      "gen3To6Col": "第 3–6 世代",
+      "letsGoCol": "Let's Go",
+      "bestPhrase": "无与伦比（31）",
+      "zeroPhrase": "也许不行 / 糟糕（0）",
+      "amazingRange": "非常出色（151–186）",
+      "greatRange": "相当优秀（121–150）",
+      "goodRange": "高于平均（91–120）",
+      "okRange": "马马虎虎（0–90）"
     }
   }
 }

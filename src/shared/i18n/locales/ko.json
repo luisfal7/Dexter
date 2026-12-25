@@ -20,7 +20,8 @@
     "news": "포켓몬 뉴스",
     "privacy": "개인정보 처리방침",
     "items": "도구 및 나무열매",
-    "compare": "비교"
+    "compare": "비교",
+    "statsJudge": "개체값 심판"
   },
   "common": {
     "loading": "불러오는 중...",
@@ -48,8 +49,10 @@
       "favorites": "즐겨찾기",
       "topTier": "TOP Tier",
       "items": "도구 및 나무열매",
-      "compare": "비교"
+      "compare": "비교",
+      "statsJudge": "개체값 심판"
     },
+    "statsJudgeSubtitle": "개체값, 실전 개체 및 왕관 가이드",
     "privacyPolicy": "개인정보 처리방침",
     "compareSelectedA11y": "비교, {{max}}마리 중 {{count}}마리 선택됨"
   },
@@ -136,7 +139,8 @@
       "defense": "방어",
       "specialAttack": "특수공격",
       "specialDefense": "특수방어",
-      "speed": "스피드"
+      "speed": "스피드",
+      "evaluateIvsCta": "심판으로 개체값 평가"
     },
     "moves": {
       "title": "기술",
@@ -662,6 +666,78 @@
       "title": "전투 정보 및 특성",
       "viewDetail": "상세 보기",
       "noAbilities": "특성 정보 없음"
+    }
+  },
+  "statsJudge": {
+    "title": "개체값 심판",
+    "subtitle": "개체값, 실전 잠재력 및 왕관 필요 수량 분석",
+    "evaluatingPokemon": "{{name}} 평가 중",
+    "exactModeToggle": "정확한 수치",
+    "classicGuideButton": "구작 심판 가이드",
+    "tierRange": "{{min}} – {{max}}",
+    "ratings": {
+      "best": "최고",
+      "fantastic": "훌륭함",
+      "veryGood": "매우 좋음",
+      "prettyGood": "상당함",
+      "decent": "그저 그럼",
+      "noGood": "안 됨",
+      "hyperTrained": "단련함!"
+    },
+    "tiers": {
+      "amazing": "훌륭한 능력",
+      "great": "상당히 우수",
+      "good": "평균 이상",
+      "ok": "그저 그럼"
+    },
+    "presets": {
+      "perfect6": "6V",
+      "physical5": "물리 5V",
+      "special5": "특수 5V 공Z",
+      "trickRoom": "트릭룸 Z",
+      "reset": "초기화"
+    },
+    "verdict": {
+      "totalExact": "{{total}} / 186",
+      "totalRange": "{{min}}–{{max}} / 186",
+      "percentExact": "{{percent}}%",
+      "percentRange": "{{min}}–{{max}}%",
+      "ambiguousNote": "범위가 두 등급에 걸쳐 있습니다. 정확한 수치를 입력하면 정밀 판정이 가능합니다.",
+      "combatMaxCount": "배틀: {{count}}/6 최고",
+      "breedingMaxCount": "교배: {{count}}/6 유전 가능",
+      "hyperTrainedNote": "대단한 특훈 능력치는 배틀에서 31로 적용되지만, 교배 시 원래 개체값이 유전됩니다.",
+      "strategicZeroBadge": "전략적 0"
+    },
+    "profiles": {
+      "perfect6Iv": "완벽 6V (배틀 및 교배)",
+      "perfect6IvBattleOnly": "실전 완벽 6V (특훈 완료)",
+      "competitivePhysical": "실전 물리 5V",
+      "competitiveSpecial": "실전 특수 5V",
+      "competitiveSpecialZeroAtk": "최적 특수 5V · 공Z",
+      "trickRoomOptimal": "트릭룸 최적 · 스피드Z",
+      "nearOptimal": "거의 완성",
+      "solidCandidate": "우수한 후보",
+      "needsTraining": "육성 필요"
+    },
+    "bottleCaps": {
+      "none": "실전 준비 완료 — 왕관 불필요",
+      "silver": "은왕관 {{count}}개 사용",
+      "gold": "금왕관 1개 (또는 은왕관 {{count}}개)",
+      "silverPreserveZero": "은왕관 {{count}}개 사용 — 0 개체 유지를 위해 금왕관 비추천",
+      "priorityLabel": "우선 순위"
+    },
+    "classicGuide": {
+      "title": "구작 심판 대사 대응표",
+      "subtitle": "3~6세대 및 레츠고 심판 문구와 현행 등급 대응.",
+      "modernCol": "7~9세대",
+      "gen3To6Col": "3~6세대",
+      "letsGoCol": "레츠고",
+      "bestPhrase": "최고의 힘을 가지고 있다 (31)",
+      "zeroPhrase": "전혀 안 됨 (0)",
+      "amazingRange": "훌륭한 능력 (151–186)",
+      "greatRange": "상당히 우수 (121–150)",
+      "goodRange": "평균 이상 (91–120)",
+      "okRange": "그저 그럼 (0–90)"
     }
   }
 }
