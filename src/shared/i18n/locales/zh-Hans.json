@@ -1,7 +1,7 @@
 {
   "tabs": {
     "home": "首页",
-    "pokedex": "宝可梦图鉴",
+    "pokedex": "图鉴",
     "types": "属性",
     "generations": "世代",
     "favorites": "收藏",
@@ -57,7 +57,13 @@
     },
     "statsJudgeSubtitle": "通过能力值快速推算个体值",
     "privacyPolicy": "隐私政策",
-    "compareSelectedA11y": "对比，已选 {{count}} / {{max}} 只"
+    "compareSelectedA11y": "对比，已选 {{count}} / {{max}} 只",
+    "favoritesSectionTitle": "收藏的宝可梦",
+    "seeAll": "查看全部",
+    "seeAllWithCount": "查看全部 ({{count}})",
+    "favoritesEmptyTitle": "暂无收藏的宝可梦",
+    "favoritesEmptySubtitle": "点击任意宝可梦的爱心即可收藏到这里。",
+    "favoritesEmptyCta": "浏览宝可梦图鉴"
   },
   "pokedex": {
     "title": "宝可梦",

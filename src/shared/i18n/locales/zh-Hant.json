@@ -1,7 +1,7 @@
 {
   "tabs": {
     "home": "首頁",
-    "pokedex": "寶可夢圖鑑",
+    "pokedex": "圖鑑",
     "types": "屬性",
     "generations": "世代",
     "favorites": "收藏",
@@ -57,7 +57,13 @@
     },
     "statsJudgeSubtitle": "透過能力值快速推算個體值",
     "privacyPolicy": "隱私權政策",
-    "compareSelectedA11y": "對比，已選 {{count}} / {{max}} 隻"
+    "compareSelectedA11y": "對比，已選 {{count}} / {{max}} 隻",
+    "favoritesSectionTitle": "收藏的寶可夢",
+    "seeAll": "查看全部",
+    "seeAllWithCount": "查看全部 ({{count}})",
+    "favoritesEmptyTitle": "尚無收藏的寶可夢",
+    "favoritesEmptySubtitle": "點擊任意寶可夢的愛心即可收藏到這裡。",
+    "favoritesEmptyCta": "瀏覽寶可夢圖鑑"
   },
   "pokedex": {
     "title": "寶可夢",

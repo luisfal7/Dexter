@@ -57,7 +57,13 @@
     },
     "statsJudgeSubtitle": "Calcola gli IV dalle statistiche",
     "privacyPolicy": "Informativa sulla privacy",
-    "compareSelectedA11y": "Confronta, {{count}} su {{max}} selezionati"
+    "compareSelectedA11y": "Confronta, {{count}} su {{max}} selezionati",
+    "favoritesSectionTitle": "Pokémon Preferiti",
+    "seeAll": "Vedi tutti",
+    "seeAllWithCount": "Vedi tutti ({{count}})",
+    "favoritesEmptyTitle": "Nessun preferito",
+    "favoritesEmptySubtitle": "Tocca il cuore su un Pokémon per mostrarlo qui.",
+    "favoritesEmptyCta": "Esplora il Pokédex"
   },
   "pokedex": {
     "title": "Pokémon",

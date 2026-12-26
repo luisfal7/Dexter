@@ -1,7 +1,7 @@
 {
   "tabs": {
     "home": "홈",
-    "pokedex": "포켓몬 도감",
+    "pokedex": "도감",
     "types": "타입",
     "generations": "세대",
     "favorites": "즐겨찾기",
@@ -57,7 +57,13 @@
     },
     "statsJudgeSubtitle": "실능치로 개체값을 빠르게 확인",
     "privacyPolicy": "개인정보 처리방침",
-    "compareSelectedA11y": "비교, {{max}}마리 중 {{count}}마리 선택됨"
+    "compareSelectedA11y": "비교, {{max}}마리 중 {{count}}마리 선택됨",
+    "favoritesSectionTitle": "즐겨찾기 포켓몬",
+    "seeAll": "모두 보기",
+    "seeAllWithCount": "모두 보기 ({{count}})",
+    "favoritesEmptyTitle": "즐겨찾기가 아직 없어요",
+    "favoritesEmptySubtitle": "포켓몬의 하트를 누르면 여기에 표시돼요.",
+    "favoritesEmptyCta": "포켓몬 도감 보기"
   },
   "pokedex": {
     "title": "포켓몬",

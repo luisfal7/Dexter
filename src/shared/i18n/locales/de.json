@@ -1,7 +1,7 @@
 {
   "tabs": {
     "home": "Start",
-    "pokedex": "Pokédex",
+    "pokedex": "Pokedex",
     "types": "Typen",
     "generations": "Generationen",
     "favorites": "Favoriten",
@@ -12,8 +12,8 @@
     "menu": "Menü"
   },
   "screens": {
-    "home": "Pokédex",
-    "pokedex": "Pokédex",
+    "home": "Pokedex",
+    "pokedex": "Pokedex",
     "pokemonList": "Pokémon",
     "pokemonDetail": "Pokémon-Details",
     "types": "Typen",
@@ -43,7 +43,7 @@
     }
   },
   "home": {
-    "title": "Pokédex",
+    "title": "Pokedex",
     "subtitle": "Finde dein Lieblings-Pokémon",
     "searchPlaceholder": "Pokémon nach Name oder ID suchen",
     "categories": {
@@ -57,7 +57,13 @@
     },
     "statsJudgeSubtitle": "DVs direkt aus den Werten berechnen",
     "privacyPolicy": "Datenschutzerklärung",
-    "compareSelectedA11y": "Vergleich, {{count}} von {{max}} ausgewählt"
+    "compareSelectedA11y": "Vergleich, {{count}} von {{max}} ausgewählt",
+    "favoritesSectionTitle": "Lieblings-Pokémon",
+    "seeAll": "Alle ansehen",
+    "seeAllWithCount": "Alle ({{count}})",
+    "favoritesEmptyTitle": "Noch keine Favoriten",
+    "favoritesEmptySubtitle": "Tippe auf das Herz eines Pokémon, um es hier zu sehen.",
+    "favoritesEmptyCta": "Pokedex erkunden"
   },
   "pokedex": {
     "title": "Pokémon",

@@ -1,7 +1,7 @@
 {
   "tabs": {
     "home": "Home",
-    "pokedex": "Pokédex",
+    "pokedex": "Pokedex",
     "types": "Types",
     "generations": "Generations",
     "favorites": "Favorites",
@@ -12,8 +12,8 @@
     "menu": "Menu"
   },
   "screens": {
-    "home": "Pokédex",
-    "pokedex": "Pokédex",
+    "home": "Pokedex",
+    "pokedex": "Pokedex",
     "pokemonList": "Pokémon",
     "pokemonDetail": "Pokémon Details",
     "types": "Types",
@@ -43,7 +43,7 @@
     }
   },
   "home": {
-    "title": "Pokédex",
+    "title": "Pokedex",
     "subtitle": "Find your favorite Pokémon",
     "searchPlaceholder": "Search Pokémon name or ID",
     "categories": {
@@ -57,7 +57,13 @@
     },
     "statsJudgeSubtitle": "Check IVs from your Pokémon's stats",
     "privacyPolicy": "Privacy Policy",
-    "compareSelectedA11y": "Compare, {{count}} of {{max}} selected"
+    "compareSelectedA11y": "Compare, {{count}} of {{max}} selected",
+    "favoritesSectionTitle": "Favorite Pokémon",
+    "seeAll": "See All",
+    "seeAllWithCount": "See All ({{count}})",
+    "favoritesEmptyTitle": "No favorite Pokémon yet",
+    "favoritesEmptySubtitle": "Tap the heart on any Pokémon to keep it here.",
+    "favoritesEmptyCta": "Explore Pokedex"
   },
   "pokedex": {
     "title": "Pokémon",

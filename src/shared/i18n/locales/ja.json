@@ -1,7 +1,7 @@
 {
   "tabs": {
     "home": "ホーム",
-    "pokedex": "ポケモン図鑑",
+    "pokedex": "図鑑",
     "types": "タイプ",
     "generations": "世代",
     "favorites": "お気に入り",
@@ -57,7 +57,13 @@
     },
     "statsJudgeSubtitle": "実数値から個体値をかんたん診断",
     "privacyPolicy": "プライバシーポリシー",
-    "compareSelectedA11y": "比較、{{max}}匹中{{count}}匹選択中"
+    "compareSelectedA11y": "比較、{{max}}匹中{{count}}匹選択中",
+    "favoritesSectionTitle": "お気に入りポケモン",
+    "seeAll": "すべて見る",
+    "seeAllWithCount": "すべて見る ({{count}})",
+    "favoritesEmptyTitle": "お気に入りはまだありません",
+    "favoritesEmptySubtitle": "ポケモンのハートをタップするとここに表示されます。",
+    "favoritesEmptyCta": "ポケモン図鑑を見る"
   },
   "pokedex": {
     "title": "ポケモン",
