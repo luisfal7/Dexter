@@ -11,7 +11,9 @@ import { Stack } from 'expo-router';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { useCompareStore } from '@/features/compare';
 import { asyncStoragePersister, queryClient } from '@/shared/api';
+import { FloatingTabBar, TabBarVisibilityProvider } from '@/shared/components';
 import { initI18n, useSyncAppLanguage } from '@/shared/i18n';
 import { AppThemeProvider, useTheme } from '@/shared/theme';
 
@@ -28,6 +30,7 @@ const QUERY_PERSIST_OPTIONS = { persister: asyncStoragePersister };
 function RootLayoutContent(): React.JSX.Element {
   const { isLanguageReady } = useSyncAppLanguage();
   const { colors, isDark, statusBarStyle, isThemeReady } = useTheme();
+  const compareCount = useCompareStore((state) => state.selectedPokemon.length);
   const [hasBooted, setHasBooted] = useState<boolean>(() => isLanguageReady && isThemeReady);
 
   // English: Monotonic boot latch so live theme or language switches never unmount the navigation Stack
@@ -88,9 +91,12 @@ function RootLayoutContent(): React.JSX.Element {
           <NavigationThemeProvider value={navigationTheme}>
             <StatusBar style={statusBarStyle} />
             {isBootReady ? (
-              <Stack screenOptions={stackScreenOptions}>
-                <Stack.Screen name="(tabs)" />
-              </Stack>
+              <TabBarVisibilityProvider>
+                <Stack screenOptions={stackScreenOptions}>
+                  <Stack.Screen name="(tabs)" />
+                </Stack>
+                <FloatingTabBar compareCount={compareCount} />
+              </TabBarVisibilityProvider>
             ) : (
               <View style={rootContainerStyle} />
             )}
