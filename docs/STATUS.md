@@ -1,22 +1,22 @@
 # Dexter — Estado del Proyecto y Handoff
 
 - **Última actualización:** 2026-12-25
-- **Estado actual:** 🟡 **Ciclo 20 EN PLANIFICACIÓN / LISTO PARA EJECUCIÓN** (`docs/architecture/20_BLUEPRINT.md` — Barra de Navegación Flotante + Pokédex Nacional `#1–último` + Menú de Ajustes) | Ciclos 1–19 COMPLETADOS Y ARCHIVADOS
-- **Ciclos completados:** ✅ **Ciclo 1** (`01`) · ✅ **Ciclo 2** (`02`) · ✅ **Ciclo 3** (`03`) · ✅ **Ciclo 4** (`04`) · ✅ **Ciclo 5** (`05`) · ✅ **Ciclo 6** (`06`) · ✅ **Ciclo 7** (`07`) · ✅ **Ciclo 8** (`08`) · ✅ **Ciclo 9** (`09`) · ✅ **Ciclo 10** (`10`) · ✅ **Ciclo 11** (`11`) · ✅ **Ciclo 12** (`12`) · ✅ **Ciclo 13** (`13`) · ✅ **Ciclo 14** (`14`) · ✅ **Ciclo 15** (`15`) · ✅ **Ciclo 16** (`16`) · ✅ **Ciclo 17** (`17`) · ✅ **Ciclo 18** (`18`) · ✅ **Ciclo 19** (`19`) — *Todos ARCHIVADOS*
+- **Versión de release:** 🚀 **`v3.0.0`** (salto desde `v2.1.0` sobre `blueprint-22-complete`, fecha `2026-12-25`)
+- **Estado actual:** ✅ **Ciclos 1–22 COMPLETADOS Y ARCHIVADOS** (`blueprint-22-complete`) | Metadatos y documentación listos para lanzamiento **`v3.0.0`**
+- **Ciclos completados:** ✅ **Ciclos 1–16** (`v2.1.0`) · ✅ **Ciclo 17** (`17`) · ✅ **Ciclo 18** (`18`) · ✅ **Ciclo 19** (`19`) · ✅ **Ciclo 20** (`20`) · ✅ **Ciclo 21** (`21`) · ✅ **Ciclo 22** (`22`) — *Todos ARCHIVADOS*
 - **Rama principal:** `main` (sincronizada con los 5 worktrees en `../Dexter-agents/`)
-- **Salud base certificada:** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 644/644 llaves × 10 idiomas | 51/51 barrels `.ts` puros | 0/76 StyleSheets estáticos | 0 dependencias npm nuevas
+- **Salud base certificada (`v3.0.0`):** 🟢 `npx tsc --noEmit`: 0 errores | `npx expo-doctor`: 18/18 checks | 658/658 llaves × 10 idiomas | 51/51 barrels `.ts` puros | 0 StyleSheets estáticos | 0 dependencias npm nuevas
 
 ---
 
-## 0. Ciclo 20 — Barra de Navegación Flotante + Pokédex Nacional (#1–último) + Menú de Ajustes (EN CURSO — `docs/architecture/20_BLUEPRINT.md`)
+## 0. Release `v3.0.0` — Notas de Lanzamiento (2026-12-25 · Cambios desde `v2.1.0`)
 
-### 🟡 Track 1 — Floating Tab Bar, National Pokédex, Menú de Ajustes y Rutas `app/(tabs)/` (PENDIENTE)
-- [x] **`01-architect`:** Auditoría en solo lectura (`package.json`/`package-lock.json` confirmando `expo-router@6.0.24` + `@react-navigation/bottom-tabs@7.12.0` + `reanimated@4.1.6` + `@gorhom/bottom-sheet@5.2.8` con **0 dependencias npm nuevas**, rutas `app/`, caché `search-index` y `PokemonNewsSheet`) y redacción de `docs/architecture/20_BLUEPRINT.md` (`2026-12-25`).
-- [ ] **`02-data` (`B20-DATA-01`):** National Pokédex `#001–último` (`NATIONAL_DEX_MAX_SPECIES_ID = 9999`, `adaptSearchIndexToNationalPokedex` con `getOfficialArtworkUrl`, `mode: 'national'` en `usePokemonList` compartiendo `search-index` sin HTTP extra).
-- [ ] **`04-platform` (`B20-PLAT-01`):** Añadir `8` llaves (`tabs.ivCheck`, `tabs.compare`, `tabs.menu`, `pokedex.nationalSubtitle`, `menu.*`) con paridad estricta **652/652** en los **10 idiomas**.
-- [ ] **`03-ui` (`B20-UI-01`):** `metrics.floatingTabBar`, `TabBarVisibilityContext`, `PokeballTabIcon`, `FloatingTabBar` (5 botones + animación Reanimated UI-thread con `PokemonNewsSheet` + Android Fabric safe), `FloatingMenuModal` + promoción de `ThemeSelectorModal`/`LanguageSelectorModal` a `src/shared/components/`, limpieza cabecera `HomeView` y adaptación de `PokemonListView`, `StatsJudgeView` y `CompareView`.
-- [ ] **`04-platform` (`B20-PLAT-02`):** Grupo `app/(tabs)/` (`_layout.tsx`, `index.tsx`, `pokedex.tsx`, `stats-judge.tsx`, `compare.tsx`), limpieza de rutas migradas y `app/_layout.tsx` con `<Stack.Screen name="(tabs)" />`.
-- [ ] **`05-qa` (`B20-QA-01`):** Gate QA `docs/audit/32_CYCLE20_FLOATING_TAB_BAR_QA.md` y matriz de validación manual en emulador.
+- **Ciclo 17 — Filtrado por Temas en Pokémon News (`blueprint-17-complete` · `7e78d63`):** Clasificador determinista multilingüe (`newsClassifier.ts`) para 8 temas canónicos + `Todos`, caché `articles-v2`, barra horizontal de chips con auto-scroll, insignia temática en tarjeta y pull-to-refresh (`docs/audit/26_CYCLE17_NEWS_TOPIC_FILTERS_QA.md`).
+- **Ciclo 18 — `IV Check` / Evaluador de IVs y Calculadora Inversa (`blueprint-18-complete` · `59dbd4b`):** Modo principal *Desde Stats* con 25 Naturalezas en 10 idiomas, cálculo inverso entero exacto (incluido Shedinja `#292`), arranque instantáneo con `#25` Pikachu, steppers `-`/`+` con pulsación continua, validación diferida, modo secundario *Juez Rápido*, Entrenamiento Extremo y Guía Clásica (`docs/audit/27_CYCLE18_STATS_JUDGE_CORE_QA.md`, `28_CYCLE18_STATS_JUDGE_CALC_QA.md`, `29_CYCLE18_IV_CHECK_UX_QA.md`).
+- **Ciclo 19 — Tema Claro y Tema Oscuro Completo (`blueprint-19-complete` · `72d4a13`):** Motor reactivo `WeakMap` `O(1)` (`useTheme` / `useThemedStyles`), store persistido `useThemeStore` (Sistema / Claro / Oscuro), `"userInterfaceStyle": "automatic"` + arranque Zero White Flash en `app/_layout.tsx`, migración total `0 / 76` StyleSheets estáticos y endurecimiento Android Fabric `60c2a2b` (`docs/audit/30_CYCLE19_THEME_CORE_QA.md`, `31_CYCLE19_DARK_MODE_FULL_QA.md`).
+- **Ciclo 20 — Barra de Navegación Flotante Global + National Pokédex + Auto-Hide por Scroll (`blueprint-20-complete` · `d9d3a74`):** `FloatingTabBar` persistente global de 5 acciones (`Home`, `Pokédex`, `IV Check`, `Compare`, `Menu`), National Pokédex `#001–último` sobre caché compartida `search-index` (`0` HTTP extra), grupo `app/(tabs)/` con estado y scroll preservados (`detachInactiveScreens={false}`), `FloatingMenuModal` (Apariencia, Idioma y Privacidad), coordinación hilo-UI con `PokemonNewsSheet` y auto-ocultamiento direccional `useTabBarScroll` en las 13 vistas scrollables (`docs/audit/32_CYCLE20_FLOATING_TAB_BAR_QA.md`).
+- **Ciclo 21 — Rediseño del Cuerpo del Home (`blueprint-21-complete` · `c63c53a`):** Cabecera curva estilizada con buscador en cápsula superpuesta, ortografía localizada `Pokedex`/`Pokédex`/CJK (`658/658 × 10`), fila horizontal de 6 accesos compactos tintados, carrusel horizontal de `Favorite Pokémon` con contraste WCAG sobre los 18 tipos (Claro y Oscuro, `0` N+1) y retiro del antiguo `3×2`, banner `IV Check` y enlace `Privacy Policy` en `HomeView` (`docs/audit/33_CYCLE21_HOME_REDESIGN_QA.md`).
+- **Ciclo 22 — Rediseño 3D de `PokemonCard` con Gradiente Dual (`blueprint-22-complete` · `1d16a7c`):** Mapa estático `O(1)` de los 2 colores corporales reales (`1,347` IDs, `37.83 KB`, `0` HTTP en runtime), motor WCAG 2.1 AA (`≥ 4.5:1`) independiente para `#ID` y Nombre (`2,756` paletas `100% PASS`), `expo-linear-gradient` en GPU y arquitectura de 3 capas con artwork HD sobresaliente `24dp` (`docs/audit/34_CYCLE22_POKEMON_CARD_3D_QA.md`).
 
 ---
 
@@ -72,11 +72,14 @@
 | **Ciclo 18 — Track 3** | `B18-DATA-03` (`975ee39`), `B18-PLAT-04` (`831ba22`), `B18-UI-03` (`499f231`) (Rebranding **`IV Check`** + *Desde Stats* 1.ª pestaña por defecto + `#25` Pikachu a `0 ms` + steppers `-`/`+` con pulsación continua + validación diferida + `637/637` × 10 idiomas + validación manual) | `docs/audit/29_CYCLE18_IV_CHECK_UX_QA.md` | 🟢 **APROBADO Y VALIDADO** |
 | **Ciclo 19 — Track 1** | `B19-DATA-01` (`270e8f3`), `B19-PLAT-01/02` (`9e62c57`, `d32dab7`), `B19-UI-01` (`c4c17d5`) (Motor reactivo `WeakMap` `O(1)` + `useThemeStore` + `app.json` `automatic` + `_layout.tsx` Zero White Flash + `ThemeSelectorModal` en Home + `644/644` × 10 idiomas) | `docs/audit/30_CYCLE19_THEME_CORE_QA.md` | 🟢 **APROBADO Y VALIDADO** (`5ac7120`) |
 | **Ciclo 19 — Track 2** | `B19-UI-02` (`4464970`, fix Android Fabric `60c2a2b`) (Migración total de los 6 features restantes + **`0 / 76` StyleSheets estáticos** + `9/9` `<TextInput>` + `3/3` `<RefreshControl>` + `42/42 PASS` + validación manual) | `docs/audit/31_CYCLE19_DARK_MODE_FULL_QA.md` | 🟢 **APROBADO Y VALIDADO** |
+| **Ciclo 20 — Track 1 & 2** | `B20-DATA-01` (`2dc17d1`), `B20-PLAT-01/02/03` (`133b162`, `50afec1`, `bf33341`), `B20-UI-01/02` (`0ea11f9`, `0192f7f`) (Floating Tab Bar global + National Dex `#001–último` + Menú de Ajustes + `useTabBarScroll` en 13 vistas + `652/652 × 10` + `47/47 PASS`) | `docs/audit/32_CYCLE20_FLOATING_TAB_BAR_QA.md` | 🟢 **APROBADO Y VALIDADO** (`7504f07`) |
+| **Ciclo 21 — Track 1** | `B21-PLAT-01` (`9bade8b`), `B21-UI-01` (`65058d9`) (Rediseño Home + 6 accesos compactos + carrusel Favoritos WCAG 18 tipos + ortografía `Pokedex`/`Pokédex`/CJK + `658/658 × 10` + `53/53 PASS`) | `docs/audit/33_CYCLE21_HOME_REDESIGN_QA.md` | 🟢 **APROBADO Y VALIDADO** (`393bb83`) |
+| **Ciclo 22 — Track 1** | `B22-DATA-01` (`94d70dc`), `B22-UI-01` (`ac457a9`) (`PokemonCard` 3D sobresaliente `24dp` + gradiente dual `expo-linear-gradient` + mapa `O(1)` `1,347` IDs `37.83 KB` + `2,756` paletas WCAG AA `100% PASS` + `58/58 PASS`) | `docs/audit/34_CYCLE22_POKEMON_CARD_3D_QA.md` | 🟢 **APROBADO Y VALIDADO** (`a1dad52`) |
 
-### Estado Limpio de la Arquitectura Base
-- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `19_BLUEPRINT.md` (Ciclo 19).
-- **Capas verificadas:** `src/shared/` (7 módulos: `api`, `components`, `i18n`, `platform`, `store`, `theme`, `types`), `src/features/` (**10 features**: `compare`, `favorites`, `home`, `items`, `legal`, `news`, `pokedex`, `pokemon-detail`, `stats-judge`, `top-tier`) y `app/` (`_layout.tsx` + **12 rutas wrapper ligeras**).
-- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **51/51 barrels `.ts` puros**, **`0 / 76` StyleSheets estáticos**, DAG de features acíclico (`0` ciclos), `expo-image` exclusivo, **644/644 llaves × 10 idiomas** y **100% comentarios EN/ES**.
+### Estado Limpio de la Arquitectura Base (`v3.0.0`)
+- **Blueprints archivados:** `01_BLUEPRINT.md` (Ciclo 1) a `22_BLUEPRINT.md` (Ciclo 22).
+- **Capas verificadas:** `src/shared/` (7 módulos: `api`, `components`, `i18n`, `platform`, `store`, `theme`, `types`), `src/features/` (**10 features**: `compare`, `favorites`, `home`, `items`, `legal`, `news`, `pokedex`, `pokemon-detail`, `stats-judge`, `top-tier`) y `app/` (`_layout.tsx` + grupo `(tabs)` de 4 pestañas persistentes + 9 rutas de Stack).
+- **Calidad certificada:** `0` errores TS, `18/18` checks en `expo-doctor`, `0` dependencias npm nuevas, `0` `any`, `0` colores hardcodeados, `0` textos JSX hardcodeados, `0` deep imports, **51/51 barrels `.ts` puros**, **`0` StyleSheets estáticos**, DAG de features acíclico (`0` ciclos), `expo-image` exclusivo, **658/658 llaves × 10 idiomas** y **100% comentarios EN/ES**.
 
 ---
 
