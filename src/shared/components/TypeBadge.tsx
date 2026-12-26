@@ -13,10 +13,17 @@ import {
 } from '@/shared/theme';
 import { getPokemonTypeIcon } from './pokemonTypeIcons';
 
-// English: Supported visual variants and size presets for TypeBadge across detail headers and lists
-// Español: Variantes visuales y presets de tamaño soportados para TypeBadge en cabeceras y listas
+// English: Supported visual variants and size presets for TypeBadge across detail headers and cards
+// Español: Variantes visuales y presets de tamaño soportados para TypeBadge en cabeceras y tarjetas
 export type TypeBadgeVariant = 'pill' | 'icon' | 'translucent';
-export type TypeBadgeSize = 'sm' | 'md' | 'lg';
+export type TypeBadgeSize = 'xs' | 'sm' | 'md' | 'lg';
+
+// English: Named geometry constants for the ultra-compact 'xs' TypeBadge preset
+// Español: Constantes nombradas de geometría para el preset ultracompacto 'xs' de TypeBadge
+const XS_ICON_ONLY_SIZE = 20;
+const XS_ICON_SIZE = 12;
+const XS_PADDING_HORIZONTAL = 6;
+const XS_PADDING_VERTICAL = 2;
 
 // English: Strictly typed layout measurements per badge size preset
 // Español: Medidas de diseño estrictamente tipadas por cada preset de tamaño de insignia
@@ -28,6 +35,12 @@ interface BadgeSizeMetrics {
 }
 
 const BADGE_SIZE_CONFIG: Record<TypeBadgeSize, BadgeSizeMetrics> = {
+  xs: {
+    iconOnlySize: XS_ICON_ONLY_SIZE,
+    iconSize: XS_ICON_SIZE,
+    paddingHorizontal: XS_PADDING_HORIZONTAL,
+    paddingVertical: XS_PADDING_VERTICAL,
+  },
   sm: { iconOnlySize: 26, iconSize: metrics.icons.xs, paddingHorizontal: spacing.sm, paddingVertical: spacing.xxs },
   md: { iconOnlySize: 30, iconSize: metrics.icons.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
   lg: { iconOnlySize: 36, iconSize: metrics.icons.md, paddingHorizontal: spacing.base, paddingVertical: spacing.sm },
@@ -41,6 +54,7 @@ export interface TypeBadgeProps {
   variant?: TypeBadgeVariant;
   size?: TypeBadgeSize;
   showIcon?: boolean;
+  textColor?: string;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   testID?: string;
@@ -54,6 +68,7 @@ const createTypeBadgeStyles = (colors: ColorPalette) =>
     pillBadge: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderRadius: radii.pill },
     pillIcon: { marginRight: spacing.xs },
     pillText: { ...typography.badge, color: colors.textInverse },
+    pillTextCompact: { ...typography.micro, color: colors.textInverse },
   });
 
 // English: Formats a raw type identifier into a display-ready capitalized label
@@ -72,6 +87,7 @@ const TypeBadgeComponent: React.FC<TypeBadgeProps> = ({
   variant = 'pill',
   size = 'md',
   showIcon = true,
+  textColor,
   style,
   accessibilityLabel,
   testID,
@@ -81,6 +97,7 @@ const TypeBadgeComponent: React.FC<TypeBadgeProps> = ({
   const sizeMetrics = BADGE_SIZE_CONFIG[size];
   const iconName = getPokemonTypeIcon(type);
   const displayLabel = label ?? formatTypeLabel(type);
+  const resolvedTextColor = textColor ?? colors.textInverse;
   const backgroundColor =
     variant === 'translucent'
       ? colors.overlayLight
@@ -106,7 +123,7 @@ const TypeBadgeComponent: React.FC<TypeBadgeProps> = ({
         <MaterialCommunityIcons
           name={iconName}
           size={sizeMetrics.iconSize}
-          color={colors.textInverse}
+          color={resolvedTextColor}
         />
       </View>
     );
@@ -131,11 +148,17 @@ const TypeBadgeComponent: React.FC<TypeBadgeProps> = ({
         <MaterialCommunityIcons
           name={iconName}
           size={sizeMetrics.iconSize}
-          color={colors.textInverse}
+          color={resolvedTextColor}
           style={styles.pillIcon}
         />
       ) : null}
-      <Text style={styles.pillText} numberOfLines={1}>
+      <Text
+        style={[
+          size === 'xs' ? styles.pillTextCompact : styles.pillText,
+          { color: resolvedTextColor },
+        ]}
+        numberOfLines={1}
+      >
         {displayLabel}
       </Text>
     </View>

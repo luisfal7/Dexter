@@ -4,10 +4,15 @@ export {
   colors,
   lightColors,
   darkColors,
+  LIGHT_SURFACE_POKEMON_TYPES,
   isPokemonTypeKey,
   getPokemonTypeColor,
+  getTypeCardContrastTone,
   type ColorPalette,
   type PokemonTypeKey,
+  type HomeQuickAccessKey,
+  type QuickAccessToken,
+  type TypeCardContrastTone,
 } from './colors';
 
 export {
