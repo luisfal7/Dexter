@@ -1,6 +1,6 @@
 # 20 — Blueprint del Ciclo 20: Barra de Navegación Flotante (Floating Tab Bar) + Pokédex Nacional (#1–último) + Menú de Ajustes (`B20-`)
 
-- **Estado:** EN CURSO — 2026-12-25 (Track 1 implementado y validado en emulador; Track 2 listo para ejecución antes del Gate QA unificado)
+- **Estado:** ARCHIVADO (COMPLETADO) — 2026-12-25 · Gate QA unificado aprobado en [32_CYCLE20_FLOATING_TAB_BAR_QA.md](../audit/32_CYCLE20_FLOATING_TAB_BAR_QA.md) (`7504f07`) · Listo para tag `blueprint-20-complete`
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](./01_BLUEPRINT.md) · [02_BLUEPRINT.md](./02_BLUEPRINT.md) · [03_BLUEPRINT.md](./03_BLUEPRINT.md) · [04_BLUEPRINT.md](./04_BLUEPRINT.md) · [05_BLUEPRINT.md](./05_BLUEPRINT.md) · [06_BLUEPRINT.md](./06_BLUEPRINT.md) · [07_BLUEPRINT.md](./07_BLUEPRINT.md) · [08_BLUEPRINT.md](./08_BLUEPRINT.md) · [09_BLUEPRINT.md](./09_BLUEPRINT.md) · [10_BLUEPRINT.md](./10_BLUEPRINT.md) · [11_BLUEPRINT.md](./11_BLUEPRINT.md) · [12_BLUEPRINT.md](./12_BLUEPRINT.md) · [13_BLUEPRINT.md](./13_BLUEPRINT.md) · [14_BLUEPRINT.md](./14_BLUEPRINT.md) · [15_BLUEPRINT.md](./15_BLUEPRINT.md) · [16_BLUEPRINT.md](./16_BLUEPRINT.md) · [17_BLUEPRINT.md](./17_BLUEPRINT.md) · [18_BLUEPRINT.md](./18_BLUEPRINT.md) · [19_BLUEPRINT.md](./19_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -27,8 +27,8 @@ Iniciar la renovación progresiva de UI/UX de **Dexter** con una **arquitectura 
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | National Dex `#1–último` sobre caché compartida (`02-data`) + 8 llaves i18n × 10 idiomas (`04-platform`) + `FloatingTabBar`, `FloatingMenuModal`, `TabBarVisibilityContext`, promoción de modales globales, limpieza cabecera Home, animación UI-thread con `PokemonNewsSheet` y adaptación de las 4 vistas raíz (`03-ui`) + grupo `app/(tabs)/` con `Stack` padre (`04-platform`) | **P0** | `B20-DATA-01`, `B20-PLAT-01`, `B20-UI-01`, `B20-PLAT-02` | ✅ **IMPLEMENTADO** *(pendiente QA unificado)* |
-| **Track 2** | **Tab Bar Flotante global persistente en todas las pantallas** (elevado a `app/_layout.tsx`, desacoplado de `BottomTabBarProps`, preservando `app/(tabs)/` con estado intacto) + **auto-ocultamiento suave por `scroll down`** (`useTabBarScroll` con histéresis anti-parpadeo, protección de bordes, integración worklet en `PokemonDetailView`, reseteo por cambio de ruta y `bottomTabClearance` en todas las vistas scrollables) + Gate QA unificado (`05-qa`) | **P0** | `B20-UI-02`, `B20-PLAT-03`, `B20-QA-01` | 🟡 **PENDIENTE** |
+| **Track 1** | National Dex `#1–último` sobre caché compartida (`02-data`) + 8 llaves i18n × 10 idiomas (`04-platform`) + `FloatingTabBar`, `FloatingMenuModal`, `TabBarVisibilityContext`, promoción de modales globales, limpieza cabecera Home, animación UI-thread con `PokemonNewsSheet` y adaptación de las 4 vistas raíz (`03-ui`) + grupo `app/(tabs)/` con `Stack` padre (`04-platform`) | **P0** | `B20-DATA-01`, `B20-PLAT-01`, `B20-UI-01`, `B20-PLAT-02` | ✅ **COMPLETADO** (`2026-12-25`) |
+| **Track 2** | **Tab Bar Flotante global persistente en todas las pantallas** (elevado a `app/_layout.tsx`, desacoplado de `BottomTabBarProps`, preservando `app/(tabs)/` con estado intacto) + **auto-ocultamiento suave por `scroll down`** (`useTabBarScroll` con histéresis anti-parpadeo, protección de bordes, integración worklet en `PokemonDetailView`, reseteo por cambio de ruta y `bottomTabClearance` en todas las vistas scrollables) + Gate QA unificado (`05-qa`) | **P0** | `B20-UI-02`, `B20-PLAT-03`, `B20-QA-01` | ✅ **COMPLETADO** (`2026-12-25` · [32_CYCLE20_FLOATING_TAB_BAR_QA.md](../audit/32_CYCLE20_FLOATING_TAB_BAR_QA.md) `7504f07`) |
 
 ---
 
@@ -351,9 +351,9 @@ flowchart LR
     DATA["B20-DATA-01 ✅<br/>(02-data)<br/>National Dex #1–último"] --> UI1["B20-UI-01 ✅<br/>(03-ui)<br/>FloatingTabBar + Menu"]
     PLAT1["B20-PLAT-01 ✅<br/>(04-platform)<br/>8 llaves × 10 idiomas"] --> UI1
     UI1 --> PLAT2["B20-PLAT-02 ✅<br/>(04-platform)<br/>app/(tabs)/ + _layout.tsx"]
-    PLAT2 --> UI2["B20-UI-02 🟡<br/>(03-ui)<br/>TabBar global + useTabBarScroll<br/>+ 13 vistas scrollables"]
-    UI2 --> PLAT3["B20-PLAT-03 🟡<br/>(04-platform)<br/>Elevar TabBar a app/_layout.tsx<br/>+ tabBar=null en (tabs)"]
-    PLAT3 --> QA["B20-QA-01 🟡<br/>(05-qa)<br/>Gate QA Unificado (Track 1 + 2)"]
+    PLAT2 --> UI2["B20-UI-02 ✅<br/>(03-ui)<br/>TabBar global + useTabBarScroll<br/>+ 13 vistas scrollables"]
+    UI2 --> PLAT3["B20-PLAT-03 ✅<br/>(04-platform)<br/>Elevar TabBar a app/_layout.tsx<br/>+ tabBar=null en (tabs)"]
+    PLAT3 --> QA["B20-QA-01 ✅<br/>(05-qa)<br/>Gate QA Unificado (Track 1 + 2)"]
 ```
 
 ### Ticket `B20-DATA-01` — National Pokédex (`#001`–último) sobre Caché Compartida (`02-data`)
@@ -450,3 +450,15 @@ flowchart LR
 | 7 | **Persistencia global y salto limpio desde rutas secundarias** | Entrar a `/pokemon/[id]`, `/pokemon/list`, `/types`, `/generations`, `/favorites`, `/top-tier`, `/items`, `/news` y `/privacy`: el `FloatingTabBar` permanece visible con ninguno de los 4 tabs marcado como activo. Tocar cualquiera de los 4 tabs vuelve limpio a esa pestaña conservando su estado y sin dejar pantallas apiladas colgadas al pulsar `Back`. |
 | 8 | **Auto-hide suave por `scroll down` y protección anti-parpadeo** | En todas las pantallas scrollables (incluidas las 4 pestañas, listas secundarias y `PokemonDetailView` en `About`/`Stats`/`Moves`/`Encounters`): hacer `scroll down` desliza el Tab Bar hacia abajo (`pointerEvents="none"`); hacer `scroll up` o volver al tope lo hace reaparecer. Sin parpadeo al tocar el fondo (*overscroll bounce*), sin ocultarse al abrir `/pokemon/[id]` (`initialScrollOffset`), y reaparece automáticamente al cambiar de ruta o de pestaña interna del detalle. |
 | 9 | **Último elemento accesible y modales nativos intactos** | En las 13 vistas scrollables, el último ítem/botón queda completamente accesible sobre la cápsula gracias a `bottomClearance`. Abrir `PokemonSearchOverlay`, `MoveDetailModal`, `AbilityDetailModal`, `ItemDetailModal`, `PokemonQuickPreviewModal`, `FloatingMenuModal`, `ThemeSelectorModal` o `LanguageSelectorModal` cubre por completo el Tab Bar sin regresiones visuales ni táctiles. |
+
+---
+
+## 8. Cierre Oficial del Ciclo 20 y Handoff al Ciclo 21
+
+- **Dictamen Final (`2026-12-25`):** **ARCHIVADO (COMPLETADO)** — Todos los tickets del **Track 1** (`B20-DATA-01`, `B20-PLAT-01`, `B20-UI-01`, `B20-PLAT-02`), del **Track 2** (`B20-UI-02`, `B20-PLAT-03`) y el Gate QA unificado **`B20-QA-01`** quedaron completados y aprobados sin hallazgos bloqueantes en [32_CYCLE20_FLOATING_TAB_BAR_QA.md](../audit/32_CYCLE20_FLOATING_TAB_BAR_QA.md) (`7504f07`).
+- **Release Tag:** Listo para etiquetado oficial **`blueprint-20-complete`**.
+- **Ítems diferidos explícitamente al Ciclo 21 (`21_BLUEPRINT.md`):**
+  1. Rediseño del cuerpo principal de `HomeView`.
+  2. Accesos rápidos compactos en `Home`.
+  3. Carrusel de Pokémon Favoritos en `Home`.
+  4. Retiro del enlace `Privacy Policy` del pie de `HomeView` (ya disponible de forma transversal dentro de `FloatingMenuModal`).
