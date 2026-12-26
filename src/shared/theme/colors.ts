@@ -107,6 +107,8 @@ const rawPalette = {
   whiteAlpha10: 'rgba(255, 255, 255, 0.1)',
   whiteAlpha20: 'rgba(255, 255, 255, 0.2)',
   whiteAlpha40: 'rgba(255, 255, 255, 0.4)',
+  blackAlpha12: 'rgba(0, 0, 0, 0.12)',
+  blackAlpha28: 'rgba(0, 0, 0, 0.28)',
   blackAlpha50: 'rgba(0, 0, 0, 0.5)',
   blackAlpha70: 'rgba(0, 0, 0, 0.7)',
   mintAlpha20: 'rgba(72, 208, 176, 0.2)',
@@ -271,6 +273,7 @@ export interface ColorPalette {
   cardBorder: string;
   heroBackground: string;
   spriteBackdrop: string;
+  pokemonCardShadow: string;
   textPrimary: string;
   textSecondary: string;
   textMuted: string;
@@ -413,6 +416,7 @@ export const lightColors: ColorPalette = {
   cardBorder: rawPalette.transparent,
   heroBackground: rawPalette.coralRed,
   spriteBackdrop: rawPalette.grey50,
+  pokemonCardShadow: rawPalette.blackAlpha12,
   textPrimary: rawPalette.charcoal900,
   textSecondary: rawPalette.charcoal800,
   textMuted: rawPalette.grey500,
@@ -581,6 +585,7 @@ export const darkColors: ColorPalette = {
   cardBorder: rawPalette.slate650,
   heroBackground: rawPalette.heroDarkRed,
   spriteBackdrop: rawPalette.whiteAlpha06,
+  pokemonCardShadow: rawPalette.blackAlpha28,
   textPrimary: rawPalette.slate100,
   textSecondary: rawPalette.slate200,
   textMuted: rawPalette.slate400,

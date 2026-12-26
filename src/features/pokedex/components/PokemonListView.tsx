@@ -134,7 +134,9 @@ const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
           initialNumToRender={INITIAL_RENDER_COUNT}
           maxToRenderPerBatch={BATCH_RENDER_COUNT}
           windowSize={LIST_WINDOW_SIZE}
-          removeClippedSubviews
+          // English: Disabled to prevent Android Fabric OEM clipping on 3D pop-out card artwork
+          // Español: Desactivado para evitar recortes OEM en Android Fabric sobre el artwork 3D sobresaliente
+          removeClippedSubviews={false}
         />
       )}
     </SafeAreaView>

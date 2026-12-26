@@ -1,34 +1,29 @@
 import React from 'react';
 import {
-  TouchableOpacity,
-  Text,
   StyleSheet,
+  Text,
+  TouchableOpacity,
   View,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
 import { Image } from 'expo-image';
-import {
-  radii,
-  spacing,
-  typography,
-  useThemedStyles,
-  type ColorPalette,
-  type ShadowPalette,
-} from '@/shared/theme';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
+import { usePokemonCardPalette } from '../hooks';
+import { createPokemonCardStyles } from './PokemonCard.styles';
 
-// English: Layout and gesture constants for Pokédex grid cards and sprite halo backdrop
-// Español: Constantes de diseño y gestos para las tarjetas de Pokédex y el halo de fondo del sprite
-const CARD_ACTIVE_OPACITY = 0.8;
-const CARD_GRID_FLEX = 0.48;
-const POKEMON_ARTWORK_SIZE = 96;
-const ARTWORK_BACKDROP_SIZE = 104;
+// English: Touch feedback, ID zero-padding, long-press delay, and vertical gradient vector constants
+// Español: Constantes de respuesta táctil, relleno del ID, retardo long-press y vector de gradiente vertical
+const CARD_ACTIVE_OPACITY = 0.85;
 const ID_PAD_LENGTH = 3;
 const LONG_PRESS_DELAY_MS = 350;
+const GRADIENT_START = { x: 0.5, y: 0 } as const;
+const GRADIENT_END = { x: 0.5, y: 1 } as const;
 
-// English: Strictly typed props for the pure presentational PokemonCard component
-// Español: Props estrictamente tipadas para el componente presentacional puro PokemonCard
+// English: Strictly typed props for the minimalist 3D dual-gradient PokemonCard component
+// Español: Props estrictamente tipadas para la tarjeta minimalista 3D con gradiente dual PokemonCard
 export interface PokemonCardProps {
   id: number;
   name: string;
@@ -39,49 +34,6 @@ export interface PokemonCardProps {
   testID?: string;
 }
 
-// English: Builds reactive styles for PokemonCard including subtle spriteBackdrop halo in dark mode
-// Español: Construye estilos reactivos para PokemonCard incluyendo halo sutil spriteBackdrop en oscuro
-const createPokemonCardStyles = (
-  colors: ColorPalette,
-  _isDark: boolean,
-  shadows: ShadowPalette
-) =>
-  StyleSheet.create({
-    container: {
-      flex: CARD_GRID_FLEX,
-      backgroundColor: colors.surface,
-      borderRadius: radii.md,
-      padding: spacing.md,
-      alignItems: 'center',
-      marginBottom: spacing.base,
-      ...shadows.md,
-    },
-    idBadge: {
-      alignSelf: 'flex-end',
-      backgroundColor: colors.badgeSoftGreen,
-      paddingHorizontal: spacing.xs,
-      paddingVertical: spacing.xxs,
-      borderRadius: radii.xs,
-    },
-    idText: { ...typography.micro, color: colors.secondary },
-    artworkBackdrop: {
-      width: ARTWORK_BACKDROP_SIZE,
-      height: ARTWORK_BACKDROP_SIZE,
-      borderRadius: ARTWORK_BACKDROP_SIZE / 2,
-      backgroundColor: colors.spriteBackdrop,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginVertical: spacing.xs,
-    },
-    artwork: { width: POKEMON_ARTWORK_SIZE, height: POKEMON_ARTWORK_SIZE },
-    name: {
-      ...typography.bodyBold,
-      color: colors.textPrimary,
-      marginBottom: spacing.xs,
-      textAlign: 'center',
-    },
-  });
-
 // English: Formats a Pokémon name with an uppercase initial letter
 // Español: Formatea el nombre de un Pokémon con la primera letra en mayúscula
 const formatPokemonName = (name: string): string => {
@@ -89,8 +41,8 @@ const formatPokemonName = (name: string): string => {
   return name.charAt(0).toUpperCase() + name.slice(1);
 };
 
-// English: Pure presentational card rendering an adapted Pokémon summary with expo-image
-// Español: Tarjeta presentacional pura que renderiza un resumen adaptado de Pokémon usando expo-image
+// English: Minimalist 3-layer collectible card with primary-color gradient, 3D pop-out artwork, and WCAG contrast
+// Español: Tarjeta coleccionable minimalista de 3 capas con gradiente primario, artwork 3D sobresaliente y contraste WCAG
 const PokemonCardComponent: React.FC<PokemonCardProps> = ({
   id,
   name,
@@ -101,7 +53,9 @@ const PokemonCardComponent: React.FC<PokemonCardProps> = ({
   testID,
 }) => {
   const { t } = useTranslation();
+  const { isDark } = useTheme();
   const styles = useThemedStyles(createPokemonCardStyles);
+  const palette = usePokemonCardPalette(id, isDark);
   const formattedId = `#${String(id).padStart(ID_PAD_LENGTH, '0')}`;
   const displayName = formatPokemonName(name);
 
@@ -119,13 +73,32 @@ const PokemonCardComponent: React.FC<PokemonCardProps> = ({
           : undefined
       }
       testID={testID}
-      style={[styles.container, style]}
+      style={[styles.cell, style]}
     >
-      <View style={styles.idBadge}>
-        <Text style={styles.idText}>{formattedId}</Text>
+      {/* English: Layer 2 — Android-safe outer shadow container paired with clipped dual-gradient body */}
+      {/* Español: Capa 2 — Contenedor de sombra seguro en Android emparejado con cuerpo recortado en gradiente */}
+      <View style={[styles.cardShadow, { backgroundColor: palette.bottomColor }]}>
+        <View style={styles.cardClip}>
+          <LinearGradient
+            colors={[palette.topColor, palette.bottomColor]}
+            start={GRADIENT_START}
+            end={GRADIENT_END}
+            style={StyleSheet.absoluteFillObject}
+          />
+          <View style={styles.depthOval} pointerEvents="none" />
+          <Text
+            style={[styles.nameText, { color: palette.nameTextColor }]}
+            numberOfLines={1}
+            ellipsizeMode="tail"
+          >
+            {displayName}
+          </Text>
+        </View>
       </View>
 
-      <View style={styles.artworkBackdrop}>
+      {/* English: Layer 3 — Official HD artwork breaking 24dp above the card top edge for 3D depth */}
+      {/* Español: Capa 3 — Ilustración HD oficial sobresaliendo 24dp sobre el borde superior para volumen 3D */}
+      <View style={styles.artworkLayer} pointerEvents="none">
         <Image
           source={{ uri: imageUrl }}
           recyclingKey={String(id)}
@@ -135,13 +108,17 @@ const PokemonCardComponent: React.FC<PokemonCardProps> = ({
         />
       </View>
 
-      <Text style={styles.name} numberOfLines={1} ellipsizeMode="tail">
-        {displayName}
-      </Text>
+      {/* English: Protected #ID overlay above wide sprites maintaining independent top WCAG contrast */}
+      {/* Español: Capa protegida del #ID sobre sprites anchos manteniendo contraste WCAG independiente arriba */}
+      <View style={styles.idLayer} pointerEvents="none">
+        <Text style={[styles.idText, { color: palette.idTextColor }]} numberOfLines={1}>
+          {formattedId}
+        </Text>
+      </View>
     </TouchableOpacity>
   );
 };
 
-// English: Memoized export to ensure smooth 60fps FlatList scrolling
-// Español: Exportación memoizada para garantizar un desplazamiento fluido a 60fps en FlatList
+// English: Memoized export keeping 60fps FlatList scrolling smooth across 1,000+ Pokémon
+// Español: Exportación memoizada que mantiene fluido el scroll de FlatList a 60fps en más de 1,000 Pokémon
 export const PokemonCard = React.memo(PokemonCardComponent);
