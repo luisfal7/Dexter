@@ -1,6 +1,6 @@
 # 21 — Blueprint del Ciclo 21: Rediseño del Cuerpo del Home (6 Accesos Compactos + Carrusel de Favoritos + Limpieza) (`B21-`)
 
-- **Estado:** EN PLANIFICACIÓN — 2026-12-25 (Listo para ejecución de Track 1)
+- **Estado:** ARCHIVADO (COMPLETADO) — 2026-12-25 · Gate QA aprobado en [33_CYCLE21_HOME_REDESIGN_QA.md](../audit/33_CYCLE21_HOME_REDESIGN_QA.md) (`393bb83`) · Listo para tag `blueprint-21-complete`
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](./01_BLUEPRINT.md) … [19_BLUEPRINT.md](./19_BLUEPRINT.md) · [20_BLUEPRINT.md](./20_BLUEPRINT.md) *(Ciclos 1–20 todos ARCHIVADOS · `blueprint-20-complete`)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -22,7 +22,7 @@ Renovar el cuerpo visual de **`HomeView`** completando la segunda etapa de moder
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Ortografía `Pokedex`/`Pokédex`/CJK + 6 llaves nuevas × 10 idiomas (`04-platform`) + tokens `typeCardSurfaces`/`quickAccessTints`, `TypeBadge size="xs"`, `HomeQuickAccessBar`, `HomeFavoritesCarousel`, `HomeFavoriteCard`, rediseño y limpieza de `HomeView`/`HomeContainer` (`03-ui`) + Gate QA (`05-qa`) | **P0** | `B21-PLAT-01`, `B21-UI-01`, `B21-QA-01` | 🟡 **PENDIENTE** |
+| **Track 1** | Ortografía `Pokedex`/`Pokédex`/CJK + 6 llaves nuevas × 10 idiomas (`04-platform`) + tokens `typeCardSurfaces`/`quickAccessTints`, `TypeBadge size="xs"`, `HomeQuickAccessBar`, `HomeFavoritesCarousel`, `HomeFavoriteCard`, rediseño y limpieza de `HomeView`/`HomeContainer` (`03-ui`) + Gate QA (`05-qa`) | **P0** | `B21-PLAT-01`, `B21-UI-01`, `B21-QA-01` | ✅ **COMPLETADO** (`2026-12-25` · [33_CYCLE21_HOME_REDESIGN_QA.md](../audit/33_CYCLE21_HOME_REDESIGN_QA.md) `393bb83`) |
 
 ---
 
@@ -182,8 +182,8 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    PLAT["B21-PLAT-01<br/>(04-platform)<br/>Ortografía Pokedex/Pokédex<br/>+ 6 llaves × 10 idiomas (658)"] --> UI["B21-UI-01<br/>(03-ui)<br/>Tokens + TypeBadge xs<br/>+ 6 Accesos + Carrusel Favoritos<br/>+ Limpieza HomeView"]
-    UI --> QA["B21-QA-01<br/>(05-qa)<br/>Gate QA + Validación Emulador"]
+    PLAT["B21-PLAT-01 ✅<br/>(04-platform)<br/>Ortografía Pokedex/Pokédex<br/>+ 6 llaves × 10 idiomas (658)"] --> UI["B21-UI-01 ✅<br/>(03-ui)<br/>Tokens + TypeBadge xs<br/>+ 6 Accesos + Carrusel Favoritos<br/>+ Limpieza HomeView"]
+    UI --> QA["B21-QA-01 ✅<br/>(05-qa)<br/>Gate QA + Validación Emulador"]
 ```
 
 ### Ticket `B21-PLAT-01` — Ortografía Localizada de `Pokedex`/`Pokédex` + 6 Llaves Nuevas (`04-platform`)
@@ -234,3 +234,10 @@ flowchart LR
 | 4 | **Carrusel de `Favorite Pokémon` (tipos, contraste y sin `Lv.`)** | Encabezado `Favorite Pokémon` + `See All (N) >` navega a `/favorites`. Cada tarjeta muestra fondo de su tipo primario, contraste legible (ej. Pikachu texto oscuro; Charizard/Umbreon/Greninja texto blanco; todos legibles en Modo Oscuro), `#0025` + corazón rojo, artwork HD, nombre y 1–2 `TypeBadge` compactos **sin ninguna línea `Lv.`**. Tocar abre `/pokemon/[id]`; *long press* abre `PokemonQuickPreviewModal`; deslizar horizontalmente no borra favoritos accidentalmente. |
 | 5 | **Estado vacío de Favoritos (`0` favoritos) y cero N+1** | Sin favoritos, muestra `See All >` (sin `(0)`) y la tarjeta compacta vacía con CTA que salta a la pestaña `/pokedex`. Marcar un favorito desde `PokemonSearchOverlay` hidrata su color y tipos en Home con 1 solo POST GraphQL (y `0` HTTP en reaperturas posteriores). |
 | 6 | **Convivencia con `PokemonNewsSheet` y `FloatingTabBar` en `360×800`** | En reposo (`30%`), cabecera + buscador + 6 accesos + carrusel de Favoritos + vista previa de `PokemonNewsSheet` + `FloatingTabBar` conviven sin solaparse. Expandir `PokemonNewsSheet` oculta suavemente `FloatingTabBar`; hacer scroll en Home en pantallas pequeñas respeta `useTabBarScroll` sin conflictos de gesto. |
+
+---
+
+## 8. Cierre Oficial del Ciclo 21
+
+- **Dictamen Final (`2026-12-25`):** **ARCHIVADO (COMPLETADO)** — Todos los tickets del **Track 1** (`B21-PLAT-01`, `B21-UI-01`, `B21-QA-01`) quedaron completados y aprobados sin hallazgos bloqueantes en [33_CYCLE21_HOME_REDESIGN_QA.md](../audit/33_CYCLE21_HOME_REDESIGN_QA.md) (`393bb83`).
+- **Release Tag:** Listo para etiquetado oficial **`blueprint-21-complete`**.
