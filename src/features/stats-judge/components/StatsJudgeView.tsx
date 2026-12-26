@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { ScreenHeader } from '@/shared/components';
-import { metrics, spacing, useTheme, useThemedStyles } from '@/shared/theme';
+import { ScreenHeader, useTabBarScroll } from '@/shared/components';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import {
   ORDERED_JUDGE_STAT_KEYS,
@@ -19,8 +19,8 @@ import { createStatsJudgeViewStyles } from './StatsJudgeView.styles';
 // Español: Modos de entrada soportados para IV Check (Desde Stats principal, Juez Rápido secundario)
 export type StatsJudgeMode = 'fromStats' | 'quick';
 
-// English: Touch feedback opacity and safe-area edge configuration for root tab clearance
-// Español: Opacidad de respuesta táctil y bordes de área segura para el margen de pestaña raíz
+// English: Touch feedback opacity and safe-area edge configuration for floating tab bar clearance
+// Español: Opacidad de respuesta táctil y bordes de área segura para el margen de la barra flotante
 const HEADER_BUTTON_OPACITY = 0.72;
 const TAB_SAFE_AREA_EDGES = ['top', 'left', 'right'] as const;
 
@@ -44,21 +44,28 @@ export interface StatsJudgeViewProps {
   reverseCalculatorSection: React.ReactNode;
 }
 
-// English: Pure presentational IV Check screen prioritizing From Stats with Quick Judge as secondary tab
-// Español: Pantalla presentacional pura de IV Check priorizando Desde Stats con Juez Rápido secundario
+// English: Pure presentational IV Check screen with directional tab-bar auto-hide and mode reset
+// Español: Pantalla presentacional pura de IV Check con auto-ocultado direccional y reinicio por modo
 const StatsJudgeViewComponent: React.FC<StatsJudgeViewProps> = ({
   mode, onChangeMode, pokemonName, inputs, quickVerdict, activePresetId,
   onSelectPreset, onReset, onSelectRating, onChangeExactValue, onToggleExactMode,
-  onOpenClassicGuide, onBack, bottomTabClearance = false, reverseCalculatorSection,
+  onOpenClassicGuide, onBack, reverseCalculatorSection,
 }) => {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const styles = useThemedStyles(createStatsJudgeViewStyles);
+  const { onScroll, scrollEventThrottle, bottomClearance, resetTabBar } = useTabBarScroll();
   const isFromStatsMode = mode === 'fromStats';
-  const resolvedPaddingBottom = bottomTabClearance
-    ? metrics.floatingTabBar.clearance + Math.max(insets.bottom, spacing.xs)
-    : spacing.xxxl;
+
+  // English: Switches between From Stats and Quick Judge while restoring tab bar visibility
+  // Español: Alterna entre Desde Stats y Juez Rápido restaurando la visibilidad del Tab Bar
+  const handleSelectMode = useCallback(
+    (nextMode: StatsJudgeMode): void => {
+      onChangeMode(nextMode);
+      resetTabBar();
+    },
+    [onChangeMode, resetTabBar]
+  );
 
   const guideTrigger = (
     <TouchableOpacity style={styles.guideButton} activeOpacity={HEADER_BUTTON_OPACITY} hitSlop={metrics.hitSlop} onPress={onOpenClassicGuide} accessibilityRole="button" accessibilityLabel={t('statsJudge.classicGuideButton')}>
@@ -67,7 +74,7 @@ const StatsJudgeViewComponent: React.FC<StatsJudgeViewProps> = ({
   );
 
   return (
-    <SafeAreaView style={styles.container} edges={bottomTabClearance ? TAB_SAFE_AREA_EDGES : undefined}>
+    <SafeAreaView style={styles.container} edges={TAB_SAFE_AREA_EDGES}>
       <ScreenHeader title={t('statsJudge.title')} onBack={onBack} backAccessibilityLabel={t('common.back')} rightElement={guideTrigger} />
 
       <View style={styles.subHeader}>
@@ -84,7 +91,7 @@ const StatsJudgeViewComponent: React.FC<StatsJudgeViewProps> = ({
         <TouchableOpacity
           style={[styles.modeTab, isFromStatsMode && styles.modeTabActive]}
           activeOpacity={HEADER_BUTTON_OPACITY}
-          onPress={() => onChangeMode('fromStats')}
+          onPress={() => handleSelectMode('fromStats')}
           accessibilityRole="tab"
           accessibilityState={{ selected: isFromStatsMode }}
         >
@@ -95,7 +102,7 @@ const StatsJudgeViewComponent: React.FC<StatsJudgeViewProps> = ({
         <TouchableOpacity
           style={[styles.modeTab, !isFromStatsMode && styles.modeTabActive]}
           activeOpacity={HEADER_BUTTON_OPACITY}
-          onPress={() => onChangeMode('quick')}
+          onPress={() => handleSelectMode('quick')}
           accessibilityRole="tab"
           accessibilityState={{ selected: !isFromStatsMode }}
         >
@@ -110,9 +117,11 @@ const StatsJudgeViewComponent: React.FC<StatsJudgeViewProps> = ({
       ) : null}
 
       <ScrollView
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: resolvedPaddingBottom }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: bottomClearance }]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        onScroll={onScroll}
+        scrollEventThrottle={scrollEventThrottle}
       >
         {isFromStatsMode ? (
           reverseCalculatorSection

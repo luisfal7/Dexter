@@ -7,6 +7,7 @@ import {
   CategoryCard,
   ScreenHeader,
   getPokemonTypeIcon,
+  useTabBarScroll,
   type CategoryCardIconProps,
 } from '@/shared/components';
 import {
@@ -23,11 +24,12 @@ import { usePokemonTypes } from '../hooks';
 import type { PokemonTypeCatalogItem } from '../types';
 import { PokemonSearchContainer } from './PokemonSearchContainer';
 
-// English: Layout constants for the two-column elemental types grid
-// Español: Constantes de diseño para la cuadrícula de dos columnas de tipos elementales
+// English: Layout constants and safe-area edges for the two-column elemental types grid
+// Español: Constantes de diseño y bordes seguros para la cuadrícula de dos columnas de tipos elementales
 const TYPE_GRID_COLUMNS = 2;
 const TYPE_CARD_FLEX = 0.48;
 const TYPE_CARD_HEIGHT = 60;
+const TAB_SAFE_AREA_EDGES = ['top', 'left', 'right'] as const;
 
 // English: Builds reactive styles for TypeListContainer using active theme colors and shadows
 // Español: Construye estilos reactivos para TypeListContainer usando colores y sombras activos
@@ -52,6 +54,7 @@ export const TypeListContainer: React.FC = () => {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useThemedStyles(createTypeListContainerStyles);
+  const { onScroll, scrollEventThrottle, bottomClearance } = useTabBarScroll();
   const { types } = usePokemonTypes();
 
   // English: Returns to the previous screen in the navigation stack
@@ -100,7 +103,7 @@ export const TypeListContainer: React.FC = () => {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={TAB_SAFE_AREA_EDGES}>
       <ScreenHeader
         title={t('pokedex.typesTitle')}
         onBack={handleBack}
@@ -119,8 +122,10 @@ export const TypeListContainer: React.FC = () => {
         renderItem={renderItem}
         keyExtractor={keyExtractor}
         numColumns={TYPE_GRID_COLUMNS}
-        contentContainerStyle={styles.listContent}
+        contentContainerStyle={[styles.listContent, { paddingBottom: bottomClearance }]}
         columnWrapperStyle={styles.columnWrapper}
+        onScroll={onScroll}
+        scrollEventThrottle={scrollEventThrottle}
         showsVerticalScrollIndicator={false}
       />
     </SafeAreaView>

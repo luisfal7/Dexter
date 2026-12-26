@@ -1,22 +1,21 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { View, Text, StyleSheet, FlatList, type ListRenderItemInfo } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { EmptyState, LoadingState, ScreenHeader } from '@/shared/components';
-import { metrics, spacing, typography, useThemedStyles, type ColorPalette } from '@/shared/theme';
+import { View, Text, FlatList, type ListRenderItemInfo } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { EmptyState, LoadingState, ScreenHeader, useTabBarScroll } from '@/shared/components';
+import { useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { PokemonSummary } from '@/shared/types';
 import { PokemonCard } from './PokemonCard';
+import { createPokemonListViewStyles, POKEMON_CARD_ROW_STRIDE } from './PokemonListView.styles';
 
-// English: Virtualization, progressive pagination, and deterministic 2-column row stride constants
-// Español: Constantes de virtualización, paginación progresiva y altura determinista de fila en 2 columnas
+// English: Virtualization, progressive pagination, and safe-area edge constants for 2-column grids
+// Español: Constantes de virtualización, paginación progresiva y bordes seguros para cuadrículas de 2 columnas
 const GRID_COLUMNS = 2;
 const INITIAL_RENDER_COUNT = 10;
 const BATCH_RENDER_COUNT = 10;
 const LIST_WINDOW_SIZE = 5;
 const PROGRESSIVE_PAGE_SIZE = 60;
 const END_REACHED_THRESHOLD = 0.6;
-const POKEMON_CARD_ROW_HEIGHT = 180;
-const POKEMON_CARD_ROW_STRIDE = POKEMON_CARD_ROW_HEIGHT + spacing.base;
 const TAB_SAFE_AREA_EDGES = ['top', 'left', 'right'] as const;
 
 // English: Strictly typed props for the pure presentational PokemonListView component
@@ -35,28 +34,8 @@ export interface PokemonListViewProps {
   bottomTabClearance?: boolean;
 }
 
-// English: Builds reactive styles for PokemonListView from the active theme palette
-// Español: Construye estilos reactivos para PokemonListView desde la paleta de tema activa
-const createPokemonListViewStyles = (colors: ColorPalette) =>
-  StyleSheet.create({
-    container: { flex: 1, backgroundColor: colors.surfaceSubtle },
-    subtitle: {
-      ...typography.caption,
-      color: colors.textMuted,
-      paddingHorizontal: metrics.screenHorizontalPadding,
-      marginBottom: spacing.sm,
-    },
-    searchContainer: { paddingHorizontal: metrics.screenHorizontalPadding, marginBottom: spacing.sm },
-    listContent: {
-      paddingHorizontal: metrics.screenHorizontalPadding,
-      paddingTop: spacing.sm,
-    },
-    columnWrapper: { gap: spacing.sm },
-    card: { flex: 1, height: POKEMON_CARD_ROW_HEIGHT },
-  });
-
-// English: Pure presentational Pokémon grid supporting National Dex progressive pagination and tab clearance
-// Español: Cuadrícula presentacional pura con paginación progresiva para National Dex y margen inferior de tab
+// English: Pure presentational Pokémon grid with progressive National Dex slicing and global tab-bar scroll
+// Español: Cuadrícula presentacional pura con paginación progresiva National Dex y scroll global del Tab Bar
 const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
   pokemons,
   isLoading,
@@ -68,11 +47,10 @@ const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
   searchBar,
   emptyMessage,
   enableProgressivePagination = false,
-  bottomTabClearance = false,
 }) => {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
   const styles = useThemedStyles(createPokemonListViewStyles);
+  const { onScroll, scrollEventThrottle, bottomClearance } = useTabBarScroll();
   const [visibleCount, setVisibleCount] = useState(PROGRESSIVE_PAGE_SIZE);
 
   useEffect(() => {
@@ -124,12 +102,8 @@ const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
   // Español: Extrae claves únicas estables a partir de los identificadores numéricos de Pokémon
   const keyExtractor = useCallback((item: PokemonSummary): string => String(item.id), []);
 
-  const resolvedPaddingBottom = bottomTabClearance
-    ? metrics.floatingTabBar.clearance + Math.max(insets.bottom, spacing.xs)
-    : spacing.lg;
-
   return (
-    <SafeAreaView style={styles.container} edges={bottomTabClearance ? TAB_SAFE_AREA_EDGES : undefined}>
+    <SafeAreaView style={styles.container} edges={TAB_SAFE_AREA_EDGES}>
       <ScreenHeader
         title={title}
         onBack={onBack}
@@ -150,8 +124,10 @@ const PokemonListViewComponent: React.FC<PokemonListViewProps> = ({
           keyExtractor={keyExtractor}
           getItemLayout={getItemLayout}
           numColumns={GRID_COLUMNS}
-          contentContainerStyle={[styles.listContent, { paddingBottom: resolvedPaddingBottom }]}
+          contentContainerStyle={[styles.listContent, { paddingBottom: bottomClearance }]}
           columnWrapperStyle={styles.columnWrapper}
+          onScroll={onScroll}
+          scrollEventThrottle={scrollEventThrottle}
           onEndReached={enableProgressivePagination ? handleEndReached : undefined}
           onEndReachedThreshold={END_REACHED_THRESHOLD}
           showsVerticalScrollIndicator={false}

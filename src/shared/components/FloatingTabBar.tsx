@@ -1,12 +1,7 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import Animated, {
-  Extrapolation,
-  interpolate,
-  useAnimatedStyle,
-  useSharedValue,
-} from 'react-native-reanimated';
+import { usePathname, useRouter } from 'expo-router';
+import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from '@/shared/i18n';
@@ -17,33 +12,49 @@ import { createFloatingTabBarStyles } from './FloatingTabBar.styles';
 import { PokeballTabIcon } from './PokeballTabIcon';
 import { useOptionalTabBarVisibility } from './TabBarVisibilityContext';
 
-// English: Touch feedback, typography scale, icon sizing, and Reanimated interpolation thresholds
-// Español: Respuesta táctil, escala tipográfica, tamaño de ícono y umbrales de interpolación Reanimated
+// English: Touch feedback, typography scale, icon sizing, and Reanimated sheet-hide threshold
+// Español: Respuesta táctil, escala tipográfica, tamaño de ícono y umbral Reanimated de ocultado del sheet
 const TAB_ACTIVE_OPACITY = 0.72;
 const TAB_ICON_SIZE = 22;
 const MIN_LABEL_FONT_SCALE = 0.82;
-const TRANSLATE_HIDE_THRESHOLD = 0.35;
-const OPACITY_HIDE_THRESHOLD = 0.3;
+const SHEET_HIDE_THRESHOLD = 0.35;
 
-// English: Literal i18n keys for the 4 root tab routes ensuring strict translation coverage
-// Español: Llaves literales i18n para las 4 rutas raíz garantizando cobertura estricta de traducciones
-type RootTabRouteName = 'index' | 'pokedex' | 'stats-judge' | 'compare';
-const TAB_LABEL_KEYS: Readonly<Record<RootTabRouteName, `tabs.${'home' | 'pokedex' | 'ivCheck' | 'compare'}`>> = {
-  index: 'tabs.home',
-  pokedex: 'tabs.pokedex',
-  'stats-judge': 'tabs.ivCheck',
-  compare: 'tabs.compare',
+// English: Canonical root hub identifiers and static route/label configuration for the 4 primary tabs
+// Español: Identificadores canónicos de los 4 hubs raíz y su configuración estática de ruta y etiqueta
+export type RootTabRouteName = 'index' | 'pokedex' | 'stats-judge' | 'compare';
+type RootTabPath = '/' | '/pokedex' | '/stats-judge' | '/compare';
+
+const ROOT_TABS: readonly {
+  readonly key: RootTabRouteName;
+  readonly path: RootTabPath;
+  readonly labelKey: `tabs.${'home' | 'pokedex' | 'ivCheck' | 'compare'}`;
+}[] = [
+  { key: 'index', path: '/', labelKey: 'tabs.home' },
+  { key: 'pokedex', path: '/pokedex', labelKey: 'tabs.pokedex' },
+  { key: 'stats-judge', path: '/stats-judge', labelKey: 'tabs.ivCheck' },
+  { key: 'compare', path: '/compare', labelKey: 'tabs.compare' },
+] as const;
+
+// English: Pure pathname matcher returning the active root tab or null on secondary/detail routes
+// Español: Evaluador puro de pathname que devuelve la pestaña raíz activa o null en rutas secundarias/detalle
+export const resolveActiveRootTab = (pathname: string): RootTabRouteName | null => {
+  const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  if (normalized === '' || normalized === '/' || normalized === '/index') return 'index';
+  if (normalized === '/pokedex') return 'pokedex';
+  if (normalized === '/stats-judge') return 'stats-judge';
+  if (normalized === '/compare') return 'compare';
+  return null;
 };
 
-// English: Strictly typed props extending React Navigation BottomTabBarProps without feature imports
-// Español: Props estrictamente tipadas extendiendo BottomTabBarProps sin importar módulos de features
-export interface FloatingTabBarProps extends BottomTabBarProps {
+// English: Decoupled public props contract keeping shared/ completely independent of feature modules
+// Español: Contrato público desacoplado que mantiene a shared/ completamente independiente de features
+export interface FloatingTabBarProps {
   compareCount?: number;
 }
 
 // English: Resolves the icon glyph for each of the 4 root tabs based on active focus state
 // Español: Resuelve el glifo de ícono para cada una de las 4 pestañas raíz según su estado activo
-const renderRootTabIcon = (routeName: string, focused: boolean, color: string): React.ReactNode => {
+const renderRootTabIcon = (routeName: RootTabRouteName, focused: boolean, color: string): React.ReactNode => {
   if (routeName === 'index') return <PokeballTabIcon variant="home" focused={focused} color={color} size={TAB_ICON_SIZE} />;
   if (routeName === 'pokedex') return <PokeballTabIcon variant="pokedex" focused={focused} color={color} size={TAB_ICON_SIZE} />;
   if (routeName === 'stats-judge') {
@@ -52,37 +63,63 @@ const renderRootTabIcon = (routeName: string, focused: boolean, color: string): 
   return <Ionicons name={focused ? 'git-compare' : 'git-compare-outline'} size={TAB_ICON_SIZE} color={color} />;
 };
 
-// English: Floating 5-action capsule tab bar with UI-thread sheet coordination and global settings menu
-// Español: Barra flotante de 5 acciones tipo cápsula con coordinación hilo-UI y menú global de ajustes
-export const FloatingTabBar: React.FC<FloatingTabBarProps> = ({
-  state, navigation, compareCount = 0,
-}) => {
+// English: Globally persistent 5-action floating capsule tab bar coordinated with sheet and scroll hide
+// Español: Barra flotante global persistente de 5 acciones coordinada con sheet y ocultado por scroll
+export const FloatingTabBar: React.FC<FloatingTabBarProps> = ({ compareCount = 0 }) => {
+  const router = useRouter();
+  const pathname = usePathname();
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useThemedStyles(createFloatingTabBarStyles);
   const insets = useSafeAreaInsets();
   const tabBarVisibility = useOptionalTabBarVisibility();
-  const fallbackProgress = useSharedValue(0);
+  const fallbackSheetProgress = useSharedValue(0);
+  const fallbackScrollProgress = useSharedValue(0);
   const [activeModal, setActiveModal] = useState<ActiveSettingsModal>('none');
 
-  const sheetProgress = tabBarVisibility?.sheetExpandProgress ?? fallbackProgress;
-  const activeRouteName = state.routes[state.index]?.name ?? 'index';
-  const isHomeTab = activeRouteName === 'index';
-  const isHidden = isHomeTab && Boolean(tabBarVisibility?.isSheetExpanded);
+  const sheetProgress = tabBarVisibility?.sheetExpandProgress ?? fallbackSheetProgress;
+  const scrollProgress = tabBarVisibility?.scrollHideProgress ?? fallbackScrollProgress;
+  const resetScrollHide = tabBarVisibility?.resetScrollHide;
+
+  const activeTab = resolveActiveRootTab(pathname);
+  const isHomeTab = activeTab === 'index';
+  const isHidden = isHomeTab
+    ? Boolean(tabBarVisibility?.isSheetExpanded || tabBarVisibility?.isScrollHidden)
+    : Boolean(tabBarVisibility?.isScrollHidden);
   const isMenuOpen = activeModal !== 'none';
 
   const bottomOffset = Math.max(insets.bottom, spacing.xs) + metrics.floatingTabBar.bottomGap;
   const hiddenOffsetY = metrics.floatingTabBar.height + bottomOffset + spacing.xl;
   const menuBottomOffset = bottomOffset + metrics.floatingTabBar.height + spacing.sm;
 
-  // English: Slides and fades capsule out on the UI thread when Home PokemonNewsSheet expands
-  // Español: Desliza y desvanece la cápsula en hilo UI al expandirse PokemonNewsSheet en Home
+  // English: Restores tab bar visibility automatically on every route transition so it never gets stuck hidden
+  // Español: Restaura la visibilidad del Tab Bar automáticamente en cada cambio de ruta para nunca quedar oculto
+  useEffect(() => { resetScrollHide?.(); }, [pathname, resetScrollHide]);
+
+  // English: Combines Home sheet expansion and global directional scroll hide on the Reanimated UI thread
+  // Español: Combina la expansión del sheet en Home y el ocultado direccional global en el hilo UI de Reanimated
   const animatedWrapperStyle = useAnimatedStyle(() => {
-    if (!isHomeTab) return { transform: [{ translateY: 0 }], opacity: 1 };
-    const translateY = interpolate(sheetProgress.value, [0, TRANSLATE_HIDE_THRESHOLD, 1], [0, hiddenOffsetY, hiddenOffsetY], Extrapolation.CLAMP);
-    const opacity = interpolate(sheetProgress.value, [0, OPACITY_HIDE_THRESHOLD, 1], [1, 0, 0], Extrapolation.CLAMP);
+    const sheetHide = isHomeTab
+      ? interpolate(sheetProgress.value, [0, SHEET_HIDE_THRESHOLD, 1], [0, 1, 1], Extrapolation.CLAMP)
+      : 0;
+    const effectiveHide = Math.max(sheetHide, scrollProgress.value);
+    const translateY = interpolate(effectiveHide, [0, 1], [0, hiddenOffsetY], Extrapolation.CLAMP);
+    const opacity = interpolate(effectiveHide, [0, 1], [1, 0], Extrapolation.CLAMP);
     return { transform: [{ translateY }], opacity };
-  }, [hiddenOffsetY, isHomeTab, sheetProgress]);
+  }, [hiddenOffsetY, isHomeTab, scrollProgress, sheetProgress]);
+
+  // English: Jumps cleanly to any root hub from both root tabs and stacked secondary/detail routes
+  // Español: Salta limpiamente a cualquier hub raíz tanto desde pestañas raíz como desde rutas apiladas
+  const handleSelectRootTab = useCallback(
+    (tabKey: RootTabRouteName, targetPath: RootTabPath): void => {
+      triggerLightImpact();
+      if (activeTab === tabKey) return;
+      resetScrollHide?.();
+      if (router.canDismiss()) router.dismissAll();
+      router.navigate(targetPath);
+    },
+    [activeTab, resetScrollHide, router]
+  );
 
   const handleOpenMenu = useCallback((): void => {
     triggerLightImpact();
@@ -101,64 +138,37 @@ export const FloatingTabBar: React.FC<FloatingTabBarProps> = ({
         {/* Español: Cápsula externa con sombra separada del recorte interno para Android Fabric */}
         <View style={styles.capsuleShadow}>
           <View style={styles.capsuleClip} accessibilityRole="tablist">
-            {state.routes.map((route, index) => {
-              const isFocused = state.index === index;
+            {ROOT_TABS.map((tab) => {
+              const isFocused = activeTab === tab.key;
               const tint = isFocused ? colors.primary : colors.textMuted;
-              const label = t(TAB_LABEL_KEYS[route.name as RootTabRouteName] ?? 'tabs.home');
-              const showCompareBadge = route.name === 'compare' && compareCount > 0;
-
-              const handlePress = (): void => {
-                triggerLightImpact();
-                const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-                if (!isFocused && !event.defaultPrevented) navigation.navigate(route.name);
-              };
-
+              const label = t(tab.labelKey);
+              const showCompareBadge = tab.key === 'compare' && compareCount > 0;
               return (
                 <TouchableOpacity
-                  key={route.key}
+                  key={tab.key}
                   style={styles.tabButton}
                   activeOpacity={TAB_ACTIVE_OPACITY}
-                  onPress={handlePress}
-                  onLongPress={() => { navigation.emit({ type: 'tabLongPress', target: route.key }); }}
+                  onPress={() => handleSelectRootTab(tab.key, tab.path)}
                   accessibilityRole="tab"
                   accessibilityState={{ selected: isFocused }}
                   accessibilityLabel={label}
                 >
                   <View style={styles.iconSlot}>
-                    {renderRootTabIcon(route.name, isFocused, tint)}
-                    {showCompareBadge ? (
-                      <View style={styles.compareBadge}>
-                        <Text style={styles.compareBadgeText}>{compareCount}</Text>
-                      </View>
-                    ) : null}
+                    {renderRootTabIcon(tab.key, isFocused, tint)}
+                    {showCompareBadge ? <View style={styles.compareBadge}><Text style={styles.compareBadgeText}>{compareCount}</Text></View> : null}
                   </View>
-                  <Text style={[styles.label, isFocused && styles.labelActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={MIN_LABEL_FONT_SCALE}>
-                    {label}
-                  </Text>
-                  <View style={styles.dotSlot}>
-                    <View style={[styles.activeDot, isFocused ? styles.dotVisible : styles.dotHidden]} />
-                  </View>
+                  <Text style={[styles.label, isFocused && styles.labelActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={MIN_LABEL_FONT_SCALE}>{label}</Text>
+                  <View style={styles.dotSlot}><View style={[styles.activeDot, isFocused ? styles.dotVisible : styles.dotHidden]} /></View>
                 </TouchableOpacity>
               );
             })}
 
-            <TouchableOpacity
-              style={styles.tabButton}
-              activeOpacity={TAB_ACTIVE_OPACITY}
-              onPress={handleOpenMenu}
-              accessibilityRole="button"
-              accessibilityState={{ expanded: isMenuOpen }}
-              accessibilityLabel={t('menu.openA11y')}
-            >
+            <TouchableOpacity style={styles.tabButton} activeOpacity={TAB_ACTIVE_OPACITY} onPress={handleOpenMenu} accessibilityRole="button" accessibilityState={{ expanded: isMenuOpen }} accessibilityLabel={t('menu.openA11y')}>
               <View style={styles.iconSlot}>
                 <Ionicons name={isMenuOpen ? 'grid' : 'grid-outline'} size={TAB_ICON_SIZE} color={isMenuOpen ? colors.primary : colors.textMuted} />
               </View>
-              <Text style={[styles.label, isMenuOpen && styles.labelActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={MIN_LABEL_FONT_SCALE}>
-                {t('tabs.menu')}
-              </Text>
-              <View style={styles.dotSlot}>
-                <View style={[styles.activeDot, isMenuOpen ? styles.dotVisible : styles.dotHidden]} />
-              </View>
+              <Text style={[styles.label, isMenuOpen && styles.labelActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={MIN_LABEL_FONT_SCALE}>{t('tabs.menu')}</Text>
+              <View style={styles.dotSlot}><View style={[styles.activeDot, isMenuOpen ? styles.dotVisible : styles.dotHidden]} /></View>
             </TouchableOpacity>
           </View>
         </View>

@@ -1,7 +1,7 @@
 import React, { useCallback, useRef } from 'react';
 import { View, Text, FlatList, RefreshControl, TouchableOpacity, type ListRenderItemInfo } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { EmptyState, LoadingState, ScreenHeader } from '@/shared/components';
+import { EmptyState, LoadingState, ScreenHeader, useTabBarScroll } from '@/shared/components';
 import { useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { TopTierPokemon, TopTierSortOrder } from '../types';
@@ -16,6 +16,7 @@ const MAX_TO_RENDER_PER_BATCH = 15;
 const LIST_WINDOW_SIZE = 7;
 const UPDATE_CELLS_BATCHING_PERIOD_MS = 50;
 const RETRY_ACTIVE_OPACITY = 0.8;
+const TAB_SAFE_AREA_EDGES = ['top', 'left', 'right'] as const;
 
 // English: Strictly typed props for the pure presentational TopTierView component
 // Español: Props estrictamente tipadas para el componente presentacional puro TopTierView
@@ -54,14 +55,16 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useThemedStyles(createTopTierViewStyles);
+  const { onScroll, scrollEventThrottle, bottomClearance, resetTabBar } = useTabBarScroll();
   const listRef = useRef<FlatList<TopTierPokemon>>(null);
 
-  // English: Alternates sort direction and scrolls back to rank #1 cleanly
-  // Español: Alterna la dirección de ordenamiento y desplaza suavemente al puesto #1
+  // English: Alternates sort direction, restores tab bar visibility, and scrolls back to rank #1
+  // Español: Alterna la dirección de ordenamiento, restaura el Tab Bar y desplaza al puesto #1
   const handleToggleSortOrder = useCallback((): void => {
     onToggleSortOrder();
+    resetTabBar();
     listRef.current?.scrollToOffset({ offset: 0, animated: true });
-  }, [onToggleSortOrder]);
+  }, [onToggleSortOrder, resetTabBar]);
 
   // English: Renders an individual memoized row without inline press or long-press closures
   // Español: Renderiza una fila memoizada individual sin closures inline en onPress ni onLongPress
@@ -77,7 +80,7 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
   const keyExtractor = useCallback((item: TopTierPokemon): string => String(item.id), []);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={TAB_SAFE_AREA_EDGES}>
       <ScreenHeader title={t('topTier.title')} onBack={onBack} backAccessibilityLabel={t('common.back')} />
 
       <View style={styles.controls}>
@@ -128,7 +131,9 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
               progressBackgroundColor={colors.surface}
             />
           }
-          contentContainerStyle={styles.listContent}
+          onScroll={onScroll}
+          scrollEventThrottle={scrollEventThrottle}
+          contentContainerStyle={[styles.listContent, { paddingBottom: bottomClearance }]}
           showsVerticalScrollIndicator={false}
         />
       )}

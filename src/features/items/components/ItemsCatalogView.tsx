@@ -2,21 +2,23 @@ import React, { useCallback, useRef } from 'react';
 import { FlatList, RefreshControl, Text, TextInput, TouchableOpacity, View, type ListRenderItemInfo } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { EmptyState, LoadingState, ScreenHeader } from '@/shared/components';
+import { ScreenHeader, useTabBarScroll } from '@/shared/components';
 import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { ItemCatalogEntry, ItemCategoryCounts, ItemCategoryFilter } from '../types';
 import { ITEM_ROW_STRIDE, ItemCatalogRow } from './ItemCatalogRow';
-import { ItemsCategoryBar } from './ItemsCategoryBar';
+import { ItemsCatalogStateView } from './ItemsCatalogStateView';
 import { createItemsCatalogViewStyles } from './ItemsCatalogView.styles';
+import { ItemsCategoryBar } from './ItemsCategoryBar';
 
-// English: Virtualization tuning constants for 2,000+ row FlatList scrolling at 60fps
-// Español: Constantes de ajuste de virtualización para scroll de 2,000+ filas en FlatList a 60fps
+// English: Virtualization tuning constants and safe-area edges for 2,000+ row FlatList scrolling at 60fps
+// Español: Constantes de virtualización y bordes seguros para scroll de 2,000+ filas en FlatList a 60fps
 const INITIAL_NUM_TO_RENDER = 14;
 const MAX_TO_RENDER_PER_BATCH = 16;
 const LIST_WINDOW_SIZE = 7;
 const UPDATE_CELLS_BATCHING_PERIOD_MS = 50;
 const BUTTON_ACTIVE_OPACITY = 0.75;
+const TAB_SAFE_AREA_EDGES = ['top', 'left', 'right'] as const;
 
 // English: Strictly typed props for the pure presentational ItemsCatalogView screen
 // Español: Props estrictamente tipadas para la pantalla presentacional pura ItemsCatalogView
@@ -60,16 +62,19 @@ const ItemsCatalogViewComponent: React.FC<ItemsCatalogViewProps> = ({
   const { t } = useTranslation();
   const { colors, keyboardAppearance } = useTheme();
   const styles = useThemedStyles(createItemsCatalogViewStyles);
+  const { onScroll, scrollEventThrottle, bottomClearance, resetTabBar } = useTabBarScroll();
   const listRef = useRef<FlatList<ItemCatalogEntry>>(null);
   const hasActiveFilters = selectedCategory !== 'all' || searchQuery.trim().length > 0;
   const loadedCatalogCount = categoryCounts.all;
+  const showEmptyOrStatus = (isLoading && loadedCatalogCount === 0) || (isError && loadedCatalogCount === 0) || items.length === 0;
 
-  // English: Updates category filter and scrolls smoothly back to the top of the list
-  // Español: Actualiza el filtro de categoría y desplaza suavemente al inicio de la lista
+  // English: Updates category filter, resets tab bar visibility, and scrolls back to the top
+  // Español: Actualiza el filtro de categoría, restaura visibilidad del Tab Bar y vuelve al inicio
   const handleSelectCategory = useCallback((category: ItemCategoryFilter): void => {
     onSelectCategory(category);
+    resetTabBar();
     listRef.current?.scrollToOffset({ offset: 0, animated: false });
-  }, [onSelectCategory]);
+  }, [onSelectCategory, resetTabBar]);
 
   // English: Renders an individual memoized item row with zero inline closures
   // Español: Renderiza una fila memoizada individual de objeto sin closures inline
@@ -83,7 +88,7 @@ const ItemsCatalogViewComponent: React.FC<ItemsCatalogViewProps> = ({
   const keyExtractor = useCallback((item: ItemCatalogEntry): string => String(item.id), []);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={TAB_SAFE_AREA_EDGES}>
       <ScreenHeader title={t('items.title')} onBack={onBack} backAccessibilityLabel={t('common.back')} />
 
       <View style={styles.searchContainer}>
@@ -122,36 +127,22 @@ const ItemsCatalogViewComponent: React.FC<ItemsCatalogViewProps> = ({
         </View>
       ) : null}
 
-      {isLoading && loadedCatalogCount === 0 ? (
-        <LoadingState color={colors.categories.items} message={t('common.loading')} />
-      ) : isError && loadedCatalogCount === 0 ? (
-        <EmptyState
-          iconName="alert-circle-outline"
-          title={t('items.loadError')}
-          action={
-            <TouchableOpacity style={styles.actionButton} activeOpacity={BUTTON_ACTIVE_OPACITY} onPress={onRefresh} accessibilityRole="button" accessibilityLabel={t('common.retry')}>
-              <Text style={styles.actionButtonText}>{t('common.retry')}</Text>
-            </TouchableOpacity>
-          }
+      {showEmptyOrStatus ? (
+        <ItemsCatalogStateView
+          isLoading={isLoading}
+          isError={isError}
+          loadedCatalogCount={loadedCatalogCount}
+          hasActiveFilters={hasActiveFilters}
+          onRefresh={onRefresh}
+          onResetFilters={onResetFilters}
         />
-      ) : items.length === 0 && hasActiveFilters ? (
-        <EmptyState
-          iconName="search-outline"
-          title={t('items.emptyFiltered')}
-          action={
-            <TouchableOpacity style={styles.actionButton} activeOpacity={BUTTON_ACTIVE_OPACITY} onPress={onResetFilters} accessibilityRole="button" accessibilityLabel={t('items.resetFilters')}>
-              <Text style={styles.actionButtonText}>{t('items.resetFilters')}</Text>
-            </TouchableOpacity>
-          }
-        />
-      ) : items.length === 0 ? (
-        <EmptyState iconName="bag-handle-outline" title={t('items.emptyCatalog')} />
       ) : (
         <FlatList
           ref={listRef} data={items} keyExtractor={keyExtractor} renderItem={renderItem}
           getItemLayout={getItemLayout} initialNumToRender={INITIAL_NUM_TO_RENDER}
           maxToRenderPerBatch={MAX_TO_RENDER_PER_BATCH} windowSize={LIST_WINDOW_SIZE}
           updateCellsBatchingPeriod={UPDATE_CELLS_BATCHING_PERIOD_MS} removeClippedSubviews
+          onScroll={onScroll} scrollEventThrottle={scrollEventThrottle}
           refreshControl={
             <RefreshControl
               refreshing={isRefetching}
@@ -161,7 +152,7 @@ const ItemsCatalogViewComponent: React.FC<ItemsCatalogViewProps> = ({
               progressBackgroundColor={colors.surface}
             />
           }
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={[styles.listContent, { paddingBottom: bottomClearance }]}
           keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
         />
       )}

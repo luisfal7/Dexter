@@ -1,14 +1,15 @@
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ScreenHeader } from '@/shared/components';
+import { ScreenHeader, useTabBarScroll } from '@/shared/components';
 import { useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { createPrivacyPolicyViewStyles } from './PrivacyPolicyView.styles';
 
-// English: Touch feedback opacity for external repository links
-// Español: Opacidad de respuesta táctil para enlaces externos al repositorio
+// English: Touch feedback opacity and safe-area edges for floating tab bar clearance
+// Español: Opacidad de respuesta táctil y bordes seguros para el margen de la barra flotante
 const LINK_ACTIVE_OPACITY = 0.7;
+const TAB_SAFE_AREA_EDGES = ['top', 'left', 'right'] as const;
 
 // English: Strictly typed props for the pure presentational PrivacyPolicyView component
 // Español: Props estrictamente tipadas para el componente presentacional puro PrivacyPolicyView
@@ -25,9 +26,10 @@ const PrivacyPolicyViewComponent: React.FC<PrivacyPolicyViewProps> = ({
 }) => {
   const { t } = useTranslation();
   const styles = useThemedStyles(createPrivacyPolicyViewStyles);
+  const { onScroll, scrollEventThrottle, bottomClearance } = useTabBarScroll();
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={TAB_SAFE_AREA_EDGES}>
       <ScreenHeader
         title={t('privacy.title')}
         onBack={onBack}
@@ -38,6 +40,8 @@ const PrivacyPolicyViewComponent: React.FC<PrivacyPolicyViewProps> = ({
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
+        onScroll={onScroll}
+        scrollEventThrottle={scrollEventThrottle}
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.lastUpdated}>{t('privacy.lastUpdated')}</Text>
@@ -139,7 +143,7 @@ const PrivacyPolicyViewComponent: React.FC<PrivacyPolicyViewProps> = ({
           </View>
         </View>
 
-        <View style={styles.bottomSpacer} />
+        <View style={[styles.bottomSpacer, { height: bottomClearance }]} />
       </ScrollView>
     </SafeAreaView>
   );

@@ -39,6 +39,24 @@ export {
 } from './TabBarVisibilityContext';
 
 export {
+  useTabBarScroll,
+  evaluateTabBarScrollStep,
+  HIDE_SCROLL_DELTA,
+  SHOW_SCROLL_DELTA,
+  TOP_ALWAYS_VISIBLE_OFFSET,
+  BOTTOM_BOUNCE_TOLERANCE,
+  MIN_SCROLLABLE_OVERFLOW,
+  HIDE_DURATION_MS,
+  SHOW_DURATION_MS,
+  SCROLL_EVENT_THROTTLE_MS,
+  type TabBarScrollTrackerState,
+  type TabBarScrollStepInput,
+  type TabBarScrollStepResult,
+  type UseTabBarScrollOptions,
+  type UseTabBarScrollReturn,
+} from './useTabBarScroll';
+
+export {
   PokeballTabIcon,
   type PokeballTabIconProps,
   type PokeballTabIconVariant,
@@ -62,5 +80,7 @@ export {
 
 export {
   FloatingTabBar,
+  resolveActiveRootTab,
   type FloatingTabBarProps,
+  type RootTabRouteName,
 } from './FloatingTabBar';

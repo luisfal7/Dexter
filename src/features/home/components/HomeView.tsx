@@ -3,7 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { CategoryCard } from '@/shared/components';
+import { CategoryCard, useTabBarScroll } from '@/shared/components';
 import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import { createHomeViewStyles } from './HomeView.styles';
@@ -39,6 +39,7 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useThemedStyles(createHomeViewStyles);
+  const { onScroll, scrollEventThrottle } = useTabBarScroll();
   const compareBadgeText =
     compareCount > 0 ? t('compare.slotsCount', { count: compareCount, max: maxCompareSlots }) : undefined;
   const compareA11yLabel =
@@ -56,7 +57,13 @@ const HomeViewComponent: React.FC<HomeViewProps> = ({
       </View>
 
       <SafeAreaView style={styles.safeArea}>
-        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          onScroll={onScroll}
+          scrollEventThrottle={scrollEventThrottle}
+        >
           <View style={styles.headerTopRow}>
             <Text style={styles.headerTitle} numberOfLines={1}>{t('home.title')}</Text>
           </View>

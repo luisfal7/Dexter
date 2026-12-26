@@ -1,10 +1,10 @@
 import React from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
-import { EmptyState, LoadingState, ScreenHeader, TypeBadge } from '@/shared/components';
-import { metrics, spacing, useTheme, useThemedStyles } from '@/shared/theme';
+import { EmptyState, LoadingState, ScreenHeader, TypeBadge, useTabBarScroll } from '@/shared/components';
+import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
   CompareDefensiveProfile, CompareHeadToHeadSummary, ComparePokemonEntry,
@@ -49,18 +49,15 @@ export interface CompareViewProps {
 // Español: Pantalla presentacional de comparativa con dock, Veredicto, Stats, Defensas, STAB e Identidad
 const CompareViewComponent: React.FC<CompareViewProps> = ({
   slots, maxSlots, readyEntries, canCompare, hasLoadingSlots, hasErrorSlots, verdict,
-  statComparisons, defensiveProfiles, headToHeadSummary, onBack, bottomTabClearance = false,
+  statComparisons, defensiveProfiles, headToHeadSummary, onBack,
   onClearAll, onAddPress, onReplaceSlot, onRemoveSlot, onOpenPokemonDetail,
 }) => {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const styles = useThemedStyles(createCompareViewStyles);
+  const { onScroll, scrollEventThrottle, bottomClearance } = useTabBarScroll();
   const errorSlots = slots.filter((slot) => slot.isError);
   const singleSlot = slots.length === 1 ? slots[0] : null;
-  const resolvedPaddingBottom = bottomTabClearance
-    ? metrics.floatingTabBar.clearance + Math.max(insets.bottom, spacing.xs)
-    : spacing.xxxl;
 
   const clearAction =
     slots.length > 0 ? (
@@ -70,11 +67,16 @@ const CompareViewComponent: React.FC<CompareViewProps> = ({
     ) : undefined;
 
   return (
-    <SafeAreaView style={styles.container} edges={bottomTabClearance ? TAB_SAFE_AREA_EDGES : undefined}>
+    <SafeAreaView style={styles.container} edges={TAB_SAFE_AREA_EDGES}>
       <ScreenHeader title={t('compare.title')} onBack={onBack} backAccessibilityLabel={t('common.back')} rightElement={clearAction} />
       <CompareSlotBar slots={slots} maxSlots={maxSlots} onAddPress={onAddPress} onReplaceSlot={onReplaceSlot} onRemoveSlot={onRemoveSlot} />
 
-      <ScrollView contentContainerStyle={[styles.scrollContent, { paddingBottom: resolvedPaddingBottom }]} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: bottomClearance }]}
+        showsVerticalScrollIndicator={false}
+        onScroll={onScroll}
+        scrollEventThrottle={scrollEventThrottle}
+      >
         {hasErrorSlots && canCompare ? (
           <View style={styles.partialBanner}>
             <Ionicons name="warning-outline" size={metrics.icons.sm} color={colors.compare.tieAccent} />

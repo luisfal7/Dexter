@@ -1,13 +1,17 @@
 import React, { useCallback } from 'react';
 import { View, Text, FlatList, type ListRenderItemInfo } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { EmptyState, LoadingState, ScreenHeader, TypeBadge } from '@/shared/components';
+import { EmptyState, LoadingState, ScreenHeader, TypeBadge, useTabBarScroll } from '@/shared/components';
 import { useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { FavoritePokemon } from '@/shared/types';
 import type { FavoriteGroupKey, FavoriteTypeGroup } from '../types';
 import { FavoritePokemonCard } from './FavoritePokemonCard';
 import { createFavoritesViewStyles } from './FavoritesView.styles';
+
+// English: Safe-area edges letting grouped favorites scroll smoothly behind the floating tab bar
+// Español: Bordes de área segura permitiendo que favoritos se desplace detrás de la barra flotante
+const TAB_SAFE_AREA_EDGES = ['top', 'left', 'right'] as const;
 
 // English: Strictly typed props for the pure presentational FavoritesView component
 // Español: Props estrictamente tipadas para el componente presentacional puro FavoritesView
@@ -40,6 +44,7 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
 }) => {
   const { t } = useTranslation();
   const styles = useThemedStyles(createFavoritesViewStyles);
+  const { onScroll, scrollEventThrottle, bottomClearance } = useTabBarScroll();
 
   // English: Renders a single type section header followed by its two-column favorite cards grid
   // Español: Renderiza la cabecera de una sección de tipo seguida por su cuadrícula de tarjetas en dos columnas
@@ -100,7 +105,7 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={TAB_SAFE_AREA_EDGES}>
       <ScreenHeader
         title={t('favorites.title')}
         onBack={onBack}
@@ -120,7 +125,9 @@ const FavoritesViewComponent: React.FC<FavoritesViewProps> = ({
           data={groupedFavorites}
           renderItem={renderGroup}
           keyExtractor={keyExtractor}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={[styles.listContent, { paddingBottom: bottomClearance }]}
+          onScroll={onScroll}
+          scrollEventThrottle={scrollEventThrottle}
           showsVerticalScrollIndicator={false}
         />
       )}

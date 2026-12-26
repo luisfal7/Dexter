@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { FlatList, RefreshControl, Text, TouchableOpacity, type ListRenderItemInfo } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { EmptyState, LoadingState, ScreenHeader } from '@/shared/components';
+import { EmptyState, LoadingState, ScreenHeader, useTabBarScroll } from '@/shared/components';
 import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { NewsArticle, NewsTopicCounts, NewsTopicFilter } from '../types';
@@ -9,9 +9,10 @@ import { NewsCard } from './NewsCard';
 import { createNewsFeedViewStyles } from './NewsFeedView.styles';
 import { NewsTopicFilterBar } from './NewsTopicFilterBar';
 
-// English: Touch feedback opacity for empty and error state action buttons
-// Español: Opacidad táctil para los botones de acción de estado vacío y error
+// English: Touch feedback opacity and safe-area edge list for floating tab bar clearance
+// Español: Opacidad táctil y lista de bordes seguros para el margen inferior de la barra flotante
 const BUTTON_ACTIVE_OPACITY = 0.75;
+const TAB_SAFE_AREA_EDGES = ['top', 'left', 'right'] as const;
 
 // English: Strictly typed literal i18n keys for empty filtered topic headlines
 // Español: Llaves literales estrictamente tipadas de i18n para títulos vacíos de tema filtrado
@@ -51,19 +52,21 @@ const NewsFeedViewComponent: React.FC<NewsFeedViewProps> = ({
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useThemedStyles(createNewsFeedViewStyles);
+  const { onScroll, scrollEventThrottle, bottomClearance, resetTabBar } = useTabBarScroll();
   const listRef = useRef<FlatList<NewsArticle>>(null);
   const previousTopicRef = useRef<NewsTopicFilter>(selectedTopic);
 
-  // English: Smoothly scrolls the news list back to the top whenever the active topic filter changes
-  // Español: Desplaza suavemente la lista de noticias al inicio cada vez que cambia el tema activo
+  // English: Restores tab bar visibility and smoothly scrolls back to top when the topic filter changes
+  // Español: Restaura la visibilidad del Tab Bar y vuelve al inicio cuando cambia el tema activo
   useEffect(() => {
     if (previousTopicRef.current !== selectedTopic) {
       previousTopicRef.current = selectedTopic;
+      resetTabBar();
       if (articles.length > 0) {
         listRef.current?.scrollToOffset({ offset: 0, animated: true });
       }
     }
-  }, [articles.length, selectedTopic]);
+  }, [articles.length, resetTabBar, selectedTopic]);
 
   // English: Renders a reusable NewsCard item inside the vertical feed
   // Español: Renderiza una tarjeta reutilizable NewsCard dentro del feed vertical
@@ -82,7 +85,7 @@ const NewsFeedViewComponent: React.FC<NewsFeedViewProps> = ({
   const selectedTopicLabel = t(TOPIC_LABEL_KEYS[selectedTopic]);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={TAB_SAFE_AREA_EDGES}>
       <ScreenHeader title={t('news.title')} onBack={onBack} backAccessibilityLabel={t('common.back')} />
 
       {showTopicBar ? (
@@ -127,7 +130,9 @@ const NewsFeedViewComponent: React.FC<NewsFeedViewProps> = ({
           data={articles}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={[styles.listContent, { paddingBottom: bottomClearance }]}
+          onScroll={onScroll}
+          scrollEventThrottle={scrollEventThrottle}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl

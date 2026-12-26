@@ -67,7 +67,7 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
 
   const {
     scrollRef, fullHeaderHeight, snapOffsets, scrollHandler, ghostHeaderStyle,
-    animatedImageStyle, animatedCounterStyle, isHeroVisible, markReady,
+    animatedImageStyle, animatedCounterStyle, isHeroVisible, bottomClearance, resetTabBar, markReady,
   } = usePokemonDetailParallax();
 
   const displayId = pokemon?.id ?? fallbackId;
@@ -83,9 +83,13 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
   const accentColor =
     pokemon && pokemon.types.length > 0 ? getPokemonTypeColor(pokemon.types[0], colors) : fallbackColor ?? colors.primary;
 
-  // English: Toggles normal and shiny hero sprite collections, resetting immediately to slot 0
-  // Español: Alterna las colecciones de sprites del hero normal y shiny, reiniciando de inmediato al slot 0
+  // English: Toggles shiny gallery or switches detail tabs while restoring tab bar visibility
+  // Español: Alterna la galería shiny o cambia pestañas de detalle restaurando la visibilidad del Tab Bar
   const handleToggleShiny = useCallback((): void => { setIsShiny((previous) => !previous); }, []);
+  const handleChangeTab = useCallback((nextTab: PokemonDetailTab): void => {
+    setActiveTab(nextTab);
+    resetTabBar();
+  }, [resetTabBar]);
 
   const sharedHeaderProps = {
     id: displayId, name: pokemon?.localizedName ?? fallbackName,
@@ -149,7 +153,7 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
 
         <View style={styles.sheetSurface}>
           <View style={styles.handleIndicator} />
-          <PokemonDetailTabs activeTab={activeTab} onChangeTab={setActiveTab} accentColor={accentColor}>
+          <PokemonDetailTabs activeTab={activeTab} onChangeTab={handleChangeTab} accentColor={accentColor}>
             <PokemonDetailTabContent
               activeTab={activeTab} pokemon={pokemon} enrichedMoves={enrichedMoves}
               enrichedAbilities={enrichedAbilities}
@@ -160,7 +164,7 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
               onOpenStatsJudge={onOpenStatsJudge}
             />
           </PokemonDetailTabs>
-          <View style={styles.bottomSpacer} />
+          <View style={[styles.bottomSpacer, { height: bottomClearance }]} />
         </View>
       </Animated.ScrollView>
     </View>
