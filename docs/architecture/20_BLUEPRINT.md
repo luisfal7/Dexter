@@ -1,6 +1,6 @@
 # 20 — Blueprint del Ciclo 20: Barra de Navegación Flotante (Floating Tab Bar) + Pokédex Nacional (#1–último) + Menú de Ajustes (`B20-`)
 
-- **Estado:** EN PLANIFICACIÓN — 2026-12-25 (Listo para ejecución de Track 1)
+- **Estado:** EN CURSO — 2026-12-25 (Track 1 implementado y validado en emulador; Track 2 listo para ejecución antes del Gate QA unificado)
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](./01_BLUEPRINT.md) · [02_BLUEPRINT.md](./02_BLUEPRINT.md) · [03_BLUEPRINT.md](./03_BLUEPRINT.md) · [04_BLUEPRINT.md](./04_BLUEPRINT.md) · [05_BLUEPRINT.md](./05_BLUEPRINT.md) · [06_BLUEPRINT.md](./06_BLUEPRINT.md) · [07_BLUEPRINT.md](./07_BLUEPRINT.md) · [08_BLUEPRINT.md](./08_BLUEPRINT.md) · [09_BLUEPRINT.md](./09_BLUEPRINT.md) · [10_BLUEPRINT.md](./10_BLUEPRINT.md) · [11_BLUEPRINT.md](./11_BLUEPRINT.md) · [12_BLUEPRINT.md](./12_BLUEPRINT.md) · [13_BLUEPRINT.md](./13_BLUEPRINT.md) · [14_BLUEPRINT.md](./14_BLUEPRINT.md) · [15_BLUEPRINT.md](./15_BLUEPRINT.md) · [16_BLUEPRINT.md](./16_BLUEPRINT.md) · [17_BLUEPRINT.md](./17_BLUEPRINT.md) · [18_BLUEPRINT.md](./18_BLUEPRINT.md) · [19_BLUEPRINT.md](./19_BLUEPRINT.md) *(Todos ARCHIVADOS)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -27,7 +27,8 @@ Iniciar la renovación progresiva de UI/UX de **Dexter** con una **arquitectura 
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | National Dex `#1–último` sobre caché compartida (`02-data`) + 8 llaves i18n × 10 idiomas (`04-platform`) + `FloatingTabBar`, `FloatingMenuModal`, `TabBarVisibilityContext`, promoción de modales globales, limpieza cabecera Home, animación UI-thread con `PokemonNewsSheet` y adaptación de las 4 vistas raíz (`03-ui`) + grupo `app/(tabs)/` con `Stack` padre (`04-platform`) + Gate QA (`05-qa`) | **P0** | `B20-DATA-01`, `B20-PLAT-01`, `B20-UI-01`, `B20-PLAT-02`, `B20-QA-01` | 🟡 **PENDIENTE** |
+| **Track 1** | National Dex `#1–último` sobre caché compartida (`02-data`) + 8 llaves i18n × 10 idiomas (`04-platform`) + `FloatingTabBar`, `FloatingMenuModal`, `TabBarVisibilityContext`, promoción de modales globales, limpieza cabecera Home, animación UI-thread con `PokemonNewsSheet` y adaptación de las 4 vistas raíz (`03-ui`) + grupo `app/(tabs)/` con `Stack` padre (`04-platform`) | **P0** | `B20-DATA-01`, `B20-PLAT-01`, `B20-UI-01`, `B20-PLAT-02` | ✅ **IMPLEMENTADO** *(pendiente QA unificado)* |
+| **Track 2** | **Tab Bar Flotante global persistente en todas las pantallas** (elevado a `app/_layout.tsx`, desacoplado de `BottomTabBarProps`, preservando `app/(tabs)/` con estado intacto) + **auto-ocultamiento suave por `scroll down`** (`useTabBarScroll` con histéresis anti-parpadeo, protección de bordes, integración worklet en `PokemonDetailView`, reseteo por cambio de ruta y `bottomTabClearance` en todas las vistas scrollables) + Gate QA unificado (`05-qa`) | **P0** | `B20-UI-02`, `B20-PLAT-03`, `B20-QA-01` | 🟡 **PENDIENTE** |
 
 ---
 
@@ -228,14 +229,131 @@ Todas las etiquetas del Tab Bar han sido validadas para caber en `62.4dp` en pan
 
 ---
 
+## 5B. Track 2 — Arquitectura de Tab Bar Global Persistente y Auto-Hide por Scroll
+
+> **Política de cero inflación:** Track 2 mantiene **0 dependencias npm nuevas** y **0 llaves i18n nuevas** (paridad intacta en **`652 / 652` × 10 idiomas**).
+
+### 5B.1 Elevación Global del Shell de Navegación (`app/_layout.tsx` + `app/(tabs)/_layout.tsx`)
+
+```mermaid
+flowchart TD
+    Root["app/_layout.tsx (Stack Raíz · Zero White Flash · hasBooted)<br/>TabBarVisibilityProvider envuelve Stack + FloatingTabBar global"]
+    Stack["Expo Router Stack Raíz"]
+    Tabs["app/(tabs)/_layout.tsx<br/>Tabs (lazy=true, detachInactiveScreens=false, tabBar=() => null)<br/>Home · Pokédex · IV Check · Compare (vivos en memoria, 0 refetches)"]
+    Sec["Pantallas Secundarias / Detalle en Stack<br/>pokemon/[id] · pokemon/list · types · generations<br/>favorites · top-tier · items · news · privacy"]
+    Overlay["FloatingTabBar global (sobre Stack, debajo de <Modal> nativos)<br/>usePathname() + router + compareCount (@/features/compare)<br/>Home: max(sheetExpandProgress, scrollHideProgress) · Otras: scrollHideProgress"]
+    Modals["Modales Nativos (<Modal statusBarTranslucent>)<br/>PokemonSearchOverlay · Move/Ability/Item/QuickPreview · FloatingMenuModal<br/>ThemeSelectorModal · LanguageSelectorModal (cubren FloatingTabBar de forma natural)"]
+
+    Root --> Stack
+    Root --> Overlay
+    Stack --> Tabs
+    Stack --> Sec
+    Overlay -. "5.º botón Menu" .-> Modals
+```
+
+1. **Preservación intacta de Track 1 en `app/(tabs)/_layout.tsx`:**
+   - Mantener `<Tabs detachInactiveScreens={false} screenOptions={{ headerShown: false, lazy: true }} tabBar={renderEmptyTabBar}>` (con `const renderEmptyTabBar = (): null => null;` fuera de render). Así las 4 pestañas raíz siguen montándose de forma perezosa y conservan 100% su estado local, posición de scroll y caché sin refetches HTTP.
+2. **Elevación a `app/_layout.tsx`:**
+   - Envolver el contenido de `isBootReady` con `<TabBarVisibilityProvider>` conteniendo `<Stack>` y `<FloatingTabBar compareCount={compareCount} />` como hermano posterior (mismo plano absoluto flotante sobre el `<Stack>`, sin alterar el cerrojo monotónico `hasBooted` ni provocar *white flash*).
+   - `app/_layout.tsx` importa `useCompareStore` exclusivamente vía barrel **`@/features/compare`** (mismo patrón validado en Track 1) y pasa `compareCount` por prop, manteniendo **`0` imports desde `@/features/*` dentro de `src/shared/**`**.
+   - **Modales nativos intactos:** Todos los `<Modal transparent statusBarTranslucent>` de la app (`PokemonSearchOverlay`, `MoveDetailModal`, `AbilityDetailModal`, `ItemDetailModal`, `PokemonQuickPreviewModal`, `FloatingMenuModal`, `ThemeSelectorModal`, `LanguageSelectorModal`, `ComparePickerModal`, `ClassicJudgeGuideModal`, `NaturePickerModal`, `JudgePokemonPickerModal`) se montan en la capa nativa superior de ventana de Android/iOS y cubren automáticamente el `FloatingTabBar` sin conflictos de `zIndex`.
+3. **Desacoplamiento de `FloatingTabBar` (`src/shared/components/FloatingTabBar.tsx`):**
+   - Elimina su dependencia de `BottomTabBarProps` (`state`, `navigation`). Su contrato público pasa a ser `export interface FloatingTabBarProps { compareCount?: number; }`.
+   - Determina la pestaña activa con `usePathname()` mediante una función pura `resolveActiveRootTab(pathname: string): RootTabRouteName | null`:
+     - `'/'` o `'/index'` → `'index'` (`Home`)
+     - `'/pokedex'` → `'pokedex'` (`Pokédex`)
+     - `'/stats-judge'` → `'stats-judge'` (`IV Check`)
+     - `'/compare'` → `'compare'` (`Compare`)
+     - Cualquier ruta secundaria/detalle (`/pokemon/...`, `/types`, `/generations`, `/favorites`, `/top-tier`, `/items`, `/news`, `/privacy`) → **`null`** (ninguno de los 4 tabs aparece activo, comunicando al usuario que está en una vista secundaria y puede saltar con un toque a cualquiera de los 4 hubs; `Menu` continúa iluminándose mientras `FloatingMenuModal` está abierto).
+   - **Navegación limpia desde pantallas apiladas del `<Stack>`:** Al pulsar un tab destino (`targetPath`):
+     - Si ya coincide con la ruta raíz activa (`activeTab === targetKey`), solo dispara `triggerLightImpact()` (no-op sin duplicar historial).
+     - Si el usuario está en una pantalla secundaria apilada (`router.canDismiss()` es `true`), ejecuta:
+       ```typescript
+       tabBarVisibility?.resetScrollHide();
+       if (router.canDismiss()) {
+         router.dismissAll();
+       }
+       router.navigate(targetPath);
+       ```
+       Desapila limpiamente las pantallas secundarias sobre `(tabs)` sin desmontar el grupo `(tabs)` ni dejar pantallas colgadas o duplicadas en el historial.
+   - **Reseteo automático por cambio de ruta:** `useEffect(() => { tabBarVisibility?.resetScrollHide(); }, [pathname])` restablece `scrollHideProgress` a `0` cada vez que cambia `pathname` (entrar a una pantalla o volver con `Back`), evitando que el Tab Bar quede jamás atrapado oculto en una vista nueva o corta.
+
+### 5B.2 Ampliación de `TabBarVisibilityContext` y Contrato Matemático de `useTabBarScroll`
+
+1. **`TabBarVisibilityContextValue` (`src/shared/components/TabBarVisibilityContext.tsx`):**
+   ```typescript
+   export interface TabBarVisibilityContextValue {
+     sheetExpandProgress: SharedValue<number>;
+     isSheetExpanded: boolean;
+     setSheetExpanded: (expanded: boolean) => void;
+     scrollHideProgress: SharedValue<number>;
+     isScrollHidden: boolean;
+     setScrollHidden: (hidden: boolean) => void;
+     resetScrollHide: () => void;
+   }
+   ```
+   - `resetScrollHide()` anima `scrollHideProgress.value = withTiming(0, { duration: 200 })` y llama `setScrollHidden(false)`.
+   - **Fusión de disparadores en `FloatingTabBar` (hilo UI):**
+     - En `Home` (`isHomeTab === true`): `effectiveProgress = Math.max(sheetProgress.value, scrollProgress.value)`. `isHidden = Boolean(tabBarVisibility?.isSheetExpanded || tabBarVisibility?.isScrollHidden)`.
+     - Fuera de `Home`: `effectiveProgress = scrollProgress.value`. `isHidden = Boolean(tabBarVisibility?.isScrollHidden)`.
+     - Ambas fuentes alimentan exactamente la misma física `interpolate` (`translateY: 0 -> hiddenOffsetY`, `opacity: 1 -> 0`) y `pointerEvents={isHidden ? 'none' : 'box-none'}`.
+   - **En `PokemonNewsSheet`:** cuando `handleSheetChange(0)` ancla el sheet de vuelta en `30%`, llamar `tabBarVisibility?.setSheetExpanded(false)` y `tabBarVisibility?.resetScrollHide()` para garantizar que el Tab Bar siempre reaparezca limpiamente al bajar el sheet.
+
+2. **Hook liviano `useTabBarScroll` (`src/shared/components/useTabBarScroll.ts`, re-exportado en `src/shared/components/index.ts`):**
+   - **Constantes nombradas anti-parpadeo:**
+     - `TOP_ALWAYS_VISIBLE_OFFSET = 16` (`offsetY <= topThreshold` → siempre mostrar)
+     - `HIDE_SCROLL_DELTA = 12` (desplazamiento acumulado hacia abajo `> 12px` → ocultar)
+     - `SHOW_SCROLL_DELTA = 8` (desplazamiento acumulado hacia arriba `> 8px` → mostrar)
+     - `BOTTOM_BOUNCE_TOLERANCE = 24` (ignorar eventos en la franja final `offsetY + viewportHeight >= contentHeight - 24` para bloquear el *overscroll bounce* al tocar fondo)
+     - `MIN_SCROLLABLE_OVERFLOW = 32` (si `contentHeight - viewportHeight < 32`, no ocultar nunca)
+     - `HIDE_DURATION_MS = 220`, `SHOW_DURATION_MS = 200`, `SCROLL_EVENT_THROTTLE_MS = 16`.
+   - **Algoritmo sin re-renders JS (100% basado en `useRef` + `SharedValue`):**
+     1. Ignorar `offsetY < 0` (rebote superior iOS / pull-to-refresh).
+     2. Si `contentHeight > 0 && viewportHeight > 0`: si el contenido no excede `viewportHeight + MIN_SCROLLABLE_OVERFLOW`, mantener visible; si `offsetY + viewportHeight >= contentHeight - BOTTOM_BOUNCE_TOLERANCE`, actualizar `lastOffsetYRef` e ignorar el rebote inferior.
+     3. Si `offsetY <= topThreshold`: si estaba oculto, disparar `scrollHideProgress -> 0` y `setScrollHidden(false)`.
+     4. Calcular `delta = offsetY - lastOffsetYRef.current`; si cambia de signo respecto a `accumulatedDeltaRef`, reiniciar el acumulador a `delta`, de lo contrario acumular `accumulatedDeltaRef += delta`.
+     5. Si `accumulatedDelta > HIDE_SCROLL_DELTA` y `!isHiddenRef` → `scrollHideProgress.value = withTiming(1, { duration: 220 })`, `setScrollHidden(true)`.
+     6. Si `accumulatedDelta < -SHOW_SCROLL_DELTA` y `isHiddenRef` → `scrollHideProgress.value = withTiming(0, { duration: 200 })`, `setScrollHidden(false)`.
+   - **Retorno DRY (ahorra líneas en las vistas cerca de `180 LOC`):**
+     `{ onScroll, scrollEventThrottle: 16, bottomClearance, resetTabBar }`, donde `bottomClearance = metrics.floatingTabBar.clearance + Math.max(insets.bottom, spacing.xs)`.
+   - **Caso especial `PokemonDetailView` (`usePokemonDetailParallax.ts`):**
+     - `PokemonDetailView` usa un único `<Animated.ScrollView>` con `useAnimatedScrollHandler` (las 4 pestañas `About`/`Stats`/`Moves`/`Encounters` viven dentro de `sheetSurface`, sin listas verticales anidadas) y realiza un `scrollTo({ y: initialScrollOffset, animated: false })` inicial al montarse (`initialScrollOffset ≈ 0.30 * screenHeight`).
+     - Por ello, la detección direccional con la misma histéresis (`HIDE_SCROLL_DELTA = 12`, `SHOW_SCROLL_DELTA = 8`, `BOTTOM_BOUNCE_TOLERANCE = 24`) se integra directamente dentro del worklet `useAnimatedScrollHandler` de `usePokemonDetailParallax.ts` usando **`isReadyShared`** (ignorando el posicionamiento inicial automático) y **`topVisibleThreshold = initialScrollOffset + 16`** (de modo que al abrir `/pokemon/[id]` o bajar la hoja al zoom `1.5×`, el Tab Bar permanezca visible, y solo se oculte al hacer `scroll down` para leer contenido!). Al cambiar de pestaña interna (`About`/`Stats`/`Moves`/`Encounters`), invocar `tabBarVisibility?.resetScrollHide()`.
+
+### 5B.3 Auditoría Completa de Todos los Contenedores Scrollables del Repositorio (LOC Reales)
+
+| # | Archivo | Contenedor | LOC actual | Riesgo `≤ 180 LOC` | `useTabBarScroll` | `bottomClearance` (`92 + insets.bottom`) | Acción requerida en `B20-UI-02` |
+|---|---|---|:---:|:---:|:---:|:---:|---|
+| 1 | `src/features/home/components/HomeView.tsx` | `<ScrollView>` | `118` | 🟢 Bajo | ✅ Sí | ✅ Ya tiene `NEWS_SHEET_CLEARANCE = 220` | Conectar `onScroll` + `scrollEventThrottle={16}` al `<ScrollView>` (convive con `PokemonNewsSheet` vía `Math.max`). |
+| 2 | `src/features/news/components/PokemonNewsSheet.tsx` | `<BottomSheet>` + `<BottomSheetFlatList>` | **`178`** | 🔴 **Alto** (`2` LOC margen) | ❌ Usa `animatedIndex` | ✅ Ya aplicado | Al colapsar (`index === 0`), llamar también `resetScrollHide()`. **Extraer `createNewsSheetStyles` a `PokemonNewsSheet.styles.ts`** para mantener `< 150` LOC. |
+| 3 | `src/features/pokedex/components/PokemonListView.tsx` | `<FlatList>` | **`170`** | 🟠 **Alto** (`10` LOC margen) | ✅ Sí | ✅ Siempre activo *(tab y `/pokemon/list`)* | Conectar `useTabBarScroll()`, aplicar `bottomClearance` en todos los modos (el Tab Bar ahora también aparece en `/pokemon/list`). **Extraer estilos a `PokemonListView.styles.ts`** para quedar `≤ 155` LOC. |
+| 4 | `src/features/stats-judge/components/StatsJudgeView.tsx` | `<ScrollView>` | `144` | 🟡 Medio | ✅ Sí | ✅ Siempre activo | Conectar `useTabBarScroll()`, llamar `resetTabBar()` al alternar entre `Desde Stats` y `Juez Rápido`. |
+| 5 | `src/features/compare/components/CompareView.tsx` | `<ScrollView>` | `158` | 🟡 Medio | ✅ Sí | ✅ Siempre activo | Conectar `useTabBarScroll()`, aplicar `bottomClearance` siempre. |
+| 6 | `src/features/pokemon-detail/components/PokemonDetailView.tsx` | `<Animated.ScrollView>` | **`168`** | 🟠 **Alto** (`12` LOC margen) | ✅ Worklet en `usePokemonDetailParallax.ts` | ✅ `bottomSpacer` dinámico (`bottomClearance`) | Integrar histéresis en `usePokemonDetailParallax.ts` (`topThreshold = initialScrollOffset + 16`, solo tras `isReady`); llamar `resetScrollHide()` al cambiar `activeTab`. Mantener `PokemonDetailView.tsx ≤ 180` LOC. |
+| 7 | `src/features/pokedex/components/TypeListContainer.tsx` | `<FlatList>` | `128` | 🟢 Bajo | ✅ Sí | ✅ Añadir `bottomClearance` | Conectar `useTabBarScroll()` + `edges={['top','left','right']}` + `paddingBottom: bottomClearance`. |
+| 8 | `src/features/pokedex/components/GenerationsListContainer.tsx` | `<FlatList>` | `99` | 🟢 Bajo | ✅ Sí | ✅ Añadir `bottomClearance` | Conectar `useTabBarScroll()` + `edges={['top','left','right']}` + `paddingBottom: bottomClearance`. |
+| 9 | `src/features/favorites/components/FavoritesView.tsx` | `<FlatList>` | `133` | 🟢 Bajo | ✅ Sí | ✅ Añadir `bottomClearance` | Conectar `useTabBarScroll()` + `edges={['top','left','right']}` + `paddingBottom: bottomClearance`. |
+| 10 | `src/features/top-tier/components/TopTierView.tsx` | `<FlatList>` | `141` | 🟢 Bajo | ✅ Sí | ✅ Añadir `bottomClearance` | Conectar `useTabBarScroll()`, llamar `resetTabBar()` en `handleToggleSortOrder` (al volver al puesto `#1`). |
+| 11 | `src/features/items/components/ItemsCatalogView.tsx` | `<FlatList>` | **`174`** | 🔴 **Alto** (`6` LOC margen) | ✅ Sí | ✅ Añadir `bottomClearance` | Conectar `useTabBarScroll()`, llamar `resetTabBar()` en `handleSelectCategory`. **Extraer `getItemLayout` o helper de cuerpo vacío a archivo auxiliar** para quedar `≤ 165` LOC. |
+| 12 | `src/features/news/components/NewsFeedView.tsx` | `<FlatList>` | `149` | 🟡 Medio | ✅ Sí | ✅ Añadir `bottomClearance` | Conectar `useTabBarScroll()`, llamar `resetTabBar()` al cambiar `selectedTopic` (cuando hace `scrollToOffset(0)`). |
+| 13 | `src/features/legal/components/PrivacyPolicyView.tsx` | `<ScrollView>` | `150` | 🟡 Medio | ✅ Sí | ✅ Actualizar `bottomSpacer` con `bottomClearance` | Conectar `useTabBarScroll()` + `edges={['top','left','right']}` + `bottomSpacer` dinámico. |
+
+- **Exclusiones explícitas (NO conectar `useTabBarScroll`):**
+  - Barras horizontales de chips/presets (`NewsTopicFilterBar`, `ItemsCategoryBar`, `JudgePresetsBar`, `JudgeStatInputRow`).
+  - Listas/scrolls internos de modales `<Modal>` (`PokemonSearchOverlayBody`, `MoveDetailCard`, `AbilityDetailCard`, `ItemDetailCard`, `ClassicJudgeGuideModal`, `NaturePickerModal`, `JudgePokemonPickerModal`, `LanguageSelectorModal`).
+
+---
+
 ## 6. Tickets Atómicos y Orden de Ejecución (`B20-`)
 
 ```mermaid
 flowchart LR
-    DATA["B20-DATA-01<br/>(02-data)<br/>National Dex #1–último"] --> UI["B20-UI-01<br/>(03-ui)<br/>FloatingTabBar + Menu + Vistas"]
-    PLAT1["B20-PLAT-01<br/>(04-platform)<br/>8 llaves × 10 idiomas (652)"] --> UI
-    UI --> PLAT2["B20-PLAT-02<br/>(04-platform)<br/>app/(tabs)/ + _layout.tsx"]
-    PLAT2 --> QA["B20-QA-01<br/>(05-qa)<br/>Gate QA + Validación Emulador"]
+    DATA["B20-DATA-01 ✅<br/>(02-data)<br/>National Dex #1–último"] --> UI1["B20-UI-01 ✅<br/>(03-ui)<br/>FloatingTabBar + Menu"]
+    PLAT1["B20-PLAT-01 ✅<br/>(04-platform)<br/>8 llaves × 10 idiomas"] --> UI1
+    UI1 --> PLAT2["B20-PLAT-02 ✅<br/>(04-platform)<br/>app/(tabs)/ + _layout.tsx"]
+    PLAT2 --> UI2["B20-UI-02 🟡<br/>(03-ui)<br/>TabBar global + useTabBarScroll<br/>+ 13 vistas scrollables"]
+    UI2 --> PLAT3["B20-PLAT-03 🟡<br/>(04-platform)<br/>Elevar TabBar a app/_layout.tsx<br/>+ tabBar=null en (tabs)"]
+    PLAT3 --> QA["B20-QA-01 🟡<br/>(05-qa)<br/>Gate QA Unificado (Track 1 + 2)"]
 ```
 
 ### Ticket `B20-DATA-01` — National Pokédex (`#001`–último) sobre Caché Compartida (`02-data`)
@@ -285,25 +403,50 @@ flowchart LR
   4. Actualizar `app/_layout.tsx` cambiando `<Stack.Screen name="index" />` por `<Stack.Screen name="(tabs)" />`, manteniendo el cerrojo monotónico `hasBooted` (Zero White Flash) y dejando todas las rutas de detalle/secundarias en el `Stack` raíz.
 - **Criterios de aceptación:** `0` lógica de negocio ni `StyleSheet` en `app/**`, `0` deep imports, `0` conflictos de rutas Expo Router, `0` dependencias npm nuevas y `npx tsc --noEmit` con `0` errores.
 
-### Ticket `B20-QA-01` — Auditoría Integral y Gate QA de Cierre (`05-qa`)
+### Ticket `B20-UI-02` *(Track 2)* — `FloatingTabBar` Global Desacoplado, `useTabBarScroll` y Adaptación de las 13 Vistas Scrollables (`03-ui`)
+- **Jurisdicción:** `src/shared/components/TabBarVisibilityContext.tsx`, `src/shared/components/useTabBarScroll.ts`, `src/shared/components/FloatingTabBar.tsx`, `src/shared/components/index.ts`, y las vistas listadas en la tabla de la Sección `5B.3` (`home`, `news`, `pokedex`, `stats-judge`, `compare`, `pokemon-detail`, `favorites`, `top-tier`, `items`, `legal`).
+- **Requisitos técnicos:**
+  1. **Ampliar `TabBarVisibilityContext.tsx`:** añadir `scrollHideProgress: SharedValue<number>`, `isScrollHidden: boolean`, `setScrollHidden(hidden)` y `resetScrollHide()` (`withTiming(0, { duration: 200 })`).
+  2. **Crear `useTabBarScroll.ts` (y exportar en `src/shared/components/index.ts` puro `.ts`):** implementar el algoritmo direccional con histéresis de la Sección `5B.2` (`HIDE_SCROLL_DELTA = 12`, `SHOW_SCROLL_DELTA = 8`, `TOP_ALWAYS_VISIBLE_OFFSET = 16`, `BOTTOM_BOUNCE_TOLERANCE = 24`, `MIN_SCROLLABLE_OVERFLOW = 32`, `0` re-renders JS durante el scroll) retornando `{ onScroll, scrollEventThrottle, bottomClearance, resetTabBar }`.
+  3. **Desacoplar `FloatingTabBar.tsx`:** eliminar `BottomTabBarProps`; recibir `{ compareCount?: number }`; usar `usePathname()` + `useRouter()`; implementar `resolveActiveRootTab(pathname)` (retornando `null` en rutas secundarias); navegar limpio con `if (router.canDismiss()) router.dismissAll(); router.navigate(targetPath);`; combinar `Math.max(sheetProgress.value, scrollProgress.value)` en `Home` y `scrollProgress.value` fuera de `Home`; resetear `scrollHideProgress -> 0` en cada cambio de `pathname`. Mantener `0` imports desde `@/features/*` dentro de `src/shared/**`, `0` dependencias nuevas y endurecimiento Android Fabric intacto.
+  4. **Conectar las 13 pantallas de la Sección `5B.3`:**
+     - Conectar `useTabBarScroll` y `bottomClearance` (`metrics.floatingTabBar.clearance + Math.max(insets.bottom, spacing.xs)`) + `edges={['top','left','right']}` en `HomeView`, `PokemonListView` (tanto tab como `/pokemon/list`), `StatsJudgeView`, `CompareView`, `TypeListContainer`, `GenerationsListContainer`, `FavoritesView`, `TopTierView`, `ItemsCatalogView`, `NewsFeedView` y `PrivacyPolicyView`.
+     - Integrar detección direccional worklet en `usePokemonDetailParallax.ts` (`topThreshold = initialScrollOffset + 16`, ignorando el `scrollTo` inicial previo a `isReady`), actualizar `bottomSpacer` de `PokemonDetailView` con `bottomClearance` y llamar `resetScrollHide()` al cambiar entre `About`/`Stats`/`Moves`/`Encounters`.
+     - En `PokemonNewsSheet.tsx`, llamar `resetScrollHide()` al volver a índice `0`.
+     - **Control estricto de `≤ 180 LOC`:** extraer estilos/helpers en archivos al límite (`PokemonNewsSheet.tsx` `178` LOC → `PokemonNewsSheet.styles.ts`, `ItemsCatalogView.tsx` `174` LOC, `PokemonListView.tsx` `170` LOC → `PokemonListView.styles.ts`, `PokemonDetailView.tsx` `168` LOC).
+- **Criterios de aceptación:** `0` archivos UI > `180` LOC, `0` StyleSheets estáticos, `0` colores/textos hardcodeados, `0` `any`, `0` imports de `@/features/*` en `src/shared/**`, barrels `.ts` puros, `0` llaves i18n nuevas, `0` dependencias npm nuevas y comentarios bilingües EN/ES.
+
+### Ticket `B20-PLAT-03` *(Track 2)* — Elevación del Shell Global a `app/_layout.tsx` y `tabBar={() => null}` en `app/(tabs)/_layout.tsx` (`04-platform`)
+- **Jurisdicción:** `app/_layout.tsx`, `app/(tabs)/_layout.tsx` (y verificar wrappers de `app/(tabs)/` si `bottomTabClearance` pasa a ser automático).
+- **Requisitos técnicos:**
+  1. En `app/(tabs)/_layout.tsx`: retirar `TabBarVisibilityProvider`, `FloatingTabBar` y `useCompareStore`; pasar `tabBar={renderEmptyTabBar}` (`const renderEmptyTabBar = (): null => null;`) manteniendo intactos `detachInactiveScreens={false}` y `screenOptions={{ headerShown: false, lazy: true }}`.
+  2. En `app/_layout.tsx`: importar `useCompareStore` vía barrel `@/features/compare` y `FloatingTabBar`, `TabBarVisibilityProvider` vía `@/shared/components`; envolver el árbol bajo `isBootReady` con `<TabBarVisibilityProvider>` renderizando `<Stack screenOptions={stackScreenOptions}>...</Stack>` seguido de `<FloatingTabBar compareCount={compareCount} />`, preservando intactos `hasBooted` (Zero White Flash), `NavigationThemeProvider` y `StatusBar`.
+- **Criterios de aceptación:** `0` lógica de negocio ni `StyleSheet` en `app/**`, `0` deep imports, `0` dependencias npm nuevas, `npx tsc --noEmit` verde y modales nativos cubriendo el Tab Bar sin regresiones.
+
+### Ticket `B20-QA-01` *(Gate Unificado Track 1 + Track 2)* — Auditoría Integral y Gate QA de Cierre (`05-qa`)
 - **Entregable:** `docs/audit/32_CYCLE20_FLOATING_TAB_BAR_QA.md`.
 - **Verificaciones automatizadas obligatorias:**
   1. `npx tsc --noEmit` (`0` errores) y `npx expo-doctor` (`18/18` checks).
   2. `0` dependencias npm nuevas en `package.json`.
   3. Paridad estricta **`652 / 652` llaves × 10 idiomas**, `0` valores vacíos, `0` llaves huérfanas.
-  4. `100%` barrels `.ts` puros, `0` deep imports, `0` ciclos en DAG, `0` RN/Expo en `02-data`, `0` `any`, `0` StyleSheets estáticos, `0` archivos UI > `180` LOC, `100%` comentarios EN/ES.
-  5. Test unitario/offline de `adaptSearchIndexToNationalPokedex` validando orden ascendente `#1 → último < 10000`, exclusión de IDs `>= 10001`, deduplicación y URL de artwork oficial.
+  4. `100%` barrels `.ts` puros, `0` deep imports, `0` imports de `@/features/*` en `src/shared/**`, `0` ciclos en DAG, `0` RN/Expo en `02-data`, `0` `any`, `0` StyleSheets estáticos, **`0` archivos UI > `180` LOC** (verificando explícitamente `PokemonNewsSheet`, `ItemsCatalogView`, `PokemonListView`, `PokemonDetailView` y `FloatingTabBar`), `100%` comentarios EN/ES.
+  5. Pruebas unitarias/offline verificando:
+     - `adaptSearchIndexToNationalPokedex` (orden `#1 → último < 10000`, exclusión `>= 10001`, deduplicación y artwork oficial).
+     - `resolveActiveRootTab` (mapeo exacto de los 4 tabs raíz y `null` para rutas secundarias/detalle).
+     - Lógica pura de histéresis de `useTabBarScroll` (bajar `> 12px` oculta, subir `> 8px` muestra, `offsetY <= 16` siempre visible, ignora `offsetY < 0`, listas cortas y rebote inferior).
 
 ---
 
-## 7. Matriz de Validación Manual Obligatoria en Emulador (Android + iOS)
+## 7. Matriz de Validación Manual Obligatoria en Emulador (Track 1 + Track 2 · Android + iOS)
 
 | # | Escenario a validar en emulador | Resultado esperado (PASS) |
 |---|---|---|
 | 1 | **Layout de cápsula en `360dp` (Claro y Oscuro)** | Los 5 botones (`Home`, `Pokédex`, `IV Check`, `Compare`, `Menu`) se leen sin truncamiento ni solapamiento, con punto indicador bajo el activo, despegados de bordes laterales e inferior sobre la barra del sistema (`safeArea`), y sin artefactos rectangulares en Android Oscuro. |
 | 2 | **Cabecera Home limpia + resto intacto** | Sin botones de Tema ni Idioma arriba en `Home`; buscador, `3×2` `CategoryCard`, tarjeta `IV Check`, enlace `Privacy Policy` y `PokemonNewsSheet` sin cambios no solicitados. |
-| 3 | **Gesto de `PokemonNewsSheet` ↔ `FloatingTabBar`** | En reposo (`30%`), título `"Pokémon News"` y 1.ª noticia visibles sobre la cápsula. Al arrastrar hacia arriba (`90%`), la cápsula se desliza suavemente hacia abajo fuera de pantalla (`pointerEvents="none"`). Al bajar el sheet, regresa con suavidad. |
+| 3 | **Gesto de `PokemonNewsSheet` ↔ `FloatingTabBar`** | En reposo (`30%`), título `"Pokémon News"` y 1.ª noticia visibles sobre la cápsula. Al arrastrar hacia arriba (`90%`), la cápsula se desliza suavemente hacia abajo fuera de pantalla (`pointerEvents="none"`). Al bajar el sheet, regresa con suavidad sin conflicto con el scroll del cuerpo de Home. |
 | 4 | **National Pokédex (`#001`–último)** | Tocar **Pokédex** lista desde `#001 Bulbasaur` en orden ascendente hasta la última especie nacional (sin variedades `10001+`), con scroll fluido, *long press* Quick Preview funcional y último elemento totalmente visible sobre la cápsula. `/types` y `/generations` siguen intactos con botón `← Back`. |
 | 5 | **Preservación estricta de estado + 0 refetches** | Ingresar valores en **IV Check**, añadir Pokémon en **Compare**, avanzar scroll en **Pokédex** → alternar entre las 4 pestañas varias veces → todo el estado y scroll permanecen intactos sin nuevas peticiones HTTP ni pantallas en blanco. |
-| 6 | **Menú flotante (`Menu`) desde cualquier pestaña** | Desde `Home`, `Pokédex`, `IV Check` y `Compare`, tocar **Menu** abre el panel compacto con **Apariencia**, **Idioma** y **Privacidad**; cambiar tema (Sistema/Claro/Oscuro) o idioma (10 idiomas) actualiza toda la app en caliente sin desmontar pestañas ni perder estado. |
-| 7 | **Ocultamiento en rutas detalle y overlays** | Abrir `/pokemon/[id]`, `/news`, `/items`, `/favorites`, `/top-tier`, `/types`, `/generations`, `/privacy` o `PokemonSearchOverlay` oculta el Tab Bar; al volver (`Back`), reaparece en la pestaña exacta. Desde `/pokemon/[id]`, pulsar *Evaluar IVs* abre `IV Check` precargado con ese Pokémon. |
+| 6 | **Menú flotante (`Menu`) desde cualquier pantalla** | Desde las 4 pestañas raíz y desde rutas secundarias (`/pokemon/[id]`, `/items`, `/news`, etc.), tocar **Menu** abre el panel compacto con **Apariencia**, **Idioma** y **Privacidad**; cambiar tema (Sistema/Claro/Oscuro) o idioma (10 idiomas) actualiza toda la app en caliente sin desmontar pestañas ni perder estado. |
+| 7 | **Persistencia global y salto limpio desde rutas secundarias** | Entrar a `/pokemon/[id]`, `/pokemon/list`, `/types`, `/generations`, `/favorites`, `/top-tier`, `/items`, `/news` y `/privacy`: el `FloatingTabBar` permanece visible con ninguno de los 4 tabs marcado como activo. Tocar cualquiera de los 4 tabs vuelve limpio a esa pestaña conservando su estado y sin dejar pantallas apiladas colgadas al pulsar `Back`. |
+| 8 | **Auto-hide suave por `scroll down` y protección anti-parpadeo** | En todas las pantallas scrollables (incluidas las 4 pestañas, listas secundarias y `PokemonDetailView` en `About`/`Stats`/`Moves`/`Encounters`): hacer `scroll down` desliza el Tab Bar hacia abajo (`pointerEvents="none"`); hacer `scroll up` o volver al tope lo hace reaparecer. Sin parpadeo al tocar el fondo (*overscroll bounce*), sin ocultarse al abrir `/pokemon/[id]` (`initialScrollOffset`), y reaparece automáticamente al cambiar de ruta o de pestaña interna del detalle. |
+| 9 | **Último elemento accesible y modales nativos intactos** | En las 13 vistas scrollables, el último ítem/botón queda completamente accesible sobre la cápsula gracias a `bottomClearance`. Abrir `PokemonSearchOverlay`, `MoveDetailModal`, `AbilityDetailModal`, `ItemDetailModal`, `PokemonQuickPreviewModal`, `FloatingMenuModal`, `ThemeSelectorModal` o `LanguageSelectorModal` cubre por completo el Tab Bar sin regresiones visuales ni táctiles. |
