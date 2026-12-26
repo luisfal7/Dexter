@@ -19,6 +19,16 @@ export {
     isPokemonTypeName,
 } from './pokedex.adapter';
 export {
+    getContrastRatio,
+    getRelativeLuminance,
+    resolvePokemonCardPalette,
+} from './pokemonCardPalette';
+export {
+    FALLBACK_POKEMON_COLOR_PAIRS,
+    POKEMON_PRIMARY_COLORS,
+    getPokemonPrimaryColorPair,
+} from './pokemonPrimaryColors';
+export {
     DEFAULT_POKEMON_TYPE,
     fetchAllPokemonIndex,
     fetchPokemonByGeneration,

@@ -34,6 +34,19 @@ export interface PokemonTypeCatalogItem {
     name: PokemonTypeName;
 }
 
+// English: Ordered tuple of the two primary body colors extracted for a Pokémon (#RRGGBB)
+// Español: Tupla ordenada con los dos colores corporales primarios extraídos de un Pokémon (#RRGGBB)
+export type PokemonColorPair = readonly [string, string];
+
+// English: WCAG-verified dual-gradient palette and independent text colors for a Pokémon card
+// Español: Paleta de gradiente dual verificada con WCAG y colores de texto independientes para una tarjeta Pokémon
+export interface PokemonCardPalette {
+    topColor: string;
+    bottomColor: string;
+    idTextColor: string;
+    nameTextColor: string;
+}
+
 // English: Filter and mode parameters accepted by the Pokémon list facade hook
 // Español: Parámetros de filtrado y modo aceptados por el hook fachada de lista de Pokémon
 export interface UsePokemonListParams {
