@@ -1,9 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { metrics, radii, spacing, typography, type ColorPalette } from '@/shared/theme';
+import { radii, spacing, typography, type ColorPalette } from '@/shared/theme';
 
-// English: Border width constant for the discrete partial-catalog notice banner
-// Español: Constante de grosor de borde para el aviso discreto de catálogo parcial
+// English: Border width and horizontal screen padding constants calibrated for 360dp cards
+// Español: Constantes de grosor de borde y margen lateral calibradas para tarjetas en 360dp
 const BANNER_BORDER_WIDTH = 1;
+const SECTION_HORIZONTAL_PADDING = spacing.base;
 
 // English: Builds reactive styles for TopTierView using active theme colors
 // Español: Construye estilos reactivos para TopTierView usando colores activos del tema
@@ -14,12 +15,18 @@ export const createTopTierViewStyles = (colors: ColorPalette) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      paddingHorizontal: metrics.screenHorizontalPadding,
-      paddingVertical: spacing.md,
+      gap: spacing.sm,
+      paddingHorizontal: SECTION_HORIZONTAL_PADDING,
+      paddingTop: spacing.xs,
+      paddingBottom: spacing.sm,
     },
-    infoText: { ...typography.bodyBold, color: colors.textMuted, flex: 1, marginRight: spacing.sm },
+    infoText: {
+      ...typography.caption,
+      color: colors.textMuted,
+      flex: 1,
+    },
     partialBanner: {
-      marginHorizontal: metrics.screenHorizontalPadding,
+      marginHorizontal: SECTION_HORIZONTAL_PADDING,
       marginBottom: spacing.sm,
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.sm,
@@ -29,7 +36,7 @@ export const createTopTierViewStyles = (colors: ColorPalette) =>
       borderColor: colors.border,
     },
     partialBannerText: { ...typography.caption, color: colors.textMuted, textAlign: 'center' },
-    listContent: { paddingBottom: spacing.xl },
+    listContent: { paddingTop: spacing.xs },
     retryButton: {
       backgroundColor: colors.accentPurple,
       paddingHorizontal: spacing.xl,

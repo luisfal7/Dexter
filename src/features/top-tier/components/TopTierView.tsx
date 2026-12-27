@@ -4,13 +4,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { EmptyState, LoadingState, ScreenHeader, useTabBarScroll } from '@/shared/components';
 import { useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
-import type { TopTierPokemon, TopTierSortOrder } from '../types';
+import type { TopTierPokemon, TopTierSortOrder, TopTierStatMetric } from '../types';
 import { TOP_TIER_ROW_STRIDE, TopTierItem } from './TopTierItem';
+import { TOP_TIER_METRIC_LABEL_KEYS, TopTierMetricBar } from './TopTierMetricBar';
 import { TopTierSortButton } from './TopTierSortButton';
 import { createTopTierViewStyles } from './TopTierView.styles';
 
-// English: Virtualization tuning constants for 1,300+ row FlatList rendering at 60fps
-// Español: Constantes de ajuste de virtualización para renderizar más de 1,300 filas en FlatList a 60fps
+// English: Virtualization tuning constants for 1,350+ row 3D FlatList rendering at 60fps
+// Español: Constantes de ajuste de virtualización para renderizar +1,350 filas 3D en FlatList a 60fps
 const INITIAL_NUM_TO_RENDER = 12;
 const MAX_TO_RENDER_PER_BATCH = 15;
 const LIST_WINDOW_SIZE = 7;
@@ -18,12 +19,15 @@ const UPDATE_CELLS_BATCHING_PERIOD_MS = 50;
 const RETRY_ACTIVE_OPACITY = 0.8;
 const TAB_SAFE_AREA_EDGES = ['top', 'left', 'right'] as const;
 
-// English: Strictly typed props for the pure presentational TopTierView component
-// Español: Props estrictamente tipadas para el componente presentacional puro TopTierView
+// English: Strictly typed props for the pure presentational multi-stat TopTierView component
+// Español: Props estrictamente tipadas para el componente presentacional puro multi-stat TopTierView
 export interface TopTierViewProps {
   pokemonList: readonly TopTierPokemon[];
   totalAvailable: number;
   isPartial: boolean;
+  selectedMetric: TopTierStatMetric;
+  onSelectMetric: (metric: TopTierStatMetric) => void;
+  getStatValue: (item: TopTierPokemon, metric: TopTierStatMetric) => number;
   sortOrder: TopTierSortOrder;
   isLoading: boolean;
   isRefetching: boolean;
@@ -46,33 +50,55 @@ const getItemLayout = (
   index,
 });
 
-// English: Pure presentational full-catalog Top Tier ranking view with O(1) virtualization and pull-to-refresh
-// Español: Vista presentacional pura del ranking Top Tier completo con virtualización O(1) y pull-to-refresh
+// English: Presentational multi-stat Top Tier view with 7 metric chips, sort pill, and 3D O(1) FlatList
+// Español: Vista presentacional multi-stat Top Tier con 7 chips de métricas, píldora de orden y FlatList 3D O(1)
 const TopTierViewComponent: React.FC<TopTierViewProps> = ({
-  pokemonList, totalAvailable, isPartial, sortOrder, isLoading, isRefetching, isError,
-  onToggleSortOrder, onRefresh, onSelectPokemon, onLongPressPokemon, onBack,
+  pokemonList, totalAvailable, isPartial, selectedMetric, onSelectMetric, getStatValue,
+  sortOrder, isLoading, isRefetching, isError, onToggleSortOrder, onRefresh,
+  onSelectPokemon, onLongPressPokemon, onBack,
 }) => {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = useThemedStyles(createTopTierViewStyles);
   const { onScroll, scrollEventThrottle, bottomClearance, resetTabBar } = useTabBarScroll();
   const listRef = useRef<FlatList<TopTierPokemon>>(null);
+  const activeMetricLabel = t(TOP_TIER_METRIC_LABEL_KEYS[selectedMetric]);
+  const formattedCount = pokemonList.length.toLocaleString();
 
-  // English: Alternates sort direction, restores tab bar visibility, and scrolls back to rank #1
-  // Español: Alterna la dirección de ordenamiento, restaura el Tab Bar y desplaza al puesto #1
+  // English: Switches ranking metric, restores tab bar visibility, and jumps cleanly to rank #1
+  // Español: Cambia la métrica de ranking, restaura visibilidad del Tab Bar y salta al puesto #1
+  const handleSelectMetric = useCallback(
+    (metric: TopTierStatMetric): void => {
+      onSelectMetric(metric);
+      resetTabBar();
+      listRef.current?.scrollToOffset({ offset: 0, animated: false });
+    },
+    [onSelectMetric, resetTabBar]
+  );
+
+  // English: Alternates sort direction, restores tab bar visibility, and jumps cleanly to rank #1
+  // Español: Alterna la dirección de ordenamiento, restaura el Tab Bar y salta al puesto #1
   const handleToggleSortOrder = useCallback((): void => {
     onToggleSortOrder();
     resetTabBar();
-    listRef.current?.scrollToOffset({ offset: 0, animated: true });
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
   }, [onToggleSortOrder, resetTabBar]);
 
-  // English: Renders an individual memoized row without inline press or long-press closures
-  // Español: Renderiza una fila memoizada individual sin closures inline en onPress ni onLongPress
+  // English: Renders an individual memoized 3D row with zero inline press or long-press closures
+  // Español: Renderiza una fila 3D memoizada individual sin closures inline en onPress ni onLongPress
   const renderItem = useCallback(
     ({ item, index }: ListRenderItemInfo<TopTierPokemon>) => (
-      <TopTierItem item={item} rank={index + 1} onPress={onSelectPokemon} onLongPress={onLongPressPokemon} />
+      <TopTierItem
+        item={item}
+        rank={index + 1}
+        selectedMetric={selectedMetric}
+        statValue={getStatValue(item, selectedMetric)}
+        sortOrder={sortOrder}
+        onPress={onSelectPokemon}
+        onLongPress={onLongPressPokemon}
+      />
     ),
-    [onLongPressPokemon, onSelectPokemon]
+    [getStatValue, onLongPressPokemon, onSelectPokemon, selectedMetric, sortOrder]
   );
 
   // English: Extracts stable unique keys from numeric Pokémon identifiers
@@ -84,9 +110,13 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
       <ScreenHeader title={t('topTier.title')} onBack={onBack} backAccessibilityLabel={t('common.back')} />
 
       <View style={styles.controls}>
-        <Text style={styles.infoText}>{t('topTier.rankingInfo', { count: pokemonList.length })}</Text>
+        <Text style={styles.infoText} numberOfLines={2}>
+          {t('topTier.rankingInfo', { metric: activeMetricLabel, count: formattedCount })}
+        </Text>
         <TopTierSortButton sortOrder={sortOrder} onPress={handleToggleSortOrder} />
       </View>
+
+      <TopTierMetricBar selectedMetric={selectedMetric} onSelectMetric={handleSelectMetric} />
 
       {isPartial && pokemonList.length > 0 ? (
         <View style={styles.partialBanner}>
@@ -121,7 +151,9 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
           maxToRenderPerBatch={MAX_TO_RENDER_PER_BATCH}
           windowSize={LIST_WINDOW_SIZE}
           updateCellsBatchingPeriod={UPDATE_CELLS_BATCHING_PERIOD_MS}
-          removeClippedSubviews
+          // English: Disabled to prevent Android Fabric OEM clipping on 3D pop-out card artwork
+          // Español: Desactivado para evitar recortes OEM en Android Fabric sobre el artwork 3D sobresaliente
+          removeClippedSubviews={false}
           refreshControl={
             <RefreshControl
               refreshing={isRefetching}
@@ -141,6 +173,6 @@ const TopTierViewComponent: React.FC<TopTierViewProps> = ({
   );
 };
 
-// English: Memoized export keeping ranking list transitions smooth
-// Español: Exportación memoizada que mantiene fluidas las transiciones de la lista de ranking
+// English: Memoized export keeping multi-stat ranking list transitions smooth
+// Español: Exportación memoizada que mantiene fluidas las transiciones de la lista de ranking multi-stat
 export const TopTierView = React.memo(TopTierViewComponent);

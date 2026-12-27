@@ -209,6 +209,26 @@ const rawPalette = {
   qaDarkJudgeBg: 'rgba(14, 165, 164, 0.18)',
   qaDarkJudgeBorder: 'rgba(58, 210, 208, 0.40)',
   qaDarkJudgeAccent: '#3AD2D0',
+
+  // English: Metallic podium medal colors and integrated Top Tier sort pill surfaces
+  // Español: Colores metálicos de medallas de podio y superficies de la píldora de orden en Top Tier
+  medalGold: '#F4C430',
+  medalGoldRim: '#C9930B',
+  medalSilver: '#D4DBE3',
+  medalSilverRim: '#8C99A8',
+  medalBronze: '#D68B50',
+  medalBronzeRim: '#995826',
+  medalDarkGold: '#E8B828',
+  medalDarkGoldRim: '#A67A08',
+  medalDarkSilver: '#B8C4D0',
+  medalDarkSilverRim: '#707D8C',
+  medalDarkBronze: '#C47B43',
+  medalDarkBronzeRim: '#854B1E',
+  medalText: '#1F252E',
+  topTierSortLightBorder: 'rgba(124, 83, 140, 0.30)',
+  topTierSortDarkBg: 'rgba(192, 148, 212, 0.18)',
+  topTierSortDarkBorder: 'rgba(192, 148, 212, 0.38)',
+  topTierSortDarkText: '#D4B3E8',
 } as const;
 
 // English: Shared Pokémon type color dictionary invariant across color schemes
@@ -401,6 +421,20 @@ export interface ColorPalette {
     darkBadgeBg: string;
   };
   quickAccess: Record<HomeQuickAccessKey, QuickAccessToken>;
+  topTierMedals: {
+    gold: string;
+    goldRim: string;
+    silver: string;
+    silverRim: string;
+    bronze: string;
+    bronzeRim: string;
+    medalText: string;
+  };
+  topTierSort: {
+    bg: string;
+    border: string;
+    text: string;
+  };
 }
 
 // English: Light mode semantic color palette
@@ -570,6 +604,20 @@ export const lightColors: ColorPalette = {
     compare: { bg: rawPalette.qaLightCompareBg, border: rawPalette.qaLightCompareBorder, accent: rawPalette.qaLightCompareAccent },
     statsJudge: { bg: rawPalette.qaLightJudgeBg, border: rawPalette.qaLightJudgeBorder, accent: rawPalette.qaLightJudgeAccent },
   },
+  topTierMedals: {
+    gold: rawPalette.medalGold,
+    goldRim: rawPalette.medalGoldRim,
+    silver: rawPalette.medalSilver,
+    silverRim: rawPalette.medalSilverRim,
+    bronze: rawPalette.medalBronze,
+    bronzeRim: rawPalette.medalBronzeRim,
+    medalText: rawPalette.medalText,
+  },
+  topTierSort: {
+    bg: rawPalette.qaLightTopBg,
+    border: rawPalette.topTierSortLightBorder,
+    text: rawPalette.qaLightTopAccent,
+  },
 };
 
 // English: Dark mode semantic color palette
@@ -738,6 +786,20 @@ export const darkColors: ColorPalette = {
     items: { bg: rawPalette.qaDarkItemsBg, border: rawPalette.qaDarkItemsBorder, accent: rawPalette.qaDarkItemsAccent },
     compare: { bg: rawPalette.qaDarkCompareBg, border: rawPalette.qaDarkCompareBorder, accent: rawPalette.qaDarkCompareAccent },
     statsJudge: { bg: rawPalette.qaDarkJudgeBg, border: rawPalette.qaDarkJudgeBorder, accent: rawPalette.qaDarkJudgeAccent },
+  },
+  topTierMedals: {
+    gold: rawPalette.medalDarkGold,
+    goldRim: rawPalette.medalDarkGoldRim,
+    silver: rawPalette.medalDarkSilver,
+    silverRim: rawPalette.medalDarkSilverRim,
+    bronze: rawPalette.medalDarkBronze,
+    bronzeRim: rawPalette.medalDarkBronzeRim,
+    medalText: rawPalette.medalText,
+  },
+  topTierSort: {
+    bg: rawPalette.topTierSortDarkBg,
+    border: rawPalette.topTierSortDarkBorder,
+    text: rawPalette.topTierSortDarkText,
   },
 };
 

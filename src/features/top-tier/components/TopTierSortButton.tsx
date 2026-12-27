@@ -1,50 +1,57 @@
-import React from 'react';
-import { TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useCallback } from 'react';
+import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { triggerLightImpact } from '@/shared/platform';
 import {
   metrics,
   radii,
+  spacing,
+  typography,
   useTheme,
   useThemedStyles,
   type ColorPalette,
-  type ShadowPalette,
 } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type { TopTierSortOrder } from '../types';
 
-// English: Layout constants for the circular sort toggle button
-// Español: Constantes de diseño para el botón circular de ordenamiento
-const SORT_BUTTON_SIZE = 40;
-const SORT_BUTTON_ACTIVE_OPACITY = 0.8;
+// English: Layout constants for the compact integrated Top Tier sort pill
+// Español: Constantes de diseño para la píldora compacta integrada de ordenamiento en Top Tier
+const SORT_PILL_ACTIVE_OPACITY = 0.78;
+const SORT_PILL_BORDER_WIDTH = 1;
+const SORT_PILL_PADDING_HORIZONTAL = 10;
+const SORT_PILL_PADDING_VERTICAL = 6;
 
-// English: Strictly typed props for the extracted TopTierSortButton component
-// Español: Props estrictamente tipadas para el componente extraído TopTierSortButton
+// English: Strictly typed props for the redesigned TopTierSortButton pill component
+// Español: Props estrictamente tipadas para el componente píldora rediseñado TopTierSortButton
 export interface TopTierSortButtonProps {
   sortOrder: TopTierSortOrder;
   onPress: () => void;
 }
 
-// English: Builds reactive styles for TopTierSortButton from active theme tokens
-// Español: Construye estilos reactivos para TopTierSortButton desde tokens activos del tema
-const createTopTierSortButtonStyles = (
-  colors: ColorPalette,
-  _isDark: boolean,
-  shadows: ShadowPalette
-) =>
+// English: Builds reactive flat-border styles for the integrated TopTierSortButton pill
+// Español: Construye estilos reactivos con borde plano para la píldora integrada TopTierSortButton
+const createTopTierSortButtonStyles = (colors: ColorPalette) =>
   StyleSheet.create({
-    button: {
-      backgroundColor: colors.accentPurple,
-      width: SORT_BUTTON_SIZE,
-      height: SORT_BUTTON_SIZE,
-      borderRadius: radii.pill,
-      justifyContent: 'center',
+    pill: {
+      flexDirection: 'row',
       alignItems: 'center',
-      ...shadows.md,
+      gap: spacing.xs,
+      borderRadius: radii.pill,
+      paddingHorizontal: SORT_PILL_PADDING_HORIZONTAL,
+      paddingVertical: SORT_PILL_PADDING_VERTICAL,
+      backgroundColor: colors.topTierSort.bg,
+      borderWidth: SORT_PILL_BORDER_WIDTH,
+      borderColor: colors.topTierSort.border,
+      flexShrink: 0,
+    },
+    label: {
+      ...typography.micro,
+      color: colors.topTierSort.text,
     },
   });
 
-// English: Pure presentational sort toggle kept outside TopTierView render body to preserve identity
-// Español: Botón presentacional puro de ordenamiento mantenido fuera del render de TopTierView para preservar identidad
+// English: Compact integrated pill toggling descending (Highest First) and ascending (Lowest First) order
+// Español: Píldora compacta integrada que alterna orden descendente (Mayor a menor) y ascendente (Menor a mayor)
 const TopTierSortButtonComponent: React.FC<TopTierSortButtonProps> = ({
   sortOrder,
   onPress,
@@ -54,11 +61,16 @@ const TopTierSortButtonComponent: React.FC<TopTierSortButtonProps> = ({
   const styles = useThemedStyles(createTopTierSortButtonStyles);
   const isDescending = sortOrder === 'desc';
 
+  const handlePress = useCallback((): void => {
+    triggerLightImpact();
+    onPress();
+  }, [onPress]);
+
   return (
     <TouchableOpacity
-      style={styles.button}
-      activeOpacity={SORT_BUTTON_ACTIVE_OPACITY}
-      onPress={onPress}
+      style={styles.pill}
+      activeOpacity={SORT_PILL_ACTIVE_OPACITY}
+      onPress={handlePress}
       hitSlop={metrics.hitSlop}
       accessibilityRole="button"
       accessibilityLabel={
@@ -67,13 +79,16 @@ const TopTierSortButtonComponent: React.FC<TopTierSortButtonProps> = ({
     >
       <Ionicons
         name={isDescending ? 'arrow-down' : 'arrow-up'}
-        size={metrics.icons.lg}
-        color={colors.textInverse}
+        size={metrics.icons.xs}
+        color={colors.topTierSort.text}
       />
+      <Text style={styles.label} numberOfLines={1}>
+        {isDescending ? t('topTier.highestFirst') : t('topTier.lowestFirst')}
+      </Text>
     </TouchableOpacity>
   );
 };
 
-// English: Memoized export preventing unnecessary sort control re-renders
-// Español: Exportación memoizada que evita re-renderizados innecesarios del control de ordenamiento
+// English: Memoized export preventing unnecessary sort pill re-renders
+// Español: Exportación memoizada que evita re-renderizados innecesarios de la píldora de ordenamiento
 export const TopTierSortButton = React.memo(TopTierSortButtonComponent);

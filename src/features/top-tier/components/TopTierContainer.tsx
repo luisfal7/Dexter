@@ -7,14 +7,14 @@ import { useTopTierPokemon } from '../hooks';
 import type { TopTierPokemon } from '../types';
 import { TopTierView } from './TopTierView';
 
-// English: Container connecting the full-catalog useTopTierPokemon hook and quick preview modal with TopTierView
-// Español: Contenedor que conecta el hook de catálogo completo useTopTierPokemon y el modal de vista rápida con TopTierView
+// English: Container connecting multi-stat useTopTierPokemon hook and quick preview modal with TopTierView
+// Español: Contenedor que conecta el hook multi-stat useTopTierPokemon y vista rápida con TopTierView
 export const TopTierContainer: React.FC = () => {
   const router = useRouter();
   const { colors } = useTheme();
   const {
-    pokemonList, totalAvailable, isPartial, sortOrder, toggleSortOrder,
-    isLoading, isRefetching, isError, refetch,
+    pokemonList, totalAvailable, isPartial, selectedMetric, setSelectedMetric,
+    getTopTierStatValue, sortOrder, toggleSortOrder, isLoading, isRefetching, isError, refetch,
   } = useTopTierPokemon();
   const [previewPokemon, setPreviewPokemon] = useState<TopTierPokemon | null>(null);
 
@@ -68,6 +68,9 @@ export const TopTierContainer: React.FC = () => {
         pokemonList={pokemonList}
         totalAvailable={totalAvailable}
         isPartial={isPartial}
+        selectedMetric={selectedMetric}
+        onSelectMetric={setSelectedMetric}
+        getStatValue={getTopTierStatValue}
         sortOrder={sortOrder}
         isLoading={isLoading}
         isRefetching={isRefetching}
