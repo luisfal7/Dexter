@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import { TouchableOpacity, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
+import { formatPokemonFormName } from '@/shared/api';
 import { TypeBadge } from '@/shared/components';
 import { metrics, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
@@ -25,13 +26,6 @@ export interface FavoritePokemonCardProps {
   testID?: string;
 }
 
-// English: Formats a Pokémon name with an uppercase initial letter
-// Español: Formatea el nombre de un Pokémon con la primera letra en mayúscula
-const formatPokemonName = (name: string): string => {
-  if (name.length === 0) return name;
-  return name.charAt(0).toUpperCase() + name.slice(1);
-};
-
 // English: Private favorite card using two sibling touchables so removal never triggers navigation
 // Español: Tarjeta privada de favorito con dos touchables hermanos para que borrar nunca dispare navegación
 const FavoritePokemonCardComponent: React.FC<FavoritePokemonCardProps> = ({
@@ -45,7 +39,7 @@ const FavoritePokemonCardComponent: React.FC<FavoritePokemonCardProps> = ({
   const { colors } = useTheme();
   const styles = useThemedStyles(createFavoritePokemonCardStyles);
   const formattedId = `#${String(pokemon.id).padStart(ID_PAD_LENGTH, '0')}`;
-  const displayName = formatPokemonName(pokemon.name);
+  const displayName = formatPokemonFormName(pokemon.name);
 
   // English: Navigates to detail view when the main card body is tapped
   // Español: Navega a la vista de detalle cuando se pulsa el cuerpo principal de la tarjeta

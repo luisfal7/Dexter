@@ -51,8 +51,9 @@ const PokemonQuickPreviewCardComponent: React.FC<PokemonQuickPreviewCardProps> =
   const { colors } = useTheme();
   const styles = useThemedStyles(createPokemonQuickPreviewCardStyles);
   const displayId = detail?.id ?? pokemon.id;
+  const displaySpeciesId = detail?.speciesId ?? pokemon.id;
   const displayName = detail?.localizedName ?? formatDisplayName(pokemon.name);
-  const formattedId = `#${String(displayId).padStart(POKEDEX_ID_PAD_LENGTH, '0')}`;
+  const formattedId = `#${String(displaySpeciesId).padStart(POKEDEX_ID_PAD_LENGTH, '0')}`;
   const accentColor =
     detail && detail.types.length > 0 ? getPokemonTypeColor(detail.types[0], colors) : colors.primary;
   const isCryDisabled = cryStatus === 'unavailable' || !detail?.cryUrl;

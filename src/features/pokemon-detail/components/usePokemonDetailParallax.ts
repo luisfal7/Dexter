@@ -9,21 +9,25 @@ import {
   SHOW_DURATION_MS, SHOW_SCROLL_DELTA, TOP_ALWAYS_VISIBLE_OFFSET, useOptionalTabBarVisibility,
 } from '@/shared/components';
 import { metrics, spacing } from '@/shared/theme';
+import { FORM_SELECTOR_HEIGHT } from './PokemonFormSelector.styles';
 
-// English: Parallax scroll ratios, hero zoom thresholds, and visibility cutoff for scroll-to-expand UX
-// Español: Proporciones de desplazamiento paralaje, umbrales de zoom y corte de visibilidad para expandir al deslizar
+// English: Parallax scroll ratios, hero zoom thresholds, and form-selector fade geometry constants
+// Español: Proporciones de paralaje, umbrales de zoom y geometría de desvanecimiento del selector de formas
 const FULL_HEADER_RATIO = 0.85;
 const DEFAULT_VISIBLE_HEADER_RATIO = 0.55;
 const COLLAPSED_VISIBLE_HEADER_RATIO = 0.1;
+const MIN_VISIBLE_HEADER_WITH_FORMS = 442;
+const FORM_SELECTOR_FADE_DISTANCE = 72;
+const FORM_SELECTOR_TOUCH_CUTOFF = 48;
 const EXPANDED_IMAGE_SCALE = 1.5;
 const DEFAULT_IMAGE_SCALE = 1;
 const EXPANDED_IMAGE_TRANSLATE_Y = 50;
 const EXPANDED_COUNTER_TRANSLATE_Y = 136;
 const HERO_HIDDEN_PROGRESS_THRESHOLD = 0.7;
 
-// English: Pure UI animation hook encapsulating Reanimated parallax, hero visibility, and tab-bar scroll hide
-// Español: Hook puro de animación UI que encapsula paralaje Reanimated, visibilidad hero y ocultado del Tab Bar
-export const usePokemonDetailParallax = () => {
+// English: Pure UI animation hook encapsulating Reanimated parallax, form-selector fade, and tab-bar hide
+// Español: Hook puro de animación UI que encapsula paralaje, desvanecimiento de formas y ocultado del Tab Bar
+export const usePokemonDetailParallax = (hasFormSelector: boolean = false) => {
   const insets = useSafeAreaInsets();
   const tabBarVisibility = useOptionalTabBarVisibility();
   const scrollHideProgress = tabBarVisibility?.scrollHideProgress;
@@ -32,39 +36,46 @@ export const usePokemonDetailParallax = () => {
   const resetScrollHide = tabBarVisibility?.resetScrollHide;
 
   const scrollRef = useRef<Animated.ScrollView>(null);
+  const lastInitialOffsetRef = useRef<number | null>(null);
   const scrollY = useSharedValue(0);
   const isHeroVisibleShared = useSharedValue(true);
+  const isFormInteractiveShared = useSharedValue(true);
   const isReadyShared = useSharedValue(false);
   const lastOffsetYShared = useSharedValue(0);
   const accumulatedDeltaShared = useSharedValue(0);
   const isTabBarHiddenShared = useSharedValue(false);
   const [isReady, setIsReady] = useState(false);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
+  const [isFormSelectorInteractive, setIsFormSelectorInteractive] = useState(true);
 
   const fullHeaderHeight = metrics.screenHeight * FULL_HEADER_RATIO;
-  const defaultVisibleHeader = metrics.screenHeight * DEFAULT_VISIBLE_HEADER_RATIO;
+  const baseVisibleHeader = metrics.screenHeight * DEFAULT_VISIBLE_HEADER_RATIO;
+  const defaultVisibleHeader = hasFormSelector ? Math.max(baseVisibleHeader, MIN_VISIBLE_HEADER_WITH_FORMS) : baseVisibleHeader;
   const collapsedVisibleHeader = metrics.screenHeight * COLLAPSED_VISIBLE_HEADER_RATIO;
   const initialScrollOffset = fullHeaderHeight - defaultVisibleHeader;
   const maxScrollOffset = fullHeaderHeight - collapsedVisibleHeader;
-  const heroHiddenThreshold =
-    initialScrollOffset + (maxScrollOffset - initialScrollOffset) * HERO_HIDDEN_PROGRESS_THRESHOLD;
+  const ghostHeaderHeight = hasFormSelector ? fullHeaderHeight - FORM_SELECTOR_HEIGHT : fullHeaderHeight;
+  const heroHiddenThreshold = initialScrollOffset + (maxScrollOffset - initialScrollOffset) * HERO_HIDDEN_PROGRESS_THRESHOLD;
+  const formTouchThreshold = initialScrollOffset + FORM_SELECTOR_TOUCH_CUTOFF;
   const topVisibleThreshold = initialScrollOffset + TOP_ALWAYS_VISIBLE_OFFSET;
   const bottomClearance = metrics.floatingTabBar.clearance + Math.max(insets.bottom, spacing.xs);
 
-  // English: Positions the expandable sheet at its resting offset before enabling directional tab-bar hide
-  // Español: Posiciona la hoja expandible en su desplazamiento inicial antes de activar el ocultado direccional
+  // English: Positions sheet at resting offset once ready without yanking user scroll during form switches
+  // Español: Posiciona la hoja en reposo al cargar sin interrumpir el scroll del usuario al cambiar de forma
   useEffect(() => {
-    if (isReady && scrollRef.current) {
+    if (!isReady || !scrollRef.current) return;
+    const prevInitial = lastInitialOffsetRef.current;
+    const isNearRest = prevInitial === null || scrollY.value <= prevInitial + TOP_ALWAYS_VISIBLE_OFFSET;
+    if (prevInitial !== initialScrollOffset && isNearRest) {
       scrollRef.current.scrollTo({ y: initialScrollOffset, animated: false });
       lastOffsetYShared.value = initialScrollOffset;
       accumulatedDeltaShared.value = 0;
       isTabBarHiddenShared.value = false;
-      isReadyShared.value = true;
     }
-  }, [accumulatedDeltaShared, initialScrollOffset, isReady, isReadyShared, isTabBarHiddenShared, lastOffsetYShared]);
+    lastInitialOffsetRef.current = initialScrollOffset;
+    isReadyShared.value = true;
+  }, [accumulatedDeltaShared, initialScrollOffset, isReady, isReadyShared, isTabBarHiddenShared, lastOffsetYShared, scrollY]);
 
-  // English: Keeps worklet hidden flag aligned when route changes or detail tab switches restore the tab bar
-  // Español: Mantiene alineada la bandera del worklet cuando cambios de ruta o pestañas restauran el Tab Bar
   useEffect(() => {
     if (!isScrollHidden && isTabBarHiddenShared.value) {
       isTabBarHiddenShared.value = false;
@@ -73,15 +84,14 @@ export const usePokemonDetailParallax = () => {
   }, [accumulatedDeltaShared, isScrollHidden, isTabBarHiddenShared]);
 
   const notifyTabBarHidden = useCallback((hidden: boolean): void => { setScrollHidden?.(hidden); }, [setScrollHidden]);
-
   const resetTabBar = useCallback((): void => {
     isTabBarHiddenShared.value = false;
     accumulatedDeltaShared.value = 0;
     resetScrollHide?.();
   }, [accumulatedDeltaShared, isTabBarHiddenShared, resetScrollHide]);
 
-  // English: Tracks scroll offset on UI thread for parallax, hero threshold, and anti-jitter tab-bar auto-hide
-  // Español: Rastrea el scroll en hilo UI para paralaje, umbral hero y auto-ocultado anti-parpadeo del Tab Bar
+  // English: Tracks scroll on UI thread for parallax, hero/form thresholds, and anti-jitter tab-bar hide
+  // Español: Rastrea el scroll en hilo UI para paralaje, umbrales de hero/formas y ocultado del Tab Bar
   const scrollHandler = useAnimatedScrollHandler((event) => {
     const offsetY = event.contentOffset.y;
     scrollY.value = offsetY;
@@ -92,8 +102,13 @@ export const usePokemonDetailParallax = () => {
       runOnJS(setIsHeroVisible)(nextHeroVisible);
     }
 
-    if (!isReadyShared.value || !scrollHideProgress) return;
-    if (offsetY < 0) return;
+    const nextFormInteractive = offsetY < formTouchThreshold;
+    if (nextFormInteractive !== isFormInteractiveShared.value) {
+      isFormInteractiveShared.value = nextFormInteractive;
+      runOnJS(setIsFormSelectorInteractive)(nextFormInteractive);
+    }
+
+    if (!isReadyShared.value || !scrollHideProgress || offsetY < 0) return;
 
     const contentHeight = event.contentSize.height;
     const viewportHeight = event.layoutMeasurement.height;
@@ -123,7 +138,6 @@ export const usePokemonDetailParallax = () => {
 
     const prevAcc = accumulatedDeltaShared.value;
     const nextAcc = (prevAcc > 0 && delta > 0) || (prevAcc < 0 && delta < 0) ? prevAcc + delta : delta;
-
     if (nextAcc > HIDE_SCROLL_DELTA && !isTabBarHiddenShared.value) {
       accumulatedDeltaShared.value = 0;
       isTabBarHiddenShared.value = true;
@@ -140,23 +154,23 @@ export const usePokemonDetailParallax = () => {
   });
 
   const ghostHeaderStyle = useAnimatedStyle(() => ({ transform: [{ translateY: scrollY.value }] }));
-
   const animatedImageStyle = useAnimatedStyle(() => ({
     transform: [
       { scale: interpolate(scrollY.value, [0, initialScrollOffset], [EXPANDED_IMAGE_SCALE, DEFAULT_IMAGE_SCALE], Extrapolation.CLAMP) },
       { translateY: interpolate(scrollY.value, [0, initialScrollOffset], [EXPANDED_IMAGE_TRANSLATE_Y, 0], Extrapolation.CLAMP) },
     ],
   }));
-
-  // English: Translates the discrete sprite counter below the zoomed hero without scaling its typography
-  // Español: Traslada el contador discreto de sprites bajo el hero ampliado sin escalar su tipografía
   const animatedCounterStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: interpolate(scrollY.value, [0, initialScrollOffset], [EXPANDED_COUNTER_TRANSLATE_Y, 0], Extrapolation.CLAMP) }],
   }));
+  const animatedFormSelectorStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollY.value, [initialScrollOffset, initialScrollOffset + FORM_SELECTOR_FADE_DISTANCE], [1, 0], Extrapolation.CLAMP),
+  }));
 
   return {
-    scrollRef, fullHeaderHeight, snapOffsets: [0, initialScrollOffset, maxScrollOffset] as const,
+    scrollRef, ghostHeaderHeight, snapOffsets: [0, initialScrollOffset, maxScrollOffset] as const,
     scrollHandler, ghostHeaderStyle, animatedImageStyle, animatedCounterStyle,
-    isHeroVisible, bottomClearance, resetTabBar, markReady: () => setIsReady(true),
+    animatedFormSelectorStyle, isHeroVisible, isFormSelectorInteractive,
+    bottomClearance, resetTabBar, markReady: () => setIsReady(true),
   };
 };

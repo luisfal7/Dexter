@@ -6,24 +6,22 @@ import Animated from 'react-native-reanimated';
 import { getPokemonTypeColor, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
 import type {
-  EvolutionStage,
-  PokemonAbilitySummary,
-  PokemonDetail,
-  PokemonMoveSummary,
-  PokemonSpriteItem,
-  TypeMatchupGroups,
+  EvolutionStage, PokemonAbilitySummary, PokemonDetail, PokemonFormOption,
+  PokemonMoveSummary, PokemonSpriteItem, TypeMatchupGroups,
 } from '../types';
 import { PokemonDetailHeroGallery } from './PokemonDetailHeroGallery';
 import { PokemonDetailTabContent } from './PokemonDetailTabContent';
 import { PokemonDetailTabs, type PokemonDetailTab } from './PokemonDetailTabs';
 import { createPokemonDetailViewStyles } from './PokemonDetailView.styles';
+import { PokemonFormSelector } from './PokemonFormSelector';
 import { PokemonHeader } from './PokemonHeader';
 import { useDetailHeroGallery } from './useDetailHeroGallery';
 import { usePokemonDetailParallax } from './usePokemonDetailParallax';
 
-// English: Frame-aligned scroll throttle interval in milliseconds (60fps)
-// Español: Intervalo de muestreo de desplazamiento alineado a fotogramas en milisegundos (60fps)
+// English: Frame-aligned scroll throttle interval and stable empty varieties fallback
+// Español: Intervalo de muestreo de scroll alineado a 60fps y respaldo vacío estable de formas
 const SCROLL_EVENT_THROTTLE_MS = 16;
+const EMPTY_VARIETIES: readonly PokemonFormOption[] = [];
 
 // English: Strictly typed props for the pure presentational PokemonDetailView layout
 // Español: Props estrictamente tipadas para el layout presentacional puro PokemonDetailView
@@ -34,6 +32,8 @@ export interface PokemonDetailViewProps {
   enrichedMoves: readonly PokemonMoveSummary[];
   enrichedAbilities: readonly PokemonAbilitySummary[];
   isMovesCatalogLoading: boolean;
+  pendingFormId: number | null;
+  onSelectForm: (formId: number) => void;
   fallbackId: number;
   fallbackName: string;
   fallbackColor?: string;
@@ -50,11 +50,11 @@ export interface PokemonDetailViewProps {
   onOpenStatsJudge?: () => void;
 }
 
-// English: Presentational Pokémon detail layout orchestrating parallax hero gallery, expandable sheet, and tabs
-// Español: Layout presentacional de detalle Pokémon que orquesta galería hero paralaje, hoja expandible y pestañas
+// English: Presentational Pokémon detail layout orchestrating hero gallery, form selector, sheet, and tabs
+// Español: Layout presentacional de detalle Pokémon que orquesta galería hero, selector de formas, hoja y pestañas
 export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
   pokemon, normalHeroSprites, shinyHeroSprites, enrichedMoves, enrichedAbilities, isMovesCatalogLoading,
-  fallbackId, fallbackName, fallbackColor,
+  pendingFormId, onSelectForm, fallbackId, fallbackName, fallbackColor,
   isLoading, isFavorite, onToggleFavorite, onBackPressed, evolutionChains, hasEvolutions,
   isEvolutionLoading, onSelectEvolution, typeMatchups, isMatchupsLoading, onOpenStatsJudge,
 }) => {
@@ -65,21 +65,24 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
   const [activeTab, setActiveTab] = useState<PokemonDetailTab>('about');
   const [isShiny, setIsShiny] = useState(false);
 
-  const {
-    scrollRef, fullHeaderHeight, snapOffsets, scrollHandler, ghostHeaderStyle,
-    animatedImageStyle, animatedCounterStyle, isHeroVisible, bottomClearance, resetTabBar, markReady,
-  } = usePokemonDetailParallax();
+  const varieties = pokemon?.varieties ?? EMPTY_VARIETIES;
+  const hasFormSelector = varieties.length > 1;
+  const activePokemonId = pokemon?.id ?? fallbackId;
+  const displaySpeciesId = pokemon?.speciesId ?? fallbackId;
 
-  const displayId = pokemon?.id ?? fallbackId;
+  const {
+    scrollRef, ghostHeaderHeight, snapOffsets, scrollHandler, ghostHeaderStyle,
+    animatedImageStyle, animatedCounterStyle, animatedFormSelectorStyle,
+    isHeroVisible, isFormSelectorInteractive, bottomClearance, resetTabBar, markReady,
+  } = usePokemonDetailParallax(hasFormSelector);
+
   const activeHeroSprites = isShiny ? shinyHeroSprites : normalHeroSprites;
   const fallbackHeroUrl = isShiny
     ? pokemon?.shinyArtworkUrl ?? pokemon?.artworkUrl
     : pokemon?.artworkUrl;
-
   const heroGallery = useDetailHeroGallery({
-    pokemonId: displayId, isShiny, sprites: activeHeroSprites, fallbackArtworkUrl: fallbackHeroUrl,
+    pokemonId: activePokemonId, isShiny, sprites: activeHeroSprites, fallbackArtworkUrl: fallbackHeroUrl,
   });
-
   const accentColor =
     pokemon && pokemon.types.length > 0 ? getPokemonTypeColor(pokemon.types[0], colors) : fallbackColor ?? colors.primary;
 
@@ -92,7 +95,7 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
   }, [resetTabBar]);
 
   const sharedHeaderProps = {
-    id: displayId, name: pokemon?.localizedName ?? fallbackName,
+    id: displaySpeciesId, name: pokemon?.localizedName ?? fallbackName,
     artworkUrl: pokemon?.artworkUrl ?? '', shinyArtworkUrl: pokemon?.shinyArtworkUrl ?? '',
     types: pokemon?.types ?? [], isShiny, onToggleShiny: handleToggleShiny,
     onBackPressed, isFavorite, onToggleFavorite,
@@ -106,7 +109,7 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
           showHeroMedia
           heroContent={
             <PokemonDetailHeroGallery
-              pokemonId={displayId}
+              pokemonId={activePokemonId}
               sprites={heroGallery.sprites}
               activeIndex={heroGallery.activeIndex}
               prevIndex={heroGallery.prevIndex}
@@ -122,43 +125,41 @@ export const PokemonDetailView: React.FC<PokemonDetailViewProps> = ({
       </View>
 
       <Animated.ScrollView
-        ref={scrollRef}
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContentContainer}
-        showsVerticalScrollIndicator={false}
-        snapToOffsets={[...snapOffsets]}
-        decelerationRate="fast"
-        scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
-        onScroll={scrollHandler}
-        onLayout={markReady}
+        ref={scrollRef} style={styles.scrollView} contentContainerStyle={styles.scrollContentContainer}
+        showsVerticalScrollIndicator={false} snapToOffsets={[...snapOffsets]} decelerationRate="fast"
+        scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS} onScroll={scrollHandler} onLayout={markReady}
       >
-        {/* English: Transparent parallaxed touch layer keeping top controls (opacity 0) and Android-traversable hero swipe (opacity 1) separate with 0 duplicate images */}
-        {/* Español: Capa táctil paralaje transparente que separa controles superiores (opacidad 0) y swipe hero recorrible en Android (opacidad 1) con 0 imágenes duplicadas */}
-        <Animated.View style={[styles.ghostHeader, { height: fullHeaderHeight }, ghostHeaderStyle]}>
+        {/* English: Transparent parallaxed touch layer keeping top controls and hero swipe separate */}
+        {/* Español: Capa táctil paralaje transparente que separa controles superiores y swipe del hero */}
+        <Animated.View style={[styles.ghostHeader, { height: ghostHeaderHeight }, ghostHeaderStyle]}>
           <View style={styles.ghostHeaderControls}>
             <PokemonHeader {...sharedHeaderProps} showHeroMedia={false} />
           </View>
           {heroGallery.hasMultipleSprites ? (
             <GestureDetector gesture={heroGallery.panGesture}>
-              <View
-                style={styles.heroGestureZone}
-                collapsable={false}
-                accessible
-                accessibilityRole="adjustable"
-                accessibilityHint={t('pokemonDetail.hero.swipeHint')}
-              />
+              <View style={styles.heroGestureZone} collapsable={false} accessible accessibilityRole="adjustable" accessibilityHint={t('pokemonDetail.hero.swipeHint')} />
             </GestureDetector>
           ) : null}
         </Animated.View>
+
+        {hasFormSelector ? (
+          <Animated.View
+            style={animatedFormSelectorStyle}
+            pointerEvents={isFormSelectorInteractive ? 'auto' : 'none'}
+            collapsable={false}
+          >
+            <PokemonFormSelector varieties={varieties} activePokemonId={activePokemonId} pendingFormId={pendingFormId} onSelectForm={onSelectForm} />
+          </Animated.View>
+        ) : null}
 
         <View style={styles.sheetSurface}>
           <View style={styles.handleIndicator} />
           <PokemonDetailTabs activeTab={activeTab} onChangeTab={handleChangeTab} accentColor={accentColor}>
             <PokemonDetailTabContent
               activeTab={activeTab} pokemon={pokemon} enrichedMoves={enrichedMoves}
-              enrichedAbilities={enrichedAbilities}
-              isMovesCatalogLoading={isMovesCatalogLoading} isLoading={isLoading} isShiny={isShiny}
-              accentColor={accentColor} evolutionChains={evolutionChains} hasEvolutions={hasEvolutions}
+              enrichedAbilities={enrichedAbilities} isMovesCatalogLoading={isMovesCatalogLoading}
+              isLoading={isLoading} isShiny={isShiny} accentColor={accentColor}
+              evolutionChains={evolutionChains} hasEvolutions={hasEvolutions}
               isEvolutionLoading={isEvolutionLoading} onSelectEvolution={onSelectEvolution}
               typeMatchups={typeMatchups} isMatchupsLoading={isMatchupsLoading}
               onOpenStatsJudge={onOpenStatsJudge}

@@ -141,7 +141,7 @@ const PokemonDetailTabContentComponent: React.FC<
         hasEvolutions={hasEvolutions}
         isLoading={isEvolutionLoading}
         isShiny={isShiny}
-        currentPokemonId={pokemon.id}
+        currentPokemonId={pokemon.speciesId}
         onSelectPokemon={onSelectEvolution}
       />
     </View>

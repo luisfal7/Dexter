@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
+import { formatPokemonFormName } from '@/shared/api';
 import { TypeBadge } from '@/shared/components';
 import { getTypeCardContrastTone, useTheme, useThemedStyles } from '@/shared/theme';
 import { useTranslation } from '@/shared/i18n';
@@ -73,7 +74,7 @@ const HomeFavoriteCardComponent: React.FC<HomeFavoriteCardProps> = ({
     : colors.typeCardContrast.lightText;
 
   const formattedId = `#${String(pokemon.id).padStart(ID_PAD_LENGTH, '0')}`;
-  const displayName = formatDisplayName(pokemon.name);
+  const displayName = formatPokemonFormName(pokemon.name);
   const visibleTypes = pokemon.types.slice(0, MAX_VISIBLE_TYPES);
 
   const handlePress = useCallback((): void => { onPress(pokemon); }, [onPress, pokemon]);
