@@ -1,6 +1,6 @@
 # 23 — Blueprint del Ciclo 23: Rediseño y Ranking Multi-Estadística de Top Tier Stats (`B23-`)
 
-- **Estado:** EN PLANIFICACIÓN — 2026-12-26 (Listo para ejecución de Track 1)
+- **Estado:** ARCHIVADO (COMPLETADO) — 2026-12-26 · Gate QA aprobado en [35_CYCLE23_TOP_TIER_REDESIGN_QA.md](../audit/35_CYCLE23_TOP_TIER_REDESIGN_QA.md) (`cd57a71`) · Listo para tag `blueprint-23-complete`
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](./01_BLUEPRINT.md) … [21_BLUEPRINT.md](./21_BLUEPRINT.md) · [22_BLUEPRINT.md](./22_BLUEPRINT.md) *(Ciclos 1–22 todos ARCHIVADOS · `v3.0.0`)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -16,7 +16,7 @@ Evolucionar la pantalla **Top Tier Stats** (`/top-tier`) hacia un **ranking comp
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Promoción compartida del mapa `O(1)` (`1,347` IDs) + motor WCAG horizontal `resolveTopTierCardPalette` + `formatPokemonFormName` + 6 stats individuales en el mismo POST GraphQL (`catalog-v2`, `0 KB` estático nuevo) (`02-data`) + 10 llaves nuevas + actualización `rankingInfo` × 10 idiomas (`04-platform`) + selector horizontal de 7 chips, píldora de orden, medallas SVG `#1–#3` y `TopTierItem` 3D (`03-ui`) + Gate QA matemático (`05-qa`) | **P0** | `B23-DATA-01`, `B23-PLAT-01`, `B23-UI-01`, `B23-QA-01` | 🟡 **PENDIENTE** |
+| **Track 1** | Promoción compartida del mapa `O(1)` (`1,347` IDs) + motor WCAG horizontal `resolveTopTierCardPalette` + `formatPokemonFormName` + 6 stats individuales en el mismo POST GraphQL (`catalog-v2`, `0 KB` estático nuevo) (`02-data`) + 10 llaves nuevas + actualización `rankingInfo` × 10 idiomas (`04-platform`) + selector horizontal de 7 chips, píldora de orden, medallas SVG `#1–#3` y `TopTierItem` 3D (`03-ui`) + Gate QA matemático (`05-qa`) | **P0** | `B23-DATA-01`, `B23-PLAT-01`, `B23-UI-01`, `B23-QA-01` | ✅ **COMPLETADO** (`2026-12-26` · [35_CYCLE23_TOP_TIER_REDESIGN_QA.md](../audit/35_CYCLE23_TOP_TIER_REDESIGN_QA.md) `cd57a71`) |
 
 ---
 
@@ -176,9 +176,9 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    DATA["B23-DATA-01<br/>(02-data)<br/>Promoción mapa+WCAG a shared/api<br/>+ formatPokemonFormName<br/>+ 6 stats GraphQL catalog-v2"] --> UI["B23-UI-01<br/>(03-ui)<br/>7 chips + Sort pill + Medallas SVG<br/>+ TopTierItem 3D gradiente"]
-    PLAT["B23-PLAT-01<br/>(04-platform)<br/>10 llaves + rankingInfo<br/>× 10 idiomas (668)"] --> UI
-    UI --> QA["B23-QA-01<br/>(05-qa)<br/>Gate QA + Certificación WCAG<br/>1,347 IDs + Emulador"]
+    DATA["B23-DATA-01 ✅<br/>(02-data)<br/>Promoción mapa+WCAG a shared/api<br/>+ formatPokemonFormName<br/>+ 6 stats GraphQL catalog-v2"] --> UI["B23-UI-01 ✅<br/>(03-ui)<br/>7 chips + Sort pill + Medallas SVG<br/>+ TopTierItem 3D gradiente"]
+    PLAT["B23-PLAT-01 ✅<br/>(04-platform)<br/>10 llaves + rankingInfo<br/>× 10 idiomas (668)"] --> UI
+    UI --> QA["B23-QA-01 ✅<br/>(05-qa)<br/>Gate QA + Certificación WCAG<br/>1,347 IDs + Emulador"]
 ```
 
 ### Ticket `B23-DATA-01` — Promoción Compartida de Paleta WCAG, Formateador de Formas y Multi-Stat `catalog-v2` (`02-data`)
@@ -227,3 +227,10 @@ flowchart LR
 | 2 | **Píldora `Highest First` / `Lowest First` y medallas** | En `Highest First`: `#1` muestra Oro con corona, `#2` Plata, `#3` Bronce y `#4+` número plano. Al tocar la píldora hacia `Lowest First`: muestra `#1`, `#2`, `#3` numéricos planos (sin medallas) con los valores más bajos arriba y desempate estable. |
 | 3 | **Tarjetas 3D, gradiente dual y contraste WCAG (Claro y Oscuro)** | En Claro y Oscuro: gradiente suave con los 2 colores reales del Pokémon (`oscuro → claro`), artwork HD sobresaliendo `12dp` sin recortes ni sombra encima en Android Claro, nombres de formas limpios (`Eternatus (Eternamax)`, `Mewtwo (Mega X)`), `TypeBadge` compactos con ícono, y columna derecha sin caja/barra 100% legible (incl. Blissey, Chansey, Pikachu, Umbreon). Sin artefactos Android Fabric en Oscuro. |
 | 4 | **Interacciones, `FloatingTabBar`, i18n y no-regresión Ciclo 22** | Tap abre `/pokemon/[id]`, *long press* abre `PokemonQuickPreviewModal`, pull-to-refresh recarga limpio, `useTabBarScroll` oculta/muestra `FloatingTabBar`, última tarjeta accesible sobre la cápsula. Cambiar idioma (ej. EN / ES / JA) traduce subtítulo, píldora, chips y micro-etiquetas. `/pokedex` sigue mostrando `PokemonCard` 3D sin regresiones. |
+
+---
+
+## 8. Cierre Oficial del Ciclo 23
+
+- **Dictamen Final (`2026-12-26`):** **ARCHIVADO (COMPLETADO)** — Todos los tickets del **Track 1** (`B23-DATA-01`, `B23-PLAT-01`, `B23-UI-01`, `B23-QA-01`) quedaron completados y aprobados sin hallazgos bloqueantes en [35_CYCLE23_TOP_TIER_REDESIGN_QA.md](../audit/35_CYCLE23_TOP_TIER_REDESIGN_QA.md) (`cd57a71`).
+- **Release Tag:** Listo para etiquetado oficial **`blueprint-23-complete`**.
