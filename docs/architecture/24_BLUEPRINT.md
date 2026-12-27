@@ -1,6 +1,6 @@
 # 24 — Blueprint del Ciclo 24: Integración Orgánica de Formas Especiales y Variantes de Pokémon (`B24-`)
 
-- **Estado:** ACTIVO — EN PLANIFICACIÓN (`2026-12-26`)
+- **Estado:** ARCHIVADO (COMPLETADO) — 2026-12-26 · Gate QA aprobado en [36_CYCLE24_SPECIAL_FORMS_QA.md](../audit/36_CYCLE24_SPECIAL_FORMS_QA.md) (`9b60a5c`) · Listo para tag `blueprint-24-complete`
 - **Departamento:** 01 — Arquitectura y Gobierno (*Principal Architect*)
 - **Documentos precedentes:** [01_BLUEPRINT.md](./01_BLUEPRINT.md) … [22_BLUEPRINT.md](./22_BLUEPRINT.md) · [23_BLUEPRINT.md](./23_BLUEPRINT.md) *(Ciclos 1–23 todos ARCHIVADOS · `blueprint-23-complete`)*
 - **Marco normativo:** `AGENTS.md` y manuales `.agent/departments/01-architect.md` a `05-qa.md`
@@ -16,7 +16,7 @@ Integrar de forma **orgánica, intuitiva y liviana** el descubrimiento y cambio 
 
 | Track | Alcance | Prioridad | Tickets | Estado |
 |---|---|:---:|---|:---:|
-| **Track 1** | Curaduría determinista de `species.varieties[]` + `formatPokemonFormShortLabel` en `pokeApiHelpers.ts` + caché desacoplada `species-v1` + `detail-v8` con `keepPreviousData` y alineación 0 ms en `Compare`/`IV Check` (`02-data`) + tokens WCAG AA `formSelector` en `colors.ts` + 4 llaves × 10 idiomas (`668 → 672`) (`04-platform`) + selector horizontal táctil `PokemonFormSelector` en Hero con cambio reactivo in-place, paralaje seguro y pulido de nombres en Favoritos (`03-ui`) + Gate QA offline (`05-qa`) | **P0** | `B24-DATA-01`, `B24-PLAT-01`, `B24-UI-01`, `B24-QA-01` | 🟡 **PENDIENTE** |
+| **Track 1** | Curaduría determinista de `species.varieties[]` + `formatPokemonFormShortLabel` en `pokeApiHelpers.ts` + caché desacoplada `species-v1` + `detail-v8` con `keepPreviousData` y alineación 0 ms en `Compare`/`IV Check` (`02-data`) + tokens WCAG AA `formSelector` en `colors.ts` + 4 llaves × 10 idiomas (`668 → 672`) (`04-platform`) + selector horizontal táctil `PokemonFormSelector` en Hero con cambio reactivo in-place, paralaje seguro y pulido de nombres en Favoritos (`03-ui`) + Gate QA offline (`05-qa`) | **P0** | `B24-DATA-01`, `B24-PLAT-01`, `B24-UI-01`, `B24-QA-01` | ✅ **COMPLETADO** (`2026-12-26` · [36_CYCLE24_SPECIAL_FORMS_QA.md](../audit/36_CYCLE24_SPECIAL_FORMS_QA.md) `9b60a5c`) |
 
 ---
 
@@ -334,9 +334,9 @@ flowchart LR
 
 ---
 
-## 8. Registro de Cierre del Ciclo 24 *(Se completa tras aprobación de `B24-QA-01`)*
-- `B24-DATA-01`: 🟡 Pendiente
-- `B24-PLAT-01`: 🟡 Pendiente
-- `B24-UI-01`: 🟡 Pendiente
-- `B24-QA-01`: 🟡 Pendiente (`docs/audit/36_CYCLE24_SPECIAL_FORMS_QA.md`)
-- Tag objetivo de cierre: `blueprint-24-complete`
+## 8. Registro de Cierre del Ciclo 24 (`2026-12-26`)
+- **`B24-DATA-01`** (`02-data`): ✅ **COMPLETADO** (`381de8c`)
+- **`B24-PLAT-01`** (`04-platform`): ✅ **COMPLETADO** (`809dd71`)
+- **`B24-UI-01`** (`03-ui`): ✅ **COMPLETADO** (`e4bb5e8`)
+- **`B24-QA-01`** (`05-qa`): ✅ **COMPLETADO — APROBADO** (`9b60a5c` · [36_CYCLE24_SPECIAL_FORMS_QA.md](../audit/36_CYCLE24_SPECIAL_FORMS_QA.md))
+- **Cierre oficial:** Listo para etiquetar **`blueprint-24-complete`**.
