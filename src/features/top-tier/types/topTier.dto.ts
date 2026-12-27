@@ -3,6 +3,7 @@ import type { NamedApiResource } from '@/shared/types';
 // English: Raw PokeAPI GraphQL v1beta2 stat entry verified against the live schema (pokemonstats)
 // Español: Entrada cruda de estadística de PokéAPI GraphQL v1beta2 verificada contra el esquema en vivo (pokemonstats)
 export interface TopTierGraphQlStatDto {
+    stat_id: number;
     base_stat: number;
 }
 

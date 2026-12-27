@@ -1,4 +1,4 @@
-import type { PokemonColorPair } from '../types/pokedex.types';
+import type { PokemonColorPair } from '@/shared/types';
 
 // English: Default harmonic fallback pair guaranteeing safe non-null indexing under strict TypeScript
 // Español: Par armónico de respaldo predeterminado que garantiza indexado seguro bajo TypeScript estricto
