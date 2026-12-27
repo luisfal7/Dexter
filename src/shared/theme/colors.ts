@@ -229,6 +229,14 @@ const rawPalette = {
   topTierSortDarkBg: 'rgba(192, 148, 212, 0.18)',
   topTierSortDarkBorder: 'rgba(192, 148, 212, 0.38)',
   topTierSortDarkText: '#D4B3E8',
+
+  // English: WCAG 2.1 AA translucent chip surfaces and borders for the Hero special forms selector
+  // Español: Superficies y bordes translúcidos WCAG 2.1 AA para el selector de formas especiales del Hero
+  formChipLightBg: 'rgba(18, 20, 23, 0.56)',
+  formChipDarkBg: 'rgba(18, 20, 23, 0.64)',
+  formChipLightBorder: 'rgba(255, 255, 255, 0.28)',
+  formChipDarkBorder: 'rgba(255, 255, 255, 0.24)',
+  formChipDarkActiveBorder: 'rgba(255, 255, 255, 0.45)',
 } as const;
 
 // English: Shared Pokémon type color dictionary invariant across color schemes
@@ -435,6 +443,15 @@ export interface ColorPalette {
     border: string;
     text: string;
   };
+  formSelector: {
+    chipBg: string;
+    chipBorder: string;
+    chipText: string;
+    chipActiveBg: string;
+    chipActiveBorder: string;
+    chipActiveText: string;
+    loadingIndicator: string;
+  };
 }
 
 // English: Light mode semantic color palette
@@ -618,6 +635,15 @@ export const lightColors: ColorPalette = {
     border: rawPalette.topTierSortLightBorder,
     text: rawPalette.qaLightTopAccent,
   },
+  formSelector: {
+    chipBg: rawPalette.formChipLightBg,
+    chipBorder: rawPalette.formChipLightBorder,
+    chipText: rawPalette.white,
+    chipActiveBg: rawPalette.white,
+    chipActiveBorder: rawPalette.white,
+    chipActiveText: rawPalette.charcoal900,
+    loadingIndicator: rawPalette.charcoal900,
+  },
 };
 
 // English: Dark mode semantic color palette
@@ -800,6 +826,15 @@ export const darkColors: ColorPalette = {
     bg: rawPalette.topTierSortDarkBg,
     border: rawPalette.topTierSortDarkBorder,
     text: rawPalette.topTierSortDarkText,
+  },
+  formSelector: {
+    chipBg: rawPalette.formChipDarkBg,
+    chipBorder: rawPalette.formChipDarkBorder,
+    chipText: rawPalette.slate100,
+    chipActiveBg: rawPalette.slate800,
+    chipActiveBorder: rawPalette.formChipDarkActiveBorder,
+    chipActiveText: rawPalette.slate100,
+    loadingIndicator: rawPalette.slate100,
   },
 };
 

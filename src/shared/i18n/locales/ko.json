@@ -396,6 +396,12 @@
         "radioHoenn": "호연사운드",
         "radioSinnoh": "신오사운드"
       }
+    },
+    "forms": {
+      "original": "기본",
+      "selectorLabel": "포켓몬 폼",
+      "switchHint": "{{form}} 폼으로 전환",
+      "loadingForm": "{{form}} 폼 불러오는 중"
     }
   },
   "favorites": {

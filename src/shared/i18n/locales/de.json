@@ -396,6 +396,12 @@
         "radioHoenn": "Hoenn-Sound",
         "radioSinnoh": "Sinnoh-Sound"
       }
+    },
+    "forms": {
+      "original": "Original",
+      "selectorLabel": "Pokémon-Formen",
+      "switchHint": "Zur Form {{form}} wechseln",
+      "loadingForm": "Form {{form}} wird geladen"
     }
   },
   "favorites": {

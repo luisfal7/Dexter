@@ -396,6 +396,12 @@
         "radioHoenn": "Suono di Hoenn",
         "radioSinnoh": "Suono di Sinnoh"
       }
+    },
+    "forms": {
+      "original": "Originale",
+      "selectorLabel": "Forme del Pokémon",
+      "switchHint": "Passa alla forma {{form}}",
+      "loadingForm": "Caricamento forma {{form}}"
     }
   },
   "favorites": {

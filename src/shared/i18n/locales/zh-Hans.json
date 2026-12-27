@@ -396,6 +396,12 @@
         "radioHoenn": "丰缘之声",
         "radioSinnoh": "神奥之声"
       }
+    },
+    "forms": {
+      "original": "原本",
+      "selectorLabel": "宝可梦形态",
+      "switchHint": "切换为{{form}}形态",
+      "loadingForm": "正在加载{{form}}形态"
     }
   },
   "favorites": {
