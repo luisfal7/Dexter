@@ -13,8 +13,11 @@ export type {
 export type {
     FavoritePokemon,
     NamedApiResource,
+    PokemonCardPalette,
+    PokemonColorPair,
     PokemonSummary,
     PokemonTypeName,
+    TopTierCardPalette,
 } from './pokemon.types';
 export {
     DEFAULT_THEME_PREFERENCE,

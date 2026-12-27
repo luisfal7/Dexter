@@ -34,14 +34,15 @@ const HOURS_PER_DAY = 24;
 export const TOP_TIER_STALE_TIME_MS =
     HOURS_PER_DAY * MINUTES_PER_HOUR * SECONDS_PER_MINUTE * MILLISECONDS_PER_SECOND;
 
-// English: Minimal GraphQL v1beta2 projection fetching all Pokémon base stats and types in 1 HTTP request
-// Español: Proyección mínima GraphQL v1beta2 que obtiene estadísticas base y tipos de todos los Pokémon en 1 petición HTTP
+// English: Minimal GraphQL v1beta2 projection fetching all 6 base stats and types in 1 HTTP request
+// Español: Proyección mínima GraphQL v1beta2 que obtiene las 6 estadísticas base y tipos en 1 petición HTTP
 const TOP_TIER_CATALOG_GRAPHQL_QUERY = `
 query TopTierCatalog {
   pokemon(order_by: { id: asc }) {
     id
     name
-    pokemonstats {
+    pokemonstats(order_by: { stat_id: asc }) {
+      stat_id
       base_stat
     }
     pokemontypes(order_by: { slot: asc }) {

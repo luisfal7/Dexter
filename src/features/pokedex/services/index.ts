@@ -19,15 +19,13 @@ export {
     isPokemonTypeName,
 } from './pokedex.adapter';
 export {
-    getContrastRatio,
-    getRelativeLuminance,
-    resolvePokemonCardPalette,
-} from './pokemonCardPalette';
-export {
     FALLBACK_POKEMON_COLOR_PAIRS,
     POKEMON_PRIMARY_COLORS,
+    getContrastRatio,
     getPokemonPrimaryColorPair,
-} from './pokemonPrimaryColors';
+    getRelativeLuminance,
+    resolvePokemonCardPalette,
+} from '@/shared/api';
 export {
     DEFAULT_POKEMON_TYPE,
     fetchAllPokemonIndex,

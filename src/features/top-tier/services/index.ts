@@ -1,9 +1,10 @@
-// English: Internal barrel export for top-tier services and adapters
-// Español: Barrel interno de exportación para los servicios y adaptadores de top-tier
+// English: Internal barrel export for top-tier services and multi-stat adapters
+// Español: Barrel interno de exportación para los servicios y adaptadores multi-stat de top-tier
 export {
     adaptGraphQlCatalogToTopTier,
     apiToTopTierPokemon,
     calculateTotalBaseStats,
+    getTopTierStatValue,
     graphQlToTopTierPokemon,
     sortTopTierPokemon,
 } from './topTier.adapter';

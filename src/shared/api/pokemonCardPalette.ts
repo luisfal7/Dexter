@@ -1,9 +1,20 @@
-import type { PokemonCardPalette, PokemonColorPair } from '../types/pokedex.types';
+import type {
+    PokemonCardPalette,
+    PokemonColorPair,
+    TopTierCardPalette,
+} from '@/shared/types';
 
-// English: Candidate text colors evaluated independently for top (#ID) and bottom (Name) WCAG AA contrast
-// Español: Colores de texto candidatos evaluados independientemente para contraste WCAG AA arriba (#ID) y abajo (Nombre)
+// English: Candidate text colors evaluated independently for Pokédex vertical card WCAG AA contrast
+// Español: Colores de texto candidatos evaluados independientemente para contraste WCAG AA en tarjetas verticales
 const LIGHT_TEXT_COLOR = '#FFFFFF';
 const DARK_TEXT_COLOR = '#232830';
+
+// English: Dedicated high-contrast text colors for Top Tier horizontal gradient cards (Light and Dark)
+// Español: Colores de texto dedicados de alto contraste para tarjetas horizontales de Top Tier (Claro y Oscuro)
+const TOP_TIER_LIGHT_PRIMARY_TEXT = '#1F252E';
+const TOP_TIER_LIGHT_LABEL_TEXT = '#333C4A';
+const TOP_TIER_DARK_PRIMARY_TEXT = '#FFFFFF';
+const TOP_TIER_DARK_SECONDARY_TEXT = '#F1F5F9';
 
 // English: WCAG 2.1 AA minimum contrast ratio (4.5:1) and slight safety target preventing hex rounding dips
 // Español: Ratio mínimo de contraste WCAG 2.1 AA (4.5:1) y margen de seguridad contra redondeo hexadecimal
@@ -23,8 +34,8 @@ const LUMINANCE_BLUE_WEIGHT = 0.0722;
 const CONTRAST_OFFSET = 0.05;
 const MAX_CHANNEL_VALUE = 255;
 
-// English: Monochromatic guard threshold and mixing targets ensuring a visible top-to-bottom gradient
-// Español: Umbral de guardia monocromática y objetivos de mezcla asegurando un gradiente vertical perceptible
+// English: Monochromatic guard threshold and mixing targets ensuring a visible vertical gradient on Pokédex cards
+// Español: Umbral de guardia monocromática y objetivos de mezcla asegurando gradiente vertical en tarjetas Pokédex
 const MONOCHROMATIC_DELTA_L_THRESHOLD = 0.1;
 const MONO_TOP_TARGET = '#1A1D24';
 const MONO_TOP_MIX_RATIO = 0.12;
@@ -33,14 +44,29 @@ const MONO_BOTTOM_LIGHT_MIX_RATIO = 0.34;
 const MONO_BOTTOM_DARK_TARGET = '#CBD2DC';
 const MONO_BOTTOM_DARK_MIX_RATIO = 0.22;
 
-// English: Dark Mode attenuation targets and minimum vertical luminance delta preserving species identity
-// Español: Objetivos de atenuación en Modo Oscuro y delta mínimo de luminancia preservando identidad cromática
+// English: Dark Mode attenuation targets and minimum vertical luminance delta for Pokédex cards
+// Español: Objetivos de atenuación en Modo Oscuro y delta mínimo de luminancia vertical para tarjetas Pokédex
 const DARK_MODE_TOP_TARGET = '#16191D';
 const DARK_MODE_TOP_MIX_RATIO = 0.42;
 const DARK_MODE_BOTTOM_TARGET = '#1E232B';
 const DARK_MODE_BOTTOM_MIX_RATIO = 0.24;
 const DARK_MODE_DEEP_TARGET = '#121417';
 const DARK_MODE_MIN_DELTA_L = 0.05;
+
+// English: Horizontal Top Tier luminance bands guaranteeing uniform >= 4.5:1 WCAG AA contrast across start/mid/end
+// Español: Bandas de luminancia horizontal de Top Tier garantizando contraste WCAG AA >= 4.5:1 en inicio/centro/fin
+const TOP_TIER_LIGHT_MIN_L = 0.46;
+const TOP_TIER_LIGHT_START_MAX_L = 0.8;
+const TOP_TIER_LIGHT_END_MAX_L = 0.9;
+const TOP_TIER_LIGHT_MIN_DELTA_L = 0.08;
+const TOP_TIER_LIGHT_SAFE_DELTA_L = 0.09;
+
+const TOP_TIER_DARK_MIN_L = 0.04;
+const TOP_TIER_DARK_START_MAX_L = 0.1;
+const TOP_TIER_DARK_END_MAX_L = 0.148;
+const TOP_TIER_DARK_MIN_DELTA_L = 0.04;
+const TOP_TIER_DARK_SAFE_DELTA_L = 0.045;
+const TOP_TIER_BINARY_SEARCH_ITERATIONS = 14;
 
 // English: Bounded refinement step constants for subtle hue-preserving contrast and delta-L adjustments
 // Español: Constantes acotadas de refinamiento para ajustes sutiles de contraste y delta-L sin perder el matiz
@@ -147,8 +173,8 @@ export const getContrastRatio = (hexA: string, hexB: string): number => {
     return (lighter + CONTRAST_OFFSET) / (darker + CONTRAST_OFFSET);
 };
 
-// English: Orders a color pair so the darker color is always placed on top (L(top) <= L(bottom))
-// Español: Ordena un par de colores para que el más oscuro quede siempre arriba (L(top) <= L(bottom))
+// English: Orders a color pair so the darker color is always placed first (L(first) <= L(second))
+// Español: Ordena un par de colores para que el más oscuro quede siempre primero (L(primero) <= L(segundo))
 const orderDarkerToLighter = (
     firstHex: string,
     secondHex: string
@@ -197,8 +223,62 @@ const ensureWcagAaBackground = (
     return current;
 };
 
-// English: Resolves a WCAG AA verified dual-gradient card palette (darker top -> lighter bottom) for Light or Dark mode
-// Español: Resuelve una paleta de gradiente dual verificada WCAG AA (oscuro arriba -> claro abajo) para Claro u Oscuro
+// English: Binary-searches the minimal blend ratio moving a color toward targetHex to reach targetL cleanly
+// Español: Busca binariamente la mezcla mínima hacia targetHex para alcanzar targetL conservando el matiz
+const projectHexToTargetLuminance = (
+    sourceHex: string,
+    targetHex: string,
+    targetLuminance: number,
+    isLightening: boolean
+): string => {
+    let low = 0;
+    let high = 1;
+    let bestHex = sourceHex;
+
+    for (let i = 0; i < TOP_TIER_BINARY_SEARCH_ITERATIONS; i += 1) {
+        const mid = (low + high) / 2;
+        const candidate = mixHexColors(sourceHex, targetHex, mid);
+        const lum = getRelativeLuminance(candidate);
+
+        if (isLightening) {
+            if (lum >= targetLuminance) {
+                bestHex = candidate;
+                high = mid;
+            } else {
+                low = mid;
+            }
+        } else if (lum <= targetLuminance) {
+            bestHex = candidate;
+            high = mid;
+        } else {
+            low = mid;
+        }
+    }
+
+    return bestHex;
+};
+
+// English: Projects any hex color into [minL, maxL] using minimal hue-preserving blending
+// Español: Proyecta cualquier color hexadecimal en [minL, maxL] usando mezcla mínima que preserva el matiz
+const clampHexToLuminanceBand = (
+    hex: string,
+    minL: number,
+    maxL: number,
+    lightenTarget: string,
+    darkenTarget: string
+): string => {
+    const lum = getRelativeLuminance(hex);
+    if (lum < minL) {
+        return projectHexToTargetLuminance(hex, lightenTarget, minL, true);
+    }
+    if (lum > maxL) {
+        return projectHexToTargetLuminance(hex, darkenTarget, maxL, false);
+    }
+    return hex;
+};
+
+// English: Resolves a WCAG AA verified vertical dual-gradient palette for Pokédex cards (darker top -> lighter bottom)
+// Español: Resuelve una paleta de gradiente dual vertical WCAG AA para tarjetas Pokédex (oscuro arriba -> claro abajo)
 export const resolvePokemonCardPalette = (
     colorsPair: PokemonColorPair,
     isDark: boolean
@@ -308,5 +388,129 @@ export const resolvePokemonCardPalette = (
         bottomColor,
         idTextColor,
         nameTextColor,
+    };
+};
+
+// English: Resolves a WCAG AA verified horizontal gradient palette for Top Tier cards (uniform contrast start/mid/end)
+// Español: Resuelve una paleta de gradiente horizontal WCAG AA para Top Tier (contraste uniforme inicio/centro/fin)
+export const resolveTopTierCardPalette = (
+    colorsPair: PokemonColorPair,
+    isDark: boolean
+): TopTierCardPalette => {
+    const rawFirst = normalizeHex(colorsPair[0]);
+    const rawSecond = normalizeHex(colorsPair[1]);
+    let [startColor, endColor] = orderDarkerToLighter(rawFirst, rawSecond);
+
+    if (isDark) {
+        startColor = clampHexToLuminanceBand(
+            startColor,
+            TOP_TIER_DARK_MIN_L,
+            TOP_TIER_DARK_START_MAX_L,
+            MONO_BOTTOM_DARK_TARGET,
+            DARK_MODE_DEEP_TARGET
+        );
+        endColor = clampHexToLuminanceBand(
+            endColor,
+            TOP_TIER_DARK_MIN_L + TOP_TIER_DARK_MIN_DELTA_L,
+            TOP_TIER_DARK_END_MAX_L,
+            MONO_BOTTOM_DARK_TARGET,
+            DARK_MODE_DEEP_TARGET
+        );
+        [startColor, endColor] = orderDarkerToLighter(startColor, endColor);
+
+        const darkDelta =
+            getRelativeLuminance(endColor) - getRelativeLuminance(startColor);
+        if (darkDelta < TOP_TIER_DARK_MIN_DELTA_L) {
+            const startLum = getRelativeLuminance(startColor);
+            if (startLum + TOP_TIER_DARK_SAFE_DELTA_L <= TOP_TIER_DARK_END_MAX_L) {
+                endColor = projectHexToTargetLuminance(
+                    endColor,
+                    MONO_BOTTOM_DARK_TARGET,
+                    startLum + TOP_TIER_DARK_SAFE_DELTA_L,
+                    true
+                );
+            } else {
+                const endLum = getRelativeLuminance(endColor);
+                startColor = projectHexToTargetLuminance(
+                    startColor,
+                    DARK_MODE_DEEP_TARGET,
+                    Math.max(TOP_TIER_DARK_MIN_L, endLum - TOP_TIER_DARK_SAFE_DELTA_L),
+                    false
+                );
+            }
+            [startColor, endColor] = orderDarkerToLighter(startColor, endColor);
+        }
+
+        return {
+            startColor,
+            endColor,
+            rankTextColor: TOP_TIER_DARK_SECONDARY_TEXT,
+            nameTextColor: TOP_TIER_DARK_PRIMARY_TEXT,
+            statLabelColor: TOP_TIER_DARK_SECONDARY_TEXT,
+            statValueColor: TOP_TIER_DARK_PRIMARY_TEXT,
+        };
+    }
+
+    startColor = clampHexToLuminanceBand(
+        startColor,
+        TOP_TIER_LIGHT_MIN_L,
+        TOP_TIER_LIGHT_START_MAX_L,
+        MONO_BOTTOM_LIGHT_TARGET,
+        DARK_TEXT_COLOR
+    );
+    endColor = clampHexToLuminanceBand(
+        endColor,
+        TOP_TIER_LIGHT_MIN_L + TOP_TIER_LIGHT_MIN_DELTA_L,
+        TOP_TIER_LIGHT_END_MAX_L,
+        MONO_BOTTOM_LIGHT_TARGET,
+        DARK_TEXT_COLOR
+    );
+    [startColor, endColor] = orderDarkerToLighter(startColor, endColor);
+
+    const lightDelta =
+        getRelativeLuminance(endColor) - getRelativeLuminance(startColor);
+    if (lightDelta < TOP_TIER_LIGHT_MIN_DELTA_L) {
+        const startLum = getRelativeLuminance(startColor);
+        if (startLum + TOP_TIER_LIGHT_SAFE_DELTA_L <= TOP_TIER_LIGHT_END_MAX_L) {
+            endColor = projectHexToTargetLuminance(
+                endColor,
+                MONO_BOTTOM_LIGHT_TARGET,
+                startLum + TOP_TIER_LIGHT_SAFE_DELTA_L,
+                true
+            );
+        } else {
+            const endLum = getRelativeLuminance(endColor);
+            startColor = projectHexToTargetLuminance(
+                startColor,
+                DARK_TEXT_COLOR,
+                Math.max(TOP_TIER_LIGHT_MIN_L, endLum - TOP_TIER_LIGHT_SAFE_DELTA_L),
+                false
+            );
+        }
+        [startColor, endColor] = orderDarkerToLighter(startColor, endColor);
+    }
+
+    // English: Guard midpoint contrast against #333C4A for extreme complementary hue pairs
+    // Español: Resguarda el contraste del punto medio contra #333C4A en pares de matices complementarios extremos
+    let midColor = mixHexColors(startColor, endColor, 0.5);
+    for (
+        let step = 0;
+        step < MAX_REFINEMENT_STEPS &&
+        getContrastRatio(TOP_TIER_LIGHT_LABEL_TEXT, midColor) < WCAG_AA_MIN_CONTRAST;
+        step += 1
+    ) {
+        startColor = mixHexColors(startColor, MONO_BOTTOM_LIGHT_TARGET, 0.08);
+        endColor = mixHexColors(endColor, MONO_BOTTOM_LIGHT_TARGET, 0.08);
+        [startColor, endColor] = orderDarkerToLighter(startColor, endColor);
+        midColor = mixHexColors(startColor, endColor, 0.5);
+    }
+
+    return {
+        startColor,
+        endColor,
+        rankTextColor: TOP_TIER_LIGHT_PRIMARY_TEXT,
+        nameTextColor: TOP_TIER_LIGHT_PRIMARY_TEXT,
+        statLabelColor: TOP_TIER_LIGHT_LABEL_TEXT,
+        statValueColor: TOP_TIER_LIGHT_PRIMARY_TEXT,
     };
 };

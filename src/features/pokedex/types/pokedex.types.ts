@@ -1,4 +1,13 @@
-import type { PokemonSummary, PokemonTypeName } from '@/shared/types';
+import type {
+    PokemonCardPalette,
+    PokemonColorPair,
+    PokemonSummary,
+    PokemonTypeName,
+} from '@/shared/types';
+
+// English: Shared color pair and card palette types re-exported for Cycle 22 backwards compatibility
+// Español: Tipos compartidos de par de colores y paleta re-exportados para retrocompatibilidad del Ciclo 22
+export type { PokemonCardPalette, PokemonColorPair };
 
 // English: Starter Pokémon preview metadata inside a generation card
 // Español: Metadatos de vista previa de un Pokémon inicial dentro de una tarjeta de generación
@@ -32,19 +41,6 @@ export interface PokemonSearchOutput {
 // Español: Elemento de dominio público que representa un tipo elemental Pokémon en el catálogo
 export interface PokemonTypeCatalogItem {
     name: PokemonTypeName;
-}
-
-// English: Ordered tuple of the two primary body colors extracted for a Pokémon (#RRGGBB)
-// Español: Tupla ordenada con los dos colores corporales primarios extraídos de un Pokémon (#RRGGBB)
-export type PokemonColorPair = readonly [string, string];
-
-// English: WCAG-verified dual-gradient palette and independent text colors for a Pokémon card
-// Español: Paleta de gradiente dual verificada con WCAG y colores de texto independientes para una tarjeta Pokémon
-export interface PokemonCardPalette {
-    topColor: string;
-    bottomColor: string;
-    idTextColor: string;
-    nameTextColor: string;
 }
 
 // English: Filter and mode parameters accepted by the Pokémon list facade hook
