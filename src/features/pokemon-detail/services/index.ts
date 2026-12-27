@@ -14,6 +14,7 @@ export {
     calculateTypeMatchups,
     cleanFlavorText,
     createEmptyTypeMatchups,
+    curatePokemonVarieties,
     extractPokemonAbilities,
     extractPokemonBreedingProfile,
     extractPokemonMoveEntries,
@@ -23,6 +24,7 @@ export {
     formatMoveFallbackLabel,
     formatSlugToLabel,
     getPokeApiLanguageChain,
+    isExcludedPokemonVariety,
     isShinySpriteVariant,
     normalizeDetailLanguage,
     resolveClassicSpriteUrl,
@@ -37,6 +39,7 @@ export {
 } from './pokemonDetail.adapter';
 export {
     MOVE_NAMES_STALE_TIME_MS,
+    SPECIES_STALE_TIME_MS,
     fetchAbilityDetail,
     fetchAbilityDetailDto,
     fetchLocalizedAbilityNamesMap,
@@ -47,10 +50,12 @@ export {
     fetchPokemonDetail,
     fetchPokemonDetailDto,
     fetchPokemonEvolutionPaths,
+    fetchPokemonSpecies,
     fetchPokemonSpeciesDto,
     fetchPokemonTypeMatchups,
     resolveSpeciesIdentifier,
 } from './pokemonDetail.service';
+export type { PokemonSpeciesResolver } from './pokemonDetail.service';
 export {
     adaptGraphQlEncounters,
     adaptRestEncounters,

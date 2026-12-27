@@ -7,6 +7,7 @@ export {
     extractPokeApiResourceId,
     formatPokeApiSlugToTitleCase,
     formatPokemonFormName,
+    formatPokemonFormShortLabel,
     getPokeApiLanguageChain,
     normalizePokeApiLanguage,
     normalizeSearchText,

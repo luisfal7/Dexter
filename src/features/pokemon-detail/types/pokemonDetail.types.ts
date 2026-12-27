@@ -235,14 +235,26 @@ export interface PokemonAbilityDetail {
     readonly effectText: string | null;
 }
 
+// English: Curated alternate form option displayed inside the Pokémon Detail form selector
+// Español: Opción curada de forma alterna mostrada en el selector de formas de Detalle de Pokémon
+export interface PokemonFormOption {
+    readonly id: number;
+    readonly slug: string;
+    readonly shortLabel: string | null;
+    readonly isDefault: boolean;
+}
+
 // English: Flat camelCase domain model representing full Pokémon detail information
 // Español: Modelo de dominio plano en camelCase que representa el detalle completo de un Pokémon
 export interface PokemonDetail {
     id: number;
+    speciesId: number;
+    speciesSlug: string;
     name: string;
     localizedName: string;
     genus: string;
     specialKind: PokemonSpeciesSpecialKind | null;
+    varieties: readonly PokemonFormOption[];
     heightInMeters: number;
     weightInKg: number;
     description: string;

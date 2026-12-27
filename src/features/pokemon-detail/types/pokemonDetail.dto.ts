@@ -178,6 +178,13 @@ export interface PokemonSpeciesGenusDto {
     language: NamedApiResource;
 }
 
+// English: Raw PokeAPI species variety entry linking an alternate form Pokémon resource and default flag
+// Español: Entrada cruda de variedad de especie de PokéAPI enlazando una forma alterna de Pokémon y su bandera default
+export interface PokemonSpeciesVarietyDto {
+    is_default: boolean;
+    pokemon: NamedApiResource;
+}
+
 // English: Raw PokeAPI DTO returned by GET /pokemon-species/{idOrName}
 // Español: DTO crudo de PokéAPI devuelto por GET /pokemon-species/{idOrName}
 export interface PokemonSpeciesDto {
@@ -185,6 +192,7 @@ export interface PokemonSpeciesDto {
     name: string;
     names?: PokemonSpeciesNameDto[];
     genera?: PokemonSpeciesGenusDto[];
+    varieties?: PokemonSpeciesVarietyDto[];
     is_legendary?: boolean;
     is_mythical?: boolean;
     is_baby?: boolean;

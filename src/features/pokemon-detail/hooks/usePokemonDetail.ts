@@ -1,18 +1,21 @@
 import { useCallback, useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/api';
 import { useFavoritesStore } from '@/shared/store';
 import type { FavoritePokemon } from '@/shared/types';
 import {
     MOVE_NAMES_STALE_TIME_MS,
+    SPECIES_STALE_TIME_MS,
     fetchLocalizedAbilityNamesMap,
     fetchLocalizedMoveCatalogMap,
     fetchPokemonDetail,
+    fetchPokemonSpecies,
     formatMoveFallbackLabel,
     normalizeDetailLanguage,
     resolveEnrichedPokemonAbilities,
     resolveEnrichedPokemonMoves,
     selectDetailHeroSprites,
+    type PokemonSpeciesResolver,
 } from '../services';
 import type {
     PokemonAbilitySummary,
@@ -26,9 +29,13 @@ import type {
 // Español: Código de idioma predeterminado usado cuando no se proporciona locale al hook de detalle
 const DEFAULT_DETAIL_LANGUAGE = 'en';
 
-// English: Versioned cache segment isolating v7 entries (adding genus, specialKind, training, breeding, and abilities)
-// Español: Segmento de caché versionado que aísla entradas v7 (añadiendo genus, specialKind, training, breeding y abilities)
-const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v7';
+// English: Versioned cache segment isolating v8 entries (adding speciesId, speciesSlug, and curated varieties)
+// Español: Segmento de caché versionado que aísla entradas v8 (añadiendo speciesId, speciesSlug y variedades curadas)
+const DETAIL_QUERY_CACHE_SEGMENT = 'detail-v8';
+
+// English: Language-agnostic species cache segment shared across alternate forms (0 extra species HTTP calls)
+// Español: Segmento de caché de especie agnóstico a idioma compartido entre formas alternas (0 peticiones extra)
+const SPECIES_QUERY_CACHE_SEGMENT = 'species-v1';
 
 // English: Cache segment for the global 24-hour enriched move catalog dictionary per app language
 // Español: Segmento de caché para el diccionario global enriquecido del catálogo de movimientos por idioma (24h)
@@ -50,11 +57,12 @@ const EMPTY_ENRICHED_MOVES: readonly PokemonMoveSummary[] = [];
 // Español: Arreglo vacío estable de habilidades enriquecidas que evita nuevas asignaciones entre renders durante la carga
 const EMPTY_ENRICHED_ABILITIES: readonly PokemonAbilitySummary[] = [];
 
-// English: Optional configuration allowing lightweight consumers like Quick Preview to skip GraphQL catalog queries
-// Español: Configuración opcional que permite a consumidores ligeros como Quick Preview omitir consultas GraphQL
+// English: Optional configuration allowing lightweight consumers to skip GraphQL catalogs or opt into smooth variant transitions
+// Español: Configuración opcional que permite a consumidores ligeros omitir catálogos GraphQL o habilitar transiciones suaves entre formas
 export interface UsePokemonDetailOptions {
     readonly includeMoveCatalog?: boolean;
     readonly includeAbilityNames?: boolean;
+    readonly keepPreviousData?: boolean;
 }
 
 // English: Public return contract exposed by the Pokémon detail facade hook
@@ -66,6 +74,7 @@ export interface UsePokemonDetailReturn {
     enrichedMoves: readonly PokemonMoveSummary[];
     enrichedAbilities: readonly PokemonAbilitySummary[];
     isMovesCatalogLoading: boolean;
+    isFetchingVariant: boolean;
     isLoading: boolean;
     isError: boolean;
     error: Error | null;
@@ -81,16 +90,42 @@ export const usePokemonDetail = (
     language: string = DEFAULT_DETAIL_LANGUAGE,
     options?: UsePokemonDetailOptions
 ): UsePokemonDetailReturn => {
+    const queryClient = useQueryClient();
     const normalizedId =
         idOrName !== undefined ? String(idOrName).trim().toLowerCase() : '';
     const normalizedLanguage = normalizeDetailLanguage(language);
     const shouldIncludeMoveCatalog = options?.includeMoveCatalog ?? true;
     const shouldIncludeAbilityNames = options?.includeAbilityNames ?? true;
+    const shouldKeepPreviousData = options?.keepPreviousData ?? false;
 
     const favorites = useFavoritesStore((state) => state.favorites);
     const toggleStoreFavorite = useFavoritesStore((state) => state.toggleFavorite);
 
-    const { data, isLoading, isError, error, refetch } = useQuery<PokemonDetail, Error>({
+    // English: Shared species-v1 resolver backed by ensureQueryData so variant switches incur 0 extra species requests
+    // Español: Resolutor species-v1 compartido con ensureQueryData para que cambiar de forma ejecute 0 peticiones de especie
+    const resolveCachedSpecies = useCallback<PokemonSpeciesResolver>(
+        (speciesIdentifier) =>
+            queryClient.ensureQueryData({
+                queryKey: [
+                    ...queryKeys.pokemonDetail,
+                    SPECIES_QUERY_CACHE_SEGMENT,
+                    String(speciesIdentifier),
+                ],
+                queryFn: () => fetchPokemonSpecies(speciesIdentifier),
+                staleTime: SPECIES_STALE_TIME_MS,
+            }),
+        [queryClient]
+    );
+
+    const {
+        data,
+        isLoading,
+        isError,
+        error,
+        refetch,
+        isPlaceholderData,
+        isFetching,
+    } = useQuery<PokemonDetail, Error>({
         queryKey: [
             ...queryKeys.pokemonDetail,
             DETAIL_QUERY_CACHE_SEGMENT,
@@ -98,8 +133,9 @@ export const usePokemonDetail = (
             normalizedLanguage,
         ],
         queryFn: (): Promise<PokemonDetail> =>
-            fetchPokemonDetail(normalizedId, normalizedLanguage),
+            fetchPokemonDetail(normalizedId, normalizedLanguage, resolveCachedSpecies),
         enabled: normalizedId.length > 0,
+        placeholderData: shouldKeepPreviousData ? keepPreviousData : undefined,
     });
 
     // English: Parallel non-blocking query loading the 24h cached enriched move catalog (disabled when includeMoveCatalog is false)
@@ -240,6 +276,7 @@ export const usePokemonDetail = (
         enrichedMoves,
         enrichedAbilities,
         isMovesCatalogLoading: shouldIncludeMoveCatalog && isMoveCatalogQueryLoading,
+        isFetchingVariant: shouldKeepPreviousData && isPlaceholderData && isFetching,
         isLoading,
         isError,
         error: error ?? null,

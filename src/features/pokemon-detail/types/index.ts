@@ -20,6 +20,7 @@ export type {
     PokemonEncountersResult,
     PokemonEncountersSource,
     PokemonEvYieldItem,
+    PokemonFormOption,
     PokemonGrowthRateKey,
     PokemonMoveCatalogEntry,
     PokemonMoveDamageClass,
