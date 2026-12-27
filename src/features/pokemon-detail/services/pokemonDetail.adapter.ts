@@ -3,6 +3,8 @@ import {
     STATIC_TYPE_DEFENSE_CHART,
     calculateStaticTypeMatchups,
     createEmptyTypeMatchups,
+    formatPokemonFormName,
+    formatPokemonFormShortLabel,
     getOfficialArtworkUrl,
     isCanonicalPokemonType,
 } from '@/shared/api';
@@ -41,6 +43,7 @@ import type {
     PokemonDetail,
     PokemonEggGroupKey,
     PokemonEvYieldItem,
+    PokemonFormOption,
     PokemonGrowthRateKey,
     PokemonMoveCatalogEntry,
     PokemonMoveDamageClass,
@@ -324,8 +327,123 @@ export const formatMoveFallbackLabel = (slug: string): string => {
         .join(' ');
 };
 
-// English: Resolves the official localized Pokémon display name from species.names while preserving alternate form suffixes
-// Español: Resuelve el nombre oficial localizado del Pokémon desde species.names preservando sufijos de formas alternas
+// English: Deterministic exclusion suffixes applied strictly to non-default varieties (R2 rides, R3 cosplay/caps, R4 duplicates)
+// Español: Sufijos deterministas de exclusión aplicados solo a variedades no default (R2 monturas, R3 cosplay/gorras, R4 duplicados)
+const EXCLUDED_VARIETY_SUFFIXES: readonly string[] = [
+    // English: R2 — Gen 9 non-combat ride builds and transport modes (Koraidon, Miraidon)
+    // Español: R2 — Modos de montura sin combate de Gen 9 (Koraidon, Miraidon)
+    '-limited-build',
+    '-sprinting-build',
+    '-swimming-build',
+    '-gliding-build',
+    '-low-power-mode',
+    '-drive-mode',
+    '-aquatic-mode',
+    '-glide-mode',
+    // English: R3 — Cosplay, Ash caps, and Let's Go starter clones (preserving pikachu-gmax and eevee-gmax)
+    // Español: R3 — Clones Cosplay, gorras de Ash y starter de Let's Go (conservando pikachu-gmax y eevee-gmax)
+    '-cap',
+    '-starter',
+    '-rock-star',
+    '-belle',
+    '-pop-star',
+    '-phd',
+    '-libre',
+    '-cosplay',
+    // English: R4 — Ability-duplicate forms and non-default Minior meteor duplicates
+    // Español: R4 — Formas duplicadas por habilidad y rocas Minior meteor no default
+    '-battle-bond',
+    '-own-tempo',
+    '-power-construct',
+    '-meteor',
+];
+
+// English: Substring identifying Alolan Totem trial boss clones excluded when non-default (R1)
+// Español: Subcadena que identifica clones Totem de Alola excluidos cuando no son default (R1)
+const TOTEM_VARIETY_SUBSTRING = '-totem';
+
+// English: Determines whether a non-default PokeAPI species variety should be excluded by deterministic rules R1–R4
+// Español: Determina si una variedad no default de especie en PokéAPI debe excluirse por las reglas deterministas R1–R4
+export const isExcludedPokemonVariety = (
+    varietySlug: string,
+    isDefault: boolean
+): boolean => {
+    if (isDefault) {
+        return false;
+    }
+
+    const normalizedSlug = varietySlug.trim().toLowerCase();
+    if (normalizedSlug.length === 0) {
+        return true;
+    }
+
+    // English: R1 — Exclude Alolan Totem trial clones while keeping real regional Alolan forms
+    // Español: R1 — Excluye clones Totem de Alola conservando las formas regionales Alola reales
+    if (normalizedSlug.includes(TOTEM_VARIETY_SUBSTRING)) {
+        return true;
+    }
+
+    return EXCLUDED_VARIETY_SUFFIXES.some((suffix) => normalizedSlug.endsWith(suffix));
+};
+
+// English: Curates species.varieties into ordered, deduplicated form options placing isDefault first and guarding activePokemonId
+// Español: Cura species.varieties en opciones de forma ordenadas y deduplicadas con isDefault primero y guardia activePokemonId
+export const curatePokemonVarieties = (
+    speciesDto?: PokemonSpeciesDto,
+    activePokemonId?: number
+): readonly PokemonFormOption[] => {
+    const rawVarieties = speciesDto?.varieties;
+    if (!rawVarieties || rawVarieties.length === 0) {
+        return [];
+    }
+
+    const speciesSlug = speciesDto.name?.trim().toLowerCase() ?? '';
+    const seenIds = new Set<number>();
+    const defaultOptions: PokemonFormOption[] = [];
+    const alternateOptions: PokemonFormOption[] = [];
+
+    for (const entry of rawVarieties) {
+        const id = extractResourceIdFromUrl(entry.pokemon?.url ?? '');
+        const slug = entry.pokemon?.name?.trim().toLowerCase() ?? '';
+        if (id === null || id <= 0 || slug.length === 0 || seenIds.has(id)) {
+            continue;
+        }
+
+        const isDefault = Boolean(entry.is_default);
+        const isActiveFallback =
+            typeof activePokemonId === 'number' &&
+            Number.isFinite(activePokemonId) &&
+            id === activePokemonId;
+
+        // English: Exclude noisy clones unless the entry is default or currently active via direct deep link/favorite
+        // Español: Excluye clones ruidosos salvo que la entrada sea default o esté activa por enlace directo/favorito
+        if (!isDefault && !isActiveFallback && isExcludedPokemonVariety(slug, isDefault)) {
+            continue;
+        }
+
+        seenIds.add(id);
+        const option: PokemonFormOption = {
+            id,
+            slug,
+            shortLabel: formatPokemonFormShortLabel(
+                slug,
+                speciesSlug.length > 0 ? speciesSlug : undefined
+            ),
+            isDefault,
+        };
+
+        if (isDefault) {
+            defaultOptions.push(option);
+        } else {
+            alternateOptions.push(option);
+        }
+    }
+
+    return [...defaultOptions, ...alternateOptions];
+};
+
+// English: Resolves the official localized Pokémon display name from species.names while formatting alternate forms cleanly
+// Español: Resuelve el nombre oficial localizado del Pokémon desde species.names formateando formas alternas limpiamente
 export const resolveLocalizedPokemonName = (
     detailDto: PokemonDetailDto,
     speciesDto?: PokemonSpeciesDto,
@@ -349,20 +467,25 @@ export const resolveLocalizedPokemonName = (
     }
 
     if (!localizedSpeciesName) {
-        return formatMoveFallbackLabel(detailDto.name);
+        return formatPokemonFormName(detailDto.name);
     }
 
     const detailSlug = detailDto.name.trim().toLowerCase();
-    const speciesSlug = speciesDto?.name?.trim().toLowerCase() ?? '';
+    const speciesSlug =
+        speciesDto?.name?.trim().toLowerCase() ||
+        detailDto.species?.name?.trim().toLowerCase() ||
+        '';
     const isAlternateForm =
         detailDto.id >= ALTERNATE_FORM_ID_THRESHOLD ||
         (speciesSlug.length > 0 && detailSlug !== speciesSlug);
 
-    if (isAlternateForm && speciesSlug.length > 0 && detailSlug.startsWith(`${speciesSlug}-`)) {
-        const formSuffix = detailSlug.slice(speciesSlug.length + 1);
-        const formattedSuffix = formatMoveFallbackLabel(formSuffix);
-        if (formattedSuffix.length > 0) {
-            return `${localizedSpeciesName} (${formattedSuffix})`;
+    if (isAlternateForm) {
+        const formattedShortLabel = formatPokemonFormShortLabel(
+            detailSlug,
+            speciesSlug.length > 0 ? speciesSlug : undefined
+        );
+        if (formattedShortLabel) {
+            return `${localizedSpeciesName} (${formattedShortLabel})`;
         }
     }
 
@@ -1446,13 +1569,25 @@ export const apiToPokemonDetail = (
     const moveSlugs = moveEntries.map((entry) => entry.slug);
     const moves = resolveLocalizedMoveNames(moveSlugs);
     const sprites = extractPokemonSprites(detailDto);
+    const speciesId =
+        speciesDto?.id ??
+        extractResourceIdFromUrl(detailDto.species?.url ?? '') ??
+        detailDto.id;
+    const speciesSlug =
+        speciesDto?.name?.trim().toLowerCase() ||
+        detailDto.species?.name?.trim().toLowerCase() ||
+        detailDto.name.trim().toLowerCase();
+    const varieties = curatePokemonVarieties(speciesDto, detailDto.id);
 
     return {
         id: detailDto.id,
+        speciesId,
+        speciesSlug,
         name: detailDto.name,
         localizedName: resolveLocalizedPokemonName(detailDto, speciesDto, preferredLanguage),
         genus: resolveSpeciesGenus(speciesDto, preferredLanguage),
         specialKind: resolveSpeciesSpecialKind(speciesDto),
+        varieties,
         heightInMeters: detailDto.height / DECIMETERS_PER_METER,
         weightInKg: detailDto.weight / HECTOGRAMS_PER_KILOGRAM,
         description: cleanFlavorText(

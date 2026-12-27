@@ -48,6 +48,16 @@ const HOURS_PER_DAY = 24;
 export const MOVE_NAMES_STALE_TIME_MS =
     HOURS_PER_DAY * MINUTES_PER_HOUR * SECONDS_PER_MINUTE * MILLISECONDS_PER_SECOND;
 
+// English: Long stale window (24 hours) for language-agnostic species metadata shared across alternate forms
+// Español: Ventana prolongada de vigencia (24 horas) para metadatos de especie agnósticos a idioma compartidos entre formas
+export const SPECIES_STALE_TIME_MS = MOVE_NAMES_STALE_TIME_MS;
+
+// English: Optional species resolver callback enabling TanStack Query ensureQueryData caching across form switches
+// Español: Callback opcional de resolución de especie que habilita caché ensureQueryData al cambiar entre formas
+export type PokemonSpeciesResolver = (
+    speciesIdentifier: number | string
+) => Promise<PokemonSpeciesDto | undefined>;
+
 // English: Single-request PokeAPI GraphQL v1beta2 query loading stats, type, movedamageclass, and localized names for all ~938 moves
 // Español: Consulta única de PokéAPI GraphQL v1beta2 que carga stats, tipo, movedamageclass y nombres localizados de los ~938 movimientos
 const LOCALIZED_MOVE_CATALOG_GRAPHQL_QUERY = `
@@ -126,8 +136,8 @@ export const fetchPokemonDetailDto = async (
     return response.data;
 };
 
-// English: Fetches raw Pokémon species metadata (flavor texts and evolution chain URL) from PokeAPI
-// Español: Obtiene metadatos crudos de especie Pokémon (descripciones y URL de cadena evolutiva) desde PokéAPI
+// English: Fetches raw Pokémon species metadata (flavor texts, varieties, and evolution chain URL) from PokeAPI
+// Español: Obtiene metadatos crudos de especie Pokémon (descripciones, variedades y cadena evolutiva) desde PokéAPI
 export const fetchPokemonSpeciesDto = async (
     idOrName: number | string
 ): Promise<PokemonSpeciesDto> => {
@@ -137,20 +147,27 @@ export const fetchPokemonSpeciesDto = async (
     return response.data;
 };
 
+// English: Public decoupled species fetcher alias used by queryClient.ensureQueryData under species-v1
+// Español: Alias público desacoplado de especie usado por queryClient.ensureQueryData bajo species-v1
+export const fetchPokemonSpecies = fetchPokemonSpeciesDto;
+
 // English: Fetches and adapts combined Pokémon detail and species payloads into a flat domain model
 // Español: Obtiene y adapta las respuestas combinadas de detalle y especie Pokémon en un modelo de dominio plano
 export const fetchPokemonDetail = async (
     idOrName: number | string,
-    language: string = 'en'
+    language: string = 'en',
+    resolveSpecies?: PokemonSpeciesResolver
 ): Promise<PokemonDetail> => {
     const detailDto = await fetchPokemonDetailDto(idOrName);
     const speciesIdentifier = resolveSpeciesIdentifier(detailDto);
 
-    // English: Resolve species using the canonical species reference with defensive fallback so stats/types/sprites always render
-    // Español: Resuelve la especie usando la referencia canónica con respaldo defensivo para que stats/tipos/sprites siempre rendericen
+    // English: Resolve species via injected cache resolver or direct HTTP with defensive fallback so stats/types/sprites always render
+    // Español: Resuelve la especie vía caché inyectado o HTTP directo con respaldo defensivo para que stats/tipos/sprites siempre rendericen
+    const speciesFetcher: PokemonSpeciesResolver =
+        resolveSpecies ?? fetchPokemonSpeciesDto;
     const speciesDto =
         speciesIdentifier !== null
-            ? await fetchPokemonSpeciesDto(speciesIdentifier).catch(
+            ? await speciesFetcher(speciesIdentifier).catch(
                   (): undefined => undefined
               )
             : undefined;

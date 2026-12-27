@@ -31,7 +31,7 @@ const COMPARE_ENTRY_QUERY_CACHE_SEGMENT = 'entry-v1';
 
 // English: Existing detail and ability-names cache segments inspected for zero-latency cache reuse
 // Español: Segmentos existentes de caché de detalle y nombres de habilidades inspeccionados para reúso a 0 ms
-const DETAIL_CACHE_SEGMENT = 'detail-v7';
+const DETAIL_CACHE_SEGMENT = 'detail-v8';
 const ABILITY_NAMES_CACHE_SEGMENT = 'ability-names-v1';
 
 // English: Stable empty fallback arrays preventing unnecessary re-renders across loading and empty states
@@ -55,8 +55,8 @@ export interface UseComparePokemonReturn {
     headToHeadSummary: CompareHeadToHeadSummary | null;
 }
 
-// English: Facade hook orchestrating independent per-slot TanStack Query useQueries with detail-v7 cache reuse
-// Español: Hook fachada que orquesta consultas useQueries independientes por slot con reúso de caché detail-v7
+// English: Facade hook orchestrating independent per-slot TanStack Query useQueries with detail-v8 cache reuse
+// Español: Hook fachada que orquesta consultas useQueries independientes por slot con reúso de caché detail-v8
 export const useComparePokemon = (
     language: string = DEFAULT_COMPARE_LANGUAGE
 ): UseComparePokemonReturn => {

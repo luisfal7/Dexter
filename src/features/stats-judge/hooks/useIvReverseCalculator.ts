@@ -57,7 +57,7 @@ export {
 
 // English: Existing detail and compare cache segments checked for 0 ms Base Stats hydration
 // Español: Segmentos existentes de caché de detalle y comparativa inspeccionados para hidratación a 0 ms
-const DETAIL_CACHE_SEGMENT = 'detail-v7';
+const DETAIL_CACHE_SEGMENT = 'detail-v8';
 const COMPARE_ENTRY_CACHE_SEGMENT = 'entry-v1';
 const BASE_STATS_CACHE_SEGMENT = 'base-stats-v1';
 

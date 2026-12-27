@@ -200,6 +200,7 @@ const KNOWN_FORM_SUFFIXES: readonly {
     { suffix: '-eternamax', label: 'Eternamax' },
     { suffix: '-bloodmoon', label: 'Bloodmoon' },
     { suffix: '-incarnate', label: 'Incarnate' },
+    { suffix: '-standard', label: 'Standard' },
     { suffix: '-terastal', label: 'Terastal' },
     { suffix: '-complete', label: 'Complete' },
     { suffix: '-crowned', label: 'Crowned' },
@@ -228,6 +229,35 @@ const KNOWN_FORM_SUFFIXES: readonly {
     { suffix: '-ice', label: 'Ice Rider' },
     { suffix: '-zen', label: 'Zen' },
 ];
+
+// English: Percentage form tokens normalized with a trailing % sign (e.g. Zygarde 10% and 50%)
+// Español: Tokens numéricos de forma en porcentaje normalizados con % final (ej. Zygarde 10% y 50%)
+const PERCENTAGE_FORM_TOKENS: Readonly<Record<string, string>> = {
+    '10': '10%',
+    '50': '50%',
+};
+
+// English: Formats an unmapped residual form segment while preserving percentage tokens such as 10% and 50%
+// Español: Formatea un segmento residual de forma no mapeado preservando tokens de porcentaje como 10% y 50%
+const formatResidualFormSegment = (rawSegment: string): string => {
+    const normalized = rawSegment.trim().toLowerCase();
+    const directPercentage = PERCENTAGE_FORM_TOKENS[normalized];
+    if (directPercentage) {
+        return directPercentage;
+    }
+
+    return normalized
+        .split('-')
+        .filter((token) => token.length > 0)
+        .map((token) => {
+            const percentageToken = PERCENTAGE_FORM_TOKENS[token];
+            if (percentageToken) {
+                return percentageToken;
+            }
+            return token.charAt(0).toUpperCase() + token.slice(1).toLowerCase();
+        })
+        .join(' ');
+};
 
 // English: Resolves a form remainder string by peeling chained known suffixes and formatting any residual tokens cleanly
 // Español: Resuelve una cadena residual de forma desprendiendo sufijos conocidos encadenados y formateando tokens restantes
@@ -259,10 +289,103 @@ const formatFormSegments = (rawFormSlug: string): string[] => {
     }
 
     if (remaining.length > 0) {
-        peeledLabels.unshift(formatPokeApiSlugToTitleCase(remaining));
+        peeledLabels.unshift(formatResidualFormSegment(remaining));
     }
 
     return peeledLabels;
+};
+
+// English: Formats only the short form label for a Pokémon slug relative to its species, or null for the base form
+// Español: Formatea solo la etiqueta corta de forma para un slug de Pokémon respecto a su especie, o null si es la base
+export const formatPokemonFormShortLabel = (
+    pokemonSlug: string,
+    speciesSlug?: string
+): string | null => {
+    const normalizedPokemon = pokemonSlug.trim().toLowerCase();
+    if (normalizedPokemon.length === 0) {
+        return null;
+    }
+
+    const normalizedSpecies = speciesSlug?.trim().toLowerCase() ?? '';
+    if (normalizedSpecies.length > 0) {
+        if (normalizedPokemon === normalizedSpecies) {
+            return null;
+        }
+
+        if (normalizedPokemon.startsWith(`${normalizedSpecies}-`)) {
+            const formRemainder = normalizedPokemon.slice(normalizedSpecies.length + 1);
+            if (formRemainder.length === 0) {
+                return null;
+            }
+            const formParts = formatFormSegments(formRemainder);
+            return formParts.length > 0 ? formParts.join(' · ') : null;
+        }
+    }
+
+    // English: Base hyphenated/canonical species without form suffix return null so UI shows localized Original label
+    // Español: Especies canónicas con guion sin sufijo de forma devuelven null para que la UI muestre Original localizado
+    if (CANONICAL_HYPHENATED_SPECIES[normalizedPokemon]) {
+        return null;
+    }
+
+    for (const speciesPrefix of CANONICAL_SPECIES_PREFIXES) {
+        if (normalizedPokemon.startsWith(`${speciesPrefix}-`)) {
+            const formRemainder = normalizedPokemon.slice(speciesPrefix.length + 1);
+            if (formRemainder.length > 0) {
+                const formParts = formatFormSegments(formRemainder);
+                return formParts.length > 0 ? formParts.join(' · ') : null;
+            }
+        }
+    }
+
+    if (!normalizedPokemon.includes('-')) {
+        return null;
+    }
+
+    // English: Peel chained known suffixes from the end when speciesSlug was omitted
+    // Español: Desprende sufijos conocidos encadenados desde el final cuando speciesSlug se omitió
+    let remainingBase = normalizedPokemon;
+    const peeledSuffixes: string[] = [];
+
+    let didMatchSuffix = true;
+    while (didMatchSuffix) {
+        didMatchSuffix = false;
+        for (const entry of KNOWN_FORM_SUFFIXES) {
+            if (
+                remainingBase.endsWith(entry.suffix) &&
+                remainingBase.length > entry.suffix.length
+            ) {
+                peeledSuffixes.unshift(entry.label);
+                remainingBase = remainingBase.slice(
+                    0,
+                    remainingBase.length - entry.suffix.length
+                );
+                didMatchSuffix = true;
+                break;
+            }
+        }
+    }
+
+    if (peeledSuffixes.length > 0) {
+        if (
+            CANONICAL_HYPHENATED_SPECIES[remainingBase] ||
+            !remainingBase.includes('-')
+        ) {
+            return peeledSuffixes.join(' · ');
+        }
+
+        const firstHyphenIndex = remainingBase.indexOf('-');
+        const middleForm = remainingBase.slice(firstHyphenIndex + 1);
+        const combinedParts = [
+            formatResidualFormSegment(middleForm),
+            ...peeledSuffixes,
+        ];
+        return combinedParts.join(' · ');
+    }
+
+    const firstHyphenIndex = normalizedPokemon.indexOf('-');
+    const formSegment = normalizedPokemon.slice(firstHyphenIndex + 1);
+    return formSegment.length > 0 ? formatResidualFormSegment(formSegment) : null;
 };
 
 // English: Formats any PokéAPI Pokémon slug into a clean human-readable display name including compound forms
