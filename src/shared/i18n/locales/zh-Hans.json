@@ -409,7 +409,7 @@
   },
   "topTier": {
     "title": "种族值排行",
-    "rankingInfo": "按总种族值排名（{{count}} 只宝可梦）",
+    "rankingInfo": "按{{metric}}排名（{{count}}只）",
     "totalStats": "总种族值：",
     "calculatingStats": "正在计算种族值... {{progress}}%",
     "fetchingGenerations": "正在获取所有世代的数据",
@@ -418,7 +418,21 @@
     "loadMore": "加载更多",
     "empty": "暂无宝可梦种族值数据。",
     "error": "无法加载宝可梦排行榜。",
-    "partialNotice": "当前显示 {{loaded}} / {{total}} 只宝可梦。下拉重试加载完整图鉴。"
+    "partialNotice": "当前显示 {{loaded}} / {{total}} 只宝可梦。下拉重试加载完整图鉴。",
+    "highestFirst": "从高到低",
+    "lowestFirst": "从低到高",
+    "metrics": {
+      "total": "种族值总和"
+    },
+    "shortLabels": {
+      "total": "总和",
+      "hp": "HP",
+      "attack": "攻击",
+      "defense": "防御",
+      "spAtk": "特攻",
+      "spDef": "特防",
+      "speed": "速度"
+    }
   },
   "news": {
     "title": "宝可梦资讯",

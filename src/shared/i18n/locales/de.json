@@ -409,7 +409,7 @@
   },
   "topTier": {
     "title": "Top-Tier-Werte",
-    "rankingInfo": "Rangliste nach Gesamtwerten ({{count}} Pokémon)",
+    "rankingInfo": "Rangliste nach {{metric}} ({{count}} Pokémon)",
     "totalStats": "Gesamtwerte:",
     "calculatingStats": "Werte werden berechnet... {{progress}}%",
     "fetchingGenerations": "Daten für alle Generationen werden geladen",
@@ -418,7 +418,21 @@
     "loadMore": "Mehr laden",
     "empty": "Keine Pokémon-Werte verfügbar.",
     "error": "Pokémon-Rangliste konnte nicht geladen werden.",
-    "partialNotice": "{{loaded}} von {{total}} Pokémon angezeigt. Zum Aktualisieren nach unten ziehen."
+    "partialNotice": "{{loaded}} von {{total}} Pokémon angezeigt. Zum Aktualisieren nach unten ziehen.",
+    "highestFirst": "Höchste zuerst",
+    "lowestFirst": "Niedrigste zuerst",
+    "metrics": {
+      "total": "Gesamt"
+    },
+    "shortLabels": {
+      "total": "GESAMT",
+      "hp": "KP",
+      "attack": "ANG",
+      "defense": "VER",
+      "spAtk": "SP.-ANG",
+      "spDef": "SP.-VER",
+      "speed": "INIT"
+    }
   },
   "news": {
     "title": "Pokémon-Neuigkeiten",

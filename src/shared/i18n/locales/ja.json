@@ -409,7 +409,7 @@
   },
   "topTier": {
     "title": "種族値ランキング",
-    "rankingInfo": "合計種族値ランキング（{{count}}匹）",
+    "rankingInfo": "{{metric}}ランキング（{{count}}匹）",
     "totalStats": "合計種族値:",
     "calculatingStats": "種族値を計算中... {{progress}}%",
     "fetchingGenerations": "全世代のデータを取得しています",
@@ -418,7 +418,21 @@
     "loadMore": "もっと読み込む",
     "empty": "表示できる種族値データがありません。",
     "error": "ポケモンランキングを読み込めませんでした。",
-    "partialNotice": "{{total}}匹中 {{loaded}}匹を表示中。下に引いて全図鑑を再読み込みしてください。"
+    "partialNotice": "{{total}}匹中 {{loaded}}匹を表示中。下に引いて全図鑑を再読み込みしてください。",
+    "highestFirst": "高い順",
+    "lowestFirst": "低い順",
+    "metrics": {
+      "total": "合計種族値"
+    },
+    "shortLabels": {
+      "total": "合計",
+      "hp": "HP",
+      "attack": "攻撃",
+      "defense": "防御",
+      "spAtk": "特攻",
+      "spDef": "特防",
+      "speed": "素早さ"
+    }
   },
   "news": {
     "title": "ポケモンニュース",

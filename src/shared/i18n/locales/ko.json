@@ -409,7 +409,7 @@
   },
   "topTier": {
     "title": "종족값 순위",
-    "rankingInfo": "총 종족값 순위 ({{count}}마리 포켓몬)",
+    "rankingInfo": "{{metric}} 순위 ({{count}}마리)",
     "totalStats": "총 종족값:",
     "calculatingStats": "종족값 계산 중... {{progress}}%",
     "fetchingGenerations": "모든 세대의 데이터를 불러오는 중",
@@ -418,7 +418,21 @@
     "loadMore": "더 불러오기",
     "empty": "표시할 포켓몬 종족값이 없습니다.",
     "error": "포켓몬 순위를 불러올 수 없습니다.",
-    "partialNotice": "총 {{total}}마리 중 {{loaded}}마리 표시 중. 아래로 당겨 전체 도감을 다시 불러오세요."
+    "partialNotice": "총 {{total}}마리 중 {{loaded}}마리 표시 중. 아래로 당겨 전체 도감을 다시 불러오세요.",
+    "highestFirst": "높은 순",
+    "lowestFirst": "낮은 순",
+    "metrics": {
+      "total": "종족값 합계"
+    },
+    "shortLabels": {
+      "total": "합계",
+      "hp": "HP",
+      "attack": "공격",
+      "defense": "방어",
+      "spAtk": "특공",
+      "spDef": "특방",
+      "speed": "스피드"
+    }
   },
   "news": {
     "title": "포켓몬 뉴스",

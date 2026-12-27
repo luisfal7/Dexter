@@ -409,7 +409,7 @@
   },
   "topTier": {
     "title": "Stats Top Tier",
-    "rankingInfo": "Classement par stats totales ({{count}} Pokémon)",
+    "rankingInfo": "Classement par {{metric}} ({{count}} Pokémon)",
     "totalStats": "Stats totales :",
     "calculatingStats": "Calcul des stats... {{progress}}%",
     "fetchingGenerations": "Récupération des données de toutes les générations",
@@ -418,7 +418,21 @@
     "loadMore": "Charger plus",
     "empty": "Aucune statistique Pokémon disponible.",
     "error": "Impossible de charger le classement Pokémon.",
-    "partialNotice": "Affichage de {{loaded}} sur {{total}} Pokémon. Tirez vers le bas pour recharger tout le catalogue."
+    "partialNotice": "Affichage de {{loaded}} sur {{total}} Pokémon. Tirez vers le bas pour recharger tout le catalogue.",
+    "highestFirst": "Plus élevés",
+    "lowestFirst": "Plus bas",
+    "metrics": {
+      "total": "Total"
+    },
+    "shortLabels": {
+      "total": "TOTAL",
+      "hp": "PV",
+      "attack": "ATQ",
+      "defense": "DÉF",
+      "spAtk": "ATQ. SP",
+      "spDef": "DÉF. SP",
+      "speed": "VIT"
+    }
   },
   "news": {
     "title": "Actualités Pokémon",

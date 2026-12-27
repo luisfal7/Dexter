@@ -409,7 +409,7 @@
   },
   "topTier": {
     "title": "種族值排行",
-    "rankingInfo": "依總種族值排名（{{count}} 隻寶可夢）",
+    "rankingInfo": "按{{metric}}排名（{{count}}隻）",
     "totalStats": "總種族值：",
     "calculatingStats": "正在計算種族值... {{progress}}%",
     "fetchingGenerations": "正在取得所有世代的資料",
@@ -418,7 +418,21 @@
     "loadMore": "載入更多",
     "empty": "尚無寶可夢種族值資料。",
     "error": "無法載入寶可夢排行榜。",
-    "partialNotice": "目前顯示 {{loaded}} / {{total}} 隻寶可夢。下拉重試載入完整圖鑑。"
+    "partialNotice": "目前顯示 {{loaded}} / {{total}} 隻寶可夢。下拉重試載入完整圖鑑。",
+    "highestFirst": "由高到低",
+    "lowestFirst": "由低到高",
+    "metrics": {
+      "total": "種族值總和"
+    },
+    "shortLabels": {
+      "total": "總和",
+      "hp": "HP",
+      "attack": "攻擊",
+      "defense": "防禦",
+      "spAtk": "特攻",
+      "spDef": "特防",
+      "speed": "速度"
+    }
   },
   "news": {
     "title": "寶可夢資訊",
